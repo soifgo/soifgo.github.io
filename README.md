@@ -9,7 +9,6 @@ The app itself is not open source. This repository contains the website, documen
 ![Platform](https://img.shields.io/badge/platform-Android%207.0%2B-3ddc84?style=flat-square)
 ![Version](https://img.shields.io/badge/version-1.47-blue?style=flat-square)
 ![Price](https://img.shields.io/badge/price-free%20%C2%B7%20no%20ads-brightgreen?style=flat-square)
-![License](https://img.shields.io/badge/license-CC%20BY%204.0%20%2B%20MIT-lightgrey?style=flat-square)
 ![Offline](https://img.shields.io/badge/Bluetooth%20%26%20sensors-offline-orange?style=flat-square)
 
 [Website](https://soifgo.github.io/) · [Quick start](https://soifgo.github.io/intro/en/) · [User guide](https://soifgo.github.io/soifgo_info/soifgo_info.html) · [Developer docs](https://soifgo.github.io/docs.html) · [Tutorials](https://www.youtube.com/@soifgo) · [Discussions](https://github.com/soifgo/soifgo.github.io/discussions)
