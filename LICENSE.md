@@ -1,3 +1,12 @@
+Documentation, tutorials and website content in this repository are licensed
+under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Credit: SoifGo, Saeid Moghadam, https://soifgo.github.io
+
+The code examples in this repository are licensed under the MIT License below.
+The SoifGo app itself is not covered by this repository's license.
+
+---
+
 MIT License
 
 Copyright (c) 2025 Saeid Moghadam

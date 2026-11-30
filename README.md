@@ -496,4 +496,6 @@ More runnable examples: [Bluetooth send](https://soifgo.github.io/send_bluetooth
 
 ## License
 
-MIT. See [LICENSE.md](https://github.com/soifgo/soifgo.github.io/blob/soifgo/LICENSE.md).
+- **Documentation, tutorials and website content:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Free to use, copy, modify and share, including commercially, with no other restrictions. The only requirement is to credit the source: "SoifGo, Saeid Moghadam, https://soifgo.github.io".
+- **Code examples** (Arduino, ESP, HTML samples): MIT. See [LICENSE.md](https://github.com/soifgo/soifgo.github.io/blob/soifgo/LICENSE.md).
+- **The SoifGo app** itself is not open source. It is free to use.
