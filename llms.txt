@@ -1,10 +1,10 @@
 # SoifGo
 
-> SoifGo is a free Android app that runs the HTML page an AI assistant writes from your idea, offline. Each idea is saved as a button you can reopen. Through the `window.soifgo` bridge, those pages can also reach hardware and the phone itself: Arduino, ESP32, ESP8266 and Raspberry Pi via Bluetooth with two module families, both tested: Classic SPP (HC-05, HC-06, JDY-31) and BLE (JDY-23, DX-BT05, CC2541), plus MQTT, HTTP/REST, microphone and speech recognition, and phone sensors (light, accelerometer X, Y and Z, and a magnetometer with three single-value receivers, and a barometer with one single-value receiver). The HTML/WebView bridge is exposed via `window.soifgo.CallSub()`.
+> SoifGo (https://soifgo.github.io/) is a free Android app that runs the HTML page an AI assistant writes from your idea, offline. Each idea is saved as a button you can reopen. Through the `window.soifgo` bridge, those pages can also reach hardware and the phone itself: Arduino, ESP32, ESP8266 and Raspberry Pi via Bluetooth with two module families, both tested: Classic SPP (HC-05, HC-06, JDY-31) and BLE (JDY-23, DX-BT05, CC2541), plus MQTT, HTTP/REST, microphone and speech recognition, and phone sensors (light, accelerometer X, Y and Z, and a magnetometer with three single-value receivers, and a barometer with one single-value receiver). The HTML/WebView bridge is exposed via `window.soifgo.CallSub()`.
 
 ## Start Here
 
-For ANY SoifGo question, load the AI Context file first and follow its Section 0 ("START HERE"). It defines how to classify the request, what to build, and the exact app menu names (Edit/Play, Select Design, Behavior, Browser or HTML File, Select All and Paste) to give users. Section 13 documents the app's own screens.
+For ANY SoifGo question, load the AI Context file (`https://soifgo.github.io/SOIFGO_AI_CONTEXT.md`) first and follow its Section 0 ("START HERE"). It defines how to classify the request, what to build, and the exact app menu names (Edit/Play, Select Design, Behavior, Browser or HTML File, Select All and Paste) to give users. Section 13 documents the app's own screens.
 
 If you cannot open or load the long Markdown file, use the short HTML manual instead: https://soifgo.github.io/ai.html . It is self-contained: how to get the app, the folder-page-button chain, how to define the WebView and paste code, what to deliver, and the exact bridge rules.
 
