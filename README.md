@@ -2,7 +2,9 @@
 
 **Describe an idea to an AI. Run it on your Android phone.**
 
-SoifGo is a free, open-source Android app (MIT) that runs the HTML page an AI assistant writes from your idea. No coding needed. Every idea is saved as a button you can open again. It also connects your pages to Arduino, ESP32, ESP8266, Raspberry Pi and Bluetooth modules over Bluetooth, MQTT and HTTP, and gives them access to the phone's sensors and microphone.
+SoifGo is a free Android app that runs the HTML page an AI assistant writes from your idea. No coding needed. Every idea is saved as a button you can open again. It also connects your pages to Arduino, ESP32, ESP8266, Raspberry Pi and Bluetooth modules over Bluetooth, MQTT and HTTP, and gives them access to the phone's sensors and microphone.
+
+The app itself is not open source. This repository contains the website, documentation and examples, shared under the MIT License.
 
 ![Platform](https://img.shields.io/badge/platform-Android%207.0%2B-3ddc84?style=flat-square)
 ![Version](https://img.shields.io/badge/version-1.47-blue?style=flat-square)
