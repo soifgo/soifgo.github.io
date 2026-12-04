@@ -74,6 +74,13 @@
     "note": "BLE: Play menu -> last item (Classic Bluetooth) -> Bluetooth Low Energy (BLE). Code does not change."
   },
   "api_polling_safe_intervals_seconds": { "DIA": 5, "CoinGecko": 10, "Binance": 1, "Coinbase": 5, "Blockchain.info": 10 },
+  "classic_page_by_ai": {
+    "where": "Edit -> Select Design -> Page. Menu items: Cancel, New Page, Open Page, Save Page, Save As, Rename, Copy AI Context, New Page Past Ai.",
+    "copy_ai_context": "Copies the Classic Context (Section 16 of SOIFGO_AI_CONTEXT.md: AI context for pages of native buttons and sliders, no HTML) to the clipboard.",
+    "new_page_past_ai": "Creates a new page from the design code the AI assistant returned.",
+    "flow": "Copy AI Context -> give it to the AI with the idea -> copy the design code the AI returns -> New Page Past Ai. On an app error, paste the error to the AI.",
+    "rule": "Do not write Classic page design code without Section 16 of SOIFGO_AI_CONTEXT.md. Not for HTML or WebView pages. See also Section 0.2-C."
+  },
   "ui_chain": "folder -> Page -> New Page -> Button. A blank project has no button until this chain is done.",
   "docs": {
     "llms_txt": "https://soifgo.github.io/llms.txt",

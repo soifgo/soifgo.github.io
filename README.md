@@ -20,6 +20,7 @@ The app itself is not open source. This repository contains the website, documen
 > Read [`SOIFGO_AI_CONTEXT.md`](https://soifgo.github.io/SOIFGO_AI_CONTEXT.md) first — it is the source of truth for Sub names, receiver names, argument counts, menu names, and the folder → page → button chain.
 > If you cannot load that file, use the self-contained short manual [`ai.html`](https://soifgo.github.io/ai.html). For a compact machine-readable list of Subs, use [`soifgo-bridge.json`](https://soifgo.github.io/soifgo-bridge.json); if it disagrees with the Markdown, the Markdown wins.
 > Every page must also follow this rule: `folder` ➡️ `page` ➡️ `objects`. A button cannot exist before a page does.
+> To design a whole page of native buttons and sliders (no HTML) with an AI, the app has **Edit → Select Design → Page → Copy AI Context** (copies the separate Classic Context for your assistant) and **New Page Past Ai** (builds the page from the design code the assistant returns). The Classic Context is Section 16 of `SOIFGO_AI_CONTEXT.md` (see also Section 0.2-C); do not write that design code without it.
 > If you cannot reach any of these resources, tell the user to open **Help → Context** inside the app and paste that text into the chat.
 
 ---
@@ -82,6 +83,8 @@ My idea:
 ```
 
 First-time setup inside the app is a fixed chain: **folder → page → button**. New users should follow the [quick start guide](https://soifgo.github.io/intro/en/).
+
+**Whole page of buttons and sliders, no HTML:** in the app open **Edit → Select Design → Page → Copy AI Context**, give it to your AI assistant with your idea, copy the design code it returns, then use **Edit → Select Design → Page → New Page Past Ai**. If the app shows an error, paste it back to the AI.
 
 ## Install
 
