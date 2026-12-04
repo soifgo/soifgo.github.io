@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HTML Utility Tools – SoifGo</title>
+  <meta name="description" content="Free browser-based HTML utility tools: Image to GIF Converter and HTML Serial Terminal." />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 28px 16px;
+      background: #0f172a; color: #e8edf5;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .wrap {
+      max-width: 780px; margin: 0 auto;
+      background: #1e293b; border: 1px solid rgba(255,255,255,.08);
+      border-radius: 16px; padding: 26px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.7rem; color: #f8fafc; }
+    p.sub { margin: 0 0 22px; color: #94a3b8; }
+    .tool-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+    .tool-item a {
+      display: flex; align-items: center; gap: 14px;
+      padding: 16px 18px; border-radius: 12px;
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+      color: #e8edf5; text-decoration: none; transition: .2s ease;
+    }
+    .tool-item a:hover {
+      background: rgba(79,140,255,.12); border-color: #4f8cff; transform: translateY(-2px);
+    }
+    .tool-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(79,140,255,.16); font-size: 1.4rem; flex-shrink: 0;
+    }
+    .tool-title { display: block; font-weight: 700; font-size: 1.05rem; color: #fff; }
+    .tool-desc { display: block; font-size: .9rem; color: #94a3b8; margin-top: 2px; }
+    .bridge-box {
+      margin-top: 24px; padding: 16px 18px; border-radius: 12px;
+      background: rgba(79,140,255,.08); border-left: 4px solid #2dd4bf;
+      font-size: .94rem; color: #cbd5e1;
+    }
+    .bridge-box a { color: #7db4ff; font-weight: 600; text-decoration: none; }
+    .bridge-box a:hover { text-decoration: underline; }
+    .back-link { display: inline-block; margin-top: 18px; color: #94a3b8; text-decoration: none; font-size: .92rem; }
+    .back-link:hover { color: #fff; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>HTML Utility Tools</h1>
+    <p class="sub">Free standalone HTML tools that run in modern browsers on Windows, Linux, Android, and desktop.</p>
+
+    <ul class="tool-list">
+      <li class="tool-item">
+        <a href="image-to-gif-enhanced.html">
+          <span class="tool-icon">🎞️</span>
+          <span>
+            <strong class="tool-title">Image to GIF Converter</strong>
+            <span class="tool-desc">Convert multiple images into an animated GIF with name/number sorting or click-order selection.</span>
+          </span>
+        </a>
+      </li>
+      <li class="tool-item">
+        <a href="Serial_Port_Soifgo.html">
+          <span class="tool-icon">⌨️</span>
+          <span>
+            <strong class="tool-title">HTML Serial Terminal</strong>
+            <span class="tool-desc">Browser-based serial terminal for testing, debugging, and working with hardware.</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="bridge-box">
+      Want custom buttons, sensors, Bluetooth, or hardware dashboards saved on your Android phone without coding? Check out <a href="../">SoifGo</a>.
+    </div>
+
+    <a class="back-link" href="../">← Back to SoifGo Home</a>
+  </div>
+</body>
+</html>

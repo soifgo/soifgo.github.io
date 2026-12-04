@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image to GIF Converter</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 24px;
+    background: linear-gradient(135deg, #1e1e2f, #2d2d44);
+    color: #eee; font-family: Arial, Helvetica, sans-serif;
+    display: flex; justify-content: center; align-items: flex-start;
+  }
+  .container {
+    width: 100%; max-width: 860px; padding: 26px;
+    background: #2a2a3d; border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.4);
+  }
+  h1 { margin: 0 0 22px; text-align: center; color: #7fd1ff; font-size: 1.55rem; }
+  .drop-zone {
+    border: 2px dashed #626278; border-radius: 12px; padding: 28px;
+    text-align: center; cursor: pointer; margin-bottom: 18px; color: #ddd;
+  }
+  .drop-zone:hover, .drop-zone.dragover { border-color: #7fd1ff; background: rgba(127,209,255,.06); }
+  .drop-zone p { margin: 6px 0; }
+  .muted, .hint { color: #aaa; font-size: .88rem; }
+  input[type=file] { display: none; }
+  .thumbs { display: flex; flex-wrap: wrap; gap: 10px; max-height: 190px; overflow-y: auto; margin: 0 0 14px; }
+  .thumb { position: relative; width: 82px; height: 82px; border: 2px solid #49495d; border-radius: 8px; overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .remove {
+    position: absolute; top: 3px; right: 3px; width: 22px; height: 22px;
+    border: 0; border-radius: 50%; color: white; background: #d92f42; cursor: pointer;
+  }
+  .order-bar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    margin: 0 0 18px;
+  }
+  .order-bar label { margin: 0; color: #ddd; font-size: .92rem; }
+  select {
+    padding: 8px 12px; border-radius: 8px; border: 1px solid #55556b;
+    background: #1e1e2f; color: #fff; font-size: .92rem;
+  }
+  .panel { padding: 18px; border: 1px solid #48485c; border-radius: 12px; margin: 16px 0; }
+  .panel h2 { margin: 0 0 16px; font-size: 1.05rem; color: #a9ddff; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .field { min-width: 0; }
+  label { display: block; margin-bottom: 7px; color: #ddd; font-size: .92rem; }
+  input[type=number] {
+    width: 100%; padding: 10px 11px; border: 1px solid #55556b;
+    border-radius: 8px; background: #1e1e2f; color: #fff; font-size: 1rem;
+  }
+  input[type=range] { width: 100%; accent-color: #7fd1ff; }
+  input[type=color] {
+    width: 100%; height: 42px; padding: 3px; border: 1px solid #55556b;
+    border-radius: 8px; background: #1e1e2f; cursor: pointer;
+  }
+  .range-head { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+  output { color: #7fd1ff; font-variant-numeric: tabular-nums; }
+  .checkline { display: flex; align-items: center; gap: 10px; margin: 4px 0 16px; }
+  .checkline input { width: 18px; height: 18px; accent-color: #7fd1ff; }
+  .checkline label { margin: 0; cursor: pointer; }
+  .subarea { padding: 14px; border-radius: 10px; background: rgba(0,0,0,.13); }
+  .subarea.disabled { opacity: .42; }
+  .preview-note { margin-top: 12px; line-height: 1.5; }
+  button.primary {
+    width: 100%; padding: 15px; border: 0; border-radius: 10px;
+    background: linear-gradient(90deg, #7fd1ff, #4a9fe0);
+    color: #111; font-weight: 700; font-size: 1.05rem; cursor: pointer;
+  }
+  button.primary:disabled { background: #444; color: #999; cursor: not-allowed; }
+  .status { min-height: 22px; margin-top: 13px; text-align: center; color: #7fd1ff; }
+  .result { display: none; text-align: center; margin-top: 22px; }
+  .result img { display: block; max-width: 100%; max-height: 440px; margin: 0 auto 12px; border: 2px solid #48485c; border-radius: 10px; background: repeating-conic-gradient(#777 0% 25%, #aaa 0% 50%) 50% / 18px 18px; }
+  .result a { display: inline-block; padding: 11px 22px; border-radius: 8px; background: #4a9fe0; color: white; text-decoration: none; }
+  @media (max-width: 600px) {
+    body { padding: 10px; } .container { padding: 17px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Image to GIF Converter</h1>
+
+  <div class="drop-zone" id="dropZone">
+    <p><strong>Drop images here or click to browse</strong></p>
+    <p class="muted">Supported formats: PNG, JPG, WEBP · Select at least 2 images</p>
+    <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/gif" multiple>
+  </div>
+  <div class="thumbs" id="thumbs"></div>
+  <div class="order-bar">
+    <label for="orderMode">Order mode:</label>
+    <select id="orderMode">
+      <option value="name" selected>By Name / Number / Letter (1..26, A..Z)</option>
+      <option value="click">By Selection / Click Order (1st, 2nd, 3rd…)</option>
+    </select>
+  </div>
+
+  <section class="panel">
+    <h2>GIF Settings</h2>
+    <div class="grid">
+      <div class="field">
+        <div class="range-head"><label for="delay">Frame duration</label><output id="delayOut">500 ms</output></div>
+        <input type="range" id="delay" min="50" max="2000" value="500" step="50">
+        <div class="hint">Lower = faster animation · Higher = slower animation</div>
+      </div>
+      <div class="field">
+        <div class="range-head"><label for="quality">GIF quality / size</label><output id="qualityOut">10</output></div>
+        <input type="range" id="quality" min="1" max="30" value="10" step="1">
+        <div class="hint">1 = highest quality, larger/slower · 30 = lower quality, smaller/faster</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Output Canvas</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="width">Canvas width (px)</label>
+        <input type="number" id="width" value="900" min="10" max="3000">
+      </div>
+      <div class="field">
+        <label for="height">Canvas height (px)</label>
+        <input type="number" id="height" value="675" min="10" max="3000">
+      </div>
+    </div>
+    <p class="hint">The final GIF dimensions. Example: 900 × 675 px.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Background &amp; Subject Area</h2>
+    <div class="grid" style="margin-bottom:16px">
+      <div class="field">
+        <label for="bgColor">Background color</label>
+        <input type="color" id="bgColor" value="#20202b">
+      </div>
+      <div class="field">
+        <label>Selected background</label>
+        <div id="colorValue" style="height:42px;padding:11px;border-radius:8px;background:#20202b;border:1px solid #55556b;text-align:center;direction:ltr">#20202B</div>
+      </div>
+    </div>
+    <div class="checkline">
+      <input type="checkbox" id="useSubjectArea" checked>
+      <label for="useSubjectArea"><strong>Use a separate subject area inside the canvas</strong></label>
+    </div>
+    <div class="subarea" id="subjectPanel">
+      <div class="grid">
+        <div class="field">
+          <label for="subjectWidth">Subject area width (px)</label>
+          <input type="number" id="subjectWidth" value="800" min="1" max="3000">
+        </div>
+        <div class="field">
+          <label for="subjectHeight">Subject area height (px)</label>
+          <input type="number" id="subjectHeight" value="345" min="1" max="3000">
+        </div>
+      </div>
+      <p class="hint preview-note">Each image is scaled proportionally to fit inside this area, then centered on the canvas. The remaining space is filled with your selected background color.</p>
+    </div>
+    <p class="hint">Example setup: canvas 900 × 675, subject area 800 × 345. The subject stays undistorted.</p>
+  </section>
+
+  <button class="primary" id="convertBtn" disabled>Convert to GIF</button>
+  <div class="status" id="status">Loading GIF encoder…</div>
+
+  <div class="result" id="result">
+    <img id="gifPreview" alt="GIF preview">
+    <a id="downloadLink" download="output.gif">Download GIF</a>
+  </div>
+</div>
+
+<script>
+const gifReady = (async () => {
+  const DB_NAME = 'image-to-gif-library-cache';
+  const STORE = 'assets';
+  const CDN = 'https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/';
+  function openCache() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => req.result.createObjectStore(STORE);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+  async function getAsset(db, key, file) {
+    const cached = await new Promise((resolve, reject) => {
+      const req = db.transaction(STORE, 'readonly').objectStore(STORE).get(key);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    if (cached) return cached;
+    const response = await fetch(CDN + file);
+    if (!response.ok) throw new Error('Could not download ' + file);
+    const source = await response.text();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).put(source, key);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    });
+    return source;
+  }
+  const db = await openCache();
+  const [librarySource, workerSource] = await Promise.all([
+    getAsset(db, 'gif.js-0.2.0', 'gif.js'),
+    getAsset(db, 'gif.worker.js-0.2.0', 'gif.worker.js')
+  ]);
+  window.__GIF_WORKER_URL__ = URL.createObjectURL(new Blob([workerSource], { type: 'text/javascript' }));
+  await new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = URL.createObjectURL(new Blob([librarySource], { type: 'text/javascript' }));
+    script.onload = resolve;
+    script.onerror = () => reject(new Error('Could not load the GIF encoder'));
+    document.head.appendChild(script);
+  });
+})();
+
+gifReady.then(() => {
+  const $ = id => document.getElementById(id);
+  const dropZone = $('dropZone'), fileInput = $('fileInput'), thumbs = $('thumbs');
+  const orderMode = $('orderMode');
+  const convertBtn = $('convertBtn'), statusEl = $('status'), resultEl = $('result');
+  const gifPreview = $('gifPreview'), downloadLink = $('downloadLink');
+  const delayInput = $('delay'), qualityInput = $('quality');
+  const widthInput = $('width'), heightInput = $('height');
+  const subjectWidthInput = $('subjectWidth'), subjectHeightInput = $('subjectHeight');
+  const useSubjectArea = $('useSubjectArea'), subjectPanel = $('subjectPanel');
+  const bgColor = $('bgColor');
+  let images = [];
+
+  delayInput.addEventListener('input', () => $('delayOut').textContent = delayInput.value + ' ms');
+  qualityInput.addEventListener('input', () => $('qualityOut').textContent = qualityInput.value);
+  bgColor.addEventListener('input', () => {
+    $('colorValue').textContent = bgColor.value.toUpperCase();
+    $('colorValue').style.background = bgColor.value;
+  });
+  useSubjectArea.addEventListener('change', () => {
+    subjectPanel.classList.toggle('disabled', !useSubjectArea.checked);
+    subjectWidthInput.disabled = subjectHeightInput.disabled = !useSubjectArea.checked;
+  });
+
+  dropZone.addEventListener('click', () => fileInput.click());
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault(); dropZone.classList.remove('dragover'); handleFiles(e.dataTransfer.files);
+  });
+  fileInput.addEventListener('change', e => { handleFiles(e.target.files); fileInput.value = ''; });
+
+  function handleFiles(fileList) {
+    let files = Array.from(fileList).filter(f => f.type.startsWith('image/'));
+    if (!files.length) return;
+
+    if (orderMode.value === 'name') {
+      files = files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+    }
+
+    const startIndex = images.length;
+    const batch = new Array(files.length).fill(null);
+
+    files.forEach((file, idx) => {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          batch[idx] = { file, dataURL: ev.target.result, img };
+          images = images.slice(0, startIndex).concat(batch.filter(Boolean));
+          renderThumbs();
+          updateConvertState();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderThumbs() {
+    thumbs.innerHTML = '';
+    images.forEach((item, index) => {
+      const div = document.createElement('div');
+      div.className = 'thumb';
+      const img = document.createElement('img');
+      img.src = item.dataURL; img.alt = 'Frame ' + (index + 1);
+      const remove = document.createElement('button');
+      remove.className = 'remove'; remove.type = 'button'; remove.textContent = '×';
+      remove.title = 'Remove image';
+      remove.addEventListener('click', () => {
+        images.splice(index, 1); renderThumbs(); updateConvertState();
+      });
+      const badge = document.createElement('span');
+      badge.textContent = index + 1;
+      badge.style.cssText = 'position:absolute;bottom:3px;left:3px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;padding:1px 6px;border-radius:6px';
+      div.append(img, remove, badge); thumbs.appendChild(div);
+    });
+  }
+
+  function updateConvertState() {
+    convertBtn.disabled = images.length < 2;
+    statusEl.textContent = images.length < 2
+      ? (images.length === 1 ? 'Add at least one more image.' : 'Select at least 2 images.')
+      : images.length + ' images ready.';
+  }
+
+  function readDimension(input, fallback) {
+    const n = Number.parseInt(input.value, 10);
+    if (!Number.isFinite(n) || n < 1 || n > 3000) throw new Error('Dimensions must be between 1 and 3000 px.');
+    return n || fallback;
+  }
+
+  convertBtn.addEventListener('click', async () => {
+    if (images.length < 2) return;
+    convertBtn.disabled = true;
+    resultEl.style.display = 'none';
+    statusEl.textContent = 'Preparing frames…';
+
+    try {
+      const width = readDimension(widthInput, 900);
+      const height = readDimension(heightInput, 675);
+      const subjectWidth = useSubjectArea.checked ? readDimension(subjectWidthInput, width) : width;
+      const subjectHeight = useSubjectArea.checked ? readDimension(subjectHeightInput, height) : height;
+      if (subjectWidth > width || subjectHeight > height) {
+        throw new Error('Subject area must not be larger than the output canvas.');
+      }
+      const delay = Number.parseInt(delayInput.value, 10);
+      const quality = Number.parseInt(qualityInput.value, 10);
+      const canvas = document.createElement('canvas');
+      canvas.width = width; canvas.height = height;
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const gif = new GIF({
+        workers: 2, quality, width, height,
+        workerScript: window.__GIF_WORKER_URL__
+      });
+
+      for (let i = 0; i < images.length; i++) {
+        ctx.fillStyle = bgColor.value;
+        ctx.fillRect(0, 0, width, height);
+
+        const img = images[i].img;
+        const scale = Math.min(subjectWidth / img.naturalWidth, subjectHeight / img.naturalHeight);
+        const drawWidth = img.naturalWidth * scale;
+        const drawHeight = img.naturalHeight * scale;
+        const x = (width - drawWidth) / 2;
+        const y = (height - drawHeight) / 2;
+        ctx.drawImage(img, x, y, drawWidth, drawHeight);
+
+        gif.addFrame(ctx, { copy: true, delay });
+        statusEl.textContent = 'Preparing frames… ' + Math.round(((i + 1) / images.length) * 50) + '%';
+        await new Promise(resolve => setTimeout(resolve, 0));
+      }
+
+      gif.on('progress', p => statusEl.textContent = 'Encoding GIF… ' + Math.round(50 + p * 50) + '%');
+      gif.on('finished', blob => {
+        const url = URL.createObjectURL(blob);
+        if (gifPreview.dataset.oldUrl) URL.revokeObjectURL(gifPreview.dataset.oldUrl);
+        gifPreview.src = url; gifPreview.dataset.oldUrl = url;
+        downloadLink.href = url; downloadLink.download = 'output.gif';
+        resultEl.style.display = 'block';
+        statusEl.textContent = 'GIF created successfully!';
+        convertBtn.disabled = false;
+      });
+      gif.on('abort', () => {
+        statusEl.textContent = 'GIF encoding was cancelled.';
+        convertBtn.disabled = false;
+      });
+      gif.render();
+    } catch (err) {
+      console.error(err);
+      statusEl.textContent = 'Error: ' + err.message;
+      convertBtn.disabled = false;
+    }
+  });
+}).catch(err => {
+  console.error(err);
+  const status = document.getElementById('status');
+  if (status) status.textContent = 'Could not load GIF encoder: ' + err.message + '. Connect to the internet once, then reload.';
+});
+</script>
+</body>
+</html>

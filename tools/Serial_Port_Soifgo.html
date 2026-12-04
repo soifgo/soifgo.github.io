@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Serial Port Manager</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+            text-align: center;
+            zoom: 0.9; /* 10% smaller / zoomed out */
+        }
+        .container {
+            display: flex;
+            justify-content: flex-start;
+            align-items: stretch;
+            gap: 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+        .panel {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+        }
+        .left-panel {
+            width: 400px;
+            flex-shrink: 0;
+        }
+        .right-panel {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            height: auto;
+        }
+        textarea {
+            width: 100%;
+            flex-grow: 1;
+            resize: none;
+            height: 400px;
+            font-family: 'Consolas', monospace;
+            font-size: 14px;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: none;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        #connectBtn {
+            background: #dc3545;
+            font-size: 16px;
+            padding: 12px;
+        }
+        #connectBtn.connected {
+            background: #28a745;
+        }
+        #sendBox {
+            width: 100%;
+            height: 38px;
+            resize: vertical;
+            font-size: 16px;
+            padding: 8px;
+            box-sizing: border-box;
+            font-family: 'Consolas', monospace;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        select, input[type="text"] {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            margin-top: 4px;
+            width: 100%;
+            box-sizing: border-box;
+            background: white;
+        }
+        label {
+            margin-top: 12px;
+            font-weight: bold;
+            font-size: 14px;
+            color: #333;
+        }
+        .btn-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+        .btn-row button {
+            flex: 1;
+            min-width: 60px;
+        }
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .checkbox-row input {
+            width: 18px;
+            height: 18px;
+            accent-color: #007bff;
+        }
+        .checkbox-row label {
+            margin: 0;
+            font-weight: normal;
+        }
+        h2 {
+            margin-top: 0;
+            color: #1a1a2e;
+        }
+        .config-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 4px;
+        }
+        .config-grid select {
+            width: 100%;
+        }
+        .config-grid label {
+            margin-top: 0;
+            font-size: 12px;
+            color: #555;
+        }
+        .config-item {
+            display: flex;
+            flex-direction: column;
+        }
+        .config-item.full-width {
+            grid-column: 1 / -1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="panel left-panel">
+        <h2>Serial (Soifgo)</h2>
+
+        <button id="connectBtn" onclick="toggleConnection()">Connect</button>
+
+        <label>Baud Rate:</label>
+        <select id="baudRateBox">
+            <option value="600">600</option>
+            <option value="1200">1200</option>
+            <option value="2400">2400</option>
+            <option value="4800">4800</option>
+            <option value="9600" selected>9600</option>
+            <option value="14400">14400</option>
+            <option value="19200">19200</option>
+            <option value="28800">28800</option>
+            <option value="38400">38400</option>
+            <option value="56000">56000</option>
+            <option value="57600">57600</option>
+            <option value="115200">115200</option>
+            <option value="128000">128000</option>
+            <option value="256000">256000</option>
+            <option value="custom">✨ Custom</option>
+        </select>
+
+        <label>Serial Configuration:</label>
+        <div class="config-grid">
+            <div class="config-item">
+                <label>Data bits</label>
+                <select id="dataBits">
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8" selected>8</option>
+                </select>
+            </div>
+            <div class="config-item">
+                <label>Parity</label>
+                <select id="parity">
+                    <option value="none" selected>none</option>
+                    <option value="odd">odd</option>
+                    <option value="even">even</option>
+                    <option value="mark">mark</option>
+                    <option value="space">space</option>
+                </select>
+            </div>
+            <div class="config-item">
+                <label>Stop bits</label>
+                <select id="stopBits">
+                    <option value="1" selected>1</option>
+                    <option value="1.5">1.5</option>
+                    <option value="2">2</option>
+                </select>
+            </div>
+            <div class="config-item">
+                <label>Handshaking</label>
+                <select id="handshaking">
+                    <option value="none" selected>none</option>
+                    <option value="cts_rts">CTS/RTS</option>
+                    <option value="xon_xoff">XON/XOFF</option>
+                    <option value="cts_rts_xon_xoff">CTS/RTS + XON/XOFF</option>
+                    <option value="cts_on_tx_invert">CTS on TX invert</option>
+                </select>
+            </div>
+        </div>
+
+        <label>Display Mode:</label>
+        <select id="displayMode">
+            <option value="normal">Normal</option>
+            <option value="ascii">ASCII</option>
+            <option value="hex">HEX</option>
+            <option value="dec">Decimal</option>
+        </select>
+
+        <label>Line Ending:</label>
+        <select id="lineEnding">
+            <option value="none">None</option>
+            <option value="cr">CR (\r = 13)</option>
+            <option value="lf">LF (\n = 10)</option>
+            <option value="crlf" selected>CRLF (\r\n = 13 10)</option>
+            <option value="lfcr">LFCR (\n\r = 10 13)</option>
+            <option value="nul">NUL (\0 = 0)</option>
+            <option value="custom">✨ Custom</option>
+        </select>
+
+        <label>Send Data:</label>
+        <input type="text" id="sendBox" placeholder="Enter text or HEX..." value="Hello">
+
+        <div class="btn-row">
+            <button onclick="sendData()">Send</button>
+            <button onclick="clearReceiveBox()">Clear</button>
+            <button onclick="showAsciiTable()">ASCII Table</button>
+        </div>
+
+        <div class="checkbox-row">
+            <input type="checkbox" id="autoClear">
+            <label for="autoClear">Auto Clear</label>
+        </div>
+    </div>
+
+    <div class="panel right-panel">
+        <label>Received Data:</label>
+        <textarea id="receiveBox" readonly></textarea>
+    </div>
+</div>
+
+<script>
+    let port = null;
+    let reader = null;
+    let writer = null;
+    let isConnected = false;
+    let framingShown = false;
+    let normalBuffer = "";
+    let flushTimer = null;
+    let framingErrorCount = 0;
+    const MAX_FRAMING_ERRORS = 3;
+
+    // ---------- Get current config ----------
+    function getSerialConfig() {
+        return {
+            baudRate: parseInt(document.getElementById('baudRateBox').value),
+            dataBits: parseInt(document.getElementById('dataBits').value),
+            parity: document.getElementById('parity').value,
+            stopBits: parseFloat(document.getElementById('stopBits').value),
+            handshaking: document.getElementById('handshaking').value
+        };
+    }
+
+    // ---------- Line ending ----------
+    function getLineEnding() {
+        const sel = document.getElementById('lineEnding');
+        switch (sel.value) {
+            case "none": return "";
+            case "cr":   return "\r";
+            case "lf":   return "\n";
+            case "crlf": return "\r\n";
+            case "lfcr": return "\n\r";
+            case "nul":  return "\0";
+            case "custom":
+                return sel.dataset.custom || "";
+            default:     return "";
+        }
+    }
+
+    document.getElementById('lineEnding').addEventListener('change', function() {
+        if (this.value === 'custom') {
+            const input = prompt("Enter custom ending (use \\r, \\n, \\0, \\t, \\xNN):", "\\r\\n");
+            if (input !== null) {
+                let val = input
+                    .replace(/\\r/g, "\r")
+                    .replace(/\\n/g, "\n")
+                    .replace(/\\0/g, "\0")
+                    .replace(/\\t/g, "\t")
+                    .replace(/\\x([0-9A-Fa-f]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
+                this.dataset.custom = val;
+            } else {
+                this.value = "crlf";
+            }
+        }
+    });
+
+    // ---------- Connect / Reconnect ----------
+    async function connectSerial() {
+        try {
+            if (!port) {
+                port = await navigator.serial.requestPort();
+            }
+
+            const config = getSerialConfig();
+            let flowControl = 'none';
+            if (config.handshaking === 'cts_rts' || config.handshaking === 'cts_rts_xon_xoff') {
+                flowControl = 'hardware';
+            }
+
+            await port.open({
+                baudRate: config.baudRate,
+                dataBits: config.dataBits,
+                parity: config.parity,
+                stopBits: config.stopBits,
+                flowControl: flowControl
+            });
+
+            writer = port.writable.getWriter();
+            reader = port.readable.getReader();
+
+            document.getElementById("connectBtn").innerText = "Connected";
+            document.getElementById("connectBtn").classList.add("connected");
+            isConnected = true;
+            framingErrorCount = 0;
+            framingShown = false;
+
+            readLoop();
+        } catch (e) {
+            if (port) {
+                try { await port.close(); } catch (_) {}
+                port = null;
+            }
+            alert("Connection error: " + e);
+            isConnected = false;
+        }
+    }
+
+    // ---------- Read loop ----------
+    async function readLoop() {
+        while (isConnected) {
+            try {
+                const { value, done } = await reader.read();
+                if (done) break;
+
+                if (value) {
+                    appendToReceiveBox(new TextDecoder().decode(value));
+                    framingShown = false;
+                    framingErrorCount = 0;
+                }
+
+            } catch (e) {
+                if (isConnected && e.message && (
+                    e.message.toLowerCase().includes("framing") ||
+                    e.message.toLowerCase().includes("break") ||
+                    e.message.toLowerCase().includes("parity")
+                )) {
+                    framingErrorCount++;
+
+                    if (framingErrorCount >= MAX_FRAMING_ERRORS) {
+                        appendToReceiveBox("\n[Too many framing errors - Reconnecting...]\n");
+                        framingErrorCount = 0;
+                        await disconnectSerial();
+                        await new Promise(resolve => setTimeout(resolve, 500));
+                        await connectSerial();
+                        break;
+                    }
+
+                    if (!framingShown) {
+                        appendToReceiveBox("\n[Framing Error - Reconnecting reader...]\n");
+                        framingShown = true;
+                    }
+
+                    try {
+                        if (reader) {
+                            try { await reader.cancel(); } catch (_) {}
+                            try { reader.releaseLock(); } catch (_) {}
+                            reader = null;
+                        }
+
+                        if (port && port.readable) {
+                            reader = port.readable.getReader();
+                            appendToReceiveBox("[Reader reconnected successfully]\n");
+                            framingShown = false;
+                        } else {
+                            appendToReceiveBox("[Port not available for reconnection]\n");
+                            await disconnectSerial();
+                            break;
+                        }
+                    } catch (reconnectError) {
+                        appendToReceiveBox("[Failed to reconnect reader: " + reconnectError + "]\n");
+                        await disconnectSerial();
+                        break;
+                    }
+                } else {
+                    appendToReceiveBox("\n[Error: " + e + "]\n");
+                    await disconnectSerial();
+                    break;
+                }
+            }
+        }
+    }
+
+    // ---------- Send ----------
+    async function sendData() {
+        try {
+            if (!writer) {
+                alert("Not connected");
+                return;
+            }
+            const data = document.getElementById("sendBox").value;
+            const ending = getLineEnding();
+            const payload = data + ending;
+            await writer.write(new TextEncoder().encode(payload));
+
+            console.log("Sent bytes:",
+                [...new TextEncoder().encode(payload)]
+                    .map(b => b.toString(16).padStart(2, "0"))
+                    .join(" "));
+        } catch (e) {
+            alert("Send error: " + e);
+        }
+    }
+
+    // ---------- Receive display ----------
+    function appendToReceiveBox(text) {
+        const mode = document.getElementById("displayMode").value;
+        const box = document.getElementById("receiveBox");
+        const autoClear = document.getElementById("autoClear").checked;
+
+        if (autoClear && box.value.length > 2000) {
+            box.value = box.value.slice(-1500);
+        }
+
+        let output = "";
+
+        if (mode === "normal") {
+            for (let ch of text) {
+                if (ch === "\r" || ch === "\n") {
+                    if (normalBuffer.length > 0) {
+                        box.value += normalBuffer + "\n";
+                        normalBuffer = "";
+                    }
+                } else {
+                    normalBuffer += ch;
+                }
+            }
+
+            clearTimeout(flushTimer);
+            flushTimer = setTimeout(() => {
+                if (normalBuffer.length > 0) {
+                    box.value += normalBuffer + "\n";
+                    normalBuffer = "";
+                }
+            }, 100);
+
+            box.scrollTop = box.scrollHeight;
+            return;
+        }
+
+        switch (mode) {
+            case "ascii":
+                output = [...text].map(c => {
+                    let code = c.charCodeAt(0);
+                    return code < 32 || code === 127 ? `[${code}]` : code;
+                }).join(" ");
+                break;
+            case "hex":
+                output = [...text].map(c =>
+                    c.charCodeAt(0).toString(16).padStart(2, "0")
+                ).join(" ");
+                break;
+            case "dec":
+                output = [...text].map(c =>
+                    c.charCodeAt(0)
+                ).join(" ");
+                break;
+            default:
+                output = text;
+        }
+
+        box.value += output + "\n";
+        box.scrollTop = box.scrollHeight;
+    }
+
+    function clearReceiveBox() {
+        document.getElementById("receiveBox").value = "";
+        normalBuffer = "";
+        clearTimeout(flushTimer);
+    }
+
+    // ---------- Toggle connection ----------
+    async function toggleConnection() {
+        if (!isConnected) {
+            await connectSerial();
+        } else {
+            await disconnectSerial();
+        }
+    }
+
+    // ---------- Disconnect ----------
+    async function disconnectSerial() {
+        try {
+            isConnected = false;
+            clearTimeout(flushTimer);
+
+            if (reader) {
+                try { await reader.cancel(); } catch (_) {}
+                try { reader.releaseLock(); } catch (_) {}
+                reader = null;
+            }
+
+            if (writer) {
+                try { await writer.close(); } catch (_) {}
+                try { writer.releaseLock(); } catch (_) {}
+                writer = null;
+            }
+
+            if (port) {
+                try { await port.close(); } catch (_) {}
+            }
+
+            document.getElementById("connectBtn").innerText = "Connect";
+            document.getElementById("connectBtn").classList.remove("connected");
+        } catch (e) {
+            console.log("Disconnect error:", e);
+        }
+    }
+
+    // ---------- Reconnect (baud/param change) ----------
+    async function reconnectSerial() {
+        try {
+            await disconnectSerial();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            await connectSerial();
+        } catch (e) {
+            console.log("Reconnect error:", e);
+        }
+    }
+
+    // ---------- Listen to config changes ----------
+    ['baudRateBox', 'dataBits', 'parity', 'stopBits', 'handshaking'].forEach(id => {
+        document.getElementById(id).addEventListener('change', function() {
+            if (id === 'baudRateBox' && this.value === 'custom') {
+                const customVal = prompt('Enter custom baud rate:');
+                if (customVal && !isNaN(customVal) && customVal > 0) {
+                    const newOpt = document.createElement('option');
+                    newOpt.value = customVal;
+                    newOpt.text = customVal;
+                    this.add(newOpt, this.options[this.options.length - 1]);
+                    this.value = customVal;
+                } else {
+                    this.value = '9600';
+                }
+            }
+
+            if (isConnected) {
+                reconnectSerial();
+            }
+        });
+    });
+
+    // ---------- ASCII Table ----------
+    function showAsciiTable() {
+        let table = " DEC | HEX | CHAR\n";
+        table += "-----------------------\n";
+
+        const controlNames = {
+            0:"NUL",1:"SOH",2:"STX",3:"ETX",4:"EOT",5:"ENQ",6:"ACK",7:"BEL",
+            8:"BS",9:"TAB",10:"LF",11:"VT",12:"FF",13:"CR",14:"SO",15:"SI",
+            16:"DLE",17:"DC1",18:"DC2",19:"DC3",20:"DC4",21:"NAK",22:"SYN",23:"ETB",
+            24:"CAN",25:"EM",26:"SUB",27:"ESC",28:"FS",29:"GS",30:"RS",31:"US",
+            127:"DEL"
+        };
+
+        for (let i = 0; i < 128; i++) {
+            let dec = i.toString().padStart(3, " ");
+            let hex = i.toString(16).padStart(2, "0");
+            let ch = controlNames[i] || (String.fromCharCode(i) >= " " && String.fromCharCode(i) <= "~" ? String.fromCharCode(i) : "□");
+            table += ` ${dec} | ${hex} | ${ch}\n`;
+        }
+
+        let win = window.open("", "ASCII Table", "width=960,height=800");
+        win.document.write("<pre style='font-size:14px; font-family:monospace;'>" + table + "</pre>");
+        win.document.write("<canvas id='asciiCanvas' width='960' height='500' style='border:1px solid #ccc; display:block; margin-top:10px;'></canvas>");
+
+        let canvas = win.document.getElementById("asciiCanvas");
+        let ctx = canvas.getContext("2d");
+
+        const cellW = 55, cellH = 55, cols = 16, offsetX = 10, offsetY = 10;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        for (let code = 128; code < 256; code++) {
+            let index = code - 128;
+            let col = index % cols;
+            let row = Math.floor(index / cols);
+            let x = offsetX + col * cellW;
+            let y = offsetY + row * cellH;
+
+            ctx.fillStyle = "#d9f7ff";
+            ctx.fillRect(x, y, cellW, cellH);
+            ctx.strokeStyle = "#444";
+            ctx.strokeRect(x, y, cellW, cellH);
+
+            ctx.fillStyle = "#333";
+            ctx.font = "12px monospace";
+            ctx.fillText(code.toString(), x + cellW / 2, y + 12);
+            ctx.fillText(code.toString(16).padStart(2, "0"), x + cellW / 2, y + cellH - 10);
+
+            ctx.fillStyle = "#000";
+            ctx.font = "20px monospace";
+            ctx.fillText(String.fromCharCode(code), x + cellW / 2, y + cellH / 2);
+        }
+    }
+</script>
+
+</body>
+</html>
