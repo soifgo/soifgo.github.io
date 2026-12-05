@@ -47,6 +47,15 @@
     <li>Not possible: Bluetooth audio devices (headphones, speakers). <code>window.soifgo</code> does not exist in a normal browser.</li>
   </ul>
 
+  <h2>1B. SoifGo is a host, not a limit</h2>
+  <p>SoifGo runs the page in a full Android WebView. <strong>Any JavaScript or WASM code that works in a modern Android WebView also works in SoifGo.</strong> The <code>window.soifgo</code> bridge only adds hardware access (Bluetooth, MQTT, API, phone sensors, camera permission); it does not restrict what the page can do.</p>
+  <ul>
+    <li><strong>Not limitations (try them, do not refuse):</strong> any JavaScript library (Chart.js, Three.js, OpenCV.js, MediaPipe, jsQR), libraries or models downloaded once and stored in IndexedDB for reuse (including offline speech recognition), canvas, WebGL, 3D, image and audio processing.</li>
+    <li>Do not say "SoifGo cannot do that" only because a feature is not listed in the bridge tables below: those tables list <em>hardware</em> Subs, not everything a page can do.</li>
+    <li>If you are unsure that a library works in a WebView, say so in one line, build the simplest version and let the user test it. Large models may be slow on weak phones.</li>
+    <li><strong>Real limits:</strong> Bluetooth audio devices, <code>window.soifgo</code> missing in a normal browser, no separate APK or Google Play publishing.</li>
+  </ul>
+
   <h2>2. Get the app (if the user does not have it yet)</h2>
   <ul>
     <li>SoifGo is <strong>not on Google Play</strong>. Do not tell the user to search for it there.</li>
@@ -172,6 +181,7 @@ window.html_bluetooth_tx = function (data) {
 &lt;/script&gt;</code></pre>
 
   <h2>8. Limits to remember</h2>
+  <p>These limits concern the bridge. Everything not listed here is ordinary web development and is allowed (see section 1B).</p>
   <ul>
     <li>Sensors are independent: activate only the ones the page uses. The accelerometer gives X, Y and Z through three receivers (Z is perpendicular to the screen and reflects movement along it; it is not for tilt and gives no height or floor); the magnetometer gives X, Y and Z through three separate receivers; the barometer gives one pressure value through one receiver (do not promise an exact altitude or floor number). A tilt level uses Move X and Move Y.</li>
     <li>MQTT and API work only inside SoifGo's WebView. API calls have rate limits: use safe intervals and give the user a Stop button.</li>

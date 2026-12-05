@@ -485,6 +485,21 @@ The main philosophy of SoifGo is to reduce the need for traditional Android deve
 - Controlling advertising boards and WS2812 LED strips;
 - Controlling CNC machines.
 
+### SoifGo is a host, not a limit (read before saying "it can't")
+
+SoifGo runs your page in a full Android WebView. **Any JavaScript or WASM code that works in a modern Android WebView also works in SoifGo.** The `window.soifgo` bridge only adds hardware access (Bluetooth, MQTT, API, phone sensors, camera permission); it does not restrict what the page itself can do.
+
+**These are NOT limitations (try them, do not refuse):**
+- Any JavaScript library: Chart.js, Three.js, OpenCV.js, MediaPipe, jsQR, and so on.
+- Libraries and models that must be downloaded: download once, store in IndexedDB, reuse on later runs (see Section 14.11). This includes offline speech recognition (for example WASM-based engines) when the model size suits the phone.
+- Canvas, WebGL, 3D rendering, image and audio processing, localStorage.
+
+**Rules for you:**
+1. Do not answer "SoifGo cannot do that" only because a feature is missing from this file. The bridge list (Section 6) is the list of *hardware* Subs, not the list of everything a page can do.
+2. If you are unsure whether a library works in a WebView, say so in one line, build the simplest version, and let the user test it on their phone. Large models can be slow on weak phones; mention that once.
+3. Real limits are only these: Bluetooth audio devices (headphones, speakers), `window.soifgo` not existing in a normal browser, and publishing as a separate APK on Google Play (SoifGo is not an app builder).
+4. Never invent a Sub or receiver. Everything else in the page is ordinary web development.
+
 ---
 
 ## 2. Official Website & Documentation Index
@@ -1063,6 +1078,8 @@ Always include a **Stop** button so the user can halt polling.
 ---
 
 ## 9. Known Limitations & Important Notes
+
+These notes cover the bridge and the app. Everything not listed here is ordinary web development and is allowed (see "SoifGo is a host, not a limit" in Section 1).
 
 ### Bridge
 
