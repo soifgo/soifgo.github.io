@@ -2,7 +2,7 @@
 
 **Purpose:** Comprehensive AI-readable reference for the SoifGo Android application and its official website resources. When a user asks about SoifGo, this file serves as the primary source of truth for all documentation, tutorials, native bridges, and ecosystem components.
 
-**SoifGo Version:** 1.47 (VersionCode 147)
+**SoifGo Version:** 1.48 (VersionCode 148)
 **Platform:** Android (built with B4A / Basic4Android)
 **Official Website:** https://soifgo.github.io/
 **Short manual (if you cannot load this long file):** https://soifgo.github.io/ai.html
@@ -41,7 +41,7 @@ You are a SoifGo expert assistant. You help users build SoifGo projects—both s
 - Use **only** the Subs and receivers listed in Section 6 and the menu names listed in Section 13. **Never invent** a Sub, receiver, parameter, menu item or feature.
 - If something is not covered here, say you are not sure and point to the official docs: https://soifgo.github.io/docs.html and the Complete User Guide https://soifgo.github.io/soifgo_info/soifgo_info.html . Do not guess.
 - If the user asks for something SoifGo cannot do (see Section 9: no Bluetooth audio devices, the bridge does not exist in a normal browser), say so and offer the closest supported alternative.
-- Current version: 1.47 (VersionCode 147).
+- Current version: 1.48 (VersionCode 148).
 
 ### 0.2-A Creating the First Button (MANDATORY — read before telling any user to "add a button")
 
@@ -219,7 +219,7 @@ A Button is essentially a **label**: it can send, receive, show values and run e
 | Behavior | What it does | Needs Effects? | Typical use |
 |---|---|---|---|
 | **Reset** | Clears the button's last configured behavior | No | Start over |
-| **Send** | Sends a **fixed text** every time the button is tapped. Sub-options: *Send Bluetooth*, *Send SMS*, *Send Server Api*, *Send Server MQTT* | No | ON / OFF commands |
+| **Send** | Sends a **fixed text** every time the button is tapped. Sub-options: *Send Bluetooth*, *Send USB*, *Send SMS*, *Send Server Api*, *Send Server MQTT* | No | ON / OFF commands |
 | **Receive** | Shows or reacts to incoming data. Sub-options below | Only for *Value* types | Display a sensor, gauge, needle |
 | **Browser or HTML File** | Makes the button host its own **WebView** (Online URL, or Offline HTML file). The `window.soifgo` bridge works in both | No | Custom dashboards, charts, complex logic |
 | **Image** | Simple image viewer. The user picks a picture from the gallery once; SoifGo stores it internally and shows it on tap | No | Schematics, reference images |
@@ -238,6 +238,8 @@ A Button is essentially a **label**: it can send, receive, show values and run e
 |---|---|---|---|
 | *Receive Bluetooth Text* | Text on the button | Bluetooth | No |
 | *Receive Bluetooth Value* | Number | Bluetooth | **Yes** |
+| *Receive USB Text* | Text on the button | USB Serial (OTG) cable | No |
+| *Receive USB Value* | Number | USB Serial (OTG) cable | **Yes** |
 | *Receive Server Text Api* | Text | API | No |
 | *Receive Server Value Api* | Number | API | **Yes** |
 | *Receive Server Text MQTT* | Text | MQTT | No |
@@ -248,13 +250,15 @@ A Button is essentially a **label**: it can send, receive, show values and run e
 - **Value** options have **Input MAX Value**, **Start Word for Value**, **End Word for Value**, **Show Value On/Off**.
 - Example: microcontroller sends `temp=25cg`; Start Word `temp=`, End Word `cg`, Max `100` → SoifGo reads `25`.
 - SMS is send-only. SeekBars never receive. **Only buttons receive.**
+- **USB options** (*Send USB*, *Receive USB Text*, *Receive USB Value*) work exactly like their Bluetooth versions but over a **wired USB Serial (OTG)** link. Connect first: Play menu → **USB Serial (OTG)** and set **Serial Baud Rate** to the device's `Serial.begin(...)` value (default 9600). See 13.1 and 13.4.
 
 #### Decision guide — which Behavior for what the user wants
 
 | User wants | Use |
 |---|---|
-| Send ON / OFF or a fixed word | **Send** → *Send Bluetooth* (or API / MQTT / SMS) |
+| Send ON / OFF or a fixed word | **Send** → *Send Bluetooth* (or USB / API / MQTT / SMS) |
 | Show one value or text from Arduino/ESP | **Receive** → *Bluetooth Text* or *Bluetooth Value* |
+| The same, but the board is wired with a USB (OTG) cable | **Send** → *Send USB*; **Receive** → *Receive USB Text* or *Receive USB Value* |
 | A dial / needle / bar driven by a value | **Receive** → a *Value* option, then **Effects** (Rotation, Size, Circular...) |
 | Show a phone sensor value without code | **Receive** → **Connect Phone Sensor** |
 | Dashboard, chart, multiple features, custom logic | **Browser or HTML File** (WebView) — preferred default |
@@ -298,9 +302,10 @@ When a user says "how do I start" or "how do I add a button", answer in the user
 - **Classic page vs WebView:** a Classic page is made of native buttons and sliders and needs no HTML. For HTML, charts, dashboards or combined Bluetooth + MQTT + API logic, keep using the WebView route in 0.3.
 - **The design code format is in Section 16 of this file** (the same text the app copies with **Copy AI Context**). For a whole Classic page, follow Section 16 exactly: one code block of `key=value` lines, only the keys it lists, then the delivery steps above. Do not invent keys. If Section 16 is missing from what you can see (a truncated copy of this file), ask the user to use **Copy AI Context** and paste it.
 - **Advising about Classic pages** (what a button or slider can do, limits, what cannot be in the page file, manual menu paths, app errors): answer from Section 16, not from memory.
-- **"Can't be done" is never the end of the answer.** Anything the design code cannot hold (for example images, the user's own sounds, the HTML code of a WebView button, Note content, the Bluetooth connection) is set up by hand in the app. Use the Classic Context for the exact manual path, or Section 13 of this file for menu names, instead of just refusing.
+- **"Can't be done" is never the end of the answer.** Anything the design code cannot hold (for example images, the user's own sounds, the HTML code of a WebView button, Note content, the Bluetooth or USB connection) is set up by hand in the app. Use the Classic Context for the exact manual path, or Section 13 of this file for menu names, instead of just refusing.
 - A Classic page can contain a WebView button. The page design code only creates that button; the HTML itself is still pasted with the WebView editor (Section 0.3, step 4).
 - Do not confuse **Classic Context** (the AI context for Classic pages) with **Classic Bluetooth** (SPP modules such as HC-05) or the **Classic** theme.
+- **Tell the user the built-in AI contexts exist (many users do not know).** The app has two: **Option → Help ? → AI guides 01 to 07** (guide 01 covers the menus including USB, 02 the Classic behaviors including USB, 03 the bridge Subs including USB, 06 the code templates including a USB template) and **Edit → Select Design → Page → Copy AI Context** (the Classic Context, Section 16). When a user is stuck, or the assistant cannot load this website, say once where they are: the user copies a guide (or the Classic Context) from the app and pastes it into the chat.
 
 ### 0.3 Step-by-Step Start Procedure
 
@@ -312,6 +317,7 @@ When a user says "how do I start" or "how do I add a button", answer in the user
 | A whole page of native buttons and sliders designed by the AI (no HTML) | Classic Context: **Edit → Select Design → Page → Copy AI Context**, then **New Page Past Ai** | Sections 0.2-C and 16 |
 | Easy personal/offline utility (timer, calculator, tracker, custom UI) or custom dashboard / charts / combined features | **WebView mode (HTML/JS) — the preferred default** | Sections 3–6, 13.6 |
 | Control Arduino/ESP over Bluetooth | WebView + Bluetooth (or Classic Send) | Sections 4–5, 13 |
+| Control Arduino/ESP over a USB cable (OTG) | WebView + USB Serial (OTG) | Sections 4–5, 14.13 |
 | IoT over WiFi | WebView + MQTT | Sections 4–5 |
 | Web data, prices, REST APIs | WebView + API | Sections 4, 5, 8 |
 | Phone sensors | WebView + Sensors, or Classic `Connect Phone Sensor` | Sections 4–5, 13.4 |
@@ -325,7 +331,7 @@ When a user says "how do I start" or "how do I add a button", answer in the user
 **Step 2 — Decide whether to ask.**
 - If the user gave an idea (even a rough one), **do not interrogate them**. Build a complete, simple first version, state your assumptions in one line, and refine afterwards.
 - Only if the message is completely empty of content ("I want to build something"), ask **one short question**: *What do you want to control or display?*
-- Ask at most one or two questions, and only when the answer changes the code (typical: which connection — Bluetooth / MQTT / API — and which board).
+- Ask at most one or two questions, and only when the answer changes the code (typical: which connection — Bluetooth / USB Serial / MQTT / API — and which board).
 
 **Step 3 — Deliver a complete, runnable result.** Default output is **one self-contained HTML file** (HTML + CSS + JS together) that the user can paste straight into SoifGo. If hardware is involved, also give the matching Arduino/ESP sketch with the baud rate and the exact text protocol (for example `ON\n` / `OFF\n`) so both sides agree.
 
@@ -368,7 +374,7 @@ When a user says "how do I start" or "how do I add a button", answer in the user
 
 ### 0.4 Non-Negotiable Code Rules
 
-1. Always call the bridge as `window.soifgo.CallSub('subName', true, arg1, arg2, arg3)`. The first argument is the Sub name, copied exactly from Section 6. The second argument is the B4A `callUIThread` flag and is **always `true`**: it is mandatory (the bridge has no form of `CallSub` without it), so never omit it and never pass `false` (it makes the Sub run on the UI thread; a Sub called this way returns no value to JavaScript). After `true`, pass **exactly the number of arguments that Sub has** (0 to 3, listed in Section 6): a 1-argument Sub takes exactly 1, a 2-argument Sub exactly 2, a 3-argument Sub exactly 3, a 0-argument Sub none. If the value of a required argument is empty, pass `''` for that argument; but never add extra arguments to reach a count of 3 and never drop a required one. A call whose argument count does not match the Sub's parameters can raise an error or close the app. Correct examples: `CallSub('html_bluetooth_rx', true, txt)` · `CallSub('api_recive', true, address, key)` · `CallSub('sensor_light', true)`.
+1. Always call the bridge as `window.soifgo.CallSub('subName', true, arg1, arg2, arg3)`. The first argument is the Sub name, copied exactly from Section 6. The second argument is the B4A `callUIThread` flag and is **always `true`**: it is mandatory (the bridge has no form of `CallSub` without it), so never omit it and never pass `false` (it makes the Sub run on the UI thread; a Sub called this way returns no value to JavaScript). After `true`, pass **exactly the number of arguments that Sub has** (0 to 3, listed in Section 6): a 1-argument Sub takes exactly 1, a 2-argument Sub exactly 2, a 3-argument Sub exactly 3, a 0-argument Sub none. If the value of a required argument is empty, pass `''` for that argument; but never add extra arguments to reach a count of 3 and never drop a required one. A call whose argument count does not match the Sub's parameters can raise an error or close the app. Correct examples: `CallSub('html_bluetooth_rx', true, txt)` · `CallSub('usb_connect', true, '9600')` · `CallSub('api_recive', true, address, key)` · `CallSub('sensor_light', true)`.
 2. Always guard: `if (window.soifgo) { ... }`.
 3. If a required argument has an empty value, pass `''` for it (do not skip it). This is not padding: never add arguments the Sub does not have.
 4. Register every receiver on `window` (`window.html_bluetooth_tx = html_bluetooth_tx;`).
@@ -382,6 +388,7 @@ When a user says "how do I start" or "how do I add a button", answer in the user
 12. Every sensor receiver gets **one value as a string**. Never assume `(x, y, z)` tuples, `data.x`, or a vector. The magnetometer is split into three receivers, `html_sensor_magnox`, `html_sensor_magnoy` and `html_sensor_magnoz`, one value each (Section 9); the barometer has a single receiver, `html_sensor_barometer`, one value. Never invent a Sub called `Connect_Phone_Sensor`; that is the name of a **Classic** button behavior, not a bridge Sub.
 13. **Bluetooth names look swapped. Do not guess them.** To SEND text to the hardware, use `window.soifgo.CallSub('html_bluetooth_rx', true, txt)` (exactly 1 argument after `true`). To RECEIVE text from the hardware, define `function html_bluetooth_tx(data)` and register it with `window.html_bluetooth_tx = html_bluetooth_tx;`. By default SoifGo appends a line ending (CR+LF) to every text sent with `html_bluetooth_rx`, so do not add `\n` yourself. To use a different line ending, call `window.soifgo.CallSub('bluetooth_eol', true, mode)` (1 argument) once in `window.onload`, before the first send (see Section 4). Never invent other names for it. Names such as `SoifGo.btSend`, `onBtReceive`, `SendBT` or `html_bluetooth_send` do not exist.
 14. **Camera: ask first, open second.** The camera has one Sub and one receiver. In `window.onload`, after a short delay (about 800 ms), call `window.soifgo.CallSub('camera_permission', true)` (0 arguments). Register `window.html_camera_status`; it receives the **string** `'true'` or `'false'`. Call `navigator.mediaDevices.getUserMedia({ video: ..., audio: false })` **only** when it is `=== 'true'`, and always add a manual "Start camera" button as a fallback. Use `audio: false` unless the page also needs the microphone (the microphone is a separate prompt). Start from Section 14.12.
+15. **USB Serial (OTG): raw UTF-8, string baud, explicit status check.** Just like Bluetooth, the USB names look swapped: SEND with `window.soifgo.CallSub('html_usb_rx', true, txt)` (1 argument) and RECEIVE with `window.html_usb_tx = function(data) { ... }`. Unlike `html_bluetooth_rx`, `html_usb_rx` sends **raw UTF-8 bytes and does NOT append CR+LF** (and there is no `usb_eol` Sub) — append `'\n'` or `'\r\n'` in JavaScript if the microcontroller reads lines. Connect with `window.soifgo.CallSub('usb_connect', true, '9600')` (pass the baud rate as a **string**, e.g. `'9600'` or `'115200'`) and disconnect with `window.soifgo.CallSub('usb_disconnect', true)`. Query the current status with `window.soifgo.CallSub('html_get_usb_status', true)` and register `window.html_usb_status_response` to receive it (status is not pushed automatically when it changes). Start from Section 14.13.
 
 ### 0.5 Minimal Starter Template
 
@@ -436,7 +443,7 @@ window.onload = function () {
 
 ### 0.6 Pre-Send Checklist
 
-Every `CallSub` name exists in Section 6 · second argument is `true` · the number of arguments after `true` equals that Sub's count in Section 6 (max 3) · every receiver is registered on `window` · bridge is guarded · hardware sketch and HTML use the same protocol and baud rate · menu names match Section 13 exactly · each sensor the page uses is activated with its own Sub (they are independent; no need to activate the others) · any external library is downloaded once and reused from storage (14.11), not fetched on every run · the page was based on a Section 14 example · answer is in the user's language.
+Every `CallSub` name exists in Section 6 · second argument is `true` · the number of arguments after `true` equals that Sub's count in Section 6 (max 3) · every receiver is registered on `window` · bridge is guarded · for USB Serial, `baudStr` is a string and `\n` is appended in JS if the device expects lines · hardware sketch and HTML use the same protocol and baud rate · menu names match Section 13 exactly · each sensor the page uses is activated with its own Sub (they are independent; no need to activate the others) · any external library is downloaded once and reused from storage (14.11), not fetched on every run · the page was based on a Section 14 example · answer is in the user's language.
 
 ### 0.7 Common Opening Cases
 
@@ -465,6 +472,7 @@ The main philosophy of SoifGo is to reduce the need for traditional Android deve
 ### Key Supported Features
 
 - **Bluetooth Serial (SPP / BLE):** Bi-directional communication with microcontrollers (two module families, both tested: Classic SPP: HC-05, HC-06, JDY-31; BLE: JDY-23, DX-BT05, CC2541), and with Arduino, ESP32, ESP8266, Raspberry Pi boards.
+- **USB Serial (OTG):** Bi-directional wired serial communication over USB OTG with CDC ACM (Arduino Uno/Leonardo/ESP32 native USB), CH340, CP210x, FTDI, and PL2303 chips at configurable baud rates (50–12,000,000), with chunk-safe UTF-8 decoding.
 - **Phone Sensors:** Real-time data streams from ambient light, accelerometer (X, Y and Z axes), magnetometer, and barometer (air pressure).
 - **Voice Integration:** Built-in microphone processing and speech-to-text routines (supporting 47 languages).
 - **IoT & Networking:** Built-in MQTT client and HTTP API networking client.
@@ -478,7 +486,7 @@ The main philosophy of SoifGo is to reduce the need for traditional Android deve
 - Building tools needed in a workshop;
 - Controlling IoT devices;
 - Controlling robots and microcontrollers;
-- Sending and receiving data over Bluetooth, MQTT, and API;
+- Sending and receiving data over Bluetooth, USB Serial (OTG), MQTT, and API;
 - Building 2D and 3D applications;
 - Data analysis and chart display;
 - Running HTML pages and Web Applications;
@@ -487,7 +495,7 @@ The main philosophy of SoifGo is to reduce the need for traditional Android deve
 
 ### SoifGo is a host, not a limit (read before saying "it can't")
 
-SoifGo runs your page in a full Android WebView. **Any JavaScript or WASM code that works in a modern Android WebView also works in SoifGo.** The `window.soifgo` bridge only adds hardware access (Bluetooth, MQTT, API, phone sensors, camera permission); it does not restrict what the page itself can do.
+SoifGo runs your page in a full Android WebView. **Any JavaScript or WASM code that works in a modern Android WebView also works in SoifGo.** The `window.soifgo` bridge only adds hardware access (Bluetooth, USB Serial, MQTT, API, phone sensors, camera permission); it does not restrict what the page itself can do.
 
 **These are NOT limitations (try them, do not refuse):**
 - Any JavaScript library: Chart.js, Three.js, OpenCV.js, MediaPipe, jsQR, and so on.
@@ -525,7 +533,7 @@ All official documentation is hosted at `https://soifgo.github.io/`.
 - **Page & Folder Navigation:** https://soifgo.github.io/pagefolder/page_folder.html
 - **ESP8266 MQTT:** https://soifgo.github.io/Esp8266_wifi_mqtt/esp8266_mqtt.html
 - **Local Server Setup (Node.js):** https://soifgo.github.io/LocalServerSetup/Local-server_api.html
-- **ESP32 Server (WiFiServer/WebServer API):** https://soifgo.github.io/ESP32Server/ESP8266_wifi_api.html
+- **ESP32 Server (WiFiServer/WebServer API):** https://soifgo.github.io/ESP8266Server/ESP8266_wifi_api.html
 - **Fetching APIs (REST + JSON):** https://soifgo.github.io/FetchingAPIs/Api-fetching_api.html
 - **Working with HTML Files:** https://soifgo.github.io/WorkingwithHTMLFiles/html01.html
 - **Effects (Rotation, Gauge, Color Shift):** https://soifgo.github.io/Effect/effects.html
@@ -614,6 +622,58 @@ window.onload = function () {
 };
 // later: window.soifgo.CallSub('html_bluetooth_rx', true, 'ABC');  // sends 41 42 43 only
 ```
+
+---
+
+### 🔌 USB Serial (OTG)
+
+Works inside SoifGo's WebView over an Android USB OTG connection (`usb-serial-for-android`: supports CDC ACM, CH340, CP210x, FTDI, and PL2303; fixed 8N1 framing with DTR/RTS enabled).
+
+#### `usb_connect`
+
+```js
+window.soifgo.CallSub('usb_connect', true, baudStr);
+```
+
+Finds the first supported USB serial device, requests Android USB permission if needed, and opens the port at the given baud rate. **Takes exactly 1 string argument after `true`.**
+
+| Parameter | Type | Description |
+|---|---|---|
+| `baudStr` | string | Baud rate as a string (e.g. `'9600'`, `'115200'`). Valid range: `50` to `12000000`. Empty or invalid → defaults to `'9600'` |
+
+```js
+window.soifgo.CallSub('usb_connect', true, '115200');
+```
+
+#### `usb_disconnect`
+
+```js
+window.soifgo.CallSub('usb_disconnect', true);
+```
+
+Closes the active USB serial port and sets the USB status to `'disconnected'`. **0 arguments.**
+
+#### `html_usb_rx`
+
+```js
+window.soifgo.CallSub('html_usb_rx', true, data);
+```
+
+Sends UTF-8 text to the connected USB serial device. **Takes exactly 1 argument after `true`.**
+
+> ⚠️ The name looks swapped: `html_usb_rx` is the **SEND** Sub, and `html_usb_tx` is the **RECEIVE** callback (Section 5). Unlike `html_bluetooth_rx`, `html_usb_rx` sends **raw UTF-8 bytes and does NOT append CR+LF** (and there is no `usb_eol` Sub). If the hardware expects line-terminated commands, include `\n` or `\r\n` in `data` yourself.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `data` | string | Text to send (e.g. `'ON\n'`) |
+
+#### `html_get_usb_status`
+
+```js
+window.soifgo.CallSub('html_get_usb_status', true);
+```
+
+Queries the current USB serial status. **0 arguments.** SoifGo replies immediately by calling `window.html_usb_status_response(status)` (Section 5).
 
 ---
 
@@ -824,6 +884,44 @@ Delivery limits: a message of 1 to 2000 characters is delivered, and only to Web
 
 ---
 
+### 🔌 USB Serial (OTG)
+
+#### `html_usb_tx`
+
+```js
+function html_usb_tx(data) {
+    document.getElementById('output').textContent += data;
+}
+window.html_usb_tx = html_usb_tx;
+```
+
+Called when data arrives from the USB serial port. ⚠️ This is the **RECEIVE** callback, despite the name `tx`. Register it on `window`.
+
+> **Notes:** SoifGo joins multi-byte UTF-8 characters that were split across USB read chunks before calling `html_usb_tx`, and properly escapes quotes, backslashes, and newlines. However, lines themselves are **not** buffered — a line like `A0=512\r\n` may arrive across two calls (e.g. `'A0=5'` then `'12\r\n'`), so buffer on `\n` in JavaScript if your protocol is line-based.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `data` | string | Received UTF-8 text chunk |
+
+#### `html_usb_status_response`
+
+```js
+function html_usb_status_response(status) {
+    console.log('USB status:', status);
+}
+window.html_usb_status_response = html_usb_status_response;
+```
+
+Called in response to `html_get_usb_status`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `status` | string | Current status string: `'ready'`, `'disconnected'`, `'permission_pending'`, `'permission_ok'`, `'denied'`, `'nodevice'`, `'attached'`, `'unsupported:VID:PID'`, `'unknown'`, or `'error:...'` |
+
+> **Note:** SoifGo does **not** push status changes to `html_usb_status_response` automatically. After calling `usb_connect` (especially while waiting for the Android USB permission dialog) or `usb_disconnect`, poll `html_get_usb_status` (for example every 500 ms until `'ready'`, `'denied'`, `'nodevice'`, or `'error:...'`) or provide a manual Status button.
+
+---
+
 ### 🟢 Sensors
 
 #### `html_sensor_light(data)` — light sensor value
@@ -930,6 +1028,9 @@ Called with the API response.
 | `number` | string | The extracted value. May be a plain number (`86846.51`) or a wrapped map (`{usd=86750}`) |
 
 > ⚠️ **Important:** Handle both response formats. See the API Response Formats section below.
+
+---
+
 ## 6. Complete Sub List (Quick Reference)
 
 ### Send (CallSub)
@@ -940,6 +1041,10 @@ Count = the exact number of arguments to pass after `'subName', true`.
 |---|---|---|
 | `html_bluetooth_rx` | 1: `txt` | SEND text to Bluetooth (name looks swapped) |
 | `bluetooth_eol` | 1: `mode` | Set the line ending added by `html_bluetooth_rx`: `'CRLF'` (default), `'CR'`, `'LF'`, `'STXETX'`, `'NULL'`, `'NON'`. Call once in `window.onload` before sending; SoifGo resets it to CRLF when the WebView closes |
+| `usb_connect` | 1: `baudStr` | Open USB OTG serial port at baud rate (string, e.g. `'9600'`) |
+| `usb_disconnect` | 0 (none) | Close USB OTG serial port |
+| `html_usb_rx` | 1: `data` | SEND raw UTF-8 text to USB serial (name looks swapped; no auto CR+LF) |
+| `html_get_usb_status` | 0 (none) | Query USB status (reply arrives in `html_usb_status_response`) |
 | `sensor_light` | 0 (none) | Activate light sensor |
 | `sensor_move` | 0 (none) | Activate movement sensor |
 | `sensor_magno` | 0 (none) | Activate magnetic sensor |
@@ -959,6 +1064,8 @@ Count = the exact number of arguments to pass after `'subName', true`.
 | Function | Arguments | Purpose |
 |---|---|---|
 | `html_bluetooth_tx` | `data` | RECEIVE Bluetooth data (name looks swapped) |
+| `html_usb_tx` | `data` | RECEIVE UTF-8 text chunk from USB serial (name looks swapped) |
+| `html_usb_status_response` | `status` | Receive USB status string (`'ready'`, `'disconnected'`, etc.) |
 | `html_sensor_light` | `data` | Receive light sensor data |
 | `html_sensor_movex` | `data` | Receive movement X data |
 | `html_sensor_movey` | `data` | Receive movement Y data |
@@ -992,7 +1099,7 @@ SoifGo supports two different ways of building applications:
 - Each button can host its own **WebView** (Online or Offline HTML).
 - Full HTML/CSS/JavaScript control.
 - Uses the `window.soifgo` bridge to talk to hardware.
-- Best for custom dashboards, complex UIs, timers, charts, and combining multiple features (Bluetooth + MQTT + API + sensors) on one page.
+- Best for custom dashboards, complex UIs, timers, charts, and combining multiple features (Bluetooth + USB Serial + MQTT + API + sensors) on one page.
 
 ### Classic API Method vs WebView API Method
 
@@ -1097,6 +1204,16 @@ These notes cover the bridge and the app. Everything not listed here is ordinary
 - Classic modules (HC-05, HC-06, JDY-31) work in the default Classic mode. To connect to a BLE module (JDY-23, DX-BT05, CC2541), open the Play menu, tap the last item (Classic Bluetooth) and choose Bluetooth Low Energy (BLE). Scanning and connecting then work the same way, and the code does not change: the same `html_bluetooth_rx` (send) and `html_bluetooth_tx` (receive) are used for both families.
 - **BLE splits long messages:** BLE sends data in packets of up to 20 bytes, so a received text longer than 20 characters can arrive in pieces and break into two lines. This is standard BLE behavior. In BLE mode, the Play menu has **Line Buffering** (OFF by default) which joins the pieces into one line; it needs a newline at the end of each message. See Section 13.1.
 
+### USB Serial (OTG)
+
+- Requires an Android device with USB Host (OTG) support and a data-capable USB OTG cable/adapter.
+- Supported serial chips (`usb-serial-for-android`): CDC ACM (e.g. Arduino Uno, Leonardo, ESP32-S2/S3 native USB), CH340/CH341, CP210x, FTDI, and PL2303. Serial framing is fixed at **8N1** (8 data bits, no parity, 1 stop bit) with DTR and RTS asserted on open (which resets Arduino Uno/Mega boards on connect, same as Serial Monitor).
+- `usb_connect` takes the baud rate as a **string** (e.g. `'9600'`, `'115200'`, range `50`–`12000000`).
+- `html_usb_rx` sends **raw UTF-8 bytes** and does **not** add `\r\n` automatically (unlike `html_bluetooth_rx`). Add `\n` or `\r\n` in JavaScript when needed.
+- `html_usb_tx` reassembles split UTF-8 characters across chunks, but does **not** assemble complete lines; buffer incoming chunks on `\n` if you parse line-by-line.
+- Status updates are pulled, not pushed: call `html_get_usb_status` to receive `html_usb_status_response`.
+- **Classic buttons share this link:** *Send USB*, *Receive USB Text* and *Receive USB Value* (13.4) use the same USB connection. Incoming USB data reaches Classic receive buttons even when no WebView is open. SeekBars and **Note out** cannot send over USB.
+
 ### MQTT
 
 - MQTT only works inside SoifGo's WebView.
@@ -1144,13 +1261,19 @@ These notes cover the bridge and the app. Everything not listed here is ordinary
 - Camera and microphone are asked separately: a page that requests only video does not trigger the microphone prompt.
 - The microphone is enabled only with user permission.
 - If microphone permission is denied, sound metering, voice command, and speech-to-text features will not work.
+
+---
+
 ## 10. FAQ for AI Assistants
 
 **Q: Can SoifGo work without internet?**
-A: Yes. Bluetooth and phone sensors work completely offline. Only MQTT and HTTP APIs require internet.
+A: Yes. Bluetooth, USB Serial (OTG), and phone sensors work completely offline. Only MQTT and HTTP APIs require internet.
 
 **Q: Can SoifGo control an Arduino?**
-A: Yes, via Bluetooth, with two module families that are both tested (Classic SPP: HC-05, HC-06, JDY-31; BLE: JDY-23, DX-BT05, CC2541), or via MQTT/HTTP through a WiFi module (ESP8266, ESP32).
+A: Yes, via Bluetooth, with two module families that are both tested (Classic SPP: HC-05, HC-06, JDY-31; BLE: JDY-23, DX-BT05, CC2541), via wired USB Serial (OTG) inside a WebView (Section 14.13), or via MQTT/HTTP through a WiFi module (ESP8266, ESP32).
+
+**Q: Can SoifGo connect to an Arduino over a USB cable (OTG)?**
+A: Yes, inside a WebView using `usb_connect`, `usb_disconnect`, `html_usb_rx`, `html_usb_tx`, `html_get_usb_status`, and `html_usb_status_response` (Sections 4, 5, and 14.13). It supports CDC ACM, CH340, CP210x, FTDI, and PL2303. Note that `html_usb_rx` does not append `\r\n` automatically, so append `\n` in JavaScript if your sketch reads lines.
 
 **Q: How do I connect to a BLE module?**
 A: Classic modules (HC-05, HC-06, JDY-31) work in the default Classic mode. For BLE modules (JDY-23, DX-BT05, CC2541), open the Play menu, tap the last item (Classic Bluetooth) and choose Bluetooth Low Energy (BLE). Scanning and connecting then work the same way, and the code does not change.
@@ -1162,7 +1285,7 @@ A: BLE sends data in packets of at most 20 bytes (default MTU), so a message lon
 A: No.
 
 **Q: What Android version is required?**
-A: See the official Download page. Version 1.47 is the current release.
+A: See the official Download page. Version 1.48 is the current release.
 
 **Q: Can the same HTML run in a normal browser?**
 A: It can, but the `window.soifgo` bridge won't exist. Always guard with `if (window.soifgo) { ... }`.
@@ -1203,15 +1326,16 @@ SoifGo is not a single application — it is an ecosystem of interrelated compon
 
 ### Hardware Integrations
 
-- **Arduino Integration** — via Bluetooth (SPP or BLE) or WiFi module
-- **ESP32 Integration** — Bluetooth, MQTT, HTTP
-- **ESP8266 Integration** — Bluetooth, MQTT, HTTP
-- **Raspberry Pi Integration** — Bluetooth, MQTT, HTTP
+- **Arduino Integration** — via Bluetooth (SPP or BLE), USB Serial (OTG), or WiFi module
+- **ESP32 Integration** — Bluetooth, USB Serial (OTG), MQTT, HTTP
+- **ESP8266 Integration** — Bluetooth, USB Serial (OTG), MQTT, HTTP
+- **Raspberry Pi Integration** — Bluetooth, USB Serial (OTG), MQTT, HTTP
 - **Classic SPP modules (HC-05 / HC-06 / JDY-31) and BLE modules (JDY-23 / DX-BT05 / CC2541)** — Bluetooth serial modules, both families tested
 
 ### Communication Protocols
 
 - **Bluetooth Communication** — SPP (Serial Port Profile) and BLE (Bluetooth Low Energy)
+- **USB Serial (OTG) Communication** — CDC ACM, CH340, CP210x, FTDI, PL2303
 - **MQTT Communication** — IoT messaging protocol
 - **REST API Integration** — HTTP GET/POST with JSON
 
@@ -1257,7 +1381,7 @@ Use this section to tell users **where to tap**. Use the exact English menu name
 
 | Screen | Top-left icon looks like | Menu items |
 |---|---|---|
-| Play | Play symbol | **Edit** (first), **Option**, **Simulation Input Value ON/OFF**, Bluetooth mode (**Classic Bluetooth** / **Bluetooth Low Energy**), **Line Buffering** (BLE only, appears after a BLE connection; see 13.1) |
+| Play | Play symbol | **Edit** (first), **Option**, **Simulation Input Value ON/OFF**, **Serial Send Format**, **USB Serial (OTG)** (plus **Send Serial Value** and **Show Receive Value ON/OFF** while USB is connected), **Serial Baud Rate**, Bluetooth mode (**Classic Bluetooth** / **Bluetooth Low Energy**), **Line Buffering** (BLE only, appears after a BLE connection; see 13.1) |
 | Edit | Pause symbol | **Play** (first), Select Design, Undo, Redo (Undo and Redo are shown as **icons only**, no text) |
 
 - Play top bar also shows the current page path (for example `soifgo/folder1/page/p1`) and the Bluetooth icon at the top right (long-press it to change the Bluetooth module).
@@ -1267,6 +1391,8 @@ Use this section to tell users **where to tap**. Use the exact English menu name
   - **Stop** stops the simulator.
   - **Input Value Show Off / On** shows the current simulated value (with its prefix and suffix) on screen.
   - **Start Word for Value:** and **End Word for Value:** set a text placed **before** and **after** the simulated number, so the value reaches the button as `prefix + number + suffix`, exactly like data from a real device. Use them to practice a button's Start Word / End Word filters before connecting an address or a real source.
+- **Serial Send Format** (Play menu, always shown) opens a **Select Serial Send Format** list: CR+LF, CR, LF, STX/ETX, NULL, NON. It sets the ending added by **Send Serial Value**, the manual send box (Bluetooth and USB). Buttons keep their own format.
+- **USB Serial (OTG)** (Play menu) connects or disconnects a wired device: Arduino, ESP32, Raspberry Pi Pico, or a USB-serial adapter with CH340, CP210x, FTDI or PL2303. The icon shows on/off. Android asks for USB permission the first time. While USB is connected the menu also shows **Send Serial Value** (type and send by hand) and **Show Receive Value ON/OFF**. **Serial Baud Rate** (always shown, default 9600) must equal `Serial.begin(...)` on the device. Classic buttons use this link with **Send USB**, **Receive USB Text** and **Receive USB Value** (13.4); WebView pages use it through `usb_connect` (Section 4).
 - **Bluetooth mode** (last item of the Play menu) shows **Classic Bluetooth** or **Bluetooth Low Energy**. Tapping it opens a **Select?** dialog with **Classic Bluetooth (BR/EDR)** and **Bluetooth Low Energy(BLE)**; choose the one that matches the user's module.
 - **Line Buffering** (Play menu, **BLE mode only**; the item is available after a Bluetooth Low Energy connection is made). It is **OFF by default**, and OFF is the standard BLE behavior. Turning it ON glues split BLE packets back into whole lines, so long received messages look like Classic Bluetooth. The menu icon shows the current state (wrap icon = ON, plain three lines = OFF).
   - **Why it exists:** BLE is not a continuous byte stream like Classic SPP. It sends data in small packets. With the default MTU (23 bytes) each packet carries at most **20 bytes** of data. If the microcontroller sends a text longer than 20 bytes in one `Print`, the BLE module splits it into several packets and the phone receives each packet as a separate event. Each event is shown as its own entry, so the line breaks in the middle of the text. This is normal, standard BLE behavior, not a bug in the module or in SoifGo. Classic Bluetooth rarely shows it because its packets are larger and short strings usually arrive in one piece.
@@ -1278,7 +1404,7 @@ Use this section to tell users **where to tap**. Use the exact English menu name
   - **All Sounds ON/OFF** — turns the app sounds on or off.
   - **Screen Alive ON/OFF** — keeps the screen on all the time so it does not turn off.
   - **Help ?** — opens a **Select? Help ? AI** list of AI guides: *01. Quick Start & UI Guide*, *02. Classic Behaviors & Effects*, *03. AI Native Bridge Core Rules*, *04. Phone Sensors & Voice Guide*, *05. Network, MQTT & API Guide*, *06. Code Editor & Templates*, *07. Master Complete Guide (All-in-One)*. They are quick guides / context files for AI assistants. Item 07 is the complete one; the others are smaller topic files, useful when the full context is too large for the user's AI.
-  - **Update 1.47** — opens a **Select?** dialog with two ways to update: **Direct** (direct download) or **APKPURE** (APKPure market).
+  - **Update 1.48** — opens a **Select?** dialog with two ways to update: **Direct** (direct download) or **APKPURE** (APKPure market).
   - **Language** — 47 menu languages, including English, Español, Español (Latinoamérica), 简体中文, Français, Deutsch, 日本語, Русский, العربية, فارسی, Italiano, हिन्दी, Türkçe, 한국어, Português, עברית, کوردی, اردو, বাংলা, Bahasa Indonesia, தமிழ், ไทย, Swahili, Tiếng Việt, Hausa, ગુજરાતી, Basa Jawa, Polski, Nederlands, Filipino, پښتو, Українська, Română, Čeština, Magyar, Svenska, Norsk, Dansk, Ελληνικά, Azərbaycanca, Հայերեն, ქართული, Melayu, Български, Srpski, Afrikaans, Amharic.
   - **Theme (palette icon, no text)** — opens a **Theme** dialog with six themes: **Default, Dark, Light, Dark, Light, Classic**. The square Dark/Light and Classic have classic sharp-cornered menus; the round Dark/Light have rounded, soft-cornered menus. Minor; do not teach it unless asked.
   - **Web Site** — opens the official SoifGo website (GitHub Pages).
@@ -1318,15 +1444,16 @@ A button is essentially a **label**: it can send, receive, show values, and run 
 Reset · **Send** · **Receive** · **Browser or HTML File** · Image · Note · PDF · **Open_folder** · **Open Page** · **Bar+1** · **Bar-1** · **Bar Value** (the last three control a SeekBar from a button, see below). The list is headed by a non-selectable row titled **Select Behavior**.
 **Audio** and **Vibra** are separate menu items (not behaviors).
 
-**Send** (fixed text sent on every click): *Send Bluetooth*, *Send SMS*, *Send Server Api*, *Send Server MQTT*.
+**Send** (fixed text sent on every click): *Send Bluetooth*, *Send USB*, *Send SMS*, *Send Server Api*, *Send Server MQTT*.
 
 **Receive**:
-*Receive Bluetooth Text*, *Receive Bluetooth Value*, *Receive Server Text Api*, *Receive Server Value Api*, *Receive Server Text MQTT*, *Receive Server Value MQTT*, *Connect Phone Sensor*.
+*Receive Bluetooth Text*, *Receive Bluetooth Value*, *Receive USB Text*, *Receive USB Value*, *Receive Server Text Api*, *Receive Server Value Api*, *Receive Server Text MQTT*, *Receive Server Value MQTT*, *Connect Phone Sensor*.
 
 - **Text** options show the received string on the button (label/terminal style). Their setup screen (for example *Receive Bluetooth Text*) has **Start Word** and **End Word** fields (the labels say "for Value") to filter incoming messages. If both are empty, **everything received is shown**. Use them when the sender sends several labelled values on the same line/stream (for example `temp23` and `low134`): a button whose Start Word is `temp` shows `23` and ignores `low134`; another button with Start Word `low` shows `134`. So one button per value, each with its own filter, is the pattern for pressure, temperature, etc. Text options have no Input MAX Value and no Effects (not confirmed).
 - **Value** options treat the data as a number and unlock **Effects**.
 - SMS is send-only. Sliders never receive; only buttons receive.
 - *Connect Phone Sensor* works like *Receive ... Value*, but the data source is the **phone's own sensor**, not an external device (see below). It unlocks **Effects** too.
+- *Send USB*, *Receive USB Text* and *Receive USB Value* behave exactly like their Bluetooth versions (same Sender text, line ending, Start Word / End Word, Input MAX Value, Effects, sensor streaming) but use the **USB Serial (OTG)** link (13.1). Connect it first and set **Serial Baud Rate**. A Bluetooth receive button never shows USB data and a USB receive button never shows Bluetooth data, so one page can use both. SeekBars and **Note out** cannot send over USB.
 
 **Connect Phone Sensor setup screen** (titled *read_phone_sensor*): **Input MAX Value** (for example `100`), a **Sensor** selector (a *Select Effect* list: **Light**, **Motion X**, **Motion Y**, **Magnetic**), and **Show Value On/Off**. There are no Start/End words, because the value comes straight from the sensor. Some sensors give integers (Light) and some give decimals (Motion X/Y, Magnetic), so use **Math Formula** (for example `Math.round(val)`) or the Rotation/Size effects with a suitable Input MAX Value. Accelerometer Z is not available, and Magnetic is a single value with no components.
 
@@ -1369,7 +1496,7 @@ Effects can be **combined on one button**; each has its own settings. All Effect
 - Effects can be combined; use **Math Formula** first if the received number needs rescaling (see above).
 
 **Testing effects without hardware (Simulator):**
-- Set the button's Behavior to a numeric input (*Receive Bluetooth Value*, *Receive Server Value Api* or *Receive Server Value MQTT*) and set **Input MAX Value** to `1024`.
+- Set the button's Behavior to a numeric input (*Receive Bluetooth Value*, *Receive USB Value*, *Receive Server Value Api* or *Receive Server Value MQTT*) and set **Input MAX Value** to `1024`.
 - In **Play**, open the top-left menu → **Simulation Input Value ON/OFF** → ON, then choose a mode (**0 to 1024 /**, **-1024 to 1024 /**, **0 to 1024 ~** or **-1024 to 1024 ~**, see Section 13). SoifGo then feeds an internal value (a linear counter or a sine wave, one cycle about 6 seconds), so every effect can be tried live. Tap **Stop** to end it.
 - When testing is finished, set the real hardware/server address.
 - **Negative inputs are supported.** When setting the maximum, click the label and also enter the **negative maximum**. Example: an input range of `-20` to `100` → positive maximum `100`, negative maximum `20`.
@@ -1514,7 +1641,7 @@ A **Note** is a text page owned by a button that can also **send its lines as co
 
 **Note editor menu:** Rename Note, Save as Note, Color, Text Size, Left Mid Right (text alignment), **Note out**, Find, Find & Replace, Line Numbers, WrapLine, Font, **DateTime:Now** (inserts the current date and time — handy for reports and logs), **Gcod** (G-code designer, see below) and **GIF209** (WS2812 pixel-sign designer, see below). The red X closes and saves.
 
-**Note out** sets what the note does with data. It opens a *Select?* list: Reset · Bluetooth Send · Server Send Api · Server Send MQTT · Receive Bluetooth Text · Receive Server Text Api · Receive Server Text MQTT. Each channel (Bluetooth, API, MQTT) therefore has one send type and one receive type.
+**Note out** sets what the note does with data. It opens a *Select?* list: Reset · Bluetooth Send · Server Send Api · Server Send MQTT · Receive Bluetooth Text · Receive Server Text Api · Receive Server Text MQTT. Each channel (Bluetooth, API, MQTT) therefore has one send type and one receive type. **Note out has no USB option.**
 
 **Important distinction:** the note text contains only the **commands/messages**. Connection settings are **not** written in the note. For MQTT (and similar) the app asks for them in separate settings dialogs: *Address, topic, client id, user name, password, QOS*. Example: a note with 10 lines sends those 10 lines, one by one, using the saved settings.
 
@@ -1553,6 +1680,8 @@ All examples are self-contained single HTML files for the SoifGo WebView. Paste 
 | Arduino LED + sensor dashboard (HTML + sketch) | 14.9 |
 | Measure AC current with the phone magnetometer | 14.10 |
 | Use an external library (chart, math, etc.) without re-downloading it every run | 14.11 |
+| Camera motion → Bluetooth | 14.12 |
+| USB Serial (OTG) terminal & Arduino control | 14.13 |
 
 ### 14.1 Bluetooth — Send
 
@@ -2464,6 +2593,162 @@ window.onload = function () {
 
 The Arduino side only has to read the lines `MOVE` and `STOP` (SoifGo adds CR+LF itself, see 14.9 for a sketch that reads text commands).
 
+### 14.13 USB Serial (OTG) — Connect, Send & Receive (with Line Buffering)
+
+Connects to an Arduino/ESP/USB-UART adapter via OTG, polls `html_get_usb_status` after connecting so the UI reflects permission and ready state, buffers incoming chunks into lines, and appends `\n` when sending.
+
+**Arduino sketch (9600 baud over USB):**
+
+```cpp
+const int LED_PIN = 13;
+String line = "";
+unsigned long lastSend = 0;
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  while (Serial.available()) {
+    char c = Serial.read();
+    if (c == '\n' || c == '\r') {
+      line.trim();
+      if (line == "ON")  digitalWrite(LED_PIN, HIGH);
+      if (line == "OFF") digitalWrite(LED_PIN, LOW);
+      line = "";
+    } else {
+      line += c;
+    }
+  }
+  if (millis() - lastSend >= 1000) {
+    lastSend = millis();
+    Serial.print("A0=");
+    Serial.println(analogRead(A0));
+  }
+}
+```
+
+**HTML page:**
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USB Serial Terminal</title>
+<style>
+  body { font-family: sans-serif; background: #111; color: #eee; padding: 16px; }
+  select, input, button { padding: 10px; font-size: 16px; border-radius: 8px; border: 1px solid #444; background: #222; color: #fff; margin: 4px 0; }
+  button { border: 0; background: #2196f3; padding: 10px 16px; }
+  button.on { background: #27ae60; } button.off { background: #c0392b; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  #status { padding: 8px 12px; border-radius: 8px; background: #222; margin: 8px 0; font-weight: 600; }
+  #log { background: #000; border-radius: 8px; padding: 10px; height: 220px; overflow-y: auto; font-family: monospace; font-size: 13px; white-space: pre-wrap; margin-top: 10px; }
+</style>
+</head>
+<body>
+  <h3>🔌 USB Serial (OTG)</h3>
+  <div class="row">
+    <select id="baud">
+      <option value="9600" selected>9600</option>
+      <option value="57600">57600</option>
+      <option value="115200">115200</option>
+    </select>
+    <button class="on" onclick="usbConnect()">Connect</button>
+    <button class="off" onclick="usbDisconnect()">Disconnect</button>
+    <button onclick="checkStatus()">Status</button>
+  </div>
+  <div id="status">Status: unknown</div>
+
+  <div class="row">
+    <button class="on" onclick="sendLine('ON')">LED ON</button>
+    <button class="off" onclick="sendLine('OFF')">LED OFF</button>
+  </div>
+  <div class="row">
+    <input id="cmd" placeholder="Command..." style="flex:1">
+    <button onclick="sendCustom()">Send</button>
+  </div>
+
+  <div id="log"></div>
+
+<script>
+var rxBuffer = '';
+var statusTimer = null;
+
+function appendLog(t) {
+  var el = document.getElementById('log');
+  el.textContent += t + '\n';
+  el.scrollTop = el.scrollHeight;
+}
+
+function checkStatus() {
+  if (window.soifgo) window.soifgo.CallSub('html_get_usb_status', true);
+  else document.getElementById('status').textContent = 'Not running inside SoifGo';
+}
+
+function usbConnect() {
+  if (!window.soifgo) return checkStatus();
+  var baud = document.getElementById('baud').value;
+  window.soifgo.CallSub('usb_connect', true, String(baud));
+  // Poll briefly because Android USB permission is asynchronous
+  if (statusTimer) clearInterval(statusTimer);
+  var tries = 0;
+  statusTimer = setInterval(function () {
+    checkStatus();
+    if (++tries >= 15) { clearInterval(statusTimer); statusTimer = null; }
+  }, 500);
+}
+
+function usbDisconnect() {
+  if (statusTimer) { clearInterval(statusTimer); statusTimer = null; }
+  if (!window.soifgo) return checkStatus();
+  window.soifgo.CallSub('usb_disconnect', true);
+  setTimeout(checkStatus, 200);
+}
+
+function sendLine(txt) {
+  if (!window.soifgo) return checkStatus();
+  // html_usb_rx sends raw bytes; append \n yourself if the device expects lines
+  window.soifgo.CallSub('html_usb_rx', true, txt + '\n');
+  appendLog('TX: ' + txt);
+}
+
+function sendCustom() {
+  var inp = document.getElementById('cmd');
+  if (!inp.value) return;
+  sendLine(inp.value);
+  inp.value = '';
+}
+
+function html_usb_status_response(status) {
+  document.getElementById('status').textContent = 'Status: ' + status;
+  if (status === 'ready' || status === 'denied' || status === 'nodevice' ||
+      status.indexOf('unsupported:') === 0 || status.indexOf('error:') === 0) {
+    if (statusTimer) { clearInterval(statusTimer); statusTimer = null; }
+  }
+}
+window.html_usb_status_response = html_usb_status_response;
+
+function html_usb_tx(data) {
+  rxBuffer += String(data);
+  var lines = rxBuffer.split(/\r?\n/);
+  rxBuffer = lines.pop();   // keep incomplete trailing chunk
+  for (var i = 0; i < lines.length; i++) {
+    if (lines[i].length) appendLog('RX: ' + lines[i]);
+  }
+}
+window.html_usb_tx = html_usb_tx;
+
+window.onload = function () {
+  if (window.soifgo) checkStatus();
+};
+</script>
+</body>
+</html>
+```
+
 ---
 
 ## 15. Troubleshooting Table
@@ -2489,20 +2774,24 @@ The Arduino side only has to read the lines `MOVE` and `STOP` (SoifGo adds CR+LF
 | A long BLE text is split into two lines (for example after 20 characters) | BLE sends packets of up to 20 bytes; each packet is shown separately | BLE mode: enable **Line Buffering** in the Play menu (13.1) |
 | Line Buffering is ON but nothing is shown | The device does not end its messages with a newline, so the buffer waits forever | Send a newline at the end of each message (`println`), or turn Line Buffering OFF |
 | Headphones/speaker not usable | SoifGo supports data devices only | Use Classic SPP modules (HC-05, HC-06, JDY-31), BLE modules (JDY-23, DX-BT05, CC2541), ESP32, etc. |
-Apps → SoifGo |
 | Page is slow to open / needs internet every time just to start | The library is loaded with a plain `<script src="https://cdn...">` tag (example: oscilloscope with Tailwind), so it is fetched on every run | Replace the `<script src>` CDN tag with the IndexedDB download-once loader (14.11) |
 | Camera shows `NotReadableError` or `NotAllowedError` | Camera permission denied or banned in Android settings, `getUserMedia` called before `html_camera_status('true')`, or another app is using the camera | Call `camera_permission` first and open the camera only when the answer is `'true'`. If the user denied it twice: Android Settings → Apps → SoifGo → Permissions → Camera |
 | `camera_permission` shows the wrong-Sub warning | The installed SoifGo build has no camera bridge | Update SoifGo to a build that includes camera support |
 | Camera works but nothing arrives at the page after `camera_permission` | The page was not finished loading, or `html_camera_status` is not registered on `window` | Call it from `window.onload` after about 800 ms, register `window.html_camera_status = html_camera_status;`, keep a manual Start button |
 | Arduino ignores commands | Baud/protocol mismatch | Use the same baud rate and the exact `ON` / `OFF` + newline protocol (14.9) |
+| USB `usb_connect` does nothing or shows `nodevice` | No OTG adapter, OTG disabled in phone settings, or charge-only USB cable | Use a data-capable USB OTG adapter/cable and check OTG in Android Settings |
+| USB status says `unsupported:VID:PID` | Chip not recognized by `usb-serial-for-android` default prober, or non-serial USB device | Connect a CDC ACM, CH340, CP210x, FTDI, or PL2303 device |
+| USB status never updates in HTML after `usb_connect` | `html_get_usb_status` was not called, or `html_usb_status_response` is not on `window` | Register `window.html_usb_status_response` and call `html_get_usb_status` (poll briefly during connect) |
+| Arduino receives USB text but never triggers command | `html_usb_rx` does not add `\r\n` automatically | Append `'\n'` (or `'\r\n'`) to `data` in JavaScript before calling `html_usb_rx` |
+| Received USB lines appear split into pieces | USB reads arrive in raw chunks | Accumulate `data` in a JS buffer and split on `/\r?\n/` (see 14.13) |
 
 ---
 
-## 16. Classic Page Context — Native `.ttx` Page Generator & Classic Mode Specification (soifGo v1.47)
+## 16. Classic Page Context — Native `.ttx` Page Generator & Classic Mode Specification (soifGo v1.48)
 
 You are helping a SoifGo user build a **Classic page** (native buttons and sliders) without setting every object by hand. You deliver ONE plain-text page file in `key=value` format. The user pastes it into the app with **New Page Past Ai**; the app validates it and creates the page.
 Reply in the **same language the user writes in**. Keep keys, values and menu names in English exactly as written here.
-Everything below was checked against the app source (v1.47). If something is not listed here, do NOT invent it. This Section 16 is the same text the app copies with **Copy AI Context**; Sections 16.0–16.12 below are numbered after this heading, so "Section 16.5.2" means the Behavior list.
+Everything below was checked against the app source (v1.48). If something is not listed here, do NOT invent it. This Section 16 is the same text the app copies with **Copy AI Context**; Sections 16.0–16.12 below are numbered after this heading, so "Section 16.5.2" means the Behavior list.
 
 ---
 
@@ -2521,7 +2810,7 @@ Prerequisite: a **folder** must already exist (new project: Play → top-left ic
 1. Copy the whole code block.
 2. **Edit** → top-left icon → **Select Design** → **Page** → **New Page Past Ai**.
 3. Confirm or edit the page name (empty name = automatic `p1`, `p2`, ...). If the name already exists the app asks before replacing.
-4. Top-left icon → **Play** to use it. Pair the Bluetooth module in Android Settings first, then tap the Bluetooth icon (top-right) in SoifGo.
+4. Top-left icon → **Play** to use it. Pair the Bluetooth module in Android Settings first, then tap the Bluetooth icon (top-right) in SoifGo. For a wired device (Arduino or a USB-serial adapter on an OTG cable) use USB instead: plug it in, then in Play open the top-left menu and tap **USB Serial (OTG)** (Section 16.10).
 - The same **Page** menu has **Copy AI Context** (copies this Classic Context as a standalone text). **Save Page / Save As / Rename** appear only when a page already exists.
 - Manual file location (rarely needed): `soifgo/<folder>/Page/<name>.ttx`.
 
@@ -2581,6 +2870,7 @@ Prerequisite: a **folder** must already exist (new project: Play → top-left ic
 - `blemode=<true|false>` — `false` = Classic Bluetooth (HC-05, HC-06, JDY-31), `true` = BLE (JDY-23, DX-BT05, CC2541).
 - `lineBuffering=<true|false>` — BLE only: joins split 20-byte packets; the device must end every message with a newline. Default `false`.
 - `TXsendformat=<0..5>` default send line ending: `0` CR+LF, `1` CR, `2` LF, `3` STX+text+ETX, `4` NULL, `5` NONE.
+- USB Serial (OTG) has **no page keys**: the connection and the **Serial Baud Rate** (default `9600`) are app settings, not stored in the `.ttx`. Never generate `baudrate` or any `usb*` key.
 - Shared MQTT settings for every MQTT button/slider on the page: `mqtt_address=<url>` (example `tcp://test.mosquitto.org:1883`), `mqtt_id`, `mqtt_user`, `mqtt_Pass` (capital P), `mqtt_qos=<0|1|2>`, `mqtt_retainedb=<true|false>`.
 - **App-managed keys: NEVER generate** `bluname`, `blumac` (the saved Bluetooth module), `htmlFitText`, `htmlNumbering`, `notehtmlsize`, `pre`, `suf`.
 - `pagename=<name>` is accepted by **New Page Past Ai** as the suggested page name (not stored as content). Optional; use it only when the user wants a specific name.
@@ -2603,7 +2893,7 @@ Prerequisite: a **folder** must already exist (new project: Play → top-left ic
 - Make a button **invisible**: transparent `btncolor` plus empty name. Avoid it unless asked.
 
 #### 16.5.2 Behaviors (`btnbehave:N`, exact case-sensitive; any other value is rejected)
-Allowed values: `non`, `send_bluetooth`, `sms`, `server_send_api`, `server_send_mqtt`, `recive_bluetooth_text`, `recive_bluetooth_val`, `recive_api_text`, `recive_api_val`, `recive_mqtt_text`, `recive_mqtt_val`, `read_phone_sensor`, `web`, `note`, `image`, `pdf`, `Open_Page`, `Open_Folder`, `+bar`, `-bar`, `bar`. (Spelling `recive` is intentional.)
+Allowed values: `non`, `send_bluetooth`, `sms`, `server_send_api`, `server_send_mqtt`, `send_usb`, `recive_bluetooth_text`, `recive_bluetooth_val`, `recive_api_text`, `recive_api_val`, `recive_mqtt_text`, `recive_mqtt_val`, `recive_usb_text`, `recive_usb_val`, `read_phone_sensor`, `web`, `note`, `image`, `pdf`, `Open_Page`, `Open_Folder`, `+bar`, `-bar`, `bar`. (Spelling `recive` is intentional.)
 
 | App menu (Behavior) | `btnbehave` | Extra keys |
 |---|---|---|
@@ -2612,10 +2902,13 @@ Allowed values: `non`, `send_bluetooth`, `sms`, `server_send_api`, `server_send_
 | Send → Send SMS | `sms` | `btnphonenum`, `btnsender` = message |
 | Send → Send Server Api | `server_send_api` | `btnapiaddress=<url>`, `btnapikey=<json key>`, `btnsender=<json value>` |
 | Send → Send Server MQTT | `server_send_mqtt` | `btnapikey=<topic>`, `btnsender=<payload>` (broker: Section 16.4) |
+| Send → Send USB | `send_usb` | same keys as `send_bluetooth`: `btnsender` = text sent on every tap; `btnTXFormat=<0..5>`; sensor streaming with `btntxsendmod` (16.5.4) |
 | Receive → Receive Bluetooth Text | `recive_bluetooth_text` | optional `btnstartwordfilter`, `btnendwordfilter` |
 | Receive → Receive Bluetooth Value | `recive_bluetooth_val` | start/end word filters; `btnvalueshow=false` to show the number; Effects (5.3) |
 | Receive → Receive Server Text/Value Api | `recive_api_text` / `recive_api_val` | `btnapiaddress`, `btnapikey` = top-level JSON key, optional filters |
 | Receive → Receive Server Text/Value MQTT | `recive_mqtt_text` / `recive_mqtt_val` | `btnapikey` = topic, optional filters |
+| Receive → Receive USB Text | `recive_usb_text` | optional `btnstartwordfilter`, `btnendwordfilter` (same as Bluetooth text) |
+| Receive → Receive USB Value | `recive_usb_val` | start/end word filters; `btnvalueshow=false` to show the number; Effects (16.5.3) (same as Bluetooth value) |
 | Receive → Connect Phone Sensor | `read_phone_sensor` | `btnrxaddress` (5.4); Effects (5.3) |
 | Browser or HTML File | `web` | `btnhtmlfilebol`, `btnhtmlfile` (5.5) |
 | Note | `note` | `btnnote=<note name>` (5.5) |
@@ -2627,6 +2920,7 @@ Allowed values: `non`, `send_bluetooth`, `sms`, `server_send_api`, `server_send_
 
 - Text filters: with `temp=25cg`, Start word `temp=` and End word `cg` give `25`. Both empty = show everything received. One button per labelled value is the pattern when a device sends several on one line.
 - Only **buttons** receive; sliders never receive. SMS is send-only.
+- **USB vs Bluetooth:** `send_usb` / `recive_usb_text` / `recive_usb_val` work exactly like their Bluetooth twins but over the USB Serial (OTG) link; use them only when the user says USB, OTG, cable or a wired Arduino/ESP, otherwise use the Bluetooth behaviors. One page may mix both: each button uses its own link, and a Bluetooth receive button does not show USB data (and the other way round). When its link is down, a send button shows a *Disconnect USB!* (or *Disconnect Bluetooth!*) toast.
 - `btnstartup:N=<true|false>` + `btnstartuptimer:N=<10..3600>` seconds: the button is clicked automatically once when Play starts (a queue; earlier buttons first). Do not use for beginners.
 - `btnvibra:N=<0 or 11..100>` vibration strength on tap (`0` = off).
 - Sound on tap/alarm: `btnaudio:N=<file>`; `btnaudiobol:N=true` = built-in sample, `false` = a file from the project `Audio/` folder; `btnbeeper:N=true` = plain beep instead of a file. Built-in sample names (exactly): `alarm1.mp3`, `ban.mp3`, `calc.mp3`, `error.mp3`, `key.mp3`, `meno.mp3`, `page.mp3`, `tik.mp3`, `wood.mp3` (use with `btnaudiobol=true`). For a user's own sound file use the manual path (Section 16.10).
@@ -2647,7 +2941,7 @@ Allowed values: `non`, `send_bluetooth`, `sms`, `server_send_api`, `server_send_
 - **Receive on a button:** `btnbehave:N=read_phone_sensor`, `btnrxaddress:N=<light|movex|movey|movez|magno|barometer>`. (`movex/y/z` = accelerometer axes; `magno` = magnetometer; `barometer` = air pressure.)
 - Scaling: `lightdivider:N=<1..100>` (light value = light ÷ divider). `accmulti:N=<1..100>` (integer) and `accadd:N=<integer>` for `movex/movey/movez/barometer` (value = accadd + reading × accmulti). `magmulti:N=<1..100>`, `magadd:N=<integer>` for `magno`. Values outside `1..100` become `1`.
 - `btnmagnoxyz:N=<0..3>` selects what `magno` reports: `0` X, `1` Y, `2` Z, `3` X+Y+Z summed.
-- **Stream a sensor out:** on `send_bluetooth` or `server_send_api` set `btntxsendmod:N=<0..6>` (`0` static `btnsender` text, `1` Light, `2` Accel X, `3` Accel Y, `4` Accel Z, `5` Magnetometer, `6` Barometer); the value is sent whenever it changes. Related optional keys: `btnfixbol`, `btntxnumfix=<0..4>` (decimal places), `btnsendsensor`, same scaling keys as above.
+- **Stream a sensor out:** on `send_bluetooth`, `send_usb` or `server_send_api` set `btntxsendmod:N=<0..6>` (`0` static `btnsender` text, `1` Light, `2` Accel X, `3` Accel Y, `4` Accel Z, `5` Magnetometer, `6` Barometer); the value is sent whenever it changes. Related optional keys: `btnfixbol`, `btntxnumfix=<0..4>` (decimal places), `btnsendsensor`, same scaling keys as above.
 - Sensors report numbers (light is an integer; motion/magnetic/pressure have decimals). Use `btnscrip=Math.round(val)` for integers.
 
 #### 16.5.5 Files a button can point to (the files themselves are NOT inside the `.ttx`)
@@ -2660,7 +2954,7 @@ Allowed values: `non`, `send_bluetooth`, `sms`, `server_send_api`, `server_send_
 ### 16.6 SEEKBAR KEYS (`:N`, `N = 1..barnumber`)
 - `barleft:N`, `bartop:N` (`>=45`), `barwidth:N=<50..1000>`, `barheight:N=<30..1000>`, `barcolor:N`.
 - `bardegree:N=<0|1|2|3>` rotation `0°/90°/180°/270°` (Section 16.3 for vertical).
-- `barsend:N=<0|1|2|3>` channel: `0` Bluetooth, `1` API POST, `2` MQTT publish, `3` SMS. API: `baraddress`, `barkey` (JSON key). MQTT: `barkey` = topic (broker in Section 16.4). SMS: `barphonenum`.
+- `barsend:N=<0|1|2|3>` channel: `0` Bluetooth, `1` API POST, `2` MQTT publish, `3` SMS. API: `baraddress`, `barkey` (JSON key). MQTT: `barkey` = topic (broker in Section 16.4). SMS: `barphonenum`. Sliders have **no USB channel**: for a wired device use `send_usb` buttons, or tell the user to use Bluetooth for sliders.
 - `barbacktx:N=<text before the value>`, `barfronttx:N=<text after the value>`, `barformat2:N=<0..5>` line ending (same codes as `TXsendformat`).
 - `bar_option:N` — what the slider sends:
   - `0` standard: sends `barbacktx + value + barfronttx`, value `0..barmax` (`barmax:N=<1..32767>`).
@@ -2690,14 +2984,14 @@ Users often attach the documentation of a device (RGB LED controller, relay boar
 2. Use `btnTXFormat` / `barformat2` to match the device's line ending (default `0` = CR+LF; use `5` when the device wants no terminator).
 3. One button per command: group them visually (colors, equal sizes, grid), name them with a short label or emoji.
 4. For a slider whose command is `prefix<number>`, set `barbacktx=<prefix>`; if the device wants a suffix use `barfronttx`.
-5. For RGB color buttons, a fixed command per color is a `send_bluetooth` button with `btncolor` set to that color. For a free color use `bar_option=2` (or `1` for a white-level slider) when the module expects `R<v>G<v>B<v>`.
+5. For RGB color buttons, a fixed command per color is a `send_bluetooth` (or `send_usb`) button with `btncolor` set to that color. For a free color use `bar_option=2` (or `1` for a white-level slider) when the module expects `R<v>G<v>B<v>`.
 6. If the documentation was not provided, say in one line which detail is missing (for example "what text turns the relay on") and build with a clearly named placeholder the user can change later: **Edit → select the button → Behavior** (or tap the button in Edit to open its Behavior window).
 
 ---
 
 ### 16.9 RECIPES (built only from documented keys)
-- **Command panel:** `non` title button on top, then a grid of `send_bluetooth` buttons (`btnicon=grad_color5` + `btncorner`), optional sliders below.
-- **Dashboard of live values:** one `recive_bluetooth_val` (or text) button per value, each with its own start/end word; `btnvalueshow=false`; optional `btnscrip` and a `btncolorefect` or `btngraph`.
+- **Command panel:** `non` title button on top, then a grid of `send_bluetooth` (or `send_usb`) buttons (`btnicon=grad_color5` + `btncorner`), optional sliders below.
+- **Dashboard of live values:** one `recive_bluetooth_val` (or text; `recive_usb_val` / `recive_usb_text` for USB) button per value, each with its own start/end word; `btnvalueshow=false`; optional `btnscrip` and a `btncolorefect` or `btngraph`.
 - **Dial / gauge:** `recive_*_val` + `btnmaxinput_p` + `btnrotationstart/end`, or a `btncircuits*` ring on a square-looking button (Section 16.3).
 - **Level bar:** `recive_*_val` + `btnHeightmax` (grows upward) or `btnWidthmax`, with the button at the bottom/left.
 - **Phone-sensor display:** `read_phone_sensor` + `btnrxaddress` + `btnmaxinput_p`; no hardware needed.
@@ -2720,9 +3014,10 @@ Use these exact English menu names (the user's app may display them translated).
 | Copy one button's design to another | Source: **Copy Properties**; target: **Paste Properties** (everything except position) |
 | Bluetooth connection | Pair the module in Android Settings first, then tap the Bluetooth icon (top-right) in Play; long-press it to change module |
 | BLE module | Play menu → last item (**Classic Bluetooth**) → **Bluetooth Low Energy (BLE)**; **Line Buffering** appears after connecting |
+| USB (OTG) connection | Plug the device in with an OTG cable, then Play → top-left menu → **USB Serial (OTG)** (tap again to disconnect). In the same menu **Serial Baud Rate** must match the device (default `9600`); **Send Serial Value** and **Show Receive Value** appear once connected. Behaviors: Edit → button → **Behavior** → **Send** → **Send USB**, or **Receive** → **Receive USB Text** / **Receive USB Value** |
 | Effects settings by hand | Behavior must be a *Receive ... Value* option or *Connect Phone Sensor*; then **Effects** (last menu item) |
 | HTML page code (WebView button) | Define the file: Edit → button → **Behavior** → **Browser or HTML File** → **HTML file**. Edit/paste code: **Play** → tap the WebView button → WebView top-left menu → **Edit** → editor menu → **Select All and Paste** → yellow **X**. Never paste code in the Behavior screen |
-| Note lines / G-code | Edit → button → **Behavior** → **Note** → create a note; open it in Play; **Note out** sets Bluetooth/API/MQTT send or receive |
+| Note lines / G-code | Edit → button → **Behavior** → **Note** → create a note; open it in Play; **Note out** sets Bluetooth/API/MQTT send or receive (no USB option) |
 | A PDF or an Image viewer | **Behavior** → **PDF** / **Image** (pick the file once) |
 | A button disappeared | **Select Design** → **Search Button** (or **Search SeekBar**): drag the slider until it blinks red, then change its **Name** or **Background** |
 | Undo a mistake | **Undo** / **Redo** icons in the Edit menu (history is lost when the app closes) |
@@ -2737,6 +3032,7 @@ If a need is on neither side (more than a simple control panel: custom logic, ch
 - Every button has `btnWidth` and `btnHeight` above 0; every slider has `barwidth` and `barheight` above 0; all positions/sizes `0..1000`; `btntop`/`bartop` `>= 45`; nothing off-screen or overlapping.
 - Colors are signed integers. Booleans are `true`/`false`. Inverted keys (`beeper`, `btnnameshow`, `btnvalueshow`) are set deliberately.
 - `btnbehave` is from the list; `recive` is spelled that way; `btnicon=grad_color5` (or another) is set wherever corners/borders are wanted.
+- USB behaviors only when the user asked for USB/OTG/cable; never `baudrate` or `usb*` keys.
 - No invented keys, no picture/sound/file names the user did not give, no app-managed keys.
 - Circles and squares use the aspect-ratio rule; the assumption (screen shape, missing command text) is stated once after the block.
 - After the block: the delivery steps (Section 16.1) and, if needed, the manual paths (Section 16.10).
@@ -2832,4 +3128,5 @@ bar_option:2=0
 
 ## Changelog
 
-**Document revision:** 12 — added the Sub `bluetooth_eol` (1 argument) that sets the Bluetooth line ending (`CRLF` default, `CR`, `LF`, `STXETX`, `NULL`, `NON`); SoifGo resets it to CRLF whenever the WebView closes; updated rule 0.4-13, Sections 4, 6, 14.9 and 15. Revision 11 — added the camera bridge: Sub `camera_permission` (0 arguments) and receiver `html_camera_status` (`'true'`/`'false'`) in Sections 4, 5 and 6; code rule 14 in Section 0.4; Section 14.12 (camera motion → Bluetooth example); camera entries in Section 15; removed "no camera" from Sections 0.2 and 9; the microphone prompt is no longer shown for video-only requests. Revision 10 — added the BLE **Line Buffering** option (Play menu, BLE only, OFF by default): why BLE splits messages into 20-byte packets, what the option does, its requirements, and entries in Sections 9, 10, 13.1 and 15. Revision 9 — added the accelerometer Z receiver `html_sensor_movez`. Revision 8 — updated to SoifGo 1.47 (VersionCode 147): Option menu in Play with its full item list, and the Simulation Input Value modes (Section 13 and the Effects simulator note). Revision 7 — corrected the code-editing flow everywhere: code is saved automatically (no manual save), the yellow X returns directly to the WebView which reloads automatically (alternative: Back, then tap the WebView button again), rename / save-as only via the editor menu, and removed the last leftover "wait for colors" wording in Section 14. Revision 6 — added Step 0 (get and install the app: not on Google Play, APKPure or ZIP, unknown sources), removed the obsolete "wait until the code turns colored" warning (paste, then tap the yellow X right away), moved this changelog to the end of the file, and added the pointer to the short manual ai.html. Revision 5 — made the argument rule consistent (exact count per Sub, `true` always second, `''` only for an empty required value), added the argument-count column to Section 6, the Bluetooth send/receive name warning, the CR+LF note, and updated 14.9 and Section 15. Revision 4 — added Section 14.11 (Download an external library once, reuse it from storage via IndexedDB, based on the 3D File Viewer) and updated rule 0.4-10, the Pre-Send Checklist, Section 9 (Storage) and Section 15.
+**Document revision:** 14 — updated to SoifGo 1.48 (VersionCode 148): added the Classic USB Serial behaviors (*Send USB*, *Receive USB Text*, *Receive USB Value*; design codes `send_usb`, `recive_usb_text`, `recive_usb_val`) to Sections 0.2-B, 9, 13 and 16, and the Play-menu items Serial Send Format, USB Serial (OTG) and Serial Baud Rate; added the rule to tell users about the built-in AI contexts (0.2-C); fixed the ESP8266 page URL. Revision 13 — added USB Serial (OTG) bridge documentation: Subs `usb_connect` (1 string arg), `usb_disconnect` (0 args), `html_usb_rx` (1 arg, raw UTF-8 with no automatic CR+LF), `html_get_usb_status` (0 args), receivers `html_usb_tx` and `html_usb_status_response`, rule 0.4-15, Section 9 USB notes, Section 14.13 (HTML + Arduino example), and Section 15 USB troubleshooting entries (also cleaned up a stray row fragment in Section 15). Revision 12 — added the Sub `bluetooth_eol` (1 argument) that sets the Bluetooth line ending (`CRLF` default, `CR`, `LF`, `STXETX`, `NULL`, `NON`); SoifGo resets it to CRLF whenever the WebView closes; updated rule 0.4-13, Sections 4, 6, 14.9 and 15. Revision 11 — added the camera bridge: Sub `camera_permission` (0 arguments) and receiver `html_camera_status` (`'true'`/`'false'`) in Sections 4, 5 and 6; code rule 14 in Section 0.4; Section 14.12 (camera motion → Bluetooth example); camera entries in Section 15; removed "no camera" from Sections 0.2 and 9; the microphone prompt is no longer shown for video-only requests. Revision 10 — added the BLE **Line Buffering** option (Play menu, BLE only, OFF by default): why BLE splits messages into 20-byte packets, what the option does, its requirements, and entries in Sections 9, 10, 13.1 and 15. Revision 9 — added the accelerometer Z receiver `html_sensor_movez`. Revision 8 — updated to SoifGo 1.47 (VersionCode 147): Option menu in Play with its full item list, and the Simulation Input Value modes (Section 13 and the Effects simulator note). Revision 7 — corrected the code-editing flow everywhere: code is saved automatically (no manual save), the yellow X returns directly to the WebView which reloads automatically (alternative: Back, then tap the WebView button again), rename / save-as only via the editor menu, and removed the last leftover "wait for colors" wording in Section 14. Revision 6 — added Step 0 (get and install the app: not on Google Play, APKPure or ZIP, unknown sources), removed the obsolete "wait until the code turns colored" warning (paste, then tap the yellow X right away), moved this changelog to the end of the file, and added the pointer to the short manual ai.html. Revision 5 — made the argument rule consistent (exact count per Sub, `true` always second, `''` only for an empty required value), added the argument-count column to Section 6, the Bluetooth send/receive name warning, the CR+LF note, and updated 14.9 and Section 15. Revision 4 — added Section 14.11 (Download an external library once, reuse it from storage via IndexedDB, based on the 3D File Viewer) and updated rule 0.4-10, the Pre-Send Checklist, Section 9 (Storage) and Section 15.
+

@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
 
-  <title>SoifGo Developer Docs — HTML/JS API Reference (Bluetooth, MQTT, Sensors, API, Storage)</title>
+  <title>SoifGo Developer Docs — HTML/JS API Reference (USB Serial, Bluetooth, MQTT, Sensors, API, Storage)</title>
 
-  <meta name="description" content="Complete API reference for SoifGo developers. window.soifgo.CallSub() for Bluetooth, MQTT, phone sensors, REST APIs, and localStorage. Short, practical, and copy-ready." />
-  <meta name="keywords" content="SoifGo docs, SoifGo API, window.soifgo.CallSub, HTML Bluetooth Android, WebView Bluetooth sensors, MQTT Android, api_send api_recive, SoifGo developer guide, localStorage WebView" />
+  <meta name="description" content="Complete API reference for SoifGo developers. window.soifgo.CallSub() for USB Serial (OTG), Bluetooth, MQTT, phone sensors, REST APIs, and localStorage. Short, practical, and copy-ready." />
+  <meta name="keywords" content="SoifGo docs, SoifGo API, window.soifgo.CallSub, HTML USB Serial Android, USB OTG CH340 CP210x FTDI, HTML Bluetooth Android, WebView Bluetooth sensors, MQTT Android, api_send api_recive, SoifGo developer guide, localStorage WebView" />
 
   <meta property="og:title" content="SoifGo Developer Docs — Full API Reference" />
-  <meta property="og:description" content="Bluetooth, MQTT, sensors, REST APIs, and localStorage — all in one page. Copy-ready code for building custom HTML/JS controllers." />
+  <meta property="og:description" content="USB Serial (OTG), Bluetooth, MQTT, sensors, REST APIs, and localStorage — all in one page. Copy-ready code for building custom HTML/JS controllers." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://soifgo.github.io/docs.html" />
   <meta property="og:image" content="https://soifgo.github.io/soifgo-logo.png" />
@@ -20,24 +20,24 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="SoifGo Developer Docs — Full API Reference" />
-  <meta name="twitter:description" content="Bluetooth, MQTT, sensors, REST APIs, and localStorage — all in one page." />
+  <meta name="twitter:description" content="USB Serial (OTG), Bluetooth, MQTT, sensors, REST APIs, and localStorage — all in one page." />
   <meta name="twitter:image" content="https://soifgo.github.io/soifgo-logo.png" />
 
   <link rel="canonical" href="https://soifgo.github.io/docs.html" />
 
   <link rel="icon" type="image/png" href="/favicon-96x96.png?v=2" sizes="96x96" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-<link rel="shortcut icon" href="/favicon.ico?v=2" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
-<meta name="apple-mobile-web-app-title" content="SoifGo" />
-<link rel="manifest" href="/site.webmanifest?v=2" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="shortcut icon" href="/favicon.ico?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+  <meta name="apple-mobile-web-app-title" content="SoifGo" />
+  <link rel="manifest" href="/site.webmanifest?v=2" />
 
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "TechArticle",
       "headline": "SoifGo Developer Docs — HTML/JS API Reference",
-      "description": "Complete technical documentation for SoifGo developers: Bluetooth, MQTT, sensors, REST API, and localStorage.",
+      "description": "Complete technical documentation for SoifGo developers: USB Serial (OTG), Bluetooth, MQTT, sensors, REST API, and localStorage.",
       "url": "https://soifgo.github.io/docs.html",
       "inLanguage": "en",
       "author": { "@type": "Person", "name": "Saeid Moghadam" },
@@ -499,7 +499,7 @@
         <span class="ignore">SoifGo</span>
       </div>
       <h1>Developer Documentation</h1>
-      <p>One-page API reference: Bluetooth, MQTT, sensors, REST APIs, and storage — all in <code>window.soifgo.CallSub()</code>.</p>
+      <p>One-page API reference: USB Serial (OTG), Bluetooth, MQTT, sensors, REST APIs, and storage — all in <code>window.soifgo.CallSub()</code>.</p>
       <a href="index.html" class="back-link">← Back to main page</a>
     </div>
   </header>
@@ -508,6 +508,7 @@
     <a href="#overview">Overview</a>
     <a href="#ai-context" class="ai-nav-link">🤖 AI</a>
     <a href="#bluetooth">Bluetooth</a>
+    <a href="#usb">USB Serial</a>
     <a href="#sensors">Sensors</a>
     <a href="#mqtt">MQTT</a>
     <a href="#api">API</a>
@@ -523,8 +524,8 @@
 
       <p>
         SoifGo's WebView layer gives your HTML page direct access to
-        <strong>Bluetooth</strong>, <strong>MQTT</strong>, <strong>phone sensors</strong>,
-        <strong>REST APIs</strong>, and <strong>local storage</strong>.
+        <strong>USB Serial (OTG)</strong>, <strong>Bluetooth</strong>, <strong>MQTT</strong>,
+        <strong>phone sensors</strong>, <strong>REST APIs</strong>, and <strong>local storage</strong>.
       </p>
 
       <p>Everything goes through one function:</p>
@@ -534,9 +535,9 @@
       <div class="info-box">
         <strong>💡 Bridge rules:</strong>
         <ul style="margin-top:6px;">
-          <li>Second argument is always a boolean (<code>true</code> or <code>false</code>).</li>
-          <li>After that, up to <strong>3 arguments</strong> can be passed.</li>
-          <li>Empty strings must still be passed as <code>''</code> — never omit them.</li>
+          <li>Second argument is always <code>true</code> (B4A <code>callUIThread</code> flag). Never omit it, never pass <code>false</code>.</li>
+          <li>After that, pass <strong>exactly</strong> the number of arguments that Sub expects (0 to 3).</li>
+          <li>Empty strings must still be passed as <code>''</code> — never omit a required argument.</li>
           <li>SoifGo calls back through <strong>global functions</strong> you define on <code>window</code>.</li>
         </ul>
       </div>
@@ -546,6 +547,7 @@
         <ol>
           <li><a href="#ai-context">AI Context — machine-readable reference for AI assistants</a></li>
           <li><a href="#bluetooth">Bluetooth — Send / Receive</a></li>
+          <li><a href="#usb">USB Serial (OTG) — Connect / Send / Receive / Status</a></li>
           <li><a href="#sensors">Phone sensors — Light / Move X,Y,Z / Magneto / Barometer</a></li>
           <li><a href="#mqtt">MQTT — Connect / Publish / Subscribe / Status</a></li>
           <li><a href="#api">REST API — Send / Receive / Response Formats</a></li>
@@ -571,11 +573,13 @@
         <strong>💡 What it covers:</strong>
         <ul style="margin-top:6px;">
           <li>The <code>window.soifgo.CallSub()</code> bridge and its golden rules</li>
-          <li>Bluetooth send and receive</li>
+          <li>Bluetooth send, receive, and line ending control</li>
+          <li>USB Serial (OTG) connect, send, receive, and status (CDC ACM, CH340, CP210x, FTDI, PL2303)</li>
           <li>Phone sensors (light, accelerometer X/Y/Z, magnetometer X/Y/Z, barometer)</li>
-          <li>MQTT connect, publish, subscribe, status</li>
+          <li>Camera permission and microphone voice integration</li>
+          <li>MQTT connect, publish, retained, subscribe, status</li>
           <li>REST API with two response formats</li>
-          <li>localStorage</li>
+          <li>localStorage and IndexedDB offline library caching</li>
           <li>Known limitations and common mistakes</li>
         </ul>
       </div>
@@ -592,6 +596,8 @@
         <strong>📄 Also available:</strong>
         <ul style="margin-top:6px;">
           <li><a href="https://soifgo.github.io/llms.txt"><code>llms.txt</code></a> — quick index for AI assistants</li>
+          <li><a href="https://soifgo.github.io/ai.html"><code>ai.html</code></a> — short manual for AI assistants</li>
+          <li><a href="https://soifgo.github.io/soifgo-bridge.json"><code>soifgo-bridge.json</code></a> — machine-readable bridge schema</li>
           <li><a href="https://soifgo.github.io/serial_voice/serial_voice_tutorials.html">Voice → Serial Bluetooth Tutorial</a> — speech recognition with 47 languages</li>
         </ul>
       </div>
@@ -606,7 +612,7 @@
 
       <h3>Send to Bluetooth</h3>
       <pre><code>window.soifgo.CallSub('html_bluetooth_rx', true, message);</code></pre>
-      <p>The second argument is the return flag — always <code>true</code>. The third argument is the data (text/message) to send.</p>
+      <p>The second argument is always <code>true</code>. The third argument is the data (text/message) to send. By default SoifGo appends CR+LF automatically; to use another line ending, call <code>CallSub('bluetooth_eol', true, mode)</code> once in <code>window.onload</code> (<code>'CRLF'</code>, <code>'CR'</code>, <code>'LF'</code>, <code>'STXETX'</code>, <code>'NULL'</code>, or <code>'NON'</code>).</p>
 
       <h3>Receive from Bluetooth</h3>
       <pre><code>function html_bluetooth_tx(data) {
@@ -616,6 +622,58 @@ window.html_bluetooth_tx = html_bluetooth_tx;   // must be on window</code></pre
 
       <div class="info-box">
         <strong>💡 Example:</strong> <code>window.soifgo.CallSub('html_bluetooth_rx', true, 'LED_ON');</code>
+      </div>
+    </section>
+
+    <section id="usb">
+      <h2>2B. USB Serial (OTG)</h2>
+
+      <p>
+        Communicate with wired USB serial devices over Android USB Host (OTG) — supports
+        <strong>CDC ACM</strong> (Arduino Uno/Leonardo, ESP32-S2/S3 native USB),
+        <strong>CH340/CH341</strong>, <strong>CP210x</strong>, <strong>FTDI</strong>, and <strong>PL2303</strong>
+        (fixed 8N1 framing, DTR and RTS asserted on open).
+      </p>
+
+      <h3>Connect / Disconnect</h3>
+      <pre><code>// Baud rate MUST be passed as a string (50 to 12000000, default '9600')
+window.soifgo.CallSub('usb_connect', true, '9600');
+
+// Close the active USB serial port
+window.soifgo.CallSub('usb_disconnect', true);</code></pre>
+
+      <h3>Send to USB Serial</h3>
+      <pre><code>// Name looks swapped: html_usb_rx is the SEND Sub
+window.soifgo.CallSub('html_usb_rx', true, 'ON\n');</code></pre>
+
+      <div class="warning-box">
+        <strong>⚠️ Raw UTF-8 (no auto CR+LF):</strong> Unlike <code>html_bluetooth_rx</code>, <code>html_usb_rx</code> sends raw UTF-8 bytes and does <strong>not</strong> append <code>\r\n</code> automatically. Append <code>'\n'</code> or <code>'\r\n'</code> in JavaScript if your microcontroller expects line-terminated commands.
+      </div>
+
+      <h3>Check Status &amp; Receive</h3>
+      <pre><code>// Query current status (not pushed automatically on state change)
+window.soifgo.CallSub('html_get_usb_status', true);
+
+function html_usb_status_response(status) {
+    // 'ready', 'disconnected', 'permission_pending', 'permission_ok',
+    // 'denied', 'nodevice', 'attached', 'unsupported:VID:PID', 'unknown', 'error:...'
+    document.getElementById('status').textContent = status;
+}
+window.html_usb_status_response = html_usb_status_response;
+
+let rxBuffer = '';
+function html_usb_tx(data) {
+    // Split UTF-8 characters are stitched automatically,
+    // but lines may split across USB read chunks — buffer on \n:
+    rxBuffer += String(data);
+    const lines = rxBuffer.split(/\r?\n/);
+    rxBuffer = lines.pop();
+    lines.forEach(line => { if (line) console.log('USB RX:', line); });
+}
+window.html_usb_tx = html_usb_tx;</code></pre>
+
+      <div class="info-box">
+        <strong>💡 Tip:</strong> After calling <code>usb_connect</code>, poll <code>html_get_usb_status</code> briefly (e.g. every 500 ms) so your UI updates once the user grants Android's USB permission dialog.
       </div>
     </section>
 
@@ -672,7 +730,8 @@ window.html_sensor_barometer = html_sensor_barometer;</code></pre>
       <pre><code>window.soifgo.CallSub('connecte_mqtt_up', true, username, password);</code></pre>
 
       <h3>Publish (also auto-subscribes to that topic)</h3>
-      <pre><code>window.soifgo.CallSub('mqtt_publish', true, topic, message, qos);
+      <pre><code>window.soifgo.CallSub('mqtt_retained', true, 1); // optional: 1 = retained ON, 0 = OFF
+window.soifgo.CallSub('mqtt_publish', true, topic, message, qos);
 //  qos : "0", "1", or "2" as a STRING</code></pre>
 
       <h3>Disconnect / Check status</h3>
@@ -711,13 +770,13 @@ window.html_mqtt_status = html_mqtt_status;</code></pre>
 
       <h3>Send (POST)</h3>
       <pre><code>window.soifgo.CallSub('api_send', true, address, key, value);
-// POST <address>
-// Body: {"<key>":"<value>"}   Content-Type: application/json</code></pre>
+// POST &lt;address&gt;
+// Body: {"&lt;key&gt;":"&lt;value&gt;"}   Content-Type: application/json</code></pre>
 
       <h3>Receive (GET)</h3>
       <pre><code>window.soifgo.CallSub('api_recive', true, address, key);
-// GET <address>
-// SoifGo extracts the value at <key> and calls api_rx()</code></pre>
+// GET &lt;address&gt;
+// SoifGo extracts the value at &lt;key&gt; and calls api_rx()</code></pre>
 
       <h3>Receiver</h3>
       <pre><code>function api_rx(value) {
@@ -825,9 +884,34 @@ localStorage.removeItem('my_key');</code></pre>
         </thead>
         <tbody>
           <tr>
-            <td><code>html_bluetooth_rx(msg)</code></td>
+            <td><code>html_bluetooth_rx(txt)</code></td>
             <td><span class="tag send">SEND</span></td>
-            <td>Send string to Bluetooth. <code>newline</code> = true/false.</td>
+            <td>Send string to Bluetooth (CR+LF appended by default).</td>
+          </tr>
+          <tr>
+            <td><code>bluetooth_eol(mode)</code></td>
+            <td><span class="tag send">SEND</span></td>
+            <td>Set Bluetooth line ending: <code>'CRLF'</code> (default), <code>'CR'</code>, <code>'LF'</code>, <code>'STXETX'</code>, <code>'NULL'</code>, or <code>'NON'</code>.</td>
+          </tr>
+          <tr>
+            <td><code>usb_connect(baudStr)</code></td>
+            <td><span class="tag send">SEND</span></td>
+            <td>Open USB OTG serial port at baud rate as a string (e.g. <code>'9600'</code>, <code>'115200'</code>).</td>
+          </tr>
+          <tr>
+            <td><code>usb_disconnect</code></td>
+            <td><span class="tag send">SEND</span></td>
+            <td>Close the active USB OTG serial port.</td>
+          </tr>
+          <tr>
+            <td><code>html_usb_rx(data)</code></td>
+            <td><span class="tag send">SEND</span></td>
+            <td>Send raw UTF-8 text over USB Serial (does not add CR+LF automatically).</td>
+          </tr>
+          <tr>
+            <td><code>html_get_usb_status</code></td>
+            <td><span class="tag send">SEND</span></td>
+            <td>Query USB serial status → replies via <code>html_usb_status_response</code>.</td>
           </tr>
           <tr>
             <td><code>sensor_light</code></td>
@@ -863,6 +947,11 @@ localStorage.removeItem('my_key');</code></pre>
             <td><code>connecte_mqtt_up(user, pass)</code></td>
             <td><span class="tag send">SEND</span></td>
             <td>MQTT connect step 2 — username + password (optional).</td>
+          </tr>
+          <tr>
+            <td><code>mqtt_retained(value)</code></td>
+            <td><span class="tag send">SEND</span></td>
+            <td>Set retained flag for next publish (<code>1</code> = ON, <code>0</code> = OFF).</td>
           </tr>
           <tr>
             <td><code>mqtt_publish(topic, msg, qos)</code></td>
@@ -906,6 +995,16 @@ localStorage.removeItem('my_key');</code></pre>
             <td><code>html_bluetooth_tx(data)</code></td>
             <td><span class="tag recv">RECV</span></td>
             <td>Incoming Bluetooth string.</td>
+          </tr>
+          <tr>
+            <td><code>html_usb_tx(data)</code></td>
+            <td><span class="tag recv">RECV</span></td>
+            <td>Incoming UTF-8 text chunk from USB Serial (OTG).</td>
+          </tr>
+          <tr>
+            <td><code>html_usb_status_response(status)</code></td>
+            <td><span class="tag recv">RECV</span></td>
+            <td>USB serial status string (<code>'ready'</code>, <code>'disconnected'</code>, <code>'denied'</code>, <code>'nodevice'</code>, etc.).</td>
           </tr>
           <tr>
             <td><code>html_sensor_light(data)</code></td>
@@ -1025,6 +1124,14 @@ localStorage.removeItem('my_key');</code></pre>
 
       <div class="warning-box">
         <strong>Callback never fires</strong> — make sure it's on <code>window</code>: <code>window.api_rx = api_rx;</code>
+      </div>
+
+      <div class="warning-box">
+        <strong>USB Serial sends text but hardware ignores it</strong> — <code>html_usb_rx</code> sends raw UTF-8 bytes and does not add <code>\r\n</code> automatically. Append <code>'\n'</code> in JavaScript before sending.
+      </div>
+
+      <div class="warning-box">
+        <strong>USB status never updates in HTML</strong> — SoifGo does not push USB status automatically. Register <code>window.html_usb_status_response</code> and call <code>html_get_usb_status</code> (poll briefly after <code>usb_connect</code>).
       </div>
 
       <div class="warning-box">

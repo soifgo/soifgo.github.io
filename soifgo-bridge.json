@@ -1,8 +1,8 @@
 {
   "$schema_note": "Machine-readable summary of the SoifGo WebView bridge. Source of truth: https://soifgo.github.io/SOIFGO_AI_CONTEXT.md (Sections 3-6, 8, 9). If this file and the Markdown disagree, the Markdown wins.",
   "name": "SoifGo WebView bridge",
-  "soifgo_version": "1.47",
-  "spec_revision": 3,
+  "soifgo_version": "1.48",
+  "spec_revision": 4,
   "namespace": "window.soifgo",
   "call_syntax": "window.soifgo.CallSub(subName, true, arg1?, arg2?, arg3?)",
   "rules": {
@@ -15,36 +15,174 @@
     "unknown_sub": "A Sub name not listed here triggers a warning in the app. Never invent names."
   },
   "subs": [
-    { "name": "html_bluetooth_rx", "group": "bluetooth", "arg_count": 1, "args": [ { "name": "txt", "type": "string" } ],
+    {
+      "name": "html_bluetooth_rx",
+      "group": "bluetooth",
+      "arg_count": 1,
+      "args": [ { "name": "txt", "type": "string" } ],
       "purpose": "SEND text to the connected Bluetooth module.",
-      "notes": ["Name looks swapped but is correct: _rx = send.", "By default SoifGo appends CR+LF; do not add \\n. Change it with bluetooth_eol.", "Works only while a module is connected.", "Same Sub for Classic SPP and BLE."] },
-    { "name": "bluetooth_eol", "group": "bluetooth", "arg_count": 1, "args": [ { "name": "mode", "type": "string", "note": "CRLF (default), CR, LF, STXETX, NULL or NON; any other value is ignored" } ],
+      "notes": [
+        "Name looks swapped but is correct: _rx = send.",
+        "By default SoifGo appends CR+LF; do not add \\n. Change it with bluetooth_eol.",
+        "Works only while a module is connected.",
+        "Same Sub for Classic SPP and BLE."
+      ]
+    },
+    {
+      "name": "bluetooth_eol",
+      "group": "bluetooth",
+      "arg_count": 1,
+      "args": [ { "name": "mode", "type": "string", "note": "CRLF (default), CR, LF, STXETX, NULL or NON; any other value is ignored" } ],
       "purpose": "Set the line ending that html_bluetooth_rx adds after the text.",
-      "notes": ["CRLF = bytes 13 10, CR = 13, LF = 10, STXETX = byte 2 + text + byte 3 (no CR+LF), NULL = byte 0, NON = nothing added.", "Call once in window.onload, before html_bluetooth_rx. Do not call it when CR+LF is wanted.", "SoifGo resets it to CRLF whenever the WebView closes."] },
+      "notes": [
+        "CRLF = bytes 13 10, CR = 13, LF = 10, STXETX = byte 2 + text + byte 3 (no CR+LF), NULL = byte 0, NON = nothing added.",
+        "Call once in window.onload, before html_bluetooth_rx. Do not call it when CR+LF is wanted.",
+        "SoifGo resets it to CRLF whenever the WebView closes."
+      ]
+    },
+    {
+      "name": "usb_connect",
+      "group": "usb_serial",
+      "arg_count": 1,
+      "args": [ { "name": "baudStr", "type": "string", "note": "Baud rate as a string, e.g. '9600' or '115200'; valid 50..12000000, empty/invalid defaults to '9600'" } ],
+      "purpose": "Find the first supported USB OTG serial device, request Android USB permission if needed, and open the port.",
+      "notes": [
+        "Pass baudStr as a string (CallSub expects a string argument).",
+        "Supports CDC ACM, CH340, CP210x, FTDI, and PL2303 (fixed 8N1 framing, DTR/RTS asserted on open).",
+        "Status is not pushed automatically when permission finishes; poll html_get_usb_status after calling usb_connect."
+      ]
+    },
+    {
+      "name": "usb_disconnect",
+      "group": "usb_serial",
+      "arg_count": 0,
+      "args": [],
+      "purpose": "Close the active USB OTG serial port and set status to 'disconnected'."
+    },
+    {
+      "name": "html_usb_rx",
+      "group": "usb_serial",
+      "arg_count": 1,
+      "args": [ { "name": "data", "type": "string" } ],
+      "purpose": "SEND raw UTF-8 text to the connected USB OTG serial device.",
+      "notes": [
+        "Name looks swapped but is correct: _rx = send.",
+        "Unlike html_bluetooth_rx, html_usb_rx sends raw UTF-8 bytes and does NOT append CR+LF automatically (and there is no usb_eol Sub).",
+        "Append '\\n' or '\\r\\n' in JavaScript if the microcontroller expects line-terminated commands."
+      ]
+    },
+    {
+      "name": "html_get_usb_status",
+      "group": "usb_serial",
+      "arg_count": 0,
+      "args": [],
+      "purpose": "Query the current USB serial status.",
+      "delivers_to": ["html_usb_status_response"],
+      "notes": [
+        "SoifGo does not push USB status changes automatically; call this Sub to read the current status."
+      ]
+    },
     { "name": "sensor_light", "group": "sensors", "arg_count": 0, "args": [], "purpose": "Activate light sensor.", "delivers_to": ["html_sensor_light"], "notes": ["Independent of the other sensor Subs.", "Call inside window.onload."] },
     { "name": "sensor_move", "group": "sensors", "arg_count": 0, "args": [], "purpose": "Activate accelerometer (X, Y and Z).", "delivers_to": ["html_sensor_movex", "html_sensor_movey", "html_sensor_movez"], "notes": ["Z is the axis perpendicular to the screen and reflects movement along it; not for tilt (use X and Y) and gives no height or floor."] },
     { "name": "sensor_magno", "group": "sensors", "arg_count": 0, "args": [], "purpose": "Activate magnetometer (X, Y, Z).", "delivers_to": ["html_sensor_magnox", "html_sensor_magnoy", "html_sensor_magnoz"], "notes": ["Three separate receivers, one value each.", "Do not promise a tilt-compensated compass built on accelerometer Z (html_sensor_movez)."] },
     { "name": "sensor_barometer", "group": "sensors", "arg_count": 0, "args": [], "purpose": "Activate barometer (air pressure).", "delivers_to": ["html_sensor_barometer"], "notes": ["Independent of the other sensor Subs.", "Call inside window.onload.", "One receiver, one value as string."] },
     { "name": "camera_permission", "group": "camera", "arg_count": 0, "args": [], "purpose": "Ask the user for the Android camera permission.", "delivers_to": ["html_camera_status"], "notes": ["Call inside window.onload after a short delay (about 800 ms).", "Call getUserMedia only after html_camera_status('true').", "A video-only request (audio:false) does not trigger the microphone prompt.", "Needs a SoifGo build that includes the camera bridge; older builds show the wrong-Sub warning."] },
-    { "name": "connecte_mqtt_ai", "group": "mqtt", "arg_count": 2, "args": [ { "name": "address", "type": "string", "note": "tcp://host:1883 or ssl://host:8883; empty -> tcp://test.mosquitto.org:1883" }, { "name": "id", "type": "string", "note": "Client ID; empty -> auto soifgo_XXXX" } ],
-      "purpose": "MQTT connect, step 1." },
-    { "name": "connecte_mqtt_up", "group": "mqtt", "arg_count": 2, "args": [ { "name": "username", "type": "string" }, { "name": "password", "type": "string" } ],
+    {
+      "name": "connecte_mqtt_ai",
+      "group": "mqtt",
+      "arg_count": 2,
+      "args": [
+        { "name": "address", "type": "string", "note": "tcp://host:1883 or ssl://host:8883; empty -> tcp://test.mosquitto.org:1883" },
+        { "name": "id", "type": "string", "note": "Client ID; empty -> auto soifgo_XXXX" }
+      ],
+      "purpose": "MQTT connect, step 1."
+    },
+    {
+      "name": "connecte_mqtt_up",
+      "group": "mqtt",
+      "arg_count": 2,
+      "args": [ { "name": "username", "type": "string" }, { "name": "password", "type": "string" } ],
       "purpose": "MQTT connect, step 2 (optional, only if broker needs auth).",
-      "notes": ["Quick-reference table says both values must be non-empty; skip this Sub entirely when there is no auth."] },
-    { "name": "mqtt_publish", "group": "mqtt", "arg_count": 3, "args": [ { "name": "topic", "type": "string" }, { "name": "message", "type": "string" }, { "name": "qos", "type": "string", "enum": ["0", "1", "2"] } ],
-      "purpose": "Publish a message; also auto-subscribes to the topic.", "delivers_to": ["mqtt_rx"] },
-    { "name": "mqtt_retained", "group": "mqtt", "arg_count": 1, "args": [ { "name": "value", "type": "number", "enum": [0, 1] } ],
-      "purpose": "Set retained flag for the next mqtt_publish (1 = ON, 0 = OFF).", "notes": ["Call BEFORE mqtt_publish."] },
+      "notes": ["Quick-reference table says both values must be non-empty; skip this Sub entirely when there is no auth."]
+    },
+    {
+      "name": "mqtt_publish",
+      "group": "mqtt",
+      "arg_count": 3,
+      "args": [
+        { "name": "topic", "type": "string" },
+        { "name": "message", "type": "string" },
+        { "name": "qos", "type": "string", "enum": ["0", "1", "2"] }
+      ],
+      "purpose": "Publish a message; also auto-subscribes to the topic.",
+      "delivers_to": ["mqtt_rx"]
+    },
+    {
+      "name": "mqtt_retained",
+      "group": "mqtt",
+      "arg_count": 1,
+      "args": [ { "name": "value", "type": "number", "enum": [0, 1] } ],
+      "purpose": "Set retained flag for the next mqtt_publish (1 = ON, 0 = OFF).",
+      "notes": ["Call BEFORE mqtt_publish."]
+    },
     { "name": "mqtt_status", "group": "mqtt", "arg_count": 0, "args": [], "purpose": "Ask for connection status.", "delivers_to": ["html_mqtt_status"] },
     { "name": "mqtt_Disconnect", "group": "mqtt", "arg_count": 0, "args": [], "purpose": "Disconnect from broker.", "notes": ["Note the capital D."] },
-    { "name": "api_send", "group": "api", "arg_count": 3, "args": [ { "name": "address", "type": "string" }, { "name": "key", "type": "string" }, { "name": "value", "type": "string" } ],
-      "purpose": "HTTP POST with JSON body {\"<key>\":\"<value>\"}." },
-    { "name": "api_recive", "group": "api", "arg_count": 2, "args": [ { "name": "address", "type": "string" }, { "name": "key", "type": "string", "note": "Required." } ],
-      "purpose": "HTTP GET; SoifGo extracts the JSON branch for key.", "delivers_to": ["api_rx"],
-      "notes": ["Spelling is 'recive' (not 'receive').", "Polling needs a Stop button."] }
+    {
+      "name": "api_send",
+      "group": "api",
+      "arg_count": 3,
+      "args": [
+        { "name": "address", "type": "string" },
+        { "name": "key", "type": "string" },
+        { "name": "value", "type": "string" }
+      ],
+      "purpose": "HTTP POST with JSON body {\"<key>\":\"<value>\"}."
+    },
+    {
+      "name": "api_recive",
+      "group": "api",
+      "arg_count": 2,
+      "args": [
+        { "name": "address", "type": "string" },
+        { "name": "key", "type": "string", "note": "Required." }
+      ],
+      "purpose": "HTTP GET; SoifGo extracts the JSON branch for key.",
+      "delivers_to": ["api_rx"],
+      "notes": ["Spelling is 'recive' (not 'receive').", "Polling needs a Stop button."]
+    }
   ],
   "receivers": [
-    { "name": "html_bluetooth_tx", "args": ["data"], "purpose": "RECEIVE Bluetooth text.", "notes": ["Name looks swapped but is correct: _tx = receive.", "Delivered for 1-2000 chars, only to loaded and visible WebViews.", "A received line containing ' or \\ can break the injected JS call."] },
+    {
+      "name": "html_bluetooth_tx",
+      "args": ["data"],
+      "purpose": "RECEIVE Bluetooth text.",
+      "notes": [
+        "Name looks swapped but is correct: _tx = receive.",
+        "Delivered for 1-2000 chars, only to loaded and visible WebViews.",
+        "A received line containing ' or \\ can break the injected JS call."
+      ]
+    },
+    {
+      "name": "html_usb_tx",
+      "args": ["data"],
+      "value_format": "UTF-8 string chunk",
+      "purpose": "RECEIVE text chunk from USB Serial (OTG).",
+      "notes": [
+        "Name looks swapped but is correct: _tx = receive.",
+        "Multi-byte UTF-8 characters split across USB chunks are stitched automatically, and quotes/backslashes/newlines are escaped.",
+        "Lines are not buffered across chunks; buffer on \\n in JavaScript if your protocol is line-based."
+      ]
+    },
+    {
+      "name": "html_usb_status_response",
+      "args": ["status"],
+      "value_format": "string",
+      "purpose": "Receive current USB serial status in response to html_get_usb_status.",
+      "notes": [
+        "Possible values: 'ready', 'disconnected', 'permission_pending', 'permission_ok', 'denied', 'nodevice', 'attached', 'unsupported:VID:PID', 'unknown', 'error:...'.",
+        "Triggered only when html_get_usb_status is called (not pushed automatically)."
+      ]
+    },
     { "name": "html_sensor_light", "args": ["data"], "value_format": "integer as string" },
     { "name": "html_sensor_movex", "args": ["data"], "value_format": "3 decimals as string" },
     { "name": "html_sensor_movey", "args": ["data"], "value_format": "3 decimals as string" },
@@ -66,12 +204,19 @@
     "Magnetometer is delivered as three separate receivers (X, Y, Z).",
     "Barometer is delivered as one receiver (html_sensor_barometer), one string value.",
     "Camera: call camera_permission first and open the camera with getUserMedia only after html_camera_status is 'true'. Camera and microphone are separate prompts.",
+    "USB Serial (OTG) requires Android USB Host (OTG) support; usb_connect takes baud rate as a string, html_usb_rx sends raw UTF-8 without CR+LF (append \\n in JS if needed), and status is pulled via html_get_usb_status.",
     "Headphones/speakers are not supported; data devices only."
   ],
   "bluetooth_modules": {
     "classic_spp": ["HC-05", "HC-06", "JDY-31"],
     "ble": ["JDY-23", "DX-BT05", "CC2541"],
     "note": "BLE: Play menu -> last item (Classic Bluetooth) -> Bluetooth Low Energy (BLE). Code does not change."
+  },
+  "usb_serial": {
+    "supported_chips": ["CDC ACM", "CH340/CH341", "CP210x", "FTDI", "PL2303"],
+    "framing": "8N1 (DTR and RTS asserted on open)",
+    "baud_range": "50..12000000 (default 9600)",
+    "note": "Requires Android USB OTG support and user permission grant. html_usb_rx sends raw UTF-8 without CR+LF.", "classic_buttons": "Classic (no-HTML) buttons use the same link with the behaviors Send USB, Receive USB Text and Receive USB Value (design codes send_usb, recive_usb_text, recive_usb_val). Connect from the Play menu (USB Serial (OTG)) and set Serial Baud Rate. SeekBars and Note out cannot send over USB."
   },
   "api_polling_safe_intervals_seconds": { "DIA": 5, "CoinGecko": 10, "Binance": 1, "Coinbase": 5, "Blockchain.info": 10 },
   "classic_page_by_ai": {

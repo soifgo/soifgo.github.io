@@ -1732,8 +1732,8 @@ window.mqtt_rx = mqtt_rx;</code></pre>
 // ============================================================
 // Native Sub: api_send(address, key, value)
 //
-//  Sends:   POST <address>
-//  Body:    {"<key>":"<value>"}
+//  Sends:   POST &lt;address&gt;
+//  Body:    {"&lt;key&gt;":"&lt;value&gt;"}
 //  Header:  Content-Type: application/json
 //
 window.soifgo.CallSub('api_send', true, address, key, value);
@@ -1743,8 +1743,8 @@ window.soifgo.CallSub('api_send', true, address, key, value);
 // ============================================================
 // Native Sub: api_recive(address, key)
 //
-//  Sends:   GET <address>
-//  Returns: the "<key>" branch of the JSON response,
+//  Sends:   GET &lt;address&gt;
+//  Returns: the "&lt;key&gt;" branch of the JSON response,
 //           passed to api_rx() as a string
 //
 // ⚠️  The second parameter "key" is REQUIRED — it tells
@@ -1755,7 +1755,7 @@ window.soifgo.CallSub('api_recive', true, address, key);
 // ============================================================
 // 3. RECEIVER — SoifGo calls this with the response
 // ============================================================
-// SoifGo calls:  api_rx('<value>')
+// SoifGo calls:  api_rx('&lt;value&gt;')
 //
 // ⚠️  The response format depends on the API provider.
 //     See the section below — "Two Response Formats".

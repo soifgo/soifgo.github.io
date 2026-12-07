@@ -2,14 +2,14 @@
 
 **Describe an idea to an AI. Run it on your Android phone.**
 
-SoifGo is a free Android app that runs the HTML page an AI assistant writes from your idea. No coding needed. Every idea is saved as a button you can open again. It also connects your pages to Arduino, ESP32, ESP8266, Raspberry Pi and Bluetooth modules over Bluetooth, MQTT and HTTP, and gives them access to the phone's sensors and microphone.
+SoifGo is a free Android app that runs the HTML page an AI assistant writes from your idea. No coding needed. Every idea is saved as a button you can open again. It also connects your pages to Arduino, ESP32, ESP8266, Raspberry Pi and serial hardware over USB Serial (OTG), Bluetooth, MQTT and HTTP, and gives them access to the phone's sensors, microphone and camera.
 
 The app itself is not open source. This repository contains the website, documentation and examples: documentation is shared under CC BY 4.0 (credit required), code examples under the MIT License.
 
 ![Platform](https://img.shields.io/badge/platform-Android%207.0%2B-3ddc84?style=flat-square)
-![Version](https://img.shields.io/badge/version-1.47-blue?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.48-blue?style=flat-square)
 ![Price](https://img.shields.io/badge/price-free%20%C2%B7%20no%20ads-brightgreen?style=flat-square)
-![Offline](https://img.shields.io/badge/Bluetooth%20%26%20sensors-offline-orange?style=flat-square)
+![Offline](https://img.shields.io/badge/USB%2C%20Bluetooth%20%26%20sensors-offline-orange?style=flat-square)
 
 [Website](https://soifgo.github.io/) · [Quick start](https://soifgo.github.io/intro/en/) · [User guide](https://soifgo.github.io/soifgo_info/soifgo_info.html) · [Developer docs](https://soifgo.github.io/docs.html) · [Tutorials](https://www.youtube.com/@soifgo) · [Discussions](https://github.com/soifgo/soifgo.github.io/discussions)
 
@@ -41,7 +41,7 @@ The app itself is not open source. This repository contains the website, documen
 
 ## What SoifGo is
 
-SoifGo turns a phone into a programmable controller. Each button can host its own WebView running one HTML page that you — or an AI assistant — wrote in HTML, CSS and JavaScript. That page talks to the native Android layer through a small JavaScript bridge, `window.soifgo.CallSub()`, so it can send and receive Bluetooth data, publish and subscribe over MQTT, call REST APIs, and read the phone's sensors.
+SoifGo turns a phone into a programmable controller. Each button can host its own WebView running one HTML page that you — or an AI assistant — wrote in HTML, CSS and JavaScript. That page talks to the native Android layer through a small JavaScript bridge, `window.soifgo.CallSub()`, so it can send and receive USB Serial (OTG) and Bluetooth data, publish and subscribe over MQTT, call REST APIs, and read the phone's sensors.
 
 It is **a runner and a bridge, not an app builder**. Your idea runs inside SoifGo; it does not become a separate APK and cannot be published to Google Play that way.
 
@@ -52,15 +52,16 @@ Built with **B4A (Basic4Android)**.
 | Area | What you get |
 |---|---|
 | **WebView bridge** | One HTML page per button, with two-way communication between JavaScript and native Android (`window.soifgo`). |
+| **USB Serial (OTG)** | Wired serial communication with CDC ACM, CH340, CP210x, FTDI and PL2303 chips (50–12,000,000 baud, 8N1, chunk-safe UTF-8). Also available as Classic buttons: Send USB, Receive USB Text, Receive USB Value. |
 | **Bluetooth Classic (SPP)** | Tested with HC-05, HC-06, JDY-31. |
 | **Bluetooth Low Energy** | Tested with JDY-23, DX-BT05, CC2541. Same page code, different Play-menu option. |
 | **MQTT** | Connect with broker URL and client ID, optional username/password, publish, retained flag, live status. |
 | **HTTP / REST** | GET with JSON key extraction, POST with a JSON body. |
 | **Phone sensors** | Ambient light, accelerometer X/Y/Z, magnetometer X/Y/Z, barometer (hPa). |
-| **Microphone** | Speech recognition through the standard Web Speech API; the app asks for permission once. |
+| **Microphone & Camera** | Speech recognition through the standard Web Speech API (permission asked once), plus camera access via `camera_permission` + `getUserMedia`. |
 | **HTML runtime** | Full modern browser features inside the WebView: Canvas, WebGL, Web Audio, localStorage, `alert/confirm/prompt`, and libraries such as Chart.js, Three.js or TensorFlow.js. |
 | **Classic mode** | Native buttons and sliders with behaviors, plus visual effects (rotation, size, color, charts) without writing HTML. |
-| **Offline** | Bluetooth and sensors work without internet. MQTT and HTTP need a network. |
+| **Offline** | USB Serial (OTG), Bluetooth and sensors work without internet. MQTT and HTTP need a network. |
 
 Requires **Android 7.0 or later**. Free, no ads, no in-app purchases.
 
@@ -107,7 +108,8 @@ window.soifgo.CallSub('SubName', true, arg1, arg2, arg3);
 - Pass **exactly** the number of arguments the Sub defines (0–3). Use `''` for an empty value; never drop an argument and never add extras.
 - Always guard with `if (window.soifgo)`. Outside SoifGo the bridge is `undefined`.
 - By default SoifGo appends CR+LF to Bluetooth text, so send `'ON'`, not `'ON\n'`. To change the ending call `bluetooth_eol` (below).
-- ⚠️ `html_bluetooth_rx` **sends** and `html_bluetooth_tx` **receives**. The names look swapped; they are correct.
+- For **USB Serial (OTG)**, `html_usb_rx` sends **raw UTF-8 bytes without CR+LF** (append `'\n'` in JavaScript if needed), `usb_connect` takes the baud rate as a **string** (`'9600'`), and status is queried with `html_get_usb_status`.
+- ⚠️ `html_bluetooth_rx` / `html_usb_rx` **send** and `html_bluetooth_tx` / `html_usb_tx` **receive**. The names look swapped; they are correct.
 
 ### Subs (page → SoifGo)
 
@@ -115,6 +117,10 @@ window.soifgo.CallSub('SubName', true, arg1, arg2, arg3);
 |---|---|---|
 | `html_bluetooth_rx` | 1 · `txt` | Send text over Bluetooth |
 | `bluetooth_eol` | 1 · `mode` | Line ending for `html_bluetooth_rx`: `'CRLF'` (default), `'CR'`, `'LF'`, `'STXETX'`, `'NULL'`, `'NON'`. Call once in `window.onload`, before sending; reset to CRLF when the WebView closes |
+| `usb_connect` | 1 · `baudStr` | Open USB OTG serial port at baud rate as a string (`'9600'`, `'115200'`; 50–12000000) |
+| `usb_disconnect` | 0 | Close the active USB OTG serial port |
+| `html_usb_rx` | 1 · `data` | Send raw UTF-8 text over USB Serial (no auto CR+LF) |
+| `html_get_usb_status` | 0 | Query current USB serial status (`html_usb_status_response`) |
 | `sensor_light` | 0 | Start the light sensor |
 | `sensor_move` | 0 | Start the accelerometer |
 | `sensor_magno` | 0 | Start the magnetometer |
@@ -136,7 +142,7 @@ Register every receiver on `window`:
 ```javascript
 /* ============================================================================
    SoifGo WebView Bridge — COMPLETE Sub & Receiver reference
-   SoifGo 1.47  ·  https://soifgo.github.io/
+   SoifGo 1.48  ·  https://soifgo.github.io/
    ----------------------------------------------------------------------------
    Call syntax :  window.soifgo.CallSub('SubName', true, arg1, arg2, arg3)
    Rules       :  - 2nd argument is ALWAYS true (UI thread)
@@ -165,6 +171,45 @@ function html_bluetooth_tx(data) {
   console.log('BT >>', data);
 }
 window.html_bluetooth_tx = html_bluetooth_tx;
+
+/* =========================== 1B) USB SERIAL (OTG) =========================
+   Chips   : CDC ACM, CH340, CP210x, FTDI, PL2303 (8N1, DTR/RTS enabled)
+   CONNECT : usb_connect         (1 arg: baudStr as string, e.g. '9600')
+   SEND    : html_usb_rx         (1 arg: raw UTF-8, NO automatic CR+LF)
+   RECEIVE : html_usb_tx         (1 arg: UTF-8 chunk; buffer on \n if needed)
+   STATUS  : html_get_usb_status (0 args) → html_usb_status_response(status)
+   ------------------------------------------------------------------------- */
+
+function usbConnect(baud) {
+  if (!window.soifgo) return;
+  window.soifgo.CallSub('usb_connect', true, String(baud || '9600'));
+}
+
+function usbDisconnect() {
+  if (!window.soifgo) return;
+  window.soifgo.CallSub('usb_disconnect', true);
+}
+
+function usbSend(text) {
+  if (!window.soifgo) return false;
+  window.soifgo.CallSub('html_usb_rx', true, String(text));   // append '\n' if device expects lines
+  return true;
+}
+
+function usbCheckStatus() {
+  if (!window.soifgo) return;
+  window.soifgo.CallSub('html_get_usb_status', true);
+}
+
+function html_usb_tx(data) {
+  console.log('USB >>', data);
+}
+window.html_usb_tx = html_usb_tx;
+
+function html_usb_status_response(status) {
+  console.log('USB status:', status);   // 'ready', 'disconnected', 'denied', 'nodevice', ...
+}
+window.html_usb_status_response = html_usb_status_response;
 
 /* ================================ 2) SENSORS ==============================
    Each sensor has its own activation Sub — they are independent.
@@ -312,6 +357,10 @@ function voiceStart() {
    SUB (send)                    ARGS after true        PURPOSE
    html_bluetooth_rx             1  txt                 send text over BT
    bluetooth_eol                 1  mode                BT line ending (default CRLF)
+   usb_connect                   1  baudStr             open USB OTG serial port
+   usb_disconnect                0                      close USB OTG serial port
+   html_usb_rx                   1  data                send raw UTF-8 over USB
+   html_get_usb_status           0                      query USB status
    sensor_light                  0                      start light sensor
    sensor_move                   0                      start motion sensor
    sensor_magno                  0                      start magnetic sensor
@@ -328,6 +377,8 @@ function voiceStart() {
 
    RECEIVER (SoifGo → page)      ARGS
    html_bluetooth_tx             data
+   html_usb_tx                   data
+   html_usb_status_response      status
    html_sensor_light             data
    html_sensor_movex/y/z         data
    html_sensor_magnox/y/z        data
@@ -342,6 +393,8 @@ function voiceStart() {
 | Receiver | Args |
 |---|---|
 | `html_bluetooth_tx` | `data` |
+| `html_usb_tx` | `data` |
+| `html_usb_status_response` | `status` (`'ready'`, `'disconnected'`, `'denied'`, `'nodevice'`, etc.) |
 | `html_sensor_light` | `data` |
 | `html_sensor_movex` / `movey` / `movez` | `data` |
 | `html_sensor_magnox` / `magnoy` / `magnoz` | `data` |
@@ -354,7 +407,7 @@ function voiceStart() {
 ### Working snippet
 
 <details>
-<summary><b>Show a minimal page that covers Bluetooth, sensors, MQTT, API and voice</b></summary>
+<summary><b>Show a minimal page that covers Bluetooth, USB Serial, sensors, MQTT, API and voice</b></summary>
 
 ```html
 <!DOCTYPE html>
@@ -379,6 +432,25 @@ function btSend(text) {
 }
 function html_bluetooth_tx(data) { log('BT << ' + data); }
 window.html_bluetooth_tx = html_bluetooth_tx;
+
+/* ---------- USB Serial (OTG) ---------- */
+function usbOpen(baud) {
+  if (!hasBridge()) return log('Not running inside SoifGo');
+  window.soifgo.CallSub('usb_connect', true, String(baud || '9600'));
+}
+function usbSend(text) {
+  if (!hasBridge()) return log('Not running inside SoifGo');
+  window.soifgo.CallSub('html_usb_rx', true, String(text) + '\n');
+  log('USB >> ' + text);
+}
+function usbStatus() {
+  if (!hasBridge()) return log('Not running inside SoifGo');
+  window.soifgo.CallSub('html_get_usb_status', true);
+}
+function html_usb_tx(data) { log('USB << ' + data); }
+window.html_usb_tx = html_usb_tx;
+function html_usb_status_response(s) { log('USB status: ' + s); }
+window.html_usb_status_response = html_usb_status_response;
 
 /* ---------- Sensors ---------- */
 function html_sensor_light(d)     { log('light ' + d); }
@@ -471,6 +543,8 @@ More runnable examples: [Bluetooth send](https://soifgo.github.io/send_bluetooth
 | Warning sound and a list copied to the clipboard | The page called a Sub name that does not exist. Paste that copied list into your AI assistant and ask it to fix the code. |
 | `window.soifgo is undefined` | The page is open in a normal browser, not inside SoifGo. |
 | Nothing is sent over Bluetooth | The module is not connected or not paired. SoifGo shows a "disconnected" message instead of sending. |
+| Arduino ignores USB Serial commands | `html_usb_rx` sends raw UTF-8 without adding `\r\n`. Append `'\n'` in JavaScript before sending. |
+| USB status never updates after connecting | SoifGo does not push USB status automatically; register `window.html_usb_status_response` and call `html_get_usb_status`. |
 | MQTT status is always "connected" | `'false'` arrives as a **string** and is truthy. Compare with `=== 'true'`. |
 | Sensors stay empty | The matching `sensor_*` Sub was never called. Each sensor needs its own activation call. |
 | Page works but no data arrives | Receivers were not attached to `window`. |

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SoifGo Short Manual for AI Assistants (idea to running page)</title>
-  <meta name="description" content="Short, self-contained manual for AI assistants: how to guide a beginner from an idea to a running page in SoifGo, plus the exact bridge rules. Full reference: SOIFGO_AI_CONTEXT.md.">
+  <meta name="description" content="Short, self-contained manual for AI assistants: how to guide a beginner from an idea to a running page in SoifGo, plus the exact bridge rules (Bluetooth, USB Serial OTG, MQTT, API, Sensors, Camera). Full reference: SOIFGO_AI_CONTEXT.md.">
   <link rel="canonical" href="https://soifgo.github.io/ai.html" />
   <!-- ============ FAVICON ============ -->
   <link rel="icon" type="image/png" href="/favicon-96x96.png?v=2" sizes="96x96" />
@@ -32,7 +32,7 @@
   <ul>
     <li>Reply in the <strong>same language the user writes in</strong>. Keep code, function names and on-screen menu names in English, exactly as written here.</li>
     <li><strong>Never invent</strong> a menu item, a Sub name, a parameter or a feature. If something is not covered here, say you are not sure and point to the <a href="https://soifgo.github.io/soifgo_info/soifgo_info.html">Complete User Guide</a> or the <a href="https://soifgo.github.io/docs.html">docs</a>.</li>
-    <li>If the user gave an idea, even a rough one, do not interrogate them. Build a complete, simple first version, state your assumptions in one line, and refine afterwards. Ask at most one short question, and only if the answer changes the code (for example: Bluetooth, MQTT or API, and which board).</li>
+    <li>If the user gave an idea, even a rough one, do not interrogate them. Build a complete, simple first version, state your assumptions in one line, and refine afterwards. Ask at most one short question, and only if the answer changes the code (for example: Bluetooth, USB Serial, MQTT or API, and which board).</li>
     <li>If the user wants a whole page of native buttons and sliders designed by the AI, without HTML, use section 5B.</li>
     <li>If the user has no button yet, always give the full chain in section 3. Never write "just add a button" as a single step.</li>
   </ul>
@@ -40,15 +40,16 @@
   <h2>1. What SoifGo is</h2>
   <ul>
     <li>A free Android app (Android 7.0 or later, no ads). Each <strong>button</strong> can run <strong>one HTML page</strong> (HTML, CSS and JavaScript in one file) inside a WebView. Buttons live in pages and folders, 40 buttons per page, and stay saved.</li>
-    <li>The page can talk to hardware and the phone through the bridge <code>window.soifgo</code>: Bluetooth (two module families, both tested: Classic SPP such as HC-05, HC-06, JDY-31, and BLE such as JDY-23, DX-BT05, CC2541; boards such as Arduino, ESP32, ESP8266), MQTT, HTTP API, phone sensors, the microphone and the camera (permission through the <code>camera_permission</code> Sub).</li>
+    <li>The page can talk to hardware and the phone through the bridge <code>window.soifgo</code>: Bluetooth (two module families, both tested: Classic SPP such as HC-05, HC-06, JDY-31, and BLE such as JDY-23, DX-BT05, CC2541; boards such as Arduino, ESP32, ESP8266), USB Serial (OTG) (CDC ACM, CH340, CP210x, FTDI, and PL2303), MQTT, HTTP API, phone sensors, the microphone and the camera (permission through the <code>camera_permission</code> Sub).</li>
     <li>Classic modules (HC-05, HC-06, JDY-31) work in the default Classic mode. To connect a BLE module (JDY-23, DX-BT05, CC2541), the user opens the Play menu, taps the last item (<em>Classic Bluetooth</em>) and chooses <em>Bluetooth Low Energy (BLE)</em>. Scanning and connecting work the same way, and the page code does not change: the same <code>html_bluetooth_rx</code> and <code>html_bluetooth_tx</code> are used for both families.</li>
     <li>It is <strong>not an app builder</strong>: the idea runs inside SoifGo. It does not become a separate APK and cannot be published to Google Play.</li>
     <li>Buttons are created with the app's menus, never with HTML code. "Classic mode" and "WebView mode" are not app settings: a WebView is simply a button whose Behavior is <code>Browser or HTML File</code>.</li>
+    <li>Classic buttons can also use the wired USB Serial (OTG) link: Behaviors <code>Send USB</code>, <code>Receive USB Text</code> and <code>Receive USB Value</code>. Connect first (Play menu, <code>USB Serial (OTG)</code>) and set <code>Serial Baud Rate</code>. Details: Sections 13.1 and 13.4 of SOIFGO_AI_CONTEXT.md.</li>
     <li>Not possible: Bluetooth audio devices (headphones, speakers). <code>window.soifgo</code> does not exist in a normal browser.</li>
   </ul>
 
   <h2>1B. SoifGo is a host, not a limit</h2>
-  <p>SoifGo runs the page in a full Android WebView. <strong>Any JavaScript or WASM code that works in a modern Android WebView also works in SoifGo.</strong> The <code>window.soifgo</code> bridge only adds hardware access (Bluetooth, MQTT, API, phone sensors, camera permission); it does not restrict what the page can do.</p>
+  <p>SoifGo runs the page in a full Android WebView. <strong>Any JavaScript or WASM code that works in a modern Android WebView also works in SoifGo.</strong> The <code>window.soifgo</code> bridge only adds hardware access (Bluetooth, USB Serial, MQTT, API, phone sensors, camera permission); it does not restrict what the page can do.</p>
   <ul>
     <li><strong>Not limitations (try them, do not refuse):</strong> any JavaScript library (Chart.js, Three.js, OpenCV.js, MediaPipe, jsQR), libraries or models downloaded once and stored in IndexedDB for reuse (including offline speech recognition), canvas, WebGL, 3D, image and audio processing.</li>
     <li>Do not say "SoifGo cannot do that" only because a feature is not listed in the bridge tables below: those tables list <em>hardware</em> Subs, not everything a page can do.</li>
@@ -108,8 +109,9 @@
     <li><code>Copy AI Context</code> copies the <strong>Classic Context</strong>: a second, separate AI context for pages of native buttons and sliders. It is not the WebView manual on this page.</li>
     <li>Steps for the user: <code>Edit</code> &rarr; <code>Select Design</code> &rarr; <code>Page</code> &rarr; <code>Copy AI Context</code>; paste it into the AI chat with the idea; copy the design code the AI returns; then <code>Edit</code> &rarr; <code>Select Design</code> &rarr; <code>Page</code> &rarr; <code>New Page Past Ai</code>. If the app shows an error, paste the error to the AI so it returns a corrected full block.</li>
     <li>Do <strong>not</strong> write Classic page design code from this page or from memory: its format is in Section 16 (Classic Page Context) of <a href="https://soifgo.github.io/SOIFGO_AI_CONTEXT.md">SOIFGO_AI_CONTEXT.md</a>. Load it if you can; if you cannot and the user wants a whole Classic page, give them these steps and ask them to paste the text that <code>Copy AI Context</code> copies.</li>
-    <li>For HTML, charts, dashboards or combined Bluetooth, MQTT and API logic, keep using sections 4 and 5 (WebView). HTML code is never part of the Classic page design code; paste it with the WebView editor.</li>
-    <li>Do not answer a request with only "it can't be done": whatever the design code cannot hold (images, the user's own sounds, HTML, Note content, the Bluetooth connection) is set up by hand in the app, and the Classic Context gives the exact path.</li>
+    <li>For HTML, charts, dashboards or combined Bluetooth, USB Serial, MQTT and API logic, keep using sections 4 and 5 (WebView). HTML code is never part of the Classic page design code; paste it with the WebView editor.</li>
+    <li>Do not answer a request with only "it can't be done": whatever the design code cannot hold (images, the user's own sounds, HTML, Note content, the Bluetooth or USB connection) is set up by hand in the app, and the Classic Context gives the exact path.</li>
+    <li>Many users do not know the app has built-in AI help. Tell them once: <code>Option</code> &rarr; <code>Help ?</code> lists AI guides 01 to 07 to paste into an AI chat, and <code>Edit</code> &rarr; <code>Select Design</code> &rarr; <code>Page</code> &rarr; <code>Copy AI Context</code> gives the Classic Context.</li>
   </ul>
 
   <h2>6. What you deliver</h2>
@@ -134,6 +136,10 @@
     <tr><th>Sub</th><th>Arguments after <code>true</code></th><th>Purpose</th></tr>
     <tr><td><code>html_bluetooth_rx</code></td><td>1: text</td><td>SEND text to Bluetooth (the name looks swapped, it is correct). By default SoifGo adds CR+LF.</td></tr>
     <tr><td><code>bluetooth_eol</code></td><td>1: mode</td><td>Line ending added by <code>html_bluetooth_rx</code>: <code>'CRLF'</code> (default), <code>'CR'</code>, <code>'LF'</code>, <code>'STXETX'</code>, <code>'NULL'</code>, <code>'NON'</code>. Call once in <code>window.onload</code> before sending; it resets to CRLF when the WebView closes.</td></tr>
+    <tr><td><code>usb_connect</code></td><td>1: baudStr</td><td>Open USB OTG serial port at baud rate as a <strong>string</strong> (e.g. <code>'9600'</code>, <code>'115200'</code>; 50–12000000, default <code>'9600'</code>).</td></tr>
+    <tr><td><code>usb_disconnect</code></td><td>0</td><td>Close the active USB OTG serial port.</td></tr>
+    <tr><td><code>html_usb_rx</code></td><td>1: data</td><td>SEND raw UTF-8 text to USB Serial (name looks swapped). Does <strong>not</strong> add CR+LF automatically; append <code>'\n'</code> in JS if needed.</td></tr>
+    <tr><td><code>html_get_usb_status</code></td><td>0</td><td>Query current USB status; reply arrives in <code>html_usb_status_response</code>.</td></tr>
     <tr><td><code>sensor_light</code></td><td>0</td><td>Activate light sensor</td></tr>
     <tr><td><code>sensor_move</code></td><td>0</td><td>Activate accelerometer (X, Y and Z)</td></tr>
     <tr><td><code>sensor_magno</code></td><td>0</td><td>Activate magnetometer (X, Y, Z)</td></tr>
@@ -153,6 +159,8 @@
   <table>
     <tr><th>Function</th><th>Arguments</th><th>Purpose</th></tr>
     <tr><td><code>html_bluetooth_tx</code></td><td>data</td><td>RECEIVE Bluetooth text (the name looks swapped, it is correct)</td></tr>
+    <tr><td><code>html_usb_tx</code></td><td>data</td><td>RECEIVE UTF-8 text chunk from USB Serial (the name looks swapped; buffer on <code>\n</code> if line-based)</td></tr>
+    <tr><td><code>html_usb_status_response</code></td><td>status</td><td>USB status string (<code>'ready'</code>, <code>'disconnected'</code>, <code>'permission_pending'</code>, <code>'denied'</code>, <code>'nodevice'</code>, <code>'unsupported:VID:PID'</code>, <code>'unknown'</code>, <code>'error:...'</code>)</td></tr>
     <tr><td><code>html_sensor_light</code></td><td>data</td><td>Light value (integer, as string)</td></tr>
     <tr><td><code>html_sensor_movex</code></td><td>data</td><td>Movement X (3 decimals, as string)</td></tr>
     <tr><td><code>html_sensor_movey</code></td><td>data</td><td>Movement Y (3 decimals, as string)</td></tr>
@@ -180,10 +188,33 @@ window.html_bluetooth_tx = function (data) {
 };
 &lt;/script&gt;</code></pre>
 
+  <h3>Minimal USB Serial (OTG) page</h3>
+  <pre><code>&lt;button onclick="usbOpen()"&gt;Connect&lt;/button&gt;
+&lt;button onclick="usbSend('ON')"&gt;ON&lt;/button&gt;
+&lt;button onclick="usbClose()"&gt;Disconnect&lt;/button&gt;
+&lt;div id="st"&gt;&lt;/div&gt;
+&lt;pre id="ulog"&gt;&lt;/pre&gt;
+&lt;script&gt;
+function usbOpen() {
+  if (!window.soifgo) return;
+  window.soifgo.CallSub('usb_connect', true, '9600');
+  setTimeout(function () { window.soifgo.CallSub('html_get_usb_status', true); }, 600);
+}
+function usbSend(t) {
+  if (window.soifgo) { window.soifgo.CallSub('html_usb_rx', true, t + '\n'); }
+}
+function usbClose() {
+  if (window.soifgo) { window.soifgo.CallSub('usb_disconnect', true); }
+}
+window.html_usb_status_response = function (s) { document.getElementById('st').textContent = s; };
+window.html_usb_tx = function (data) { document.getElementById('ulog').textContent += data; };
+&lt;/script&gt;</code></pre>
+
   <h2>8. Limits to remember</h2>
   <p>These limits concern the bridge. Everything not listed here is ordinary web development and is allowed (see section 1B).</p>
   <ul>
     <li>Sensors are independent: activate only the ones the page uses. The accelerometer gives X, Y and Z through three receivers (Z is perpendicular to the screen and reflects movement along it; it is not for tilt and gives no height or floor); the magnetometer gives X, Y and Z through three separate receivers; the barometer gives one pressure value through one receiver (do not promise an exact altitude or floor number). A tilt level uses Move X and Move Y.</li>
+    <li>USB Serial (OTG) requires a phone with USB Host (OTG) support and a data-capable OTG cable/adapter; it supports CDC ACM, CH340, CP210x, FTDI, and PL2303 (fixed 8N1, DTR/RTS enabled). Pass baud rate to <code>usb_connect</code> as a string (<code>'9600'</code>). <code>html_usb_rx</code> sends raw UTF-8 without adding CR+LF (unlike <code>html_bluetooth_rx</code>), and status is pulled with <code>html_get_usb_status</code> rather than pushed automatically.</li>
     <li>MQTT and API work only inside SoifGo's WebView. API calls have rate limits: use safe intervals and give the user a Stop button.</li>
     <li>For Classic Bluetooth modules (HC-05, HC-06, JDY-31), the device must be paired in Android Settings first. SoifGo's list is the phone's own Bluetooth list.</li>
     <li><code>localStorage</code> persists across reloads; wrap it in <code>try/catch</code>. <code>alert</code>, <code>confirm</code> and <code>prompt</code> work natively.</li>
@@ -191,7 +222,7 @@ window.html_bluetooth_tx = function (data) {
 
   <h2>9. More</h2>
   <ul>
-    <li>Full reference with complete working examples (MQTT panel, API, voice, sensors, Arduino dashboard) and a troubleshooting table: <a href="https://soifgo.github.io/SOIFGO_AI_CONTEXT.md">SOIFGO_AI_CONTEXT.md</a>.</li>
+    <li>Full reference with complete working examples (USB Serial, MQTT panel, API, voice, sensors, Arduino dashboard) and a troubleshooting table: <a href="https://soifgo.github.io/SOIFGO_AI_CONTEXT.md">SOIFGO_AI_CONTEXT.md</a>.</li>
     <li>Home page with the same bridge reference and beginner guide: <a href="https://soifgo.github.io/">https://soifgo.github.io/</a> (sections "SoifGo bridge reference for AI assistants" and "For AI Assistants: Guiding a Beginner").</li>
     <li>Index for AI assistants: <a href="https://soifgo.github.io/llms.txt">llms.txt</a>. Beginner user guide: <a href="https://soifgo.github.io/soifgo_info/soifgo_info.html">soifgo_info.html</a>.</li>
   </ul>

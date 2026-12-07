@@ -641,6 +641,7 @@
                 <a href="#setup"><i class="fas fa-play-circle"></i> Page Setup</a>
                 <a href="#dashboard"><i class="fas fa-th-large"></i> Dashboard</a>
                 <a href="#bluetooth"><i class="fab fa-bluetooth-b"></i> Bluetooth</a>
+                <a href="#usb"><i class="fab fa-usb"></i> USB</a>
                 <a href="#server"><i class="fas fa-cloud"></i> API / MQTT</a>
                 <a href="#buttons"><i class="fas fa-square"></i> Buttons</a>
                 <a href="#seekbars"><i class="fas fa-sliders-h"></i> SeekBars</a>
@@ -670,14 +671,15 @@
                     <div class="info-box">
                         <h4><i class="fas fa-microchip"></i> Who is it for?</h4>
                         <ul>
-                            <li><strong>Engineers:</strong> Test PLCs, VFDs, and serial devices via Bluetooth.</li>
+                            <li><strong>Engineers:</strong> Test PLCs, VFDs, and serial devices via Bluetooth or USB.</li>
                             <li><strong>Makers:</strong> Control Arduino / ESP32 / Raspberry Pi projects.</li>
                             <li><strong>Educators:</strong> Teach IoT, sensor reading, and control logic.</li>
                             <li><strong>Technicians:</strong> Diagnose equipment with real‑time graphs and logs.</li>
                         </ul>
                     </div>
                 </div>
-                <p style="color:var(--muted); margin-top:10px;"><i class="fas fa-code"></i> Developed with B4A (Basic4Android) · Architecture: B4XPages · Version 1.47</p>
+                <p style="color:var(--muted); margin-top:10px;"><i class="fas fa-code"></i> Developed with B4A (Basic4Android) · Architecture: B4XPages · Version 1.48</p>
+                <p style="color:var(--muted); margin-top:6px;"><i class="fas fa-robot"></i> <strong>AI help is built in:</strong> in Play, <code>Option</code> → <code>Help ?</code> lists AI guides (01–07) that you can paste into any AI chat. In Edit, <code>Select Design</code> → <code>Page</code> → <code>Copy AI Context</code> lets an AI design a whole page of buttons and sliders for you.</p>
             </div>
 
             <div class="section-card" id="install">
@@ -834,7 +836,7 @@
                         <h4><i class="fas fa-sliders-h"></i> Main Controls</h4>
                         <ul>
                             <li><strong>Top Bar:</strong> Bluetooth connect, Menu (≡), Play/Pause, Page navigation.</li>
-                            <li><strong>Slide Menu (≡):</strong> In Edit: folders, pages, search, and undo/redo. In Play: <strong>Option</strong> (sounds, screen alive, help, update, language, theme, website, YouTube, info) and <strong>Simulation Input Value</strong>.</li>
+                            <li><strong>Slide Menu (≡):</strong> In Edit: folders, pages, search, and undo/redo. In Play: <strong>Option</strong> (sounds, screen alive, help, update, language, theme, website, YouTube, info), <strong>Simulation Input Value</strong>, <strong>Serial Send Format</strong>, <strong>USB Serial (OTG)</strong> and <strong>Serial Baud Rate</strong>.</li>
                             <li><strong>Bottom SeekBars:</strong> Fine‑tune effects, sizes, delays, and graph zoom.</li>
                         </ul>
                     </div>
@@ -857,6 +859,26 @@
                     <span class="cmd">Sender:</span> M3 S1000
                     <span class="cmd">Format:</span> CR+LF  <span class="cmt">// Appends \r\n</span>
                 </div>
+            </div>
+
+            <div class="section-card" id="usb">
+                <div class="section-title"><i class="fab fa-usb"></i> 5B. USB Serial (OTG) Communication</div>
+                <div class="section-sub">Connect an Arduino, ESP32, Raspberry Pi Pico or a USB‑serial adapter (CH340, CP210x, FTDI, PL2303) with a cable. No pairing and no Bluetooth module needed.</div>
+                <ul class="step-list">
+                    <li><i class="fas fa-plug"></i> <div><strong>Cable:</strong> Use a data‑capable USB OTG cable or adapter. The phone must support USB Host (OTG).</div></li>
+                    <li><i class="fab fa-usb"></i> <div><strong>Connect:</strong> In Play mode open the Slide Menu (≡) and tap <code>USB Serial (OTG)</code>. The first time, Android asks for USB permission: allow it. The icon shows on when connected; tap it again to disconnect.</div></li>
+                    <li><i class="fas fa-tachometer-alt"></i> <div><strong>Baud rate:</strong> In the same menu open <code>Serial Baud Rate</code> and choose the same value as <code>Serial.begin(...)</code> on the device (default 9600).</div></li>
+                    <li><i class="fas fa-exchange-alt"></i> <div><strong>Send / Receive:</strong> Buttons with <code>Send USB</code> behaviour transmit data. Buttons with <code>Receive USB Text/Value</code> display incoming data, with the same Start/End Word filters, Effects and Graphs as Bluetooth.</div></li>
+                    <li><i class="fas fa-font"></i> <div><strong>Format (CR/LF/STX):</strong> Set per button, or globally with <code>Serial Send Format</code>: <code>CR+LF</code>, <code>CR</code>, <code>LF</code>, <code>STX/ETX</code>, <code>NULL</code>, <code>NON</code> (raw).</div></li>
+                    <li><i class="fas fa-terminal"></i> <div><strong>Manual terminal:</strong> While USB is connected the Slide Menu also shows <code>Send Serial Value</code> (type and send by hand) and <code>Show Receive Value ON/OFF</code>.</div></li>
+                </ul>
+                <div class="code-block">
+                    <span class="cmt">// Example: Button sends "ON" to an Arduino over the USB cable</span>
+                    <span class="cmd">Behaviour:</span> Send USB
+                    <span class="cmd">Sender:</span> ON
+                    <span class="cmd">Format:</span> CR+LF  <span class="cmt">// Appends \r\n</span>
+                </div>
+                <p style="color:var(--muted); margin-top:10px;"><i class="fas fa-lightbulb"></i> <strong>Tip:</strong> USB and Bluetooth can be used on the same page: each button uses its own link. SeekBars and Note out cannot send over USB. HTML pages can use USB too (see the Developer docs).</p>
             </div>
 
             <div class="section-card" id="server">
@@ -894,8 +916,8 @@
                     <div class="info-box">
                         <h4><i class="fas fa-cog"></i> Behaviour Types</h4>
                         <ul>
-                            <li><strong>Send:</strong> Bluetooth, SMS, API, MQTT.</li>
-                            <li><strong>Receive:</strong> Bluetooth Text/Value, API Text/Value, MQTT Text/Value.</li>
+                            <li><strong>Send:</strong> Bluetooth, USB, SMS, API, MQTT.</li>
+                            <li><strong>Receive:</strong> Bluetooth Text/Value, USB Text/Value, API Text/Value, MQTT Text/Value.</li>
                             <li><strong>UI:</strong> Note, PDF, Image, Web (HTML), Open Page, Open Folder.</li>
                             <li><strong>Bar Control:</strong> +Bar, -Bar, Show Bar Value.</li>
                             <li><strong>Sensor:</strong> Read Phone Sensor (Light, Accel X/Y, Magnetic, Barometer).</li>
