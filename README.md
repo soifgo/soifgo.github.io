@@ -55,6 +55,8 @@ Built with **B4A (Basic4Android)**.
 | **USB Serial (OTG)** | Wired serial communication with CDC ACM, CH340, CP210x, FTDI and PL2303 chips (50–12,000,000 baud, 8N1, chunk-safe UTF-8). Also available as Classic buttons: Send USB, Receive USB Text, Receive USB Value. |
 | **Bluetooth Classic (SPP)** | Tested with HC-05, HC-06, JDY-31. |
 | **Bluetooth Low Energy** | Tested with JDY-23, DX-BT05, CC2541. Same page code, different Play-menu option. |
+| **Scheduled Wake-up** | Internal wake-up alarms (`wakeup_set`, `wakeup_cancel`, `wakeup_status`) that show a high-priority notification and open SoifGo at a set time, even when it is closed. Needs the **Appear on top**, **Alarms & reminders** (Android 12+) and **Notifications** (Android 13+) permissions. |
+| **Bluetooth reconnect** | `bluetooth_connect` re-triggers the connection to the previously saved module (useful after a Wake-up) and `bluetooth_status` reports the state. SoifGo cannot turn Bluetooth on, pair devices or read the device list. |
 | **MQTT** | Connect with broker URL and client ID, optional username/password, publish, retained flag, live status. |
 | **HTTP / REST** | GET with JSON key extraction, POST with a JSON body. |
 | **Phone sensors** | Ambient light, accelerometer X/Y/Z, magnetometer X/Y/Z, barometer (hPa). |
@@ -109,6 +111,8 @@ window.soifgo.CallSub('SubName', true, arg1, arg2, arg3);
 - Always guard with `if (window.soifgo)`. Outside SoifGo the bridge is `undefined`.
 - By default SoifGo appends CR+LF to Bluetooth text, so send `'ON'`, not `'ON\n'`. To change the ending call `bluetooth_eol` (below).
 - For **USB Serial (OTG)**, `html_usb_rx` sends **raw UTF-8 bytes without CR+LF** (append `'\n'` in JavaScript if needed), `usb_connect` takes the baud rate as a **string** (`'9600'`), and status is queried with `html_get_usb_status`.
+- **Bluetooth reconnect:** `bluetooth_connect` (0 args) only triggers one reconnect click to the previously saved module, and `bluetooth_status` (0 args) answers through `html_bluetooth_status('true' | 'false')`. ⚠️ SoifGo and JavaScript **cannot** turn phone Bluetooth ON/OFF, **cannot** pair devices and **cannot** read or pick from the Bluetooth device list: keep Bluetooth enabled in the phone's top bar, pair the module in Android Settings and select it in SoifGo manually at least once.
+- **Wake-up:** `wakeup_set` takes **1 non-empty JSON string**, `wakeup_cancel` takes **1 non-empty string**, `wakeup_status` takes 0 arguments and has **no** JavaScript callback. `hour` is 24-hour (`0`–`23`).
 - ⚠️ `html_bluetooth_rx` / `html_usb_rx` **send** and `html_bluetooth_tx` / `html_usb_tx` **receive**. The names look swapped; they are correct.
 
 ### Subs (page → SoifGo)
@@ -117,6 +121,8 @@ window.soifgo.CallSub('SubName', true, arg1, arg2, arg3);
 |---|---|---|
 | `html_bluetooth_rx` | 1 · `txt` | Send text over Bluetooth |
 | `bluetooth_eol` | 1 · `mode` | Line ending for `html_bluetooth_rx`: `'CRLF'` (default), `'CR'`, `'LF'`, `'STXETX'`, `'NULL'`, `'NON'`. Call once in `window.onload`, before sending; reset to CRLF when the WebView closes |
+| `bluetooth_connect` | 0 | Trigger one reconnect click to the previously saved Bluetooth module (useful after Wake-up). Phone Bluetooth must be ON and the module paired and selected once beforehand |
+| `bluetooth_status` | 0 | Query the Bluetooth connection state (`html_bluetooth_status`) |
 | `usb_connect` | 1 · `baudStr` | Open USB OTG serial port at baud rate as a string (`'9600'`, `'115200'`; 50–12000000) |
 | `usb_disconnect` | 0 | Close the active USB OTG serial port |
 | `html_usb_rx` | 1 · `data` | Send raw UTF-8 text over USB Serial (no auto CR+LF) |
@@ -134,6 +140,9 @@ window.soifgo.CallSub('SubName', true, arg1, arg2, arg3);
 | `mqtt_Disconnect` | 0 | Disconnect (capital `D`) |
 | `api_send` | 3 · `address`, `key`, `value` | POST `{"key":"value"}` |
 | `api_recive` | 2 · `address`, `key` | GET and extract `key` |
+| `wakeup_set` | 1 · `json` (non-empty) | Schedule/update a wake-up: `{id, hour 0–23, minute 0–59, days [1=Sun..7=Sat] or [], enabled, label}`. When it fires SoifGo shows a notification and opens `Main` |
+| `wakeup_cancel` | 1 · `target` (non-empty) | Cancel a wake-up: id (`'w1'`), `'all'`, or JSON (`'{"id":"w1"}'` / `'{"all":true}'`) |
+| `wakeup_status` | 0 | Check/log saved wake-up schedules (internal only, no JS callback) |
 
 ### Receivers (SoifGo → page)
 
@@ -210,6 +219,30 @@ function html_usb_status_response(status) {
   console.log('USB status:', status);   // 'ready', 'disconnected', 'denied', 'nodevice', ...
 }
 window.html_usb_status_response = html_usb_status_response;
+
+/* ========================= 1C) BLUETOOTH RECONNECT ========================
+   CONNECT : bluetooth_connect  (0 args) one reconnect click to the SAVED module
+   STATUS  : bluetooth_status   (0 args) → html_bluetooth_status(connected)
+   LIMIT   : SoifGo/JS CANNOT turn phone Bluetooth ON/OFF, CANNOT pair devices,
+             CANNOT read or pick from the device list. Bluetooth must be ON, the
+             module paired in Android Settings and selected in SoifGo once.
+   ------------------------------------------------------------------------- */
+
+function btReconnect() {
+  if (!window.soifgo) return;
+  window.soifgo.CallSub('bluetooth_connect', true);
+}
+
+function btCheckStatus() {
+  if (!window.soifgo) return;
+  window.soifgo.CallSub('bluetooth_status', true);
+}
+
+function html_bluetooth_status(connected) {
+  var ok = (connected === 'true');   // arrives as STRING; 'false' is truthy!
+  console.log('Bluetooth connected:', ok);
+}
+window.html_bluetooth_status = html_bluetooth_status;
 
 /* ================================ 2) SENSORS ==============================
    Each sensor has its own activation Sub — they are independent.
@@ -353,10 +386,37 @@ function voiceStart() {
   return rec;
 }
 
+/* ============================ 6) SCHEDULED WAKE-UP ========================
+   wakeup_set    : 1 non-empty JSON string {id, hour 0-23, minute 0-59,
+                   days [1=Sun..7=Sat] or [] (= next single occurrence), enabled, label}
+   wakeup_cancel : 1 non-empty string: id, 'all', or JSON
+   wakeup_status : 0 args, internal check/log only, NO JS callback
+   Needs: Appear on top, Alarms & reminders (Android 12+), Notifications (Android 13+).
+   ------------------------------------------------------------------------- */
+
+function wakeupSet(id, hour, minute, days, label) {
+  if (!window.soifgo) return;
+  var cfg = { id: id || 'default', hour: hour, minute: minute, days: days || [], enabled: true };
+  if (label) cfg.label = label;
+  window.soifgo.CallSub('wakeup_set', true, JSON.stringify(cfg));
+}
+
+function wakeupCancel(target) {
+  if (!window.soifgo) return;
+  window.soifgo.CallSub('wakeup_cancel', true, String(target || 'all'));
+}
+
+function wakeupStatus() {
+  if (!window.soifgo) return;
+  window.soifgo.CallSub('wakeup_status', true);   // result is logged inside SoifGo, nothing returns to the page
+}
+
 /* ============================ QUICK CHEAT SHEET ===========================
    SUB (send)                    ARGS after true        PURPOSE
    html_bluetooth_rx             1  txt                 send text over BT
    bluetooth_eol                 1  mode                BT line ending (default CRLF)
+   bluetooth_connect             0                      reconnect saved BT module
+   bluetooth_status              0                      query BT state
    usb_connect                   1  baudStr             open USB OTG serial port
    usb_disconnect                0                      close USB OTG serial port
    html_usb_rx                   1  data                send raw UTF-8 over USB
@@ -374,9 +434,13 @@ function voiceStart() {
    mqtt_Disconnect               0                      disconnect
    api_send                      3  address, key, value POST JSON
    api_recive                    2  address, key        GET + extract
+   wakeup_set                    1  json (non-empty)    schedule / update wake-up
+   wakeup_cancel                 1  id | 'all' | json   cancel wake-up(s)
+   wakeup_status                 0                      log saved wake-ups (no callback)
 
    RECEIVER (SoifGo → page)      ARGS
    html_bluetooth_tx             data
+   html_bluetooth_status         'true' | 'false'
    html_usb_tx                   data
    html_usb_status_response      status
    html_sensor_light             data
@@ -393,6 +457,7 @@ function voiceStart() {
 | Receiver | Args |
 |---|---|
 | `html_bluetooth_tx` | `data` |
+| `html_bluetooth_status` | `'true'` / `'false'` — a **string**; the answer to `bluetooth_status` |
 | `html_usb_tx` | `data` |
 | `html_usb_status_response` | `status` (`'ready'`, `'disconnected'`, `'denied'`, `'nodevice'`, etc.) |
 | `html_sensor_light` | `data` |
@@ -543,6 +608,10 @@ More runnable examples: [Bluetooth send](https://soifgo.github.io/send_bluetooth
 | Warning sound and a list copied to the clipboard | The page called a Sub name that does not exist. Paste that copied list into your AI assistant and ask it to fix the code. |
 | `window.soifgo is undefined` | The page is open in a normal browser, not inside SoifGo. |
 | Nothing is sent over Bluetooth | The module is not connected or not paired. SoifGo shows a "disconnected" message instead of sending. |
+| `bluetooth_connect` does nothing | Phone Bluetooth is OFF, or the module was not paired / selected in SoifGo beforehand. SoifGo and JavaScript cannot turn Bluetooth on, pair devices or read the device list. |
+| Bluetooth status looks "connected" when it is not | `'false'` arrives as a **string** and is truthy. Compare `html_bluetooth_status` with `=== 'true'`. |
+| Wake-up shows a notification but SoifGo does not open | Enable **Appear on top** and **Alarms & reminders** (Android 12+); also allow **Notifications** (Android 13+). |
+| `wakeup_set` fires in the wrong AM/PM half | `hour` is 24-hour (`0`–`23`). Use `19` for 7 PM. |
 | Arduino ignores USB Serial commands | `html_usb_rx` sends raw UTF-8 without adding `\r\n`. Append `'\n'` in JavaScript before sending. |
 | USB status never updates after connecting | SoifGo does not push USB status automatically; register `window.html_usb_status_response` and call `html_get_usb_status`. |
 | MQTT status is always "connected" | `'false'` arrives as a **string** and is truthy. Compare with `=== 'true'`. |

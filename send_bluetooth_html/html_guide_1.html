@@ -938,6 +938,7 @@
       <a href="#mqtt">MQTT</a>
       <a href="#api">API</a>
       <a href="#storage">Storage</a>
+      <a href="#wakeup">Wake-up</a>
     </div>
   </nav>
 
@@ -1180,6 +1181,30 @@ function sendBluetooth() {
         <li><code>bluetooth_eol</code> takes exactly <strong>1 argument</strong> after <code>true</code>. Any other value is ignored.</li>
         <li><span class="ignore">SoifGo</span> resets it to <code>'CRLF'</code> whenever the WebView is closed.</li>
         <li>If CR+LF is fine for your hardware, do not call it at all.</li>
+      </ul>
+    </div>
+
+    <h3>🔁 Reconnect the saved module (optional)</h3>
+    <p>
+      <code>bluetooth_connect</code> triggers a single reconnect click to the <strong>previously saved</strong> module
+      (useful after a Wake-up). <code>bluetooth_status</code> asks for the current state and
+      <span class="ignore">SoifGo</span> answers by calling <code>html_bluetooth_status</code>. Both take <strong>0 arguments</strong> after <code>true</code>.
+    </p>
+
+    <pre class="line-numbers"><code class="language-javascript">window.soifgo.CallSub('bluetooth_connect', true);
+window.soifgo.CallSub('bluetooth_status', true);
+
+function html_bluetooth_status(connected) {
+  const ok = (connected === 'true');   // a STRING, not a boolean
+  document.getElementById('btState').textContent = ok ? 'Connected' : 'Disconnected';
+}
+window.html_bluetooth_status = html_bluetooth_status;</code></pre>
+
+    <div class="note-warning">
+      <strong>⚠️ Limitation:</strong>
+      <ul>
+        <li><span class="ignore">SoifGo</span> and JavaScript <strong>cannot</strong> turn the phone's Bluetooth ON/OFF, <strong>cannot</strong> pair devices and <strong>cannot</strong> read or pick from the Bluetooth device list.</li>
+        <li>The user must keep Bluetooth enabled in the phone's top bar, pair the module in Android Settings and select it in <span class="ignore">SoifGo</span> manually at least once beforehand.</li>
       </ul>
     </div>
   </div>
@@ -2281,8 +2306,56 @@ window.api_rx = api_rx;</code></pre>
     </div>
   </div>
 
+  <div class="card" id="wakeup">
+    <h2>⏰ 8. Wake-up — Scheduled Automation</h2>
+    <p>
+      <span class="ignore">SoifGo</span> can schedule internal wake-up alarms. When one fires — even if <span class="ignore">SoifGo</span> is closed —
+      it shows a high-priority notification and automatically opens <code>Main</code>.
+    </p>
+
+    <div class="file-name">📄 Schedule a wake-up</div>
+
+    <pre class="line-numbers"><code class="language-javascript">function setWake() {
+  if (!window.soifgo) return;
+  const cfg = {
+    id: 'w1',                 // string, default 'default'
+    hour: 7,                  // 0-23 (24-hour format), required
+    minute: 30,               // 0-59, required
+    days: [2, 3, 4, 5, 6],    // 1=Sun .. 7=Sat; [] = next single occurrence only
+    enabled: true,            // default true
+    label: 'Good morning'     // optional notification text
+  };
+  window.soifgo.CallSub('wakeup_set', true, JSON.stringify(cfg));   // 1 non-empty JSON string
+}
+
+function cancelWake() {
+  if (window.soifgo) window.soifgo.CallSub('wakeup_cancel', true, 'w1');   // or 'all'
+}
+
+function statusWake() {
+  if (window.soifgo) window.soifgo.CallSub('wakeup_status', true);   // 0 arguments
+}</code></pre>
+
+    <div class="note-warning">
+      <strong>⚠️ Permissions:</strong> to open <span class="ignore">SoifGo</span> from the background or closed state, the user must allow
+      <strong>Appear on top</strong> (<code>SYSTEM_ALERT_WINDOW</code>), <strong>Alarms &amp; reminders</strong> (<code>SCHEDULE_EXACT_ALARM</code>, Android 12+)
+      and <strong>Notifications</strong> (<code>POST_NOTIFICATIONS</code>, Android 13+). On <code>wakeup_set</code>, if one is disabled,
+      <span class="ignore">SoifGo</span> prompts and guides the user to Android Settings.
+    </div>
+
+    <div class="note-success">
+      <strong>✅ Good to know:</strong>
+      <ul>
+        <li><code>wakeup_set</code> takes exactly <strong>1 non-empty JSON string</strong>; <code>wakeup_cancel</code> takes <strong>1 non-empty string</strong> (an id, <code>'all'</code>, or JSON like <code>'{"id":"w1"}'</code> / <code>'{"all":true}'</code>).</li>
+        <li><code>wakeup_status</code> takes 0 arguments and only checks/logs the saved schedules inside <span class="ignore">SoifGo</span>: there is <strong>no</strong> JavaScript callback.</li>
+        <li>Use a 24-hour <code>hour</code> (<code>0</code>–<code>23</code>), e.g. <code>19</code> for 7 PM.</li>
+        <li>After a wake-up you can call <code>bluetooth_connect</code> to reconnect the saved module (Bluetooth must already be ON and the module paired and selected once).</li>
+      </ul>
+    </div>
+  </div>
+
   <div class="footer">
-    <strong><span class="ignore">SoifGo</span> Complete Guide</strong> — Bluetooth, Sensors, Microphone, MQTT &amp; API Integration<br>
+    <strong><span class="ignore">SoifGo</span> Complete Guide</strong> — Bluetooth, Sensors, Microphone, MQTT, API &amp; Wake-up Integration<br>
     Custom UI with WebView
   </div>
 

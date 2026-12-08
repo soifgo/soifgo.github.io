@@ -512,6 +512,7 @@
     <a href="#sensors">Sensors</a>
     <a href="#mqtt">MQTT</a>
     <a href="#api">API</a>
+    <a href="#wakeup">Wake-up</a>
     <a href="#storage">Storage</a>
     <a href="#reference">Reference</a>
     <a href="#examples">Examples</a>
@@ -551,6 +552,7 @@
           <li><a href="#sensors">Phone sensors — Light / Move X,Y,Z / Magneto / Barometer</a></li>
           <li><a href="#mqtt">MQTT — Connect / Publish / Subscribe / Status</a></li>
           <li><a href="#api">REST API — Send / Receive / Response Formats</a></li>
+          <li><a href="#wakeup">Wake-up — Scheduled automation (set / cancel / status) + Bluetooth reconnect</a></li>
           <li><a href="#storage">Storage — localStorage</a></li>
           <li><a href="#reference">Full API reference table</a></li>
           <li><a href="#examples">Working examples</a></li>
@@ -622,6 +624,24 @@ window.html_bluetooth_tx = html_bluetooth_tx;   // must be on window</code></pre
 
       <div class="info-box">
         <strong>💡 Example:</strong> <code>window.soifgo.CallSub('html_bluetooth_rx', true, 'LED_ON');</code>
+      </div>
+
+      <h3>Reconnect &amp; status (<code>bluetooth_connect</code>, <code>bluetooth_status</code>)</h3>
+      <pre><code>// Trigger ONE reconnect click to the previously saved module (0 arguments)
+window.soifgo.CallSub('bluetooth_connect', true);
+
+// Ask for the current connection state (0 arguments)
+window.soifgo.CallSub('bluetooth_status', true);
+
+function html_bluetooth_status(connected) {
+    // arrives as a STRING: 'true' or 'false' -- 'false' is truthy, so compare:
+    const ok = (connected === 'true');
+    document.getElementById('btState').textContent = ok ? 'Connected' : 'Disconnected';
+}
+window.html_bluetooth_status = html_bluetooth_status;   // must be on window</code></pre>
+
+      <div class="warning-box">
+        <strong>⚠️ Limitation:</strong> SoifGo and JavaScript <strong>cannot</strong> turn the phone's Bluetooth ON/OFF, <strong>cannot</strong> pair devices, and <strong>cannot</strong> read or pick from the Bluetooth device list. The user must keep Bluetooth enabled in the phone's top bar, pair the module in Android Settings, and select that module in SoifGo manually at least once beforehand.
       </div>
     </section>
 
@@ -840,6 +860,61 @@ window.api_rx = api_rx;</code></pre>
       </div>
     </section>
 
+    <section id="wakeup">
+      <h2>5B. Wake-up (Scheduled Automation)</h2>
+
+      <p>
+        Internal wake-up alarms handled by SoifGo itself. When a schedule fires — <strong>even if SoifGo is closed</strong> —
+        SoifGo shows a <strong>high-priority notification</strong> and automatically opens <code>Main</code>. A wake-up can be
+        followed by <code>bluetooth_connect</code> to reconnect the previously saved Bluetooth module.
+      </p>
+
+      <h3>Schedule (<code>wakeup_set</code>)</h3>
+      <pre><code>// 1 non-empty JSON string after true
+window.soifgo.CallSub('wakeup_set', true, JSON.stringify({
+    id: 'w1',            // string, default 'default'
+    hour: 7,             // 0-23, 24-HOUR format (required)
+    minute: 30,          // 0-59 (required)
+    days: [2, 3, 4, 5, 6],   // 1=Sun .. 7=Sat; [] = next single occurrence only
+    enabled: true,       // default true
+    label: 'Good morning'    // optional notification text
+}));</code></pre>
+
+      <table class="api-table">
+        <thead><tr><th>JSON field</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td>string</td><td>Schedule id (default <code>'default'</code>, e.g. <code>'w1'</code>).</td></tr>
+          <tr><td><code>hour</code></td><td>number 0–23</td><td>24-hour format. Required.</td></tr>
+          <tr><td><code>minute</code></td><td>number 0–59</td><td>Required.</td></tr>
+          <tr><td><code>days</code></td><td>array</td><td>Weekday numbers <code>1</code>=Sun … <code>7</code>=Sat. Empty <code>[]</code> = next single occurrence only.</td></tr>
+          <tr><td><code>enabled</code></td><td>boolean</td><td>Default <code>true</code>.</td></tr>
+          <tr><td><code>label</code></td><td>string</td><td>Optional notification text.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Cancel (<code>wakeup_cancel</code>) and check (<code>wakeup_status</code>)</h3>
+      <pre><code>// 1 non-empty string: an id, 'all', or JSON
+window.soifgo.CallSub('wakeup_cancel', true, 'w1');
+window.soifgo.CallSub('wakeup_cancel', true, 'all');
+window.soifgo.CallSub('wakeup_cancel', true, '{"id":"w1"}');
+window.soifgo.CallSub('wakeup_cancel', true, '{"all":true}');
+
+// 0 arguments: checks/logs the saved schedules inside SoifGo
+window.soifgo.CallSub('wakeup_status', true);</code></pre>
+
+      <div class="warning-box">
+        <strong>⚠️ No callback for <code>wakeup_status</code>:</strong> it only checks/logs the saved schedules inside SoifGo. There is no JavaScript receiver for it.
+      </div>
+
+      <div class="warning-box">
+        <strong>⚠️ Android permissions:</strong> auto-opening SoifGo from the background or closed state requires <strong>Appear on top</strong> (<code>SYSTEM_ALERT_WINDOW</code>), <strong>Alarms &amp; reminders</strong> (<code>SCHEDULE_EXACT_ALARM</code>, Android 12+) and <strong>Notifications</strong> (<code>POST_NOTIFICATIONS</code>, Android 13+). On <code>wakeup_set</code>, if a required permission is disabled, SoifGo prompts and guides the user to Android Settings.
+      </div>
+
+      <div class="info-box">
+        <strong>💡 After a wake-up:</strong> use <code>bluetooth_connect</code> to reconnect the saved module (see section 2). Phone Bluetooth must already be ON, and the module paired in Android Settings and selected in SoifGo once.
+      </div>
+    </section>
+
     <section id="storage">
       <h2>6. Storage (localStorage)</h2>
 
@@ -892,6 +967,16 @@ localStorage.removeItem('my_key');</code></pre>
             <td><code>bluetooth_eol(mode)</code></td>
             <td><span class="tag send">SEND</span></td>
             <td>Set Bluetooth line ending: <code>'CRLF'</code> (default), <code>'CR'</code>, <code>'LF'</code>, <code>'STXETX'</code>, <code>'NULL'</code>, or <code>'NON'</code>.</td>
+          </tr>
+          <tr>
+            <td><code>bluetooth_connect</code></td>
+            <td><span class="tag send">SEND</span></td>
+            <td>Trigger one reconnect click to the previously saved Bluetooth module (0 arguments). Cannot turn Bluetooth on, pair devices or read the device list.</td>
+          </tr>
+          <tr>
+            <td><code>bluetooth_status</code></td>
+            <td><span class="tag send">SEND</span></td>
+            <td>Query Bluetooth connection state (0 arguments) → replies via <code>html_bluetooth_status</code>.</td>
           </tr>
           <tr>
             <td><code>usb_connect(baudStr)</code></td>
@@ -978,6 +1063,21 @@ localStorage.removeItem('my_key');</code></pre>
             <td><span class="tag send">SEND</span></td>
             <td>HTTP GET — extracts value at <code>key</code> → calls <code>api_rx</code>.</td>
           </tr>
+          <tr>
+            <td><code>wakeup_set(json)</code></td>
+            <td><span class="tag send">SEND</span></td>
+            <td>Schedule/update a wake-up (1 non-empty JSON string: <code>id</code>, <code>hour</code> 0–23, <code>minute</code> 0–59, <code>days</code>, <code>enabled</code>, <code>label</code>).</td>
+          </tr>
+          <tr>
+            <td><code>wakeup_cancel(target)</code></td>
+            <td><span class="tag send">SEND</span></td>
+            <td>Cancel a wake-up (1 non-empty string: id, <code>'all'</code>, or JSON).</td>
+          </tr>
+          <tr>
+            <td><code>wakeup_status</code></td>
+            <td><span class="tag send">SEND</span></td>
+            <td>Check/log saved wake-up schedules (0 arguments). Internal only — no callback.</td>
+          </tr>
         </tbody>
       </table>
 
@@ -995,6 +1095,11 @@ localStorage.removeItem('my_key');</code></pre>
             <td><code>html_bluetooth_tx(data)</code></td>
             <td><span class="tag recv">RECV</span></td>
             <td>Incoming Bluetooth string.</td>
+          </tr>
+          <tr>
+            <td><code>html_bluetooth_status(connected)</code></td>
+            <td><span class="tag recv">RECV</span></td>
+            <td>Bluetooth connection state as a <strong>string</strong> (<code>'true'</code> / <code>'false'</code>); compare with <code>=== 'true'</code>.</td>
           </tr>
           <tr>
             <td><code>html_usb_tx(data)</code></td>
@@ -1140,6 +1245,22 @@ localStorage.removeItem('my_key');</code></pre>
 
       <div class="warning-box">
         <strong>MQTT messages not arriving</strong> — publish at least once to the topic (auto-subscribes). Check case sensitivity.
+      </div>
+
+      <div class="warning-box">
+        <strong>Wake-up shows the notification but SoifGo does not open</strong> — enable <strong>Appear on top</strong> and <strong>Alarms &amp; reminders</strong> (Android 12+), and allow <strong>Notifications</strong> (Android 13+).
+      </div>
+
+      <div class="warning-box">
+        <strong><code>bluetooth_connect</code> does nothing</strong> — phone Bluetooth is OFF, or the module was not paired / selected in SoifGo beforehand. SoifGo and JavaScript cannot turn Bluetooth on, pair devices or read the device list.
+      </div>
+
+      <div class="warning-box">
+        <strong>Bluetooth status always "connected"</strong> — <code>html_bluetooth_status</code> receives the string <code>'false'</code>, which is truthy. Compare with <code>=== 'true'</code>.
+      </div>
+
+      <div class="warning-box">
+        <strong>Wake-up fires in the wrong AM/PM half</strong> — <code>hour</code> is 24-hour (<code>0</code>–<code>23</code>); use <code>19</code> for 7 PM.
       </div>
 
       <div class="warning-box">

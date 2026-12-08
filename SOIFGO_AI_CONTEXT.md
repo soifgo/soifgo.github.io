@@ -322,6 +322,7 @@ When a user says "how do I start" or "how do I add a button", answer in the user
 | Web data, prices, REST APIs | WebView + API | Sections 4, 5, 8 |
 | Phone sensors | WebView + Sensors, or Classic `Connect Phone Sensor` | Sections 4–5, 13.4 |
 | Camera / motion detection on phone | WebView + Camera (`camera_permission` + `getUserMedia`) | Sections 4–6, 14.12 |
+| Scheduled Wake-up (open SoifGo at a set time) + optional Bluetooth reconnect | WebView + Wake-up (`wakeup_set`, `wakeup_cancel`, `wakeup_status`) + optional `bluetooth_connect` / `bluetooth_status` | Sections 4–6, 14.14 |
 | Voice / speech | WebView + Microphone | Section 9 (Microphone), example 14.4, and the Voice tutorial link |
 | Send a prepared list of commands line by line (and optionally wait for a reply between lines) | Classic **Note** behavior | Section 13.7 |
 | Draw/design shapes or load an image and get G-code for a CNC | Note menu → **Gcod** (then send the G-code with Note out → Bluetooth Send) | Section 13.7 |
@@ -386,9 +387,10 @@ When a user says "how do I start" or "how do I add a button", answer in the user
 10. No external libraries unless the user asks or the feature clearly needs one; plain HTML/CSS/JS works offline. **If a library is used, download it only ONCE and reuse the stored copy on every later run** — never make the page fetch it again each time it is opened. Use the IndexedDB loader pattern in **Section 14.11** (taken from the working 3D File Viewer). A bare `<script src="https://cdn...">` is only acceptable for a quick one-off test.
 11. Start from the closest example in Section 14; do not write bridge code from memory.
 12. Every sensor receiver gets **one value as a string**. Never assume `(x, y, z)` tuples, `data.x`, or a vector. The magnetometer is split into three receivers, `html_sensor_magnox`, `html_sensor_magnoy` and `html_sensor_magnoz`, one value each (Section 9); the barometer has a single receiver, `html_sensor_barometer`, one value. Never invent a Sub called `Connect_Phone_Sensor`; that is the name of a **Classic** button behavior, not a bridge Sub.
-13. **Bluetooth names look swapped. Do not guess them.** To SEND text to the hardware, use `window.soifgo.CallSub('html_bluetooth_rx', true, txt)` (exactly 1 argument after `true`). To RECEIVE text from the hardware, define `function html_bluetooth_tx(data)` and register it with `window.html_bluetooth_tx = html_bluetooth_tx;`. By default SoifGo appends a line ending (CR+LF) to every text sent with `html_bluetooth_rx`, so do not add `\n` yourself. To use a different line ending, call `window.soifgo.CallSub('bluetooth_eol', true, mode)` (1 argument) once in `window.onload`, before the first send (see Section 4). Never invent other names for it. Names such as `SoifGo.btSend`, `onBtReceive`, `SendBT` or `html_bluetooth_send` do not exist.
+13. **Bluetooth names look swapped. Do not guess them.** To SEND text to the hardware, use `window.soifgo.CallSub('html_bluetooth_rx', true, txt)` (exactly 1 argument after `true`). To RECEIVE text from the hardware, define `function html_bluetooth_tx(data)` and register it with `window.html_bluetooth_tx = html_bluetooth_tx;`. By default SoifGo appends a line ending (CR+LF) to every text sent with `html_bluetooth_rx`, so do not add `\n` yourself. To use a different line ending, call `window.soifgo.CallSub('bluetooth_eol', true, mode)` (1 argument) once in `window.onload`, before the first send (see Section 4). Never invent other names for it. Names such as `SoifGo.btSend`, `onBtReceive`, `SendBT` or `html_bluetooth_send` do not exist. To **reconnect** the previously saved module from code (typically after a Wake-up), call `window.soifgo.CallSub('bluetooth_connect', true)` (**0 arguments** after `true`) and to read the connection state call `window.soifgo.CallSub('bluetooth_status', true)` (**0 arguments**); the answer arrives in `window.html_bluetooth_status`, which receives the **string** `'true'` or `'false'` (always compare with `=== 'true'`; register it with `window.html_bluetooth_status = html_bluetooth_status;`). ⚠️ **CRITICAL LIMITATION:** SoifGo and JavaScript **CANNOT** turn the phone's Bluetooth ON/OFF, **CANNOT** pair devices, and **CANNOT** read or pick from the Bluetooth device list. For `bluetooth_connect` to work, the user **MUST** keep Bluetooth enabled in the phone's top bar, pair the module in Android Settings, and manually select that module in SoifGo at least once beforehand. Never promise anything beyond this.
 14. **Camera: ask first, open second.** The camera has one Sub and one receiver. In `window.onload`, after a short delay (about 800 ms), call `window.soifgo.CallSub('camera_permission', true)` (0 arguments). Register `window.html_camera_status`; it receives the **string** `'true'` or `'false'`. Call `navigator.mediaDevices.getUserMedia({ video: ..., audio: false })` **only** when it is `=== 'true'`, and always add a manual "Start camera" button as a fallback. Use `audio: false` unless the page also needs the microphone (the microphone is a separate prompt). Start from Section 14.12.
 15. **USB Serial (OTG): raw UTF-8, string baud, explicit status check.** Just like Bluetooth, the USB names look swapped: SEND with `window.soifgo.CallSub('html_usb_rx', true, txt)` (1 argument) and RECEIVE with `window.html_usb_tx = function(data) { ... }`. Unlike `html_bluetooth_rx`, `html_usb_rx` sends **raw UTF-8 bytes and does NOT append CR+LF** (and there is no `usb_eol` Sub) — append `'\n'` or `'\r\n'` in JavaScript if the microcontroller reads lines. Connect with `window.soifgo.CallSub('usb_connect', true, '9600')` (pass the baud rate as a **string**, e.g. `'9600'` or `'115200'`) and disconnect with `window.soifgo.CallSub('usb_disconnect', true)`. Query the current status with `window.soifgo.CallSub('html_get_usb_status', true)` and register `window.html_usb_status_response` to receive it (status is not pushed automatically when it changes). Start from Section 14.13.
+16. **Scheduled Wake-up: 1 JSON string, 24-hour time, no JS callback for status.** Schedule with `window.soifgo.CallSub('wakeup_set', true, JSON.stringify({ id: 'w1', hour: 7, minute: 30, days: [2, 3, 4, 5, 6], enabled: true, label: 'Good morning' }))` (**1 non-empty JSON string argument** after `true`). `hour` is **24-hour** (`0`–`23`), `minute` is `0`–`59`, and `days` uses `1`=Sunday … `7`=Saturday (`[]` = next single occurrence only). Cancel with `window.soifgo.CallSub('wakeup_cancel', true, 'w1')` (**1 non-empty string argument**: an id, `'all'`, or JSON such as `'{"id":"w1"}'` / `'{"all":true}'`). `window.soifgo.CallSub('wakeup_status', true)` (**0 arguments**) only checks/logs the saved schedules inside SoifGo: it has **no** WebView callback, so **never** invent a JavaScript receiver for it. When the time comes (even if SoifGo is closed) SoifGo shows a high-priority notification and automatically opens `Main`; this needs the Android permissions listed in Section 9 (Wake-up). Start from Section 14.14.
 
 ### 0.5 Minimal Starter Template
 
@@ -479,6 +481,7 @@ The main philosophy of SoifGo is to reduce the need for traditional Android deve
 - **Local Storage & UI:** Persistent `localStorage` support paired with native Android dialog popups (`alert`, `confirm`, `prompt`).
 - **WebView:** Online and offline HTML execution, each button can host its own independent WebView.
 - **Classic Mode:** Native buttons and sliders with behaviors, effects, and navigation — no HTML needed.
+- **Scheduled Wake-up & Automation:** Internal wake-up alarms (`wakeup_set`, `wakeup_cancel`, `wakeup_status`) that show a high-priority notification and automatically open SoifGo's `Main` at a chosen time, even when SoifGo is closed; plus a programmatic Bluetooth reconnect (`bluetooth_connect`) and status check (`bluetooth_status` → `html_bluetooth_status`) for the previously saved module. Phone Bluetooth must already be ON and the module paired and selected once: SoifGo cannot turn Bluetooth on, pair devices or read the device list.
 
 ### Use Cases
 
@@ -621,6 +624,28 @@ window.onload = function () {
   if (window.soifgo) window.soifgo.CallSub('bluetooth_eol', true, 'NON');
 };
 // later: window.soifgo.CallSub('html_bluetooth_rx', true, 'ABC');  // sends 41 42 43 only
+```
+
+#### `bluetooth_connect`
+
+```js
+window.soifgo.CallSub('bluetooth_connect', true);
+```
+
+Triggers a **single reconnect click** to the previously saved Bluetooth module (useful after a Wake-up). **Takes 0 arguments after `true`.**
+
+> ⚠️ **CRITICAL LIMITATION:** SoifGo and JavaScript **CANNOT** turn the phone's Bluetooth ON/OFF, **CANNOT** pair devices, and **CANNOT** read or pick from the Bluetooth device list. The user **MUST** beforehand: (1) keep Bluetooth **enabled in the phone's top bar**, (2) **pair** the module in Android Settings, and (3) **manually select** that module in SoifGo **at least once**. If any of these is missing, `bluetooth_connect` does nothing useful.
+
+#### `bluetooth_status`
+
+```js
+window.soifgo.CallSub('bluetooth_status', true);
+```
+
+Queries the current Bluetooth connection state. **Takes 0 arguments after `true`.** SoifGo replies by calling `window.html_bluetooth_status('true')` or `window.html_bluetooth_status('false')` (receiver in Section 5; the value is a **string**, compare with `=== 'true'`).
+
+```js
+window.soifgo.CallSub('bluetooth_status', true);   // answer arrives in html_bluetooth_status
 ```
 
 ---
@@ -852,6 +877,44 @@ Sends a GET request. SoifGo extracts the branch of the JSON matching `key` and r
 
 > **Note:** The response format depends on the API provider. It can arrive as a plain value (`86846.51`) or as a wrapped map (`{usd=86750}`). See the API Response Formats section below.
 
+### ⏰ Wake-up (Scheduled Automation)
+
+Internal wake-up alarms handled by SoifGo itself. When a schedule fires — **even if SoifGo is closed** — SoifGo shows a **high-priority notification** and **automatically opens `Main`**. A wake-up can be followed by `bluetooth_connect` (see Bluetooth above) to reconnect the saved module.
+
+#### `wakeup_set`
+
+```js
+window.soifgo.CallSub('wakeup_set', true, JSON.stringify({ id: 'w1', hour: 7, minute: 30, days: [2, 3, 4, 5, 6], enabled: true, label: 'Good morning' }));
+```
+
+Schedules or updates an internal wake-up alarm. **Takes exactly 1 non-empty JSON string argument after `true`.**
+
+| JSON field | Type | Description |
+|---|---|---|
+| `id` | string | Schedule id. Default `'default'` (e.g. `'w1'`). Using the same id updates that schedule |
+| `hour` | number `0`–`23` | **24-hour** format. **Required** |
+| `minute` | number `0`–`59` | **Required** |
+| `days` | array of numbers | Weekday numbers `1`=Sun, `2`=Mon, `3`=Tue, `4`=Wed, `5`=Thu, `6`=Fri, `7`=Sat. Empty `[]` = next single occurrence only |
+| `enabled` | boolean | Default `true` |
+| `label` | string | Optional notification text |
+
+> ⚠️ **Android permissions:** auto-opening SoifGo from the background or closed state requires **Appear on top** (`SYSTEM_ALERT_WINDOW`), **Alarms & reminders** (`SCHEDULE_EXACT_ALARM`, Android 12+) and **Notifications** (`POST_NOTIFICATIONS`, Android 13+). On `wakeup_set`, if a required permission is disabled, SoifGo prompts the user and redirects/guides them to Android Settings.
+
+#### `wakeup_cancel`
+
+```js
+window.soifgo.CallSub('wakeup_cancel', true, 'w1');
+```
+
+Cancels one or all scheduled wake-ups. **Takes exactly 1 non-empty string argument after `true`:** an id (e.g. `'w1'`), `'all'`, or JSON (`'{"id":"w1"}'` / `'{"all":true}'`).
+
+#### `wakeup_status`
+
+```js
+window.soifgo.CallSub('wakeup_status', true);
+```
+
+Queries the currently saved wake-up schedules. **Takes 0 arguments after `true`.** This is **internal state/log only**: SoifGo checks/logs the saved schedules inside the app and there is **no WebView callback**, so there is no receiver to register and none must be invented.
 ---
 
 ## 5. Available Receivers — Called by SoifGo
@@ -882,6 +945,21 @@ Delivery limits: a message of 1 to 2000 characters is delivered, and only to Web
 |---|---|---|
 | `data` | string | The received Bluetooth data |
 
+#### `html_bluetooth_status`
+
+```js
+function html_bluetooth_status(connected) {
+    var isConnected = (connected === 'true');   // string, NOT a boolean
+    document.getElementById('btState').textContent = isConnected ? 'Connected' : 'Disconnected';
+}
+window.html_bluetooth_status = html_bluetooth_status;
+```
+
+Called in response to `bluetooth_status` (Section 4). Register it on `window`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `connected` | string | `'true'` or `'false'` — a **string**, so always compare with `=== 'true'` (the string `'false'` is truthy) |
 ---
 
 ### 🔌 USB Serial (OTG)
@@ -1041,6 +1119,8 @@ Count = the exact number of arguments to pass after `'subName', true`.
 |---|---|---|
 | `html_bluetooth_rx` | 1: `txt` | SEND text to Bluetooth (name looks swapped) |
 | `bluetooth_eol` | 1: `mode` | Set the line ending added by `html_bluetooth_rx`: `'CRLF'` (default), `'CR'`, `'LF'`, `'STXETX'`, `'NULL'`, `'NON'`. Call once in `window.onload` before sending; SoifGo resets it to CRLF when the WebView closes |
+| `bluetooth_connect` | 0 (none) | Trigger one reconnect click to the previously saved Bluetooth module (useful after Wake-up). Cannot turn phone Bluetooth ON, pair, or pick from the device list: Bluetooth must be ON, the module paired in Android Settings and selected in SoifGo once beforehand |
+| `bluetooth_status` | 0 (none) | Query Bluetooth connection state (reply arrives in `html_bluetooth_status`) |
 | `usb_connect` | 1: `baudStr` | Open USB OTG serial port at baud rate (string, e.g. `'9600'`) |
 | `usb_disconnect` | 0 (none) | Close USB OTG serial port |
 | `html_usb_rx` | 1: `data` | SEND raw UTF-8 text to USB serial (name looks swapped; no auto CR+LF) |
@@ -1058,12 +1138,16 @@ Count = the exact number of arguments to pass after `'subName', true`.
 | `mqtt_retained` | 1: `value` (`1` / `0`) | Retained option for `mqtt_publish` (`1` = ON, `0` = OFF); call before publishing |
 | `api_send` | 3: `address, key, value` | Send API POST |
 | `api_recive` | 2: `address, key` | Receive API GET |
+| `wakeup_set` | 1: JSON string (non-empty) | Schedule/update a wake-up: `{id, hour (0–23), minute (0–59), days ([1=Sun..7=Sat], [] = next once), enabled, label}` |
+| `wakeup_cancel` | 1: string (non-empty) | Cancel a wake-up: id (`'w1'`), `'all'`, or JSON (`'{"id":"w1"}'` / `'{"all":true}'`) |
+| `wakeup_status` | 0 (none) | Check/log saved wake-up schedules (internal only; **no** JS callback) |
 
 ### Receivers (called by SoifGo)
 
 | Function | Arguments | Purpose |
 |---|---|---|
 | `html_bluetooth_tx` | `data` | RECEIVE Bluetooth data (name looks swapped) |
+| `html_bluetooth_status` | `connected` | Receive Bluetooth connection state as a **string** (`'true'` / `'false'`; compare with `=== 'true'`) |
 | `html_usb_tx` | `data` | RECEIVE UTF-8 text chunk from USB serial (name looks swapped) |
 | `html_usb_status_response` | `status` | Receive USB status string (`'ready'`, `'disconnected'`, etc.) |
 | `html_sensor_light` | `data` | Receive light sensor data |
@@ -1203,6 +1287,8 @@ These notes cover the bridge and the app. Everything not listed here is ordinary
 - After selecting a module once, it reconnects automatically next time. Long-press the Bluetooth icon to change the module.
 - Classic modules (HC-05, HC-06, JDY-31) work in the default Classic mode. To connect to a BLE module (JDY-23, DX-BT05, CC2541), open the Play menu, tap the last item (Classic Bluetooth) and choose Bluetooth Low Energy (BLE). Scanning and connecting then work the same way, and the code does not change: the same `html_bluetooth_rx` (send) and `html_bluetooth_tx` (receive) are used for both families.
 - **BLE splits long messages:** BLE sends data in packets of up to 20 bytes, so a received text longer than 20 characters can arrive in pieces and break into two lines. This is standard BLE behavior. In BLE mode, the Play menu has **Line Buffering** (OFF by default) which joins the pieces into one line; it needs a newline at the end of each message. See Section 13.1.
+- **Programmatic reconnect (`bluetooth_connect`) has hard limits:** it only triggers a single reconnect click to the **previously saved** module. SoifGo and JavaScript **CANNOT** turn phone Bluetooth ON/OFF, **CANNOT** pair devices and **CANNOT** read or pick from the device list. The user **MUST** keep Bluetooth enabled in the phone's top bar, pair the module in Android Settings, and manually select it in SoifGo at least once beforehand.
+- `bluetooth_status` replies through `html_bluetooth_status`, which receives the **string** `'true'` or `'false'`. Always compare with `=== 'true'`.
 
 ### USB Serial (OTG)
 
@@ -1229,6 +1315,15 @@ These notes cover the bridge and the app. Everything not listed here is ordinary
 - Response may be a plain value or a B4A Map string — handle both.
 - Rate limits apply. Use safe intervals and always provide a Stop button.
 
+
+### Wake-up (Scheduled Automation)
+
+- Subs: `wakeup_set` (1 non-empty JSON string), `wakeup_cancel` (1 non-empty string: id, `'all'`, or JSON) and `wakeup_status` (0 arguments). Pass exactly these argument counts after `true`.
+- When a schedule fires — even if SoifGo is closed — SoifGo shows a high-priority notification and automatically opens `Main`.
+- `hour` is **24-hour** (`0`–`23`), `minute` is `0`–`59`. `days` uses `1`=Sun … `7`=Sat; an empty array `[]` means the next single occurrence only.
+- **Android permissions required to auto-open SoifGo from the background/closed state:** **Appear on top** (`SYSTEM_ALERT_WINDOW`), **Alarms & reminders** (`SCHEDULE_EXACT_ALARM`, Android 12+) and **Notifications** (`POST_NOTIFICATIONS`, Android 13+). On `wakeup_set`, if a required permission is disabled, SoifGo prompts and redirects/guides the user to Android Settings. JavaScript cannot grant these permissions.
+- `wakeup_status` only checks/logs the saved schedules inside SoifGo. It has **no** WebView callback: do not invent a JavaScript receiver for it.
+- A wake-up does not turn Bluetooth on or reconnect by itself. To reconnect the saved module afterwards use `bluetooth_connect`, which has the limits listed under Bluetooth above.
 
 ### Sensors (WebView bridge)
 
@@ -1543,6 +1638,7 @@ Effects can be **combined on one button**; each has its own settings. All Effect
 - When Play starts, the loop begins: the first ticked button counts its seconds, is then **clicked automatically**, and the loop moves on to the next ticked button. It is a **sequential queue; earlier buttons have priority**, and each delay starts after the previous button has run.
 - Example: B2 = 6 s, B6 = 8 s → B2 is clicked automatically after 6 seconds, then B6 after 8 more seconds.
 - The sequence runs **once** per Play start; it does **not repeat by itself**. To run it again, the user **leaves Play and returns to Play** (exiting Play is the condition for the next start).
+- **Bluetooth reconnect on startup:** when the loop reaches a ticked button whose Behavior is **Send Bluetooth** (`send_bluetooth`) while Bluetooth is disconnected, SoifGo automatically triggers `bluetooth_connect` on the first countdown tick so it has time to reconnect before the button fires. This still requires phone Bluetooth ON and the module paired in Android Settings and selected in SoifGo beforehand: SoifGo cannot turn Bluetooth on, pair devices or read the device list.
 - Do not suggest it to beginners.
 
 **Note** is a full feature (see 13.7). The remaining behaviors and menu items are short:
@@ -1616,7 +1712,7 @@ Editor top bar: Undo, Redo, and the yellow **X** (closes the editor and returns 
 - **Pick a color** — choose a color; its hex code is copied to the clipboard.
 - **HexVisualizer ON/OFF** — shows the color next to hex codes in the code.
 - **Text Size**, **Line Numbers**, **WrapLine**
-- **Add Send Function** — pick a bridge Sub from a list; the ready-made call is copied to the clipboard. Intended for developers. Entries include: Bluetooth Send, Receive Bluetooth Text, Receive : Phone Sensor : Light / Move X / Move Y / Magnetic, ON : Phone Sensor : Light / Move / Magnetic, Request Microphone Permission, MQTT Connect (address + id), MQTT Connect (username + password), MQTT Publish, MQTT Disconnect, MQTT Check Status, API Send, API Receive (Request), API Receive (Callback) (the list continues; further entries *not covered*).
+- **Add Send Function** — pick a bridge Sub from a list; the ready-made call is copied to the clipboard. Intended for developers. Entries include: Bluetooth Send, Receive Bluetooth Text, Receive : Phone Sensor : Light / Move X / Move Y / Magnetic, ON : Phone Sensor : Light / Move / Magnetic, Request Microphone Permission, MQTT Connect (address + id), MQTT Connect (username + password), MQTT Publish, MQTT Disconnect, MQTT Check Status, API Send, API Receive (Request), API Receive (Callback); **USB Serial:** Connect, Disconnect, Send, Receive Data, Check Status, Receive Status; **Wake-up:** Wake-up Set, Wake-up Cancel, Wake-up Status; **Bluetooth:** Bluetooth Connect, Bluetooth Check Status, Bluetooth Receive (Status) (further entries, if any, are *not covered*).
 - **Select All and Paste** — replaces the whole file with the clipboard. **This is how users apply AI-generated code**: copy your HTML, open the editor, choose Select All and Paste, then tap the yellow X to return to the reloaded WebView.
 
 **Never tell a user to "open a file in a text editor on the phone".**
@@ -1682,6 +1778,7 @@ All examples are self-contained single HTML files for the SoifGo WebView. Paste 
 | Use an external library (chart, math, etc.) without re-downloading it every run | 14.11 |
 | Camera motion → Bluetooth | 14.12 |
 | USB Serial (OTG) terminal & Arduino control | 14.13 |
+| Scheduled wake-up (open SoifGo at a set time) + Bluetooth reconnect | 14.14 |
 
 ### 14.1 Bluetooth — Send
 
@@ -2749,6 +2846,229 @@ window.onload = function () {
 </html>
 ```
 
+### 14.14 Wake-up Scheduler + Bluetooth Reconnect
+
+Schedules, cancels and checks wake-ups (`wakeup_set`, `wakeup_cancel`, `wakeup_status`) and reconnects the previously saved Bluetooth module (`bluetooth_connect`, `bluetooth_status` → `html_bluetooth_status`). The hour is entered as a **24-hour** number (`0`–`23`) to avoid AM/PM mistakes; the days use `1`=Sun … `7`=Sat. `wakeup_status` has **no** JavaScript callback, so the page only tells the user that the saved schedules were logged inside SoifGo.
+
+> ⚠️ **Before using it:** SoifGo and JavaScript **CANNOT** turn phone Bluetooth ON/OFF, **CANNOT** pair devices and **CANNOT** read or pick from the Bluetooth device list. The user **MUST** keep Bluetooth enabled in the phone's top bar, pair the module in Android Settings, and manually select that module in SoifGo at least once. For the wake-up to open SoifGo from the background/closed state, enable **Appear on top**, **Alarms & reminders** (Android 12+) and **Notifications** (Android 13+); on `wakeup_set` SoifGo prompts and guides the user to Android Settings if one is disabled.
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wake-up Scheduler + Bluetooth Reconnect</title>
+<style>
+  body { font-family: sans-serif; margin: 0; padding: 12px; background: #101820; color: #eee; }
+  h2 { margin: 0 0 6px; font-size: 18px; }
+  .card { background: #1c2733; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  .note { font-size: 12px; color: #9fb3c8; margin-top: 8px; }
+  label { display: block; margin: 8px 0 3px; font-size: 13px; color: #9fb3c8; }
+  input[type=text], input[type=number] { width: 100%; box-sizing: border-box; padding: 8px; border-radius: 6px; border: 1px solid #3a4a5c; background: #0f1720; color: #fff; font-size: 16px; }
+  .row { display: flex; gap: 8px; }
+  .row > div { flex: 1; }
+  .days label { display: inline-block; margin: 4px 10px 4px 0; font-size: 14px; color: #eee; }
+  button { padding: 10px 14px; margin: 8px 6px 0 0; border: 0; border-radius: 6px; background: #2f80ed; color: #fff; font-size: 15px; }
+  button.gray { background: #56657a; }
+  button.red { background: #d9534f; }
+  #btState { font-weight: bold; }
+  #btState.on { color: #4cd964; }
+  #btState.off { color: #ff6b6b; }
+  #log { white-space: pre-wrap; font-family: monospace; font-size: 12px; height: 150px; overflow-y: auto; background: #0f1720; padding: 8px; border-radius: 6px; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h2>⏰ Wake-up</h2>
+  <div class="row">
+    <div><label for="wId">Id</label><input type="text" id="wId" value="w1"></div>
+    <div><label for="wHour">Hour (0-23)</label><input type="number" id="wHour" min="0" max="23" value="7"></div>
+    <div><label for="wMinute">Minute (0-59)</label><input type="number" id="wMinute" min="0" max="59" value="30"></div>
+  </div>
+  <label for="wLabel">Notification text (optional)</label>
+  <input type="text" id="wLabel" value="Good morning">
+  <label>Days (none ticked = next single occurrence only)</label>
+  <div class="days" id="days">
+    <label><input type="checkbox" class="day" value="1"> Sun</label>
+    <label><input type="checkbox" class="day" value="2"> Mon</label>
+    <label><input type="checkbox" class="day" value="3"> Tue</label>
+    <label><input type="checkbox" class="day" value="4"> Wed</label>
+    <label><input type="checkbox" class="day" value="5"> Thu</label>
+    <label><input type="checkbox" class="day" value="6"> Fri</label>
+    <label><input type="checkbox" class="day" value="7"> Sat</label>
+  </div>
+  <label style="color:#eee"><input type="checkbox" id="wEnabled" checked> Enabled</label>
+  <button onclick="setWakeup()">Set / Update</button>
+  <button class="gray" onclick="cancelWakeup()">Cancel this id</button>
+  <button class="red" onclick="cancelAllWakeups()">Cancel all</button>
+  <button class="gray" onclick="statusWakeup()">Check saved</button>
+  <div class="note">Hour is 24-hour. When the alarm fires SoifGo shows a notification and opens Main (needs Appear on top, Alarms &amp; reminders, Notifications).</div>
+</div>
+
+<div class="card">
+  <h2>🔵 Bluetooth</h2>
+  <div>Status: <span id="btState" class="off">Unknown</span></div>
+  <button onclick="btConnect()">Reconnect</button>
+  <button class="gray" onclick="btStatus()">Check status</button>
+  <label style="color:#eee"><input type="checkbox" id="autoBt"> Reconnect once when this page opens (if disconnected)</label>
+  <div class="note">SoifGo cannot turn phone Bluetooth ON, pair devices or pick from the device list. Keep Bluetooth ON in the phone's top bar, pair the module in Android Settings and select it in SoifGo once beforehand.</div>
+</div>
+
+<div class="card">
+  <div id="log"></div>
+</div>
+
+<script>
+var STORE_KEY = 'wakeup14_form';
+var autoTried = false;
+
+function log(msg) {
+  var el = document.getElementById('log');
+  el.textContent += msg + '\n';
+  el.scrollTop = el.scrollHeight;
+}
+
+function hasBridge() {
+  if (window.soifgo) return true;
+  log('window.soifgo not found - open this page inside SoifGo.');
+  return false;
+}
+
+function readInt(id, min, max) {
+  var v = parseInt(document.getElementById(id).value, 10);
+  if (isNaN(v) || v < min || v > max) return null;
+  return v;
+}
+
+/* ---------- Wake-up ---------- */
+function setWakeup() {
+  if (!hasBridge()) return;
+  var id = document.getElementById('wId').value.trim() || 'default';
+  var hour = readInt('wHour', 0, 23);
+  var minute = readInt('wMinute', 0, 59);
+  if (hour === null || minute === null) {
+    log('Hour must be 0-23 (24-hour) and minute 0-59.');
+    return;
+  }
+  var days = [];
+  var boxes = document.querySelectorAll('.day');
+  for (var i = 0; i < boxes.length; i++) {
+    if (boxes[i].checked) days.push(parseInt(boxes[i].value, 10));
+  }
+  var cfg = {
+    id: id,
+    hour: hour,
+    minute: minute,
+    days: days,
+    enabled: document.getElementById('wEnabled').checked
+  };
+  var label = document.getElementById('wLabel').value.trim();
+  if (label) cfg.label = label;
+
+  var json = JSON.stringify(cfg);
+  window.soifgo.CallSub('wakeup_set', true, json);   // 1 non-empty JSON string
+  log('wakeup_set -> ' + json);
+  saveForm();
+}
+
+function cancelWakeup() {
+  if (!hasBridge()) return;
+  var id = document.getElementById('wId').value.trim() || 'default';
+  window.soifgo.CallSub('wakeup_cancel', true, id);   // 1 non-empty string
+  log('wakeup_cancel -> ' + id);
+}
+
+function cancelAllWakeups() {
+  if (!hasBridge()) return;
+  window.soifgo.CallSub('wakeup_cancel', true, 'all');
+  log('wakeup_cancel -> all');
+}
+
+function statusWakeup() {
+  if (!hasBridge()) return;
+  window.soifgo.CallSub('wakeup_status', true);   // 0 arguments, NO JS callback
+  log('wakeup_status requested (SoifGo checks/logs the saved schedules internally; nothing comes back to this page).');
+}
+
+/* ---------- Bluetooth ---------- */
+function btConnect() {
+  if (!hasBridge()) return;
+  window.soifgo.CallSub('bluetooth_connect', true);   // 0 arguments
+  log('bluetooth_connect sent (phone Bluetooth must be ON and the module paired + selected once).');
+  setTimeout(btStatus, 3000);
+}
+
+function btStatus() {
+  if (!hasBridge()) return;
+  window.soifgo.CallSub('bluetooth_status', true);    // 0 arguments, answer -> html_bluetooth_status
+}
+
+function html_bluetooth_status(connected) {
+  var ok = (connected === 'true');                    // string, NOT a boolean
+  var el = document.getElementById('btState');
+  el.textContent = ok ? 'Connected' : 'Disconnected';
+  el.className = ok ? 'on' : 'off';
+  log('html_bluetooth_status: ' + connected);
+  if (!ok && !autoTried && document.getElementById('autoBt').checked) {
+    autoTried = true;                                 // only one automatic attempt per page load
+    btConnect();
+  }
+}
+window.html_bluetooth_status = html_bluetooth_status;
+
+/* ---------- Save / load the form ---------- */
+function saveForm() {
+  try {
+    var days = [];
+    var boxes = document.querySelectorAll('.day');
+    for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) days.push(boxes[i].value);
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      id: document.getElementById('wId').value,
+      hour: document.getElementById('wHour').value,
+      minute: document.getElementById('wMinute').value,
+      label: document.getElementById('wLabel').value,
+      enabled: document.getElementById('wEnabled').checked,
+      autoBt: document.getElementById('autoBt').checked,
+      days: days
+    }));
+  } catch (e) {}
+}
+
+function loadForm() {
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return;
+    var s = JSON.parse(raw);
+    document.getElementById('wId').value = s.id;
+    document.getElementById('wHour').value = s.hour;
+    document.getElementById('wMinute').value = s.minute;
+    document.getElementById('wLabel').value = s.label;
+    document.getElementById('wEnabled').checked = !!s.enabled;
+    document.getElementById('autoBt').checked = !!s.autoBt;
+    var boxes = document.querySelectorAll('.day');
+    for (var i = 0; i < boxes.length; i++) {
+      boxes[i].checked = (s.days || []).indexOf(boxes[i].value) !== -1;
+    }
+  } catch (e) {}
+}
+
+document.getElementById('autoBt').onchange = saveForm;
+
+window.onload = function () {
+  loadForm();
+  if (window.soifgo) {
+    setTimeout(btStatus, 800);   // show the current Bluetooth state when the page opens
+  } else {
+    log('Not running inside SoifGo: bridge calls are disabled.');
+  }
+};
+</script>
+</body>
+</html>
+```
+
 ---
 
 ## 15. Troubleshooting Table
@@ -2784,6 +3104,10 @@ window.onload = function () {
 | USB status never updates in HTML after `usb_connect` | `html_get_usb_status` was not called, or `html_usb_status_response` is not on `window` | Register `window.html_usb_status_response` and call `html_get_usb_status` (poll briefly during connect) |
 | Arduino receives USB text but never triggers command | `html_usb_rx` does not add `\r\n` automatically | Append `'\n'` (or `'\r\n'`) to `data` in JavaScript before calling `html_usb_rx` |
 | Received USB lines appear split into pieces | USB reads arrive in raw chunks | Accumulate `data` in a JS buffer and split on `/\r?\n/` (see 14.13) |
+| Wake-up shows the notification but SoifGo does not open | SoifGo cannot start itself from the background/closed state without the required Android permissions | Enable **Appear on top** (`SYSTEM_ALERT_WINDOW`) and **Alarms & reminders** (`SCHEDULE_EXACT_ALARM`, Android 12+); also allow **Notifications** (Android 13+). SoifGo guides the user to Android Settings on `wakeup_set` when one is disabled |
+| `bluetooth_connect` does nothing or fails | Phone Bluetooth is OFF, or the module was not paired / selected manually beforehand. SoifGo and JavaScript cannot turn Bluetooth on, pair devices or read the device list | Turn Bluetooth ON in the phone's top bar, pair the module in Android Settings, and select it in SoifGo manually at least once; then call `bluetooth_connect` (0 arguments) |
+| `html_bluetooth_status('false')` is treated as connected | The value arrives as the **string** `'false'`, which is truthy | Compare with `=== 'true'` and register `window.html_bluetooth_status = html_bluetooth_status;` |
+| `wakeup_set` fires in the wrong AM/PM half (e.g. 7 instead of 19) | A 12-hour value was used | Use 24-hour `hour` (`0`–`23`), e.g. `19` for 7 PM |
 
 ---
 
@@ -3128,5 +3452,5 @@ bar_option:2=0
 
 ## Changelog
 
-**Document revision:** 14 — updated to SoifGo 1.48 (VersionCode 148): added the Classic USB Serial behaviors (*Send USB*, *Receive USB Text*, *Receive USB Value*; design codes `send_usb`, `recive_usb_text`, `recive_usb_val`) to Sections 0.2-B, 9, 13 and 16, and the Play-menu items Serial Send Format, USB Serial (OTG) and Serial Baud Rate; added the rule to tell users about the built-in AI contexts (0.2-C); fixed the ESP8266 page URL. Revision 13 — added USB Serial (OTG) bridge documentation: Subs `usb_connect` (1 string arg), `usb_disconnect` (0 args), `html_usb_rx` (1 arg, raw UTF-8 with no automatic CR+LF), `html_get_usb_status` (0 args), receivers `html_usb_tx` and `html_usb_status_response`, rule 0.4-15, Section 9 USB notes, Section 14.13 (HTML + Arduino example), and Section 15 USB troubleshooting entries (also cleaned up a stray row fragment in Section 15). Revision 12 — added the Sub `bluetooth_eol` (1 argument) that sets the Bluetooth line ending (`CRLF` default, `CR`, `LF`, `STXETX`, `NULL`, `NON`); SoifGo resets it to CRLF whenever the WebView closes; updated rule 0.4-13, Sections 4, 6, 14.9 and 15. Revision 11 — added the camera bridge: Sub `camera_permission` (0 arguments) and receiver `html_camera_status` (`'true'`/`'false'`) in Sections 4, 5 and 6; code rule 14 in Section 0.4; Section 14.12 (camera motion → Bluetooth example); camera entries in Section 15; removed "no camera" from Sections 0.2 and 9; the microphone prompt is no longer shown for video-only requests. Revision 10 — added the BLE **Line Buffering** option (Play menu, BLE only, OFF by default): why BLE splits messages into 20-byte packets, what the option does, its requirements, and entries in Sections 9, 10, 13.1 and 15. Revision 9 — added the accelerometer Z receiver `html_sensor_movez`. Revision 8 — updated to SoifGo 1.47 (VersionCode 147): Option menu in Play with its full item list, and the Simulation Input Value modes (Section 13 and the Effects simulator note). Revision 7 — corrected the code-editing flow everywhere: code is saved automatically (no manual save), the yellow X returns directly to the WebView which reloads automatically (alternative: Back, then tap the WebView button again), rename / save-as only via the editor menu, and removed the last leftover "wait for colors" wording in Section 14. Revision 6 — added Step 0 (get and install the app: not on Google Play, APKPure or ZIP, unknown sources), removed the obsolete "wait until the code turns colored" warning (paste, then tap the yellow X right away), moved this changelog to the end of the file, and added the pointer to the short manual ai.html. Revision 5 — made the argument rule consistent (exact count per Sub, `true` always second, `''` only for an empty required value), added the argument-count column to Section 6, the Bluetooth send/receive name warning, the CR+LF note, and updated 14.9 and Section 15. Revision 4 — added Section 14.11 (Download an external library once, reuse it from storage via IndexedDB, based on the 3D File Viewer) and updated rule 0.4-10, the Pre-Send Checklist, Section 9 (Storage) and Section 15.
+**Document revision:** 15 — added Scheduled Wake-up and Bluetooth automation: Subs `wakeup_set` (1 non-empty JSON string: `id`, `hour` 0–23, `minute` 0–59, `days` 1=Sun..7=Sat or `[]`, `enabled`, `label`), `wakeup_cancel` (1 non-empty string: id, `'all'`, or JSON) and `wakeup_status` (0 arguments; internal state/log only, **no** WebView callback), plus `bluetooth_connect` (0 arguments; one reconnect click to the previously saved module) and `bluetooth_status` (0 arguments) with the new receiver `html_bluetooth_status` (string `'true'`/`'false'`). Documented the limitation that SoifGo and JavaScript cannot turn phone Bluetooth ON/OFF, pair devices or read the device list (Bluetooth must be ON, the module paired in Android Settings and selected in SoifGo once) in Sections 0.4, 4, 6, 9, 14.14 and 15, and the Android permissions needed to auto-open SoifGo from a wake-up (Appear on top, Alarms & reminders, Notifications). Updated Sections 0.3 (Step 1 table), 0.4 (rule 13 extended, new rule 16), 1, 4, 5, 6, 9, 13.4 (`btnstartup` now triggers `bluetooth_connect` automatically for ticked **Send Bluetooth** buttons while Bluetooth is disconnected), 13.6 (`Add Send Function` list: USB Serial, Wake-up, Bluetooth entries), 14 (index + new example 14.14) and 15 (four new troubleshooting rows). Revision 14 — updated to SoifGo 1.48 (VersionCode 148): added the Classic USB Serial behaviors (*Send USB*, *Receive USB Text*, *Receive USB Value*; design codes `send_usb`, `recive_usb_text`, `recive_usb_val`) to Sections 0.2-B, 9, 13 and 16, and the Play-menu items Serial Send Format, USB Serial (OTG) and Serial Baud Rate; added the rule to tell users about the built-in AI contexts (0.2-C); fixed the ESP8266 page URL. Revision 13 — added USB Serial (OTG) bridge documentation: Subs `usb_connect` (1 string arg), `usb_disconnect` (0 args), `html_usb_rx` (1 arg, raw UTF-8 with no automatic CR+LF), `html_get_usb_status` (0 args), receivers `html_usb_tx` and `html_usb_status_response`, rule 0.4-15, Section 9 USB notes, Section 14.13 (HTML + Arduino example), and Section 15 USB troubleshooting entries (also cleaned up a stray row fragment in Section 15). Revision 12 — added the Sub `bluetooth_eol` (1 argument) that sets the Bluetooth line ending (`CRLF` default, `CR`, `LF`, `STXETX`, `NULL`, `NON`); SoifGo resets it to CRLF whenever the WebView closes; updated rule 0.4-13, Sections 4, 6, 14.9 and 15. Revision 11 — added the camera bridge: Sub `camera_permission` (0 arguments) and receiver `html_camera_status` (`'true'`/`'false'`) in Sections 4, 5 and 6; code rule 14 in Section 0.4; Section 14.12 (camera motion → Bluetooth example); camera entries in Section 15; removed "no camera" from Sections 0.2 and 9; the microphone prompt is no longer shown for video-only requests. Revision 10 — added the BLE **Line Buffering** option (Play menu, BLE only, OFF by default): why BLE splits messages into 20-byte packets, what the option does, its requirements, and entries in Sections 9, 10, 13.1 and 15. Revision 9 — added the accelerometer Z receiver `html_sensor_movez`. Revision 8 — updated to SoifGo 1.47 (VersionCode 147): Option menu in Play with its full item list, and the Simulation Input Value modes (Section 13 and the Effects simulator note). Revision 7 — corrected the code-editing flow everywhere: code is saved automatically (no manual save), the yellow X returns directly to the WebView which reloads automatically (alternative: Back, then tap the WebView button again), rename / save-as only via the editor menu, and removed the last leftover "wait for colors" wording in Section 14. Revision 6 — added Step 0 (get and install the app: not on Google Play, APKPure or ZIP, unknown sources), removed the obsolete "wait until the code turns colored" warning (paste, then tap the yellow X right away), moved this changelog to the end of the file, and added the pointer to the short manual ai.html. Revision 5 — made the argument rule consistent (exact count per Sub, `true` always second, `''` only for an empty required value), added the argument-count column to Section 6, the Bluetooth send/receive name warning, the CR+LF note, and updated 14.9 and Section 15. Revision 4 — added Section 14.11 (Download an external library once, reuse it from storage via IndexedDB, based on the 3D File Viewer) and updated rule 0.4-10, the Pre-Send Checklist, Section 9 (Storage) and Section 15.
 

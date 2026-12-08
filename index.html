@@ -6,12 +6,12 @@
   <meta name="application-name" content="SoifGo">
 
   <!-- ============ PRIMARY SEO ============ -->
-  <title>SoifGo – Free No-Code Android Tool Builder &amp; AI HTML Runner</title>
+  <title>SoifGo – Free No-Code Android Tool Builder, Automation &amp; AI HTML Runner</title>
   <meta
     name="description"
-    content="Free, easy Android tool app with no coding. Turn ideas into saved buttons and run AI-built HTML tools offline with USB Serial (OTG), Bluetooth (Classic &amp; BLE), MQTT, sensors &amp; camera."
+    content="Free, easy Android tool app with no coding. Turn ideas into saved buttons and run AI-built HTML tools offline with scheduled wake-up, startup timers, USB Serial (OTG), Bluetooth (Classic &amp; BLE), MQTT, sensors &amp; camera."
   />
-  <meta name="keywords" content="free Android app, no code Android tool, custom Android buttons, run HTML on Android, offline Android utility, AI HTML apps, Arduino, ESP32, USB Serial, USB OTG, CH340, CP210x, FTDI, Bluetooth SPP, BLE, MQTT, phone sensors" />
+  <meta name="keywords" content="free Android app, no code Android tool, custom Android buttons, run HTML on Android, offline Android utility, AI HTML apps, Arduino, ESP32, USB Serial, USB OTG, CH340, CP210x, FTDI, Bluetooth SPP, BLE, MQTT, phone sensors, scheduled wake-up, Android task automation, startup timer" />
   <meta name="author" content="saeid moghadam" />
   <meta name="publisher" content="SoifGo" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
@@ -81,8 +81,8 @@
   <link rel="manifest" href="/site.webmanifest?v=2" />
 
   <!-- ============ OPEN GRAPH ============ -->
-  <meta property="og:title" content="SoifGo – Free No-Code Android Tool Builder &amp; AI HTML Runner" />
-  <meta property="og:description" content="Free, easy Android app that runs custom HTML tools written by AI offline. Saved as buttons with access to USB Serial (OTG), Bluetooth (Classic &amp; BLE), MQTT, sensors, camera &amp; hardware." />
+  <meta property="og:title" content="SoifGo – Free No-Code Android Tool Builder, Automation &amp; AI HTML Runner" />
+  <meta property="og:description" content="Free, easy Android app that runs custom HTML tools written by AI offline. Saved as buttons with scheduled wake-up, startup timers, USB Serial (OTG), Bluetooth (Classic &amp; BLE), MQTT, sensors, camera &amp; hardware." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://soifgo.github.io/" />
   <meta property="og:image" content="https://soifgo.github.io/soifgo-logo.png" />
@@ -114,8 +114,8 @@
 
   <!-- ============ TWITTER ============ -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="SoifGo – Free No-Code Android Tool Builder &amp; AI HTML Runner" />
-  <meta name="twitter:description" content="Free, easy Android app that runs custom HTML tools written by AI offline. Saved as buttons with access to USB Serial (OTG), Bluetooth (Classic &amp; BLE), MQTT, sensors, camera &amp; hardware." />
+  <meta name="twitter:title" content="SoifGo – Free No-Code Android Tool Builder, Automation &amp; AI HTML Runner" />
+  <meta name="twitter:description" content="Free, easy Android app that runs custom HTML tools written by AI offline. Saved as buttons with scheduled wake-up, startup timers, USB Serial (OTG), Bluetooth (Classic &amp; BLE), MQTT, sensors, camera &amp; hardware." />
   <meta name="twitter:image" content="https://soifgo.github.io/soifgo-logo.png" />
   <meta name="twitter:image:alt" content="SoifGo Free No-Code Android Tool Platform" />
 
@@ -163,6 +163,7 @@
       "Run HTML, CSS and JavaScript tools written by an AI assistant, offline",
       "USB Serial (OTG) communication with CDC ACM, CH340, CP210x, FTDI, and PL2303 adapters and Arduino/ESP32 boards",
       "Bluetooth Serial communication with Classic SPP (HC-05, HC-06, JDY-31) and BLE (JDY-23, DX-BT05, CC2541)",
+      "Scheduled Wake-up (Wake-up SoifGo), button startup timers, and automated Bluetooth, MQTT & HTTP tasks",
       "MQTT client with publish and subscribe",
       "HTTP REST API send and receive",
       "Phone sensors: light, motion, magnetometer, barometer",
@@ -301,6 +302,14 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "No. You can build custom interfaces using HTML, CSS and JavaScript inside the WebView. No native Android code is required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can SoifGo schedule wake-ups or automate tasks?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. SoifGo includes a built-in sample web app called Wake-up SoifGo (wake_up_soifgo.html) for scheduling wake-ups even when the app is closed, along with button startup timers so buttons can run automatically when SoifGo opens. After wake-up, MQTT, HTTP APIs, phone sensors, and Bluetooth (provided Bluetooth stays ON in the phone's top bar and the module was paired in Android Settings and selected in SoifGo once beforehand) can automate tasks. However, due to core Android OS security rules, USB OTG cannot auto-connect silently without a manual tap on Android's Allow prompt after the app has been closed or the phone has slept."
         }
       },
       {
@@ -1671,6 +1680,15 @@ SoifGo is a free, easy Android tool app with no coding required that turns ideas
         </p>
         <span class="feature-cta">Learn about voice integration →</span>
       </a>
+
+      <a href="#faq" class="feature-card">
+        <span class="feature-icon">⏰</span>
+        <h3>Scheduled Wake-up &amp; Task Automation</h3>
+        <p>
+          Use the built-in <strong>Wake-up SoifGo</strong> sample app (<code>wake_up_soifgo.html</code>) to schedule wake-ups even when the app is closed, and configure <strong>button startup timers</strong> so buttons automatically send commands or run tasks over Bluetooth, MQTT, or HTTP APIs. Share the SoifGo AI Context with an AI assistant to build any custom workflow or automation you need.
+        </p>
+        <span class="feature-cta">See Wake-up &amp; automation details →</span>
+      </a>
     </section>
 
     <section id="start">
@@ -1916,6 +1934,7 @@ SoifGo is a free, easy Android tool app with no coding required that turns ideas
         <li>MQTT IoT Communication</li>
         <li>USB Serial (OTG) Communication (CDC ACM / CH340 / CP210x / FTDI / PL2303)</li>
         <li>Bluetooth Device Communication (Classic SPP: HC-05 / HC-06 / JDY-31 · BLE: JDY-23 / DX-BT05 / CC2541)</li>
+        <li>Scheduled Wake-up and Bluetooth Reconnect Automation</li>
         <li>Raspberry Pi Integration</li>
         <li>Embedded System Prototyping</li>
         <li>Phone Sensor and Speech Recognition APIs</li>
@@ -2015,6 +2034,15 @@ SoifGo is a free, easy Android tool app with no coding required that turns ideas
       </div>
 
       <div class="faq-item">
+        <strong>Can SoifGo schedule wake-ups or automate tasks?</strong>
+        <p>Yes! A ready-to-use sample web app called <strong>Wake-up SoifGo</strong> (<code>wake_up_soifgo.html</code>) is built right into the Samples list for scheduling wake-ups and tasks even when SoifGo is closed. You can also configure <strong>button startup timers</strong> so buttons automatically run, send commands, or perform tasks when the app opens. All bridge APIs are ready: set any button to WebView, share the <a href="https://soifgo.github.io/SOIFGO_AI_CONTEXT.md">SoifGo AI Context</a> with an AI assistant, and ask it to build any custom workflow or automation supported by SoifGo's features.</p>
+        <ul>
+          <li><strong>What automates after wake-up:</strong> <strong>MQTT</strong>, <strong>HTTP APIs</strong>, phone sensors, local timers/audio, and <strong>Bluetooth</strong> (<code>bluetooth_connect</code>) can all run automatically after wake-up—just make sure Bluetooth <strong>stays turned ON in the phone's top bar</strong>, and that your module was <strong>paired in Android Settings and selected in SoifGo once beforehand</strong>.</li>
+          <li><strong>Important note about USB OTG:</strong> Because of <strong>core Android OS security rules</strong>, SoifGo does not have permission to silently connect USB OTG without a manual tap on Android's system <em>Allow</em> prompt after the app has been closed or the phone has slept—so don't build an unattended overnight OTG automation expecting it to run completely hands-free. <em>Of course, if the phone's spot is known and you have a clever idea to poke it with Bluetooth or a tiny finger/servo, hey—that's your idea and creativity! 🤣🤗😀</em></li>
+        </ul>
+      </div>
+
+      <div class="faq-item">
         <strong>Where can I ask questions or report issues?</strong>
         <p>You have two options:</p>
         <ul>
@@ -2043,6 +2071,27 @@ SoifGo is a free, easy Android tool app with no coding required that turns ideas
         status with <code>CallSub('html_get_usb_status', true)</code>. Unlike Bluetooth, <code>html_usb_rx</code>
         sends raw UTF-8 bytes and does <b>not</b> append CR+LF automatically—append <code>\n</code> in JavaScript
         when the device expects line-terminated commands.
+      </p>
+      <p>
+        <b>Scheduled Wake-up:</b> <code>wakeup_set</code> (1 non-empty JSON string), <code>wakeup_cancel</code>
+        (1 non-empty string), and <code>wakeup_status</code> (0 arguments, internal log only—there is <b>no</b> JS callback).
+        There is <b>no</b> calendar <code>date</code> field: <code>days: []</code> schedules only the next single occurrence,
+        non-empty <code>days</code> (<code>1=Sun..7=Sat</code>) repeats weekly, <code>enabled: false</code> pauses that ID without
+        deleting it, and <code>hour</code> is 24-hour (<code>0–23</code>).
+        When a schedule fires, even if SoifGo is closed, SoifGo shows a high-priority notification and
+        automatically opens <code>Main</code> (and users can also set button startup timers in the app). This needs the Android
+        permissions <b>Appear on top</b>, <b>Alarms &amp; reminders</b> (Android 12+), and <b>Notifications</b> (Android 13+);
+        on <code>wakeup_set</code>, SoifGo prompts and guides the user to Android Settings if any is disabled.
+        After wake-up, MQTT, HTTP APIs, and Bluetooth (<code>bluetooth_connect</code>, provided Bluetooth stays ON in the top bar
+        and the module was paired in Android Settings and selected in SoifGo once beforehand) can automate tasks; whereas
+        USB OTG cannot auto-connect unattended after sleep or app restart due to Android OS permission rules.
+      </p>
+      <p>
+        <b>Bluetooth reconnect:</b> <code>CallSub('bluetooth_connect', true)</code> (0 arguments) triggers one
+        reconnect click to the previously saved module, and <code>CallSub('bluetooth_status', true)</code> (0 arguments)
+        answers through <code>html_bluetooth_status('true' | 'false')</code>. SoifGo and JavaScript <b>cannot</b> turn phone
+        Bluetooth ON/OFF, <b>cannot</b> pair devices and <b>cannot</b> read or pick from the Bluetooth device list: the user
+        must keep Bluetooth enabled in the phone's top bar, pair the module in Android Settings, and select it in SoifGo at least once beforehand.
       </p>
       <p>
         <b>Wrong Sub = automatic warning.</b> If a page calls a Sub that does not belong to SoifGo,
@@ -2087,6 +2136,8 @@ SoifGo is a free, easy Android tool app with no coding required that turns ideas
           <tbody>
             <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>html_bluetooth_rx</code></td><td style="padding:6px 8px; border:1px solid var(--border);">1</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('html_bluetooth_rx', true, txt)</code>: SENDS text over Bluetooth, Classic or BLE (the name looks swapped, but this is the send Sub)</td></tr>
             <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>bluetooth_eol</code></td><td style="padding:6px 8px; border:1px solid var(--border);">1</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('bluetooth_eol', true, mode)</code>: sets the line ending that <code>html_bluetooth_rx</code> adds after the text. <code>mode</code> is one of <code>'CRLF'</code> (default), <code>'CR'</code>, <code>'LF'</code>, <code>'STXETX'</code>, <code>'NULL'</code>, <code>'NON'</code>. Call it once in <code>window.onload</code>, before sending, and only when the page needs an ending other than CRLF</td></tr>
+            <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>bluetooth_connect</code></td><td style="padding:6px 8px; border:1px solid var(--border);">0</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('bluetooth_connect', true)</code>: triggers a single reconnect click to the previously saved Bluetooth module (useful after a Wake-up). It <b>cannot</b> turn phone Bluetooth ON/OFF, pair devices or pick from the device list: Bluetooth must be ON, the module paired in Android Settings and selected in SoifGo once beforehand</td></tr>
+            <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>bluetooth_status</code></td><td style="padding:6px 8px; border:1px solid var(--border);">0</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('bluetooth_status', true)</code>: queries the Bluetooth connection state; the answer arrives in <code>html_bluetooth_status</code></td></tr>
             <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>usb_connect</code></td><td style="padding:6px 8px; border:1px solid var(--border);">1</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('usb_connect', true, baudStr)</code>: opens a USB OTG serial port at the given baud rate (string, e.g. <code>'9600'</code> or <code>'115200'</code>; 50–12000000, default 9600)</td></tr>
             <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>usb_disconnect</code></td><td style="padding:6px 8px; border:1px solid var(--border);">0</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('usb_disconnect', true)</code>: closes the active USB OTG serial port</td></tr>
             <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>html_usb_rx</code></td><td style="padding:6px 8px; border:1px solid var(--border);">1</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('html_usb_rx', true, data)</code>: SENDS raw UTF-8 text over USB Serial (the name looks swapped; does NOT add CR+LF automatically)</td></tr>
@@ -2104,6 +2155,9 @@ SoifGo is a free, easy Android tool app with no coding required that turns ideas
             <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>mqtt_Disconnect</code></td><td style="padding:6px 8px; border:1px solid var(--border);">0</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('mqtt_Disconnect', true)</code>: disconnects (note the capital D)</td></tr>
             <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>api_send</code></td><td style="padding:6px 8px; border:1px solid var(--border);">3</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('api_send', true, address, key, value)</code>: HTTP POST of {"key":"value"}</td></tr>
             <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>api_recive</code></td><td style="padding:6px 8px; border:1px solid var(--border);">2</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('api_recive', true, address, key)</code>: HTTP GET (spelled exactly api_recive); the answer arrives in api_rx</td></tr>
+            <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>wakeup_set</code></td><td style="padding:6px 8px; border:1px solid var(--border);">1</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('wakeup_set', true, jsonString)</code>: schedules or updates a wake-up. JSON: <code>id</code> (string, default <code>'default'</code>), <code>hour</code> (0–23, 24-hour, required), <code>minute</code> (0–59, required), <code>days</code> (array, 1=Sun … 7=Sat; <code>[]</code> = next single occurrence only), <code>enabled</code> (default true), <code>label</code> (optional). When it fires, even if SoifGo is closed, SoifGo shows a high-priority notification and opens <code>Main</code></td></tr>
+            <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>wakeup_cancel</code></td><td style="padding:6px 8px; border:1px solid var(--border);">1</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('wakeup_cancel', true, target)</code>: cancels one or all wake-ups; <code>target</code> is a non-empty id (<code>'w1'</code>), <code>'all'</code>, or JSON (<code>'{"id":"w1"}'</code> / <code>'{"all":true}'</code>)</td></tr>
+            <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>wakeup_status</code></td><td style="padding:6px 8px; border:1px solid var(--border);">0</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('wakeup_status', true)</code>: checks/logs the saved wake-up schedules inside SoifGo; there is <b>no</b> JavaScript callback for it</td></tr>
           </tbody>
         </table>
       </div>
@@ -2111,12 +2165,35 @@ SoifGo is a free, easy Android tool app with no coding required that turns ideas
       <h3>Receivers: functions the app calls in your page (register each on window)</h3>
       <ul>
         <li><code>html_bluetooth_tx(data)</code>: RECEIVES Bluetooth text, Classic or BLE (the name looks swapped, but this is the receive callback)</li>
+        <li><code>html_bluetooth_status(connected)</code>: the string 'true' or 'false', the answer to <code>bluetooth_status</code> (compare with <code>=== 'true'</code>)</li>
         <li><code>html_usb_tx(data)</code>: RECEIVES UTF-8 text chunk from USB Serial (the name looks swapped; buffer on <code>\n</code> if line-based)</li>
         <li><code>html_usb_status_response(status)</code>: receives USB status (<code>'ready'</code>, <code>'disconnected'</code>, <code>'permission_pending'</code>, <code>'denied'</code>, <code>'nodevice'</code>, <code>'unsupported:VID:PID'</code>, <code>'unknown'</code>, <code>'error:...'</code>) in response to <code>html_get_usb_status</code></li>
         <li><code>html_sensor_light(data)</code>, <code>html_sensor_movex(data)</code>, <code>html_sensor_movey(data)</code>, <code>html_sensor_movez(data)</code>, <code>html_sensor_magnox(data)</code>, <code>html_sensor_magnoy(data)</code>, <code>html_sensor_magnoz(data)</code>, <code>html_sensor_barometer(data)</code>: one value each, as a string</li>
         <li><code>html_camera_status(data)</code>: the string 'true' or 'false' (camera permission result; compare with <code>=== 'true'</code>)</li>
         <li><code>mqtt_rx(topic, message)</code>, <code>html_mqtt_status(connected)</code> (the string 'true' or 'false'), <code>api_rx(number)</code></li>
       </ul>
+
+      <h3>Minimal Wake-up page: schedule, cancel and reconnect Bluetooth</h3>
+      <div class="plain-code-wrap">
+        <button class="copy-btn" type="button" onclick="copyPlain(this)">📋 Copy code</button>
+        <pre><code class="plain-code">function setWake() {
+  if (!window.soifgo) return;
+  var cfg = { id: 'w1', hour: 7, minute: 30, days: [2, 3, 4, 5, 6], enabled: true, label: 'Good morning' };
+  window.soifgo.CallSub('wakeup_set', true, JSON.stringify(cfg));   // 1 non-empty JSON string
+}
+function cancelWake() {
+  if (window.soifgo) window.soifgo.CallSub('wakeup_cancel', true, 'w1');   // or 'all'
+}
+function btReconnect() {
+  if (!window.soifgo) return;
+  window.soifgo.CallSub('bluetooth_connect', true);   // 0 arguments
+  setTimeout(function () { window.soifgo.CallSub('bluetooth_status', true); }, 3000);
+}
+function html_bluetooth_status(connected) {
+  document.getElementById('status').textContent = (connected === 'true') ? 'Connected' : 'Disconnected';
+}
+window.html_bluetooth_status = html_bluetooth_status;</code></pre>
+      </div>
 
       <h3>Minimal Bluetooth page: send and receive</h3>
       <div class="plain-code-wrap">
@@ -2396,6 +2473,15 @@ window.api_rx = api_rx;</code></pre><br>
             handle both with <code>extractValue()</code>.<br>
             <b>Real-World Use:</b> POST a relay status to a local server; GET live
             cryptocurrency prices (respect rate limits).
+          </li>
+
+          <li style="margin-bottom: 18px;">
+            <strong>Scheduled Wake-up &amp; Automation:</strong><br>
+            - Wake-up Subs: <code>wakeup_set</code> (1 non-empty JSON string), <code>wakeup_cancel</code> (1 non-empty string: id, <code>'all'</code>, or JSON), <code>wakeup_status</code> (0 arguments, internal log only—no JS callback).<br>
+            - <b>No <code>date</code> field:</b> there is no calendar date field; <code>days: []</code> schedules only the next single occurrence, non-empty <code>days</code> (<code>1=Sun..7=Sat</code>) repeats weekly, <code>enabled: false</code> pauses that ID, and <code>hour</code> is 24h (<code>0–23</code>).<br>
+            - Bluetooth reconnect &amp; startup timers: <code>bluetooth_connect</code> (0 args) triggers one reconnect click to the previously saved module, and <code>bluetooth_status</code> (0 args) answers in <code>html_bluetooth_status('true' | 'false')</code>. Users can also configure <b>button startup timers</b> in the app so buttons run automatically when <code>Main</code> opens.<br>
+            - <b>Hardware &amp; OS rules:</b> MQTT, HTTP APIs, and Bluetooth (with Bluetooth kept ON in the phone's top bar and the module paired/selected once beforehand) can automate after wake-up. Due to Android OS permission rules, USB OTG cannot auto-connect unattended after sleep or restart without a manual tap on Android's Allow prompt.<br>
+            - Built-in sample: see <code>wake_up_soifgo.html</code> (<b>Wake-up SoifGo</b>) in the app's Samples list.
           </li>
 
           <li style="margin-top: 10px; color: var(--purple-light);">

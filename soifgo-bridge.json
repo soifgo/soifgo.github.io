@@ -2,7 +2,7 @@
   "$schema_note": "Machine-readable summary of the SoifGo WebView bridge. Source of truth: https://soifgo.github.io/SOIFGO_AI_CONTEXT.md (Sections 3-6, 8, 9). If this file and the Markdown disagree, the Markdown wins.",
   "name": "SoifGo WebView bridge",
   "soifgo_version": "1.48",
-  "spec_revision": 4,
+  "spec_revision": 5,
   "namespace": "window.soifgo",
   "call_syntax": "window.soifgo.CallSub(subName, true, arg1?, arg2?, arg3?)",
   "rules": {
@@ -38,6 +38,31 @@
         "CRLF = bytes 13 10, CR = 13, LF = 10, STXETX = byte 2 + text + byte 3 (no CR+LF), NULL = byte 0, NON = nothing added.",
         "Call once in window.onload, before html_bluetooth_rx. Do not call it when CR+LF is wanted.",
         "SoifGo resets it to CRLF whenever the WebView closes."
+      ]
+    },
+    {
+      "name": "bluetooth_connect",
+      "group": "bluetooth",
+      "arg_count": 0,
+      "args": [],
+      "purpose": "Trigger a single reconnect click to the previously saved Bluetooth module (useful after a Wake-up).",
+      "notes": [
+        "CRITICAL LIMITATION: SoifGo and JavaScript CANNOT turn phone Bluetooth ON/OFF, CANNOT pair devices and CANNOT read or pick from the Bluetooth device list.",
+        "The user MUST keep Bluetooth enabled in the phone's top bar, pair the module in Android Settings, and manually select that module in SoifGo at least once beforehand.",
+        "Takes 0 arguments after true."
+      ]
+    },
+    {
+      "name": "bluetooth_status",
+      "group": "bluetooth",
+      "arg_count": 0,
+      "args": [],
+      "purpose": "Query the current Bluetooth connection state.",
+      "delivers_to": [
+        "html_bluetooth_status"
+      ],
+      "notes": [
+        "SoifGo replies by calling window.html_bluetooth_status('true') or window.html_bluetooth_status('false') (a STRING; compare with === 'true')."
       ]
     },
     {
@@ -149,6 +174,55 @@
       "purpose": "HTTP GET; SoifGo extracts the JSON branch for key.",
       "delivers_to": ["api_rx"],
       "notes": ["Spelling is 'recive' (not 'receive').", "Polling needs a Stop button."]
+    },
+    {
+      "name": "wakeup_set",
+      "group": "wakeup",
+      "arg_count": 1,
+      "args": [
+        {
+          "name": "json",
+          "type": "string",
+          "note": "Non-empty JSON string, e.g. JSON.stringify({id:'w1', hour:7, minute:30, days:[2,3,4,5,6], enabled:true, label:'Good morning'})"
+        }
+      ],
+      "json_fields": {
+        "id": "string, default 'default' (e.g. 'w1')",
+        "hour": "number 0-23, 24-hour format, required",
+        "minute": "number 0-59, required",
+        "days": "array of weekday numbers, 1=Sun .. 7=Sat; empty [] = next single occurrence only",
+        "enabled": "boolean, default true",
+        "label": "string, optional notification text"
+      },
+      "purpose": "Schedule or update an internal wake-up alarm. When it fires (even if SoifGo is closed) SoifGo shows a high-priority notification and automatically opens Main.",
+      "notes": [
+        "Auto-opening SoifGo from the background/closed state requires Appear on top (SYSTEM_ALERT_WINDOW), Alarms & reminders (SCHEDULE_EXACT_ALARM, Android 12+) and Notifications (POST_NOTIFICATIONS, Android 13+).",
+        "On wakeup_set, if a required permission is disabled, SoifGo prompts and redirects/guides the user to Android Settings.",
+        "Use 24-hour hour (0-23) to avoid the wrong AM/PM half."
+      ]
+    },
+    {
+      "name": "wakeup_cancel",
+      "group": "wakeup",
+      "arg_count": 1,
+      "args": [
+        {
+          "name": "target",
+          "type": "string",
+          "note": "Non-empty: an id (e.g. 'w1'), 'all', or JSON ('{\"id\":\"w1\"}' / '{\"all\":true}')"
+        }
+      ],
+      "purpose": "Cancel one or all scheduled wake-ups."
+    },
+    {
+      "name": "wakeup_status",
+      "group": "wakeup",
+      "arg_count": 0,
+      "args": [],
+      "purpose": "Check the currently saved wake-up schedules.",
+      "notes": [
+        "Internal state/log only inside SoifGo: there is NO WebView callback and no receiver. Never invent one."
+      ]
     }
   ],
   "receivers": [
@@ -160,6 +234,18 @@
         "Name looks swapped but is correct: _tx = receive.",
         "Delivered for 1-2000 chars, only to loaded and visible WebViews.",
         "A received line containing ' or \\ can break the injected JS call."
+      ]
+    },
+    {
+      "name": "html_bluetooth_status",
+      "args": [
+        "connected"
+      ],
+      "value_format": "string 'true' or 'false'",
+      "purpose": "Receive the Bluetooth connection state in response to bluetooth_status.",
+      "notes": [
+        "Arrives as a STRING. 'false' is truthy; compare with === 'true'.",
+        "Register with window.html_bluetooth_status = html_bluetooth_status;"
       ]
     },
     {
@@ -205,6 +291,9 @@
     "Barometer is delivered as one receiver (html_sensor_barometer), one string value.",
     "Camera: call camera_permission first and open the camera with getUserMedia only after html_camera_status is 'true'. Camera and microphone are separate prompts.",
     "USB Serial (OTG) requires Android USB Host (OTG) support; usb_connect takes baud rate as a string, html_usb_rx sends raw UTF-8 without CR+LF (append \\n in JS if needed), and status is pulled via html_get_usb_status.",
+    "bluetooth_connect only triggers one reconnect click to the previously saved module. SoifGo and JavaScript cannot turn phone Bluetooth ON/OFF, cannot pair devices and cannot read or pick from the Bluetooth device list: Bluetooth must be ON, the module paired in Android Settings and selected in SoifGo at least once beforehand.",
+    "html_bluetooth_status arrives as the string 'true' or 'false'; compare with === 'true'.",
+    "Wake-up: wakeup_set takes 1 non-empty JSON string (hour 0-23 in 24-hour format, minute 0-59, days 1=Sun..7=Sat or []), wakeup_cancel takes 1 non-empty string, wakeup_status takes 0 arguments and has no WebView callback. Auto-opening SoifGo from the background/closed state needs Appear on top, Alarms & reminders (Android 12+) and Notifications (Android 13+).",
     "Headphones/speakers are not supported; data devices only."
   ],
   "bluetooth_modules": {
@@ -217,6 +306,36 @@
     "framing": "8N1 (DTR and RTS asserted on open)",
     "baud_range": "50..12000000 (default 9600)",
     "note": "Requires Android USB OTG support and user permission grant. html_usb_rx sends raw UTF-8 without CR+LF.", "classic_buttons": "Classic (no-HTML) buttons use the same link with the behaviors Send USB, Receive USB Text and Receive USB Value (design codes send_usb, recive_usb_text, recive_usb_val). Connect from the Play menu (USB Serial (OTG)) and set Serial Baud Rate. SeekBars and Note out cannot send over USB."
+  },
+  "wakeup": {
+    "subs": [
+      "wakeup_set",
+      "wakeup_cancel",
+      "wakeup_status"
+    ],
+    "behavior": "When a schedule fires (even if SoifGo is closed) SoifGo shows a high-priority notification and automatically opens Main.",
+    "permissions": [
+      "Appear on top (SYSTEM_ALERT_WINDOW)",
+      "Alarms & reminders (SCHEDULE_EXACT_ALARM, Android 12+)",
+      "Notifications (POST_NOTIFICATIONS, Android 13+)"
+    ],
+    "hour_format": "24-hour (0-23)",
+    "days": "1=Sun, 2=Mon, 3=Tue, 4=Wed, 5=Thu, 6=Fri, 7=Sat; [] = next single occurrence only",
+    "status_callback": "none (wakeup_status is internal state/log only)",
+    "bluetooth_after_wakeup": "Use bluetooth_connect (0 args) to reconnect the previously saved module; phone Bluetooth must already be ON and the module paired and selected once."
+  },
+  "bluetooth_reconnect": {
+    "subs": [
+      "bluetooth_connect",
+      "bluetooth_status"
+    ],
+    "receiver": "html_bluetooth_status",
+    "cannot": [
+      "turn phone Bluetooth ON/OFF",
+      "pair devices",
+      "read or pick from the Bluetooth device list"
+    ],
+    "classic_btnstartup": "A Classic btnstartup button whose Behavior is Send Bluetooth triggers bluetooth_connect automatically on the first countdown tick when Bluetooth is disconnected."
   },
   "api_polling_safe_intervals_seconds": { "DIA": 5, "CoinGecko": 10, "Binance": 1, "Coinbase": 5, "Blockchain.info": 10 },
   "classic_page_by_ai": {
