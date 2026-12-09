@@ -410,7 +410,7 @@
             </div>
 
             <p class="last-updated">
-                <strong>Last Updated:</strong> September 27, 2026
+                <strong>Last Updated:</strong> December 9, 2026
             </p>
         </section>
 
@@ -486,6 +486,29 @@
                 and explicit action. It cannot and does not read, receive, or harvest incoming
                 text messages. WebView interactions are isolated to prevent any unintended
                 background actions.
+            </div>
+
+            <h3 style="color: var(--primary-light); margin-top: 1.2em; margin-bottom: 0.5em; font-size: 1.1em;">⏰ Scheduled Wake-up (Appear on top, Alarms &amp; reminders, Notifications)</h3>
+            <p>
+                Used <strong>only if you set up a wake-up schedule</strong>. This feature relies on
+                three standard Android permissions: <strong>Appear on top</strong>
+                (<code>SYSTEM_ALERT_WINDOW</code>), <strong>Alarms &amp; reminders</strong>
+                (<code>SCHEDULE_EXACT_ALARM</code>, Android 12+) and <strong>Notifications</strong>
+                (<code>POST_NOTIFICATIONS</code>, Android 13+). These are Android system
+                requirements; SoifGo does not request anything beyond them for this feature.
+            </p>
+            <p>
+                The wake-up is a native Android system alarm. When you create a schedule, SoifGo
+                only registers an alarm ID with Android, and at the scheduled time the Android
+                operating system itself wakes the app. SoifGo does not run itself in the
+                background while waiting, and it does not use extra battery or background activity
+                for this feature.
+            </p>
+            <div class="info-box">
+                <strong>🔒 SoifGo cannot do anything here without your permission and action.</strong>
+                Nothing is scheduled unless you set it up, you can cancel a schedule at any time,
+                and you can withdraw any of these permissions in Android Settings. No data is
+                collected or transmitted by this feature.
             </div>
 
             <h3 style="color: var(--primary-light); margin-top: 1.2em; margin-bottom: 0.5em; font-size: 1.1em;">🌐 Internet (optional)</h3>

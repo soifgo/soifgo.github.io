@@ -33,6 +33,7 @@ The app itself is not open source. This repository contains the website, documen
 - [Install](#install)
 - [WebView bridge reference](#webview-bridge-reference)
 - [Common mistakes](#common-mistakes)
+- [Projects, tutorials and tools](#projects-tutorials-and-tools)
 - [Docs and links](#docs-and-links)
 - [Community](#community)
 - [License](#license)
@@ -618,6 +619,47 @@ More runnable examples: [Bluetooth send](https://soifgo.github.io/send_bluetooth
 | Sensors stay empty | The matching `sensor_*` Sub was never called. Each sensor needs its own activation call. |
 | Page works but no data arrives | Receivers were not attached to `window`. |
 | API shows a parse error | Some providers return a wrapped map (`{usd=86750}`) instead of a plain number. Use the `extractValue` helper above. |
+
+## Projects, tutorials and tools
+
+Everything below is hosted on the official site and is written so that both people and AI assistants can use it. If you have an idea, check here first: there may already be a working example.
+
+### Hardware projects (SoifGo as the phone-side interface)
+
+| Project | What it is | Link |
+|---|---|---|
+| PROG209 | Wireless AI-driven self-programming smart PLC (ATmega128) | [Guide](https://soifgo.github.io/prog209/prog209_gude.html) · [Studio](https://soifgo.github.io/prog209/prog209.html) |
+| CMI209 | CNC module (ATmega328P), Bluetooth and G-code controller | [Page](https://soifgo.github.io/cmi209/cmi209.html) |
+| RANGMANG | Serial RGB controller for addressable LEDs (ATmega128/328, Arduino and STM32 code) | [Page](https://soifgo.github.io/rangmang/Rangmang.html) |
+| GIF209 | STM32 WS2812 LED controller, 19 channels, SD card record/play | [Page](https://soifgo.github.io/gif209/gif209.html) · [Web app](https://soifgo.github.io/gif209/gif209_app.html) |
+| TEMP209 | Open-source temperature controller (DS18B20, RC5, EEPROM logger) | [Guide](https://soifgo.github.io/temp209/temp209_guide.html) |
+
+### Ready-to-use apps and tools
+
+| Tool | What it is | Link |
+|---|---|---|
+| Clamp meter | AC/DC current meter using the phone's magnetic sensor | [Page](https://soifgo.github.io/clamp_meter/index.html) · [App](https://soifgo.github.io/clamp_meter/clamp_meter.html) |
+| Camera tracker | Camera example for the WebView | [Page](https://soifgo.github.io/camera/camera_tracker.html) |
+| HTML utility tools | Image to GIF converter and HTML serial terminal | [Tools](https://soifgo.github.io/tools/) |
+| Note SEND/RECEIVE simulator | Practice simulator for robot control with Note objects | [Simulator](https://soifgo.github.io/note_out/soifgo_note_send_receive_simulator.html) |
+
+### Tutorials and examples
+
+| Topic | Link |
+|---|---|
+| Create a design page (folder, page, button) | [Tutorial](https://soifgo.github.io/page/Create_Page.html) |
+| Page and folder navigation | [Tutorial](https://soifgo.github.io/pagefolder/page_folder.html) |
+| Working with HTML files in SoifGo | [Tutorial](https://soifgo.github.io/WorkingwithHTMLFiles/html01.html) |
+| Note SEND and RECEIVE | [Tutorial](https://soifgo.github.io/note_out/note_out.html) |
+| Button effects (size, circle, move, rotate, color, graph, formula, alarm) | [Tutorial](https://soifgo.github.io/Effect/effects.html) |
+| Bluetooth example (serial monitor and data transfer) | [Example](https://soifgo.github.io/BluetoothExample1/bluetooth_sample1.html) |
+| Bluetooth send and receive (Arduino, ESP32, HC-05, BLE) | [Tutorial](https://soifgo.github.io/BluetoothSendReceive/Bluetooth_Send_Receive.html) |
+| Bluetooth HTML guide with four ready examples (LED blink, sensor readout, speed control, phone sensors) | [Guide](https://soifgo.github.io/send_bluetooth_html/html_guide_1.html) |
+| Voice to serial Bluetooth (speech recognition, 47 languages) | [Tutorial](https://soifgo.github.io/serial_voice/serial_voice_tutorials.html) |
+| ESP8266 Wi-Fi API (web server with JSON) | [Tutorial](https://soifgo.github.io/ESP8266Server/ESP8266_wifi_api.html) |
+| ESP8266 MQTT | [Tutorial](https://soifgo.github.io/Esp8266_wifi_mqtt/esp8266_mqtt.html) |
+| Fetching online APIs (crypto, weather) | [Tutorial](https://soifgo.github.io/FetchingAPIs/Api-fetching_api.html) |
+| Local server API (Node.js and Express) | [Tutorial](https://soifgo.github.io/LocalServerSetup/Local-server_api.html) |
 
 ## Docs and links
 
