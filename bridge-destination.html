@@ -4,15 +4,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bridge Destination Test</title>
+<title>SoifGo Bridge Test</title>
 </head>
 <body>
-<h2>صفحه مقصد</h2>
-<p id="result">در حال بررسی...</p>
+<h2>بررسی رابط سویفگو</h2>
+<pre id="result">در حال بررسی...</pre>
 
 <script>
+const bridge = window.soifgo;
+
+const result = {
+  bridgeExists: typeof bridge,
+  callSubType: bridge ? typeof bridge.CallSub : "unavailable"
+};
+
 document.getElementById("result").textContent =
-  "Destination bridge type: " + typeof window.soifgo;
+  JSON.stringify(result, null, 2);
 </script>
 </body>
 </html>
