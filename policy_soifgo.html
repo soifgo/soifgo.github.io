@@ -6,8 +6,8 @@
 
     <title>Privacy Policy - SoifGo Android Hardware Controller</title>
 
-    <meta name="description" content="Privacy Policy for SoifGo - a free Android app for Bluetooth, MQTT, and HTML/JS hardware control. No tracking, no ads, no data collection." />
-    <meta name="keywords" content="SoifGo privacy, SoifGo privacy policy, Android hardware controller privacy, Bluetooth app privacy, MQTT app privacy, HTML WebView privacy" />
+    <meta name="description" content="Privacy Policy for SoifGo - a free Android app for Bluetooth, USB Serial (OTG), MQTT, and HTML/JS hardware control. No tracking, no ads, no data collection." />
+    <meta name="keywords" content="SoifGo privacy, SoifGo privacy policy, Android hardware controller privacy, Bluetooth app privacy, USB OTG privacy, MQTT app privacy, HTML WebView privacy" />
     <meta name="robots" content="index, follow" />
 
     <meta property="og:title" content="Privacy Policy - SoifGo" />
@@ -28,11 +28,11 @@
     <link rel="canonical" href="https://soifgo.github.io/policy_soifgo.html" />
 
     <link rel="icon" type="image/png" href="/favicon-96x96.png?v=2" sizes="96x96" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-<link rel="shortcut icon" href="/favicon.ico?v=2" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
-<meta name="apple-mobile-web-app-title" content="SoifGo" />
-<link rel="manifest" href="/site.webmanifest?v=2" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="shortcut icon" href="/favicon.ico?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <meta name="apple-mobile-web-app-title" content="SoifGo" />
+    <link rel="manifest" href="/site.webmanifest?v=2" />
 
     <script type="application/ld+json">
     {
@@ -83,6 +83,8 @@
             --info-border: var(--primary);
             --ok-bg: rgba(45, 212, 191, 0.08);
             --ok-border: #2dd4bf;
+            --warn-bg: rgba(251, 191, 36, 0.08);
+            --warn-border: #fbbf24;
             --radius: 14px;
             --radius-sm: 10px;
             --transition: 0.25s ease;
@@ -110,6 +112,8 @@
             --info-border: var(--primary);
             --ok-bg: rgba(20, 184, 166, 0.08);
             --ok-border: #14b8a6;
+            --warn-bg: rgba(234, 179, 8, 0.1);
+            --warn-border: #ca8a04;
             --scrollbar-track: #e2e8f0;
         }
 
@@ -295,6 +299,13 @@
             padding-bottom: 0.3em;
         }
 
+        h3 {
+            color: var(--primary-light);
+            margin-top: 1.2em;
+            margin-bottom: 0.5em;
+            font-size: 1.1em;
+        }
+
         p { margin-bottom: 14px; }
 
         a { color: var(--primary-light); text-decoration: none; }
@@ -325,11 +336,61 @@
 
         .success-box strong { color: var(--ok-border); }
 
+        .warn-box {
+            background: var(--warn-bg);
+            border-left: 4px solid var(--warn-border);
+            border-radius: var(--radius-sm);
+            padding: 14px 18px;
+            margin: 16px 0;
+            font-size: 0.95rem;
+        }
+
+        .warn-box strong { color: var(--warn-border); }
+
+        .reassure {
+            margin-top: 12px;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
         .last-updated {
             text-align: center;
             font-size: 0.9rem;
             color: var(--text-muted);
             margin-top: 20px;
+        }
+
+        .intro-note {
+            font-style: italic;
+            color: var(--text-muted);
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .toc {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .toc a {
+            display: block;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            background: var(--info-bg);
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.95rem;
+            border-left: 3px solid transparent;
+            transition: var(--transition);
+        }
+
+        .toc a:hover {
+            border-left-color: var(--primary);
+            color: var(--primary-light);
+            text-decoration: none;
         }
 
         footer {
@@ -397,41 +458,90 @@
         <section>
             <p>
                 <strong class="ignore">Saeid Moghadam</strong> built the <strong class="ignore">SoifGo</strong> application as a
-                customizable Android tool designed for Bluetooth serial communication, MQTT IoT
-                interaction, seekbar controls, programmable note command playback, and direct
+                customizable Android tool for Bluetooth serial communication, USB Serial (OTG),
+                MQTT IoT interaction, seekbar controls, programmable command playback, and direct
                 hardware command tools.
             </p>
 
             <div class="success-box">
                 <strong>✅ The short version:</strong>
-                SoifGo operates primarily locally on your device. It does not use any third-party
-                analytics, tracking, or advertising services. No personal data is collected,
-                stored, or transmitted to external servers.
+                SoifGo runs mostly on your device. It does not use any third-party analytics,
+                tracking, or advertising services. No personal data is collected, stored, or
+                sent to external servers.
             </div>
+
+            <p class="intro-note">
+                SoifGo's idea is simple: your imagination can become a good web app. This page
+                explains what that means in practice — including what SoifGo does not do.
+            </p>
 
             <p class="last-updated">
                 <strong>Last Updated:</strong> December 9, 2026
             </p>
+
+            <h2 style="margin-top: 1.5em;">Contents</h2>
+            <div class="toc">
+                <a href="#sec-1">1. Information Collection and Use</a>
+                <a href="#sec-1-1" style="padding-left: 26px;">1.1 Installation and Distribution</a>
+                <a href="#sec-2">2. Data Usage and Local Storage</a>
+                <a href="#sec-3">3. Permissions and Features</a>
+                <a href="#sec-3-1" style="padding-left: 26px;">3.1 Storage</a>
+                <a href="#sec-3-2" style="padding-left: 26px;">3.2 Bluetooth and Location</a>
+                <a href="#sec-3-3" style="padding-left: 26px;">3.3 Microphone</a>
+                <a href="#sec-3-4" style="padding-left: 26px;">3.4 Camera</a>
+                <a href="#sec-3-5" style="padding-left: 26px;">3.5 SMS</a>
+                <a href="#sec-3-6" style="padding-left: 26px;">3.6 Scheduled Wake-up</a>
+                <a href="#sec-3-7" style="padding-left: 26px;">3.7 Internet Connectivity</a>
+                <a href="#sec-3-8" style="padding-left: 26px;">3.8 USB Serial (OTG)</a>
+                <a href="#sec-4">4. Understanding the Role of SoifGo</a>
+                <a href="#sec-5">5. User-Created Pages and HTML Content</a>
+                <a href="#sec-6">6. External Services and Third-Party Systems</a>
+                <a href="#sec-7">7. AI-Generated Content</a>
+                <a href="#sec-8">8. Data Security</a>
+                <a href="#sec-9">9. Third-Party Links</a>
+                <a href="#sec-10">10. Children's Privacy</a>
+                <a href="#sec-11">11. Changes to This Privacy Policy</a>
+                <a href="#sec-12">12. Contact</a>
+            </div>
         </section>
 
-        <section>
+        <section id="sec-1">
             <h2>1. Information Collection and Use</h2>
             <p>
-                SoifGo does not collect any personal information. The app is designed to run
-                entirely on your device, with no telemetry, no crash reporting, and no
-                third-party SDKs that send data outside your phone.
+                SoifGo does not collect any personal information. The app runs on your device,
+                with no telemetry, no crash reporting, and no third-party SDKs that send data
+                outside your phone.
             </p>
             <p>
-                You can use every feature of SoifGo — Bluetooth, sensors, MQTT, HTML/JS WebView —
-                without ever creating an account or sharing any data with us.
+                You can use every feature — Bluetooth, USB Serial (OTG), sensors, MQTT, HTML/JS
+                WebView — without creating an account or sharing any data with us.
             </p>
         </section>
 
-        <section>
+        <section id="sec-1-1">
+            <h2>1.1 Installation and Distribution</h2>
+            <p>
+                SoifGo is not distributed through Google Play. You install it from APKPure or
+                from the ZIP file linked on the official website. Because of this, Android will
+                ask you to allow installs from unknown sources for the browser or file manager
+                you use to open the file.
+            </p>
+            <p>
+                SoifGo does not use this installation method to collect, track, or transmit any
+                data. The permission is a standard Android security step, not a SoifGo feature.
+            </p>
+            <div class="info-box">
+                <strong>🔒 About updates:</strong> SoifGo does not check for or download updates
+                automatically. You install a new version the same way you installed the first
+                one, and your existing pages and settings remain on your device.
+            </div>
+        </section>
+
+        <section id="sec-2">
             <h2>2. Data Usage and Local Storage</h2>
             <p>
-                SoifGo processes and saves user-created project files, custom button layouts,
-                and configurations <strong>locally on your device</strong>. This includes:
+                SoifGo processes and saves your project files, custom button layouts, and
+                configurations <strong>locally on your device</strong>. This includes:
             </p>
             <ul>
                 <li>Page and folder configurations</li>
@@ -441,129 +551,314 @@
             </ul>
             <p>
                 No personal identification information (such as your name, email, or address)
-                is ever collected, stored, or transmitted to external servers.
+                is collected, stored, or sent to external servers.
             </p>
         </section>
 
-        <section>
-            <h2>3. Required Permissions and Features</h2>
-
-            <h3 style="color: var(--primary-light); margin-top: 1.2em; margin-bottom: 0.5em; font-size: 1.1em;">📁 Storage</h3>
+        <section id="sec-3">
+            <h2>3. Permissions and Features</h2>
             <p>
-                Used solely for saving and loading user-defined workspace configurations, themes,
-                exported data files, and logs locally on the device.
+                SoifGo asks for a permission only when a feature needs it, and only uses it
+                for that feature. Each section below explains what a permission is used for
+                and what it is <strong>not</strong> used for.
             </p>
 
-            <h3 style="color: var(--primary-light); margin-top: 1.2em; margin-bottom: 0.5em; font-size: 1.1em;">📡 Bluetooth and Location</h3>
+            <h3 id="sec-3-1">3.1 📁 Storage</h3>
             <p>
-                Used strictly to discover, pair, and communicate with nearby hardware modules and
-                microcontrollers. On newer Android versions, Bluetooth Low Energy requires the
-                Location permission to work — this is an Android system requirement, not a SoifGo
-                choice. Location data is never read or stored by SoifGo.
+                Used only to save and load your workspace configurations, themes, exported
+                data files, and logs locally on the device.
             </p>
 
-            <h3 style="color: var(--primary-light); margin-top: 1.2em; margin-bottom: 0.5em; font-size: 1.1em;">🎤 Microphone</h3>
+            <h3 id="sec-3-2">3.2 📡 Bluetooth and Location</h3>
             <p>
-                Used exclusively <strong>on-device and in real-time</strong> when you activate the
-                <strong>Voice-to-Serial</strong> feature. Audio input is processed locally to
-                convert spoken words into serial commands sent directly to your connected hardware.
+                Used strictly to discover, pair, and communicate with nearby hardware modules
+                and microcontrollers. On newer Android versions, Bluetooth Low Energy requires
+                the Location permission to work — this is an Android system requirement, not a
+                SoifGo choice. SoifGo never reads or stores your location data.
             </p>
-            <div class="info-box">
-                <strong>🔒 No audio recordings are ever stored, recorded, or transmitted</strong>
-                to any external server or third party. Speech recognition may be handled by your
-                device's built-in speech service (for example, Google's Speech Recognition),
-                which is subject to its own privacy policy.
-            </div>
 
-            <h3 style="color: var(--primary-light); margin-top: 1.2em; margin-bottom: 0.5em; font-size: 1.1em;">💬 SMS (Short Message Service)</h3>
+            <h3 id="sec-3-3">3.3 🎤 Microphone</h3>
             <p>
-                Used solely to allow <strong>you</strong> (the user) to send text commands directly
-                from the app to external hardware devices such as SMS Controllers (or optionally
-                to communicate with peers).
+                Used only <strong>on-device and in real time</strong> when you activate the
+                <strong>Voice-to-Serial</strong> feature or when a page you created asks the
+                browser for microphone input. Audio input is processed locally to turn spoken
+                words into commands sent to your connected hardware or into text inside the page.
             </p>
             <div class="info-box">
-                <strong>🔒 The app initiates SMS sending strictly under your direct control</strong>
-                and explicit action. It cannot and does not read, receive, or harvest incoming
-                text messages. WebView interactions are isolated to prevent any unintended
-                background actions.
+                <strong>🔒 About speech recognition:</strong>
+                SoifGo itself does not record or store audio. Speech-to-text is handled by your
+                phone's built-in speech service (for example, Google's Speech Recognition), which
+                is subject to its own privacy policy. If you use an offline speech library inside
+                a page you created, that library's behavior is determined by its own code and
+                license, not by SoifGo.
             </div>
 
-            <h3 style="color: var(--primary-light); margin-top: 1.2em; margin-bottom: 0.5em; font-size: 1.1em;">⏰ Scheduled Wake-up (Appear on top, Alarms &amp; reminders, Notifications)</h3>
+            <h3 id="sec-3-4">3.4 📷 Camera</h3>
+            <p>
+                Used only when you, or a page you created, explicitly asks for camera access.
+            </p>
+            <p>
+                SoifGo does not automatically capture, record, store, upload, transmit, analyze,
+                monitor, or share camera images or video streams.
+            </p>
+            <p>
+                Image processing, computer vision, QR scanning, object detection, or similar
+                features may be implemented by pages you create or by third-party JavaScript
+                libraries you choose to load (for example, OpenCV.js, TensorFlow.js, MediaPipe,
+                or jsQR). You are responsible for reviewing how those pages and services use
+                camera data.
+            </p>
+            <div class="info-box">
+                <strong>🔒 Camera access is off by default.</strong> SoifGo asks for permission
+                once when a page calls the camera request, and the page opens the camera with the
+                standard browser <code>getUserMedia</code> only after you allow it. You can revoke
+                camera permission at any time in Android Settings.
+            </div>
+
+            <h3 id="sec-3-5">3.5 💬 SMS (Short Message Service)</h3>
+            <p>
+                Used only so that <strong>you</strong> can send text commands from the app to
+                external hardware devices such as SMS controllers (or, optionally, to message
+                peers).
+            </p>
+            <div class="info-box">
+                <strong>🔒 SMS sending happens only when you trigger it directly.</strong>
+                The app cannot and does not read, receive, or collect incoming text messages.
+                WebView interactions are isolated to prevent unintended background actions.
+            </div>
+
+            <h3 id="sec-3-6">3.6 ⏰ Scheduled Wake-up (Appear on top, Alarms &amp; reminders, Notifications)</h3>
             <p>
                 Used <strong>only if you set up a wake-up schedule</strong>. This feature relies on
                 three standard Android permissions: <strong>Appear on top</strong>
                 (<code>SYSTEM_ALERT_WINDOW</code>), <strong>Alarms &amp; reminders</strong>
-                (<code>SCHEDULE_EXACT_ALARM</code>, Android 12+) and <strong>Notifications</strong>
+                (<code>SCHEDULE_EXACT_ALARM</code>, Android 12+), and <strong>Notifications</strong>
                 (<code>POST_NOTIFICATIONS</code>, Android 13+). These are Android system
-                requirements; SoifGo does not request anything beyond them for this feature.
+                requirements; SoifGo does not ask for anything beyond them for this feature.
             </p>
             <p>
                 The wake-up is a native Android system alarm. When you create a schedule, SoifGo
                 only registers an alarm ID with Android, and at the scheduled time the Android
                 operating system itself wakes the app. SoifGo does not run itself in the
-                background while waiting, and it does not use extra battery or background activity
-                for this feature.
+                background while waiting, and it does not use extra battery or background
+                activity for this feature.
             </p>
             <div class="info-box">
-                <strong>🔒 SoifGo cannot do anything here without your permission and action.</strong>
-                Nothing is scheduled unless you set it up, you can cancel a schedule at any time,
-                and you can withdraw any of these permissions in Android Settings. No data is
-                collected or transmitted by this feature.
+                <strong>🔒 Nothing is scheduled unless you set it up.</strong>
+                You can cancel a schedule at any time, and you can withdraw any of these
+                permissions in Android Settings. No data is collected or transmitted by this
+                feature.
             </div>
 
-            <h3 style="color: var(--primary-light); margin-top: 1.2em; margin-bottom: 0.5em; font-size: 1.1em;">🌐 Internet (optional)</h3>
+            <h3 id="sec-3-7">3.7 🌐 Internet Connectivity (optional)</h3>
             <p>
-                Used only if you choose to interact with custom user-configured external MQTT
-                brokers or REST APIs. All network destinations are set by you.
+                Used only if you choose to connect to external MQTT brokers, REST APIs, or other
+                web services that you configure. All network destinations are set by you.
+            </p>
+
+            <h3 id="sec-3-8">3.8 🔌 USB Serial (OTG)</h3>
+            <p>
+                Used only when you connect a USB OTG serial adapter (CDC ACM, CH340, CP210x,
+                FTDI, or PL2303) and open a port from a page you created. The page sends and
+                receives raw UTF-8 text over the cable.
+            </p>
+            <p>
+                SoifGo does not read, store, or transmit USB data on its own. What the page sends
+                or receives is decided entirely by the page's code.
+            </p>
+            <div class="info-box">
+                <strong>🔒 USB OTG cannot auto-connect in the background</strong> after the app
+                is closed or the phone sleeps, due to Android OS permission rules. A manual tap
+                on Android's Allow prompt is required each time. No USB data is collected by
+                SoifGo.
+            </div>
+        </section>
+
+        <section id="sec-4">
+            <h2>4. Understanding the Role of SoifGo</h2>
+            <p>
+                SoifGo is a runtime environment and communication platform for HTML, JavaScript,
+                Bluetooth, USB Serial (OTG), MQTT, HTTP APIs, sensors, cameras, automation
+                systems, and tools you create yourself.
+            </p>
+            <p>
+                SoifGo provides the execution environment and the communication bridges that
+                let these features work.
+            </p>
+            <div class="warn-box">
+                <strong>⚠️ SoifGo is not</strong> an antivirus, a cybersecurity scanner, a
+                content moderator, a reliability monitor, a watchdog, a decision-making engine,
+                a hardware safety controller, or an automated auditing system.
+            </div>
+            <p>
+                It does not inspect, verify, audit, approve, or supervise the content, security,
+                reliability, ownership, reputation, behavior, or correctness of the external
+                systems you connect to.
+            </p>
+            <p>
+                In simple terms: SoifGo provides the container and the bridge. What you connect
+                through that bridge is your choice.
             </p>
         </section>
 
-        <section>
-            <h2>4. Data Security</h2>
+        <section id="sec-5">
+            <h2>5. User-Created Pages and HTML Content</h2>
             <p>
-                Since no personal data, audio recordings, or private messages are harvested or
-                transmitted externally, there is no risk of personal data exposure.
+                SoifGo lets you create, edit, import, and run your own HTML, CSS, and JavaScript
+                pages. These pages can:
+            </p>
+            <ul>
+                <li>Open websites</li>
+                <li>Navigate to other web pages</li>
+                <li>Connect to APIs and cloud services</li>
+                <li>Talk to databases</li>
+                <li>Connect to MQTT brokers</li>
+                <li>Interact with hardware devices</li>
+                <li>Process sensor data</li>
+                <li>Build automation workflows</li>
+                <li>Store local information</li>
+            </ul>
+            <p>
+                Pages running inside SoifGo may open websites or navigate to additional pages on
+                the internet, just like a web browser.
             </p>
             <p>
-                All configurations and temporary processes remain entirely under your control
-                on your device. Uninstalling SoifGo removes all app-related files.
-            </p>
-        </section>
-
-        <section>
-            <h2>5. Third-Party Links</h2>
-            <p>
-                The app and website may contain links to external sites or custom hardware
-                documentation. These sites have their own privacy policies, and we are not
-                responsible for their practices. We encourage you to read the privacy policy
-                of any third-party service you visit.
-            </p>
-        </section>
-
-        <section>
-            <h2>6. Children's Privacy</h2>
-            <p>
-                SoifGo does not knowingly collect any information from anyone, including children
-                under the age of 13. Since the app does not collect personal data at all, it is
-                safe for users of any age.
+                What these pages do is decided entirely by their code and design. You are
+                responsible for reviewing, testing, and validating any page you create, import,
+                download, receive, or run inside SoifGo.
             </p>
         </section>
 
-        <section>
-            <h2>7. Changes to This Privacy Policy</h2>
+        <section id="sec-6">
+            <h2>6. External Services and Third-Party Systems</h2>
             <p>
-                This Privacy Policy may be updated from time to time. You are advised to review
-                this page periodically for any changes, which become effective immediately after
-                being posted.
+                You may choose to connect SoifGo to external services, including websites, cloud
+                platforms, databases, APIs, MQTT brokers, automation platforms, smart-home
+                systems, industrial controllers, robots, IoT devices, and other third-party
+                services.
             </p>
             <p>
-                The <strong>Last Updated</strong> date at the top of this page reflects the most
+                This includes smart homes, greenhouses, industrial equipment, robots, monitoring
+                systems, notification systems, and other user-created automation projects.
+            </p>
+            <p>
+                These services work independently from SoifGo. SoifGo does not control, own,
+                manage, monitor, review, or guarantee:
+            </p>
+            <ul>
+                <li>The availability of those services</li>
+                <li>The accuracy of their data</li>
+                <li>Their security practices</li>
+                <li>Their privacy policies</li>
+                <li>Their reliability</li>
+                <li>Their operational decisions</li>
+            </ul>
+            <p>
+                Check the security and suitability of any external service before you rely on it
+                for personal, commercial, industrial, safety-related, or automated tasks.
+            </p>
+            <p class="reassure">
+                This does not mean external services are unsafe — it means you are the one who
+                chooses them, so you are also the one who checks them. For a local MQTT broker
+                on your own network or your own API, this is usually simple.
+            </p>
+        </section>
+
+        <section id="sec-7">
+            <h2>7. AI-Generated Content</h2>
+            <p>
+                You may choose to build pages and projects using artificial intelligence systems
+                or code-generation tools.
+            </p>
+            <p>AI-generated content may contain:</p>
+            <ul>
+                <li>Programming errors</li>
+                <li>Security vulnerabilities</li>
+                <li>Incorrect assumptions</li>
+                <li>Faulty logic</li>
+                <li>Unexpected behavior</li>
+                <li>Inaccurate information</li>
+            </ul>
+            <p>SoifGo does not validate, review, verify, or certify AI-generated content.</p>
+            <p>
+                AI systems may also generate links to websites, APIs, databases, or third-party
+                services that are outside the control of SoifGo.
+            </p>
+            <div class="warn-box">
+                <strong>⚠️ Always test AI-generated code yourself</strong> before using it in
+                production environments, automation systems, hardware control, industrial
+                applications, financial processes, safety-related systems, or any other
+                important activity.
+            </div>
+            <p class="reassure">
+                This is not a warning to avoid AI — it is a reminder that, like any code you
+                receive from anywhere, it should be tested before it controls something that
+                matters. Most everyday pages (calculators, dashboards, timers) are harmless
+                to try first.
+            </p>
+        </section>
+
+        <section id="sec-8">
+            <h2>8. Data Security</h2>
+            <p>
+                SoifGo itself does not collect or transmit personal data, audio recordings, or
+                private messages.
+            </p>
+            <p>
+                Any data processing performed by user-created pages or external services is
+                determined by those pages and services, not by SoifGo.
+            </p>
+            <p>
+                All configurations and temporary processes stay under your control on your
+                device. Uninstalling SoifGo removes all app-related files.
+            </p>
+        </section>
+
+        <section id="sec-9">
+            <h2>9. Third-Party Links</h2>
+            <p>
+                The app and website may link to external sites or hardware documentation. These
+                sites have their own privacy policies, and we are not responsible for their
+                practices. Please read the privacy policy of any third-party service you visit.
+            </p>
+        </section>
+
+        <section id="sec-10">
+            <h2>10. Children's Privacy</h2>
+            <p>
+                SoifGo does not knowingly collect information from anyone, including children
+                under 13. The app has no accounts, no sign-up, no analytics, and no advertising,
+                so there is no personal data for us to collect.
+            </p>
+            <p>
+                SoifGo is a runtime environment: the pages that run inside it are created by
+                the user, not by us. Because of this, we cannot review or guarantee what any
+                individual page does, and we cannot certify the app as suitable for unsupervised
+                use by young children.
+            </p>
+            <div class="info-box">
+                <strong>👨‍👩‍👧 For parents:</strong>
+                SoifGo has no age gate and does not verify the age of its users. If a child
+                uses SoifGo, we recommend that a parent or guardian supervises the pages the
+                child creates or imports, especially any page that connects to hardware,
+                external services, or the camera.
+            </div>
+        </section>
+
+        <section id="sec-11">
+            <h2>11. Changes to This Privacy Policy</h2>
+            <p>
+                This Privacy Policy may be updated from time to time. Please review this page
+                periodically for changes, which take effect as soon as they are posted.
+            </p>
+            <p>
+                The <strong>Last Updated</strong> date at the top of this page shows the most
                 recent revision.
             </p>
         </section>
 
-        <section>
-            <h2>8. Contact</h2>
+        <section id="sec-12">
+            <h2>12. Contact</h2>
             <p>For any privacy concerns or questions, please contact:</p>
             <ul>
                 <li><strong>Developer:</strong> <span class="ignore">Saeid Moghadam</span></li>
