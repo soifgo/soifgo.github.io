@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="light dark">
 
   <title>RANGMANG — ATmega128/328 Serial RGB Controller for Addressable LEDs</title>
-  <meta name="description" content="RANGMANG is a professional serial RGB controller based on ATmega128 and ATmega328, supporting addressable LEDs such as WS2811, WS2812B, WS2813, WS2815, SK6812, and TM1814. Features include Dance Mode, Solid Color Mode, Pixel Addressing, and support for up to 999 pixels.">
+  <meta name="description" content="RANGMANG is a professional serial RGB controller based on ATmega128 and ATmega328, supporting addressable LEDs such as WS2811, WS2812B, WS2813, WS2815, SK6812, and TM1814. Features include Dance Mode, Solid Color Mode, Pixel Addressing, and support for up to 900 pixels.">
   <meta name="keywords" content="RANGMANG, Serial RGB Controller, ATmega128, ATmega328P, WS2812B Controller, Addressable LED, RGB LED Controller, Soifgo, WS2811, SK6812, LED Dance Mode, Pixel Addressing">
 
   <link rel="canonical" href="https://soifgo.github.io/rangmang/Rangmang.html">
@@ -573,13 +573,16 @@
       <a href="#micro-picker">Microcontroller</a>
       <a href="#features">Features</a>
       <a href="#dance-mode">Dance Mode</a>
+      <a href="#effects" data-micro="128">Effects</a>
       <a href="#sound" data-micro="128">Sound</a>
+      <a href="#remote" data-micro="128">Remote</a>
       <a href="#solid-color">Solid Color</a>
       <a href="#arduino" data-micro="arduino">Arduino</a>
       <a href="#stm32" data-micro="stm32">STM32</a>
       <a href="#addressing">Addressing</a>
       <a href="#color-fix">Color Fix</a>
       <a href="#downloads">Downloads</a>
+      <a href="#video">Video</a>
     </div>
   </nav>
 
@@ -597,7 +600,7 @@
         <button type="button" class="micro-btn" data-pick="128" aria-pressed="true">
           <strong>ATmega128</strong>
           <span class="micro-tag">Main &middot; Default</span>
-          <small>Most complete. Dance D1&ndash;D98 with sound effects, up to 999 pixels.</small>
+          <small>Most complete. Dance D1&ndash;D98 with sound effects, up to 900 pixels.</small>
         </button>
         <button type="button" class="micro-btn" data-pick="328" aria-pressed="false">
           <strong>ATmega328</strong>
@@ -654,7 +657,7 @@
     </div>
 
     <div data-micro="128" class="card">
-      <h2>PCB and Schematic Files Atmega 128A</h2>
+      <h2>PCB and Schematic Files ATmega128A</h2>
       <img src="rangmang_schematics_128a.png" alt="ATmega128A PCB Schematic" loading="lazy">
     </div>
         <div data-micro="128" class="card">
@@ -663,7 +666,7 @@
     </div>
 
     <div data-micro="328" class="card">
-      <h2>PCB and Schematic Files Atmega 328P</h2>
+      <h2>PCB and Schematic Files ATmega328P</h2>
       <img src="rangmang_schematics_328p.png" alt="ATmega328P PCB Schematic" loading="lazy">
     </div>
 
@@ -685,7 +688,7 @@
 
       <ul>
         <li><strong>A (Address)</strong> – Module address (1–98 for specific module, 99 for all).</li>
-        <li><strong>D (Mode)</strong> – Dance styles (<span data-micro="128">1–98</span><span data-micro="328 arduino stm32">1–55</span>), or 99 for random dance selection.<span data-micro="128"> D93–D97 are sound-reactive and D98 picks one of them at random (see <a href="#sound">Sound-Reactive Effects</a>).</span></li>
+        <li><strong>D (Mode)</strong> – Dance styles (<span data-micro="128">1–98</span><span data-micro="328 arduino stm32">1–55</span>), or 99 for random dance selection<span data-micro="128"> (a random effect among the visual effects D1&ndash;D92)</span>.<span data-micro="128"> D93–D97 are sound-reactive and D98 picks one of them at random (see <a href="#sound">Sound-Reactive Effects</a>).</span></li>
         <li><strong>R / G / B</strong> – Color intensity values. Normal range: 0–250.
           <ul><li>251–255 → Random Red / Green / Blue</li></ul>
         </li>
@@ -694,7 +697,7 @@
         <li><strong>M (Pixel Count)</strong> – Number of dancing pixels.
           <ul>
             <li data-micro="328 arduino stm32">Range 1–450</li>
-            <li data-micro="128">Range 1–999</li>
+            <li data-micro="128">Range 1–899</li>
           </ul>
         </li>
       </ul>
@@ -718,6 +721,75 @@
               <td>A1</td><td>D12</td><td>R251</td><td>G251</td><td>B251</td>
               <td>S1</td><td>E1</td><td>M128</td>
             </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div data-micro="128" class="card" id="effects">
+      <h2>Dance Effects List (ATmega128)</h2>
+      <p>
+        Choose the effect with the <strong>D</strong> parameter, for example <code>A1D1R0G200B0S10E10M300</code>.
+        D1&ndash;D92 are the visual effects listed below. D93&ndash;D98 are sound-reactive (see
+        <a href="#sound">Sound-Reactive Effects</a>). D99 picks a random effect among D1&ndash;D92.
+      </p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr><th>D (Mode)</th><th>Effect</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>D1&ndash;D3</td><td>Snake run / return / run+return (slow)</td></tr>
+            <tr><td>D4&ndash;D6</td><td>Snake run / return / run+return (fast)</td></tr>
+            <tr><td>D7&ndash;D9</td><td>Snake random color, slow (run / return / both)</td></tr>
+            <tr><td>D10&ndash;D12</td><td>Snake random color, fast (run / return / both)</td></tr>
+            <tr><td>D13</td><td>Snake run+return, slow, random color</td></tr>
+            <tr><td>D14&ndash;D16</td><td>Half snake out from middle (D16 alternates)</td></tr>
+            <tr><td>D17&ndash;D18</td><td>Half-half right / left</td></tr>
+            <tr><td>D19&ndash;D20</td><td>Star run slow (two variants)</td></tr>
+            <tr><td>D21</td><td>Star run+return slow</td></tr>
+            <tr><td>D22&ndash;D24</td><td>Star run / return / both (fast)</td></tr>
+            <tr><td>D25</td><td>Snake grow-up (slow)</td></tr>
+            <tr><td>D26&ndash;D27</td><td>Star playful / Snake-star playful</td></tr>
+            <tr><td>D28</td><td>Star fillers</td></tr>
+            <tr><td>D29</td><td>Movable light</td></tr>
+            <tr><td>D30</td><td>Snake run+return colored</td></tr>
+            <tr><td>D31&ndash;D33</td><td>Star diamonds blink (slow / fast / faster)</td></tr>
+            <tr><td>D34</td><td>Disco</td></tr>
+            <tr><td>D35</td><td>Fill strip color</td></tr>
+            <tr><td>D36</td><td>Breathing</td></tr>
+            <tr><td>D37&ndash;D39</td><td>Percolate run / return / both</td></tr>
+            <tr><td>D40&ndash;D42</td><td>Snake 1-2 run / return / both</td></tr>
+            <tr><td>D43&ndash;D45</td><td>Snake 1-2 reversed run / return / both</td></tr>
+            <tr><td>D46&ndash;D48</td><td>Snake relax run / return / both</td></tr>
+            <tr><td>D49&ndash;D51</td><td>Snake rainbow (forward / reverse / both)</td></tr>
+            <tr><td>D52&ndash;D54</td><td>Snake rainbow LP (forward / reverse / both)</td></tr>
+            <tr><td>D55</td><td>Snake rainbow BL</td></tr>
+            <tr><td>D56&ndash;D57</td><td>Snake rise-fall blink (two variants)</td></tr>
+            <tr><td>D58</td><td>Comet bounce</td></tr>
+            <tr><td>D59</td><td>Twinkle fade</td></tr>
+            <tr><td>D60&ndash;D62</td><td>Wave pulse / reverse / RR</td></tr>
+            <tr><td>D63</td><td>Meteor rain</td></tr>
+            <tr><td>D64</td><td>Theater chase</td></tr>
+            <tr><td>D65&ndash;D68</td><td>Fire: flame / reverse / edges-in / center-out</td></tr>
+            <tr><td>D69</td><td>Rain drops</td></tr>
+            <tr><td>D70</td><td>Sparkle two</td></tr>
+            <tr><td>D71&ndash;D74</td><td>Stack fill: normal / reverse / edges-in / center-out</td></tr>
+            <tr><td>D75</td><td>Heartbeat</td></tr>
+            <tr><td>D76</td><td>Lightning</td></tr>
+            <tr><td>D77</td><td>Plasma wave</td></tr>
+            <tr><td>D78</td><td>Snake cross</td></tr>
+            <tr><td>D79</td><td>Stripes slide</td></tr>
+            <tr><td>D80&ndash;D81</td><td>Meteor shower / reverse</td></tr>
+            <tr><td>D82</td><td>Pendulum</td></tr>
+            <tr><td>D83</td><td>Gradient scroll</td></tr>
+            <tr><td>D84</td><td>Pulse rings</td></tr>
+            <tr><td>D85&ndash;D88</td><td>Equalizer bar: normal / reverse / edges-in / center-out</td></tr>
+            <tr><td>D89</td><td>Color fade walk</td></tr>
+            <tr><td>D90</td><td>Wave collision</td></tr>
+            <tr><td>D91</td><td>Center bloom</td></tr>
+            <tr><td>D92</td><td>Wander block</td></tr>
           </tbody>
         </table>
       </div>
@@ -764,16 +836,72 @@
       </ul>
     </div>
 
+    <div data-micro="128" class="card" id="remote">
+      <h2>Infrared Remote Control (ATmega128)</h2>
+      <p>
+        The ATmega128 version can be controlled with a 24-key RC5 infrared remote. Every key is described below.
+      </p>
+
+      <img src="remote.jpg" alt="24-key infrared remote used with RANGMANG" loading="lazy">
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr><th>Key</th><th>Function</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>ON</td><td>Turns the strip on. In dance mode, each press also switches the random-color option (R/G/B values 251&ndash;255).</td></tr>
+            <tr><td>OFF</td><td>Turns the strip off.</td></tr>
+            <tr><td>Sun icon, left (UP)</td><td>Solid color mode: increases the brightness of the selected R, G, B or W color by 10 per press (maximum 250). Dance mode: next effect.</td></tr>
+            <tr><td>Sun icon, right (DOWN)</td><td>Solid color mode: decreases the brightness of the selected R, G, B or W color by 10 per press (minimum 10). Dance mode: previous effect (in sound mode it stops at D93).</td></tr>
+            <tr><td>R, G, B, W</td><td>Red, green, blue and white at level 100.</td></tr>
+            <tr><td>12 color keys</td><td>Preset colors, listed in the table below.</td></tr>
+            <tr><td>FLASH</td><td>Switches to solid color mode and shows the last selected color.</td></tr>
+            <tr><td>STROBE</td><td>Switches to dance mode. Each press cycles through: dance effects, sound effects (D93), random dance (D99).</td></tr>
+            <tr><td>FADE</td><td>Sends the current setting to the module with address 1. The strip blinks briefly to confirm.</td></tr>
+            <tr><td>SMOOTH</td><td>Sends the current setting to the module with address 2. The strip blinks briefly to confirm.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Color keys</h3>
+      <p>The 12 color keys sit between the R, G, B, W row and the bottom of the remote. In dance mode the same keys set the effect color.</p>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr><th>Row</th><th>Left column</th><th>Middle column</th><th>Right column</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Peach</td><td>Light Green</td><td>Light Blue</td></tr>
+            <tr><td>2</td><td>Orange</td><td>Turquoise</td><td>Dark Purple</td></tr>
+            <tr><td>3</td><td>Coral</td><td>Dark Teal</td><td>Magenta</td></tr>
+            <tr><td>4</td><td>Yellow</td><td>Navy Blue</td><td>Violet</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div data-micro="128" class="card" id="commands">
+      <h2>Power and Memory Commands (ATmega128)</h2>
+      <ul>
+        <li><strong>on / off</strong> &ndash; send <code>on</code> or <code>off</code> as a separate line to switch the strip on or off. The power state is stored and restored when the module is powered again. While the module is off, other commands are ignored and it replies <code>RANGMANG OFF</code>.</li>
+        <li><strong>M996</strong> &ndash; full pixel wipe: clears the strip and erases all stored memory slots.</li>
+        <li><strong>M997</strong> &ndash; clears all pixels without affecting any memory.</li>
+        <li><strong>M998</strong> &ndash; fills all pixels with the R/G/B color of the command, without using or modifying memory.</li>
+      </ul>
+      <p>The M996&ndash;M998 values are used with D0 (solid color), for example <code>A99D0R0G0B0S0E0M996</code> or <code>A1D0R0G200B0S0E0M998</code>.</p>
+    </div>
+
     <div class="card" id="solid-color">
-      <h2>RANGMANG Fixed Color Mode Configuration <span data-micro="128">(ATmega128 – 999 Pixels)</span><span data-micro="328 arduino stm32">(ATmega328 – 450 Pixels)</span></h2>
+      <h2>RANGMANG Fixed Color Mode Configuration <span data-micro="128">(ATmega128 – 900 Pixels)</span><span data-micro="328 arduino stm32">(ATmega328 – 450 Pixels)</span></h2>
 
       <ul>
         <li><strong>A (Address)</strong> – Module address (1–98 for specific module, 99 for all).</li>
         <li><strong>D (Mode)</strong> – Must always be 0 (D0) for solid color.</li>
         <li><strong>R / G / B</strong> – Color intensity values, range: 0–255.</li>
-        <li><strong>S (Start Pixel)</strong> – Start position for colored pixels, range: <span data-micro="128">0–999</span><span data-micro="328 arduino stm32">0–450</span>.</li>
-        <li><strong>E (End Pixel)</strong> – End position for colored pixels, range: <span data-micro="128">0–999</span><span data-micro="328 arduino stm32">0–450</span>.</li>
-        <li><strong>M (Memory Slot)</strong> – Memory control: 0 (M0) without save, 1–99 for saving to slots.</li>
+        <li><strong>S (Start Pixel)</strong> – Start position for colored pixels, range: <span data-micro="128">0–899</span><span data-micro="328 arduino stm32">0–450</span>.</li>
+        <li><strong>E (End Pixel)</strong> – End position for colored pixels, range: <span data-micro="128">0–899</span><span data-micro="328 arduino stm32">0–450</span>.</li>
+        <li><strong>M (Memory Slot)</strong> – Memory control: 0 (M0) without save, 1–98 for saving to slots.</li>
       </ul>
 
       <div class="table-container">
@@ -818,7 +946,7 @@ Use a single wire to solder and connect the input and output pins of the regulat
     </div>
 
     <div data-micro="128" class="card">
-      <h2>RANGMANG ATmega128 – 999 Pixels</h2>
+      <h2>RANGMANG ATmega128 – 900 Pixels</h2>
       <pre>' Inputs format: ADRGBSEM (Leading zeros are optional)
 ' Example: A1D0R0G0B0S0E0M0
 ' A1 TO A98    FOR ADDRESS MODULE   A99 FOR ALL
@@ -826,21 +954,25 @@ Use a single wire to solder and connect the input and output pins of the regulat
 ' R: 0 TO 255   RED COLOR
 ' G: 0 TO 255   GREEN COLOR
 ' B: 0 TO 255   BLUE COLOR
-' S: 0 TO 999   RGB STRIP START POSITION FOR COLORED PIXEL
-' E: 0 TO 999   RGB STRIP END POSITION FOR COLORED PIXEL
+' S: 0 TO 899   RGB STRIP START POSITION FOR COLORED PIXEL
+' E: 0 TO 899   RGB STRIP END POSITION FOR COLORED PIXEL
 ' M: 0 TO 98    M0 WITHOUT MEMORY SAVE   M1 TO M98 SAVE SLOT MEMORY
+'!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+'M996 performs a full pixel wipe on the LED strip and erases all stored memory.
+'M997 clears all pixels on the LED strip without affecting any memory
+'M998 quickly fills all pixels on the LED strip without using or modifying memory
 
 ' IF D1 TO D98   DANCE
 '   D1 TO D92    VISUAL EFFECTS
 '   D93 TO D97   SOUND / MICROPHONE EFFECTS (ADC0 = PF0 = PIN 61, ATmega128 only)
 '   D98          RANDOM SELECT ONE OF THE SOUND EFFECTS D93 TO D97
-' D99   FOR RANDOM SELECT DANCE
+' D99   FOR RANDOM SELECT DANCE (ONE OF THE VISUAL EFFECTS D1 TO D92)
 ' R: 0 TO 250   RED COLOR   251 TO 255 FOR RANDOM RED COLOR
 ' G: 0 TO 250   GREEN COLOR   251 TO 255 FOR RANDOM GREEN COLOR
 ' B: 0 TO 250   BLUE COLOR   251 TO 255 FOR RANDOM BLUE COLOR
 ' S: 0 TO 999   RGB STRIP FIRST DELAY EFFECT (ms)
 ' E: 0 TO 999   RGB STRIP SECOND DELAY EFFECT (ms)
-' M: 1 TO 999   SET HOW MANY PIXELS DANCING (IN SOUND EFFECTS M ALSO SETS SENSITIVITY)</pre>
+' M: 1 TO 899   SET HOW MANY PIXELS DANCING (IN SOUND EFFECTS M ALSO SETS SENSITIVITY)</pre>
     </div>
 
     <div data-micro="328" class="card">
@@ -1817,10 +1949,25 @@ Actual Code to Write for WS2811: R: 10, G: 44, B: 123</pre>
       <h2>Downloads</h2>
       <div class="download-box">
         <p><a href="soifgo_rangmang_design.zip" download>📦 Download soifgo_rangmang_design</a></p>
-        <p data-micro="128"><a href="Atmega128.zip" download>📦 Download Atmega128 File</a></p>
-        <p data-micro="328"><a href="Atmega328P.zip" download>📦 Download Atmega328P File</a></p>
+        <p data-micro="128"><a href="Atmega128.zip" download>📦 Download ATmega128 File</a></p>
+        <p data-micro="328"><a href="Atmega328P.zip" download>📦 Download ATmega328P File</a></p>
         <p data-micro="arduino"><a href="Rangmang_Arduino.ino" download>📦 Download Arduino Sketch (Rangmang_Arduino.ino)</a></p>
       </div>
+
+      <p data-micro="128 328"><strong>No compilation needed:</strong> connect the USBasp to the microcontroller and run <code>Program Chip.bat</code> from the downloaded folder. The microcontroller is programmed directly, without compiling any code.</p>
+      <p><strong>Open source and customizable:</strong> the source code is included in the downloads and can be customized freely. You are welcome to modify and improve the code yourself.</p>
+      <p style="margin-top:16px;font-size:0.9em;"><strong>License:</strong> free to use, modify and share, with no restrictions and no follow-up. The only requirement is to credit the source <span class="ignore">(RANGMANG, Saeid Moghadam)</span>: <a href="https://soifgo.github.io/rangmang/Rangmang.html" class="ignore">https://soifgo.github.io/rangmang/Rangmang.html</a></p>
+    </div>
+
+    <div class="card" id="soifgo">
+      <h2>About SoifGo</h2>
+      <p>
+        RANGMANG is part of <strong>SoifGo</strong>, a free Android app that runs HTML pages offline and connects them to Arduino, ESP32 and other devices through Bluetooth, MQTT and HTTP.
+      </p>
+      <p>
+        Visit the SoifGo home page for the app, tutorials and other projects, and to send your ideas, suggestions, questions and feedback:
+        <a href="https://soifgo.github.io/" target="_blank" rel="noopener">https://soifgo.github.io/</a>
+      </p>
     </div>
 
     <div class="card">
@@ -1840,6 +1987,18 @@ Actual Code to Write for WS2811: R: 10, G: 44, B: 123</pre>
           When using long RGB strips, make sure to pay attention to the voltage of the microcontroller and Bluetooth. Using an unsuitable regulator or a power supply with insufficient current capacity can cause severe voltage drops, which may lead to the Bluetooth and microcontroller shutting down.
         </p>
       </div>
+    </div>
+
+    <div class="card" id="video">
+      <h2>RANGMANG Video Guide</h2>
+      <p>Watch the video guide: hardware assembly, wiring, programming and using the RANGMANG module.</p>
+      <div class="video-wrapper">
+        <iframe src="https://mega.nz/embed/CPQTEZpZ!mMmZM2ClYfYo8Cyg4IFJLAttlziGFJYxTHC9WIcu8oU"
+                allowfullscreen
+                loading="lazy"
+                title="RANGMANG Video Guide"></iframe>
+      </div>
+      <p style="margin-top:20px;"><strong>YouTube version (with subtitles):</strong> <a href="https://youtu.be/NytcNm8YBQc" target="_blank" rel="noopener">https://youtu.be/NytcNm8YBQc</a></p>
     </div>
 
     <hr>

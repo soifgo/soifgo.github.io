@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera tracker</title>
+<style>
+  body { font-family: sans-serif; background: #0f1a22; color: #e8eef2; margin: 0; padding: 10px; }
+  .vw { position: relative; }
+  video, #ov { width: 100%; display: block; border-radius: 10px; background: #000; object-fit: fill; }
+  #ov { position: absolute; left: 0; top: 0; height: 100%; background: none; pointer-events: none; }
+  #rd { margin: 8px 0; font-size: 15px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  #sw { width: 22px; height: 22px; border-radius: 6px; border: 2px solid #3b4d5a; }
+  fieldset { border: 1px solid #2b3c48; border-radius: 10px; margin: 8px 0; padding: 8px 10px; }
+  legend { font-size: 14px; color: #f0a43a; padding: 0 6px; }
+  label { display: block; margin: 6px 0; font-size: 14px; }
+  select, input[type=range] { width: 100%; font-size: 15px; }
+  select { padding: 8px; border-radius: 8px; background: #1a2a35; color: #e8eef2; border: 0; }
+  button { padding: 12px 18px; font-size: 16px; border-radius: 10px; border: 0; background: #f0a43a; color: #1a1205; }
+  #msg { font-size: 14px; opacity: .85; margin: 6px 0; }
+  #log { font: 13px monospace; background: #0a1218; border-radius: 8px; padding: 8px; min-height: 60px; white-space: pre; overflow: hidden; }
+  small { opacity: .7; font-size: 12px; line-height: 1.5; display: block; }
+</style>
+</head>
+<body>
+  <div class="vw">
+    <video id="v" autoplay playsinline muted></video>
+    <canvas id="ov" width="80" height="60"></canvas>
+  </div>
+  <div id="rd"><span id="st">waiting</span><span id="info"></span><span id="sw" title="Target color"></span></div>
+  <div id="msg"></div>
+  <button id="camBtn">Start camera</button>
+
+  <fieldset><legend>What to detect</legend>
+    <select id="mode">
+      <option value="motion">Motion (anything that moves)</option>
+      <option value="color">Color target (tap the video to pick)</option>
+    </select>
+    <label>Minimum size: <span id="thV">2</span>% of the image <input type="range" id="th" min="0.3" max="20" step="0.1" value="2"></label>
+    <label>Color tolerance: <span id="tolV">60</span> <input type="range" id="tol" min="15" max="150" step="5" value="60"></label>
+    <label>Hold time: <span id="holdV">1500</span> ms before STOP / LOST <input type="range" id="hold" min="300" max="5000" step="100" value="1500"></label>
+  </fieldset>
+
+  <fieldset><legend>What to send to Bluetooth</legend>
+    <label><input type="checkbox" id="oMove" checked> MOVE when it appears, STOP when it is gone</label>
+    <label><input type="checkbox" id="oPos"> Position: POS:x,y (0 to 100)</label>
+    <label>Position every: <span id="rateV">300</span> ms <input type="range" id="rate" min="100" max="2000" step="100" value="300"></label>
+    <label><input type="checkbox" id="oDir"> Direction: DIR:L, DIR:C, DIR:R or DIR:LOST</label>
+    <label><input type="checkbox" id="oCnt"> Count of separate objects seen: CNT:n</label>
+    <label><input type="checkbox" id="oCol"> Target color when picked: COL:r,g,b</label>
+    <small>Everything is computed on the phone. No image is stored or sent. The last lines sent are shown below, also when Bluetooth is not connected.</small>
+  </fieldset>
+  <div id="log">Sent lines appear here</div>
+
+<script>
+function $(id) { return document.getElementById(id); }
+function on(id) { return $(id).checked; }
+function setMsg(t) { $('msg').textContent = t; }
+
+var W = 80, H = 60, N = W * H, MINB = 12;
+var video = $('v'), ov = $('ov').getContext('2d');
+var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+var ctx = cv.getContext('2d', { willReadFrequently: true });
+var prev = null, target = null, timer = null, tries = 0;
+var S = { mv: false, last: 0, cx: 50, cnt: 0, dir: 'LOST', tp: 0, lx: -9, ly: -9 };
+var q = [], qt = 0, lines = [];
+
+function raw(t) {
+  lines.push(t); if (lines.length > 6) lines.shift();
+  $('log').textContent = lines.join('\n');
+  if (window.soifgo) window.soifgo.CallSub('html_bluetooth_rx', true, t);
+}
+function send(t) {
+  q.push(t);
+  if (!qt) qt = setInterval(function () {
+    var x = q.shift();
+    if (x === undefined) { clearInterval(qt); qt = 0; return; }
+    raw(x);
+  }, 120);
+}
+
+function blobs(m) {
+  var seen = new Uint8Array(N), c = 0, st = [], s, p, x, y, sz;
+  for (s = 0; s < N; s++) {
+    if (!m[s] || seen[s]) continue;
+    sz = 0; st.length = 0; st.push(s); seen[s] = 1;
+    while (st.length) {
+      p = st.pop(); sz++; x = p % W; y = (p / W) | 0;
+      if (x > 0 && m[p - 1] && !seen[p - 1]) { seen[p - 1] = 1; st.push(p - 1); }
+      if (x < W - 1 && m[p + 1] && !seen[p + 1]) { seen[p + 1] = 1; st.push(p + 1); }
+      if (y > 0 && m[p - W] && !seen[p - W]) { seen[p - W] = 1; st.push(p - W); }
+      if (y < H - 1 && m[p + W] && !seen[p + W]) { seen[p + W] = 1; st.push(p + W); }
+    }
+    if (sz >= MINB) c++;
+  }
+  return c;
+}
+
+function detect() {
+  if (video.readyState < 2) return;
+  ctx.drawImage(video, 0, 0, W, H);
+  var d = ctx.getImageData(0, 0, W, H).data;
+  var m = new Uint8Array(N), g = new Uint8Array(N);
+  var cnt = 0, sx = 0, sy = 0, x0 = W, y0 = H, x1 = -1, y1 = -1, i, j, x, y, hit;
+  var color = $('mode').value === 'color', tol = +$('tol').value; tol *= tol;
+  for (i = 0, j = 0; i < N; i++, j += 4) {
+    g[i] = (d[j] + d[j + 1] + d[j + 2]) / 3; hit = false;
+    if (color) {
+      if (target) { var a = d[j] - target[0], b = d[j + 1] - target[1], c = d[j + 2] - target[2]; hit = a * a + b * b + c * c < tol; }
+    } else if (prev) hit = Math.abs(g[i] - prev[i]) > 25;
+    if (hit) {
+      m[i] = 1; cnt++; x = i % W; y = (i / W) | 0; sx += x; sy += y;
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+    }
+  }
+  prev = g;
+  var pct = cnt / N * 100, found = pct >= +$('th').value, cx = -1, cy = -1, n = 0, now = Date.now();
+  if (cnt > 0) { cx = Math.round(sx / cnt / W * 100); cy = Math.round(sy / cnt / H * 100); }
+  if (found) { n = blobs(m); S.cx = cx; S.last = now; }
+
+  if (found && !S.mv) { S.mv = true; if (on('oMove')) send('MOVE'); }
+  else if (!found && S.mv && now - S.last > +$('hold').value) { S.mv = false; if (on('oMove')) send('STOP'); }
+
+  if (on('oPos') && found && now - S.tp >= +$('rate').value && Math.abs(cx - S.lx) + Math.abs(cy - S.ly) >= 2) {
+    S.tp = now; S.lx = cx; S.ly = cy; send('POS:' + cx + ',' + cy);
+  }
+  if (on('oDir')) {
+    var dir = !S.mv ? 'LOST' : (S.cx < 40 ? 'L' : S.cx > 60 ? 'R' : 'C');
+    if (dir !== S.dir) { S.dir = dir; send('DIR:' + dir); }
+  }
+  if (on('oCnt') && n !== S.cnt) { S.cnt = n; send('CNT:' + n); }
+
+  ov.clearRect(0, 0, W, H);
+  if (found) {
+    ov.strokeStyle = '#f0a43a'; ov.lineWidth = 1; ov.strokeRect(x0, y0, x1 - x0 + 1, y1 - y0 + 1);
+    var px = sx / cnt, py = sy / cnt; ov.strokeStyle = '#fff'; ov.beginPath();
+    ov.moveTo(px - 4, py); ov.lineTo(px + 4, py); ov.moveTo(px, py - 4); ov.lineTo(px, py + 4); ov.stroke();
+  }
+  $('st').textContent = found ? (color ? 'target seen' : 'moving') : (color && !target ? 'tap video to pick color' : 'nothing');
+  $('info').textContent = pct.toFixed(1) + '%  x' + (found ? cx : '-') + ' y' + (found ? cy : '-') + '  objects ' + n;
+}
+
+video.addEventListener('click', function (e) {
+  if (video.readyState < 2) return;
+  var r = video.getBoundingClientRect();
+  var px = Math.max(2, Math.min(W - 3, Math.round((e.clientX - r.left) / r.width * W)));
+  var py = Math.max(2, Math.min(H - 3, Math.round((e.clientY - r.top) / r.height * H)));
+  ctx.drawImage(video, 0, 0, W, H);
+  var d = ctx.getImageData(px - 2, py - 2, 5, 5).data, R = 0, G = 0, B = 0, k;
+  for (k = 0; k < d.length; k += 4) { R += d[k]; G += d[k + 1]; B += d[k + 2]; }
+  k = d.length / 4; target = [Math.round(R / k), Math.round(G / k), Math.round(B / k)];
+  $('sw').style.background = 'rgb(' + target.join(',') + ')';
+  $('mode').value = 'color';
+  if (on('oCol')) send('COL:' + target.join(','));
+});
+
+function startCamera() {
+  if (video.srcObject) return;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { setMsg('getUserMedia is not available'); return; }
+  navigator.mediaDevices.getUserMedia({
+    video: { facingMode: 'environment', width: { ideal: 320 }, height: { ideal: 240 } }, audio: false
+  }).then(function (s) {
+    video.srcObject = s;
+    setMsg(window.soifgo ? 'Camera on' : 'Camera on (not inside SoifGo: no Bluetooth)');
+    if (!timer) timer = setInterval(detect, 100);
+  }).catch(function (e) {
+    if (e.name === 'NotReadableError' && tries < 3) { tries++; setMsg('Camera busy, retry ' + tries + ' of 3'); setTimeout(startCamera, 1000); }
+    else setMsg('Camera error: ' + e.name);
+  });
+}
+function askCamera() {
+  if (window.soifgo) window.soifgo.CallSub('camera_permission', true);
+  else startCamera();
+}
+function html_camera_status(data) {
+  if (data === 'true') startCamera(); else setMsg('Camera permission denied');
+}
+window.html_camera_status = html_camera_status;
+
+$('camBtn').addEventListener('click', function () { tries = 0; askCamera(); });
+['th', 'tol', 'hold', 'rate'].forEach(function (id) {
+  $(id).addEventListener('input', function () { $(id + 'V').textContent = this.value; });
+});
+window.onload = function () { setTimeout(askCamera, 800); };
+</script>
+</body>
+</html>
