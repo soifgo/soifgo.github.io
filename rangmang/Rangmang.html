@@ -650,6 +650,13 @@
         </table>
       </div>
 
+      <p data-micro="128 328" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+        <strong>Hardware Pinout (ATmega128 TQFP64):</strong><br>
+        • LED Data Output: <strong>PF1 (pin 60)</strong><br>
+        • Microphone Input (ADC): <strong>PF3 (pin 58)</strong><br>
+        • IR Remote Input (RC5): <strong>PD4 (pin 29)</strong>
+      </p>
+
       <p data-micro="128 328">
         Official download link for USBasp Programmer: You can find complete files and information about the USBasp programmer on the developer's official website:
         <a href="https://www.fischl.de/usbasp" target="_blank" rel="noopener">fischl.de/usbasp</a>.
@@ -658,17 +665,50 @@
 
     <div data-micro="128" class="card">
       <h2>PCB and Schematic Files ATmega128A</h2>
-      <img src="rangmang_schematics_128a.png" alt="ATmega128A PCB Schematic" loading="lazy">
+      <img src="rangmang.jpg" alt="ATmega128A PCB Schematic" loading="lazy">
+    </div>
+        <div data-micro="128" class="card">
+      <h2>PCB and Schematic Files ATmega128A</h2>
+      <img src="rangmang_down.png" alt="ATmega128A PCB Schematic" loading="lazy">
+    </div>
+        <div data-micro="128" class="card">
+      <h2>PCB and Schematic Files ATmega128A</h2>
+      <img src="rangmang_up.png" alt="ATmega128A PCB Schematic" loading="lazy">
+    </div>
+        <div data-micro="128" class="card">
+      <h2>PCB and Schematic Files ATmega128A</h2>
+      <img src="rangmang_down.jpg" alt="ATmega128A PCB Schematic" loading="lazy">
+    </div>
+        <div data-micro="128" class="card">
+      <h2>PCB and Schematic Files ATmega128A</h2>
+      <img src="rangmang_up.jpg" alt="ATmega128A PCB Schematic" loading="lazy">
     </div>
         <div data-micro="128" class="card">
       <h2>Schematic : Microphone </h2>
-      <img src="microphone.png" alt="microphone" loading="lazy">
+      <img src="mic.jpg" alt="microphone" loading="lazy">
+    </div>
+        </div>
+        <div data-micro="128" class="card">
+      <h2>Schematic : Microphone </h2>
+      <img src="mic_up.jpg" alt="microphone" loading="lazy">
+    </div>
+        </div>
+        <div data-micro="128" class="card">
+      <h2>Schematic : Microphone </h2>
+      <img src="mic_down.jpg" alt="microphone" loading="lazy">
+    </div>
+        </div>
+        <div data-micro="128" class="card">
+      <h2>Schematic : Microphone </h2>
+      <img src="mic_up.png" alt="microphone" loading="lazy">
+    </div>
+        </div>
+        <div data-micro="128" class="card">
+      <h2>Schematic : Microphone </h2>
+      <img src="mic_down.png" alt="microphone" loading="lazy">
     </div>
 
-    <div data-micro="328" class="card">
-      <h2>PCB and Schematic Files ATmega328P</h2>
-      <img src="rangmang_schematics_328p.png" alt="ATmega328P PCB Schematic" loading="lazy">
-    </div>
+ 
 
     <div class="card" id="dance-mode">
       <h2>RANGMANG Dance Mode Demo</h2>
@@ -799,7 +839,7 @@
       <h2>Sound-Reactive Effects (ATmega128 only)</h2>
       <p>
         The ATmega128 version includes microphone-driven effects. The analog input
-        <strong>ADC0 (PF0, pin 61)</strong> reads the <strong>amplitude</strong> of the incoming audio signal,
+        <strong>ADC3 (PF3, pin 58)</strong> reads the <strong>amplitude</strong> of the incoming audio signal,
         and the LED strip reacts to it in real time.
       </p>
 
@@ -808,7 +848,7 @@
         <p>
           Any microphone module is compatible as long as its analog output stays
           <strong>above 0 V and below 5 V</strong>. Connect the module's analog output to
-          <strong>PF0 (pin 61)</strong> together with a common ground.
+          <strong>PF3 (pin 58)</strong> together with a common ground.
         </p>
       </div>
 
@@ -839,7 +879,9 @@
     <div data-micro="128" class="card" id="remote">
       <h2>Infrared Remote Control (ATmega128)</h2>
       <p>
-        The ATmega128 version can be controlled with a 24-key RC5 infrared remote. Every key is described below.
+        The ATmega128 version can be controlled with a 24-key RC5 infrared remote. 
+        The IR receiver input is connected to <strong>PD4 (pin 29)</strong> on the ATmega128 (TQFP64). 
+        Every key is described below.
       </p>
 
       <img src="remote.jpg" alt="24-key infrared remote used with RANGMANG" loading="lazy">
@@ -885,7 +927,7 @@
       <h2>Power and Memory Commands (ATmega128)</h2>
       <ul>
         <li><strong>on / off</strong> &ndash; send <code>on</code> or <code>off</code> as a separate line to switch the strip on or off. The power state is stored and restored when the module is powered again. While the module is off, other commands are ignored and it replies <code>RANGMANG OFF</code>.</li>
-        <li><strong>M996</strong> &ndash; full pixel wipe: clears the strip and erases all stored memory slots.</li>
+        <li><strong>M996</strong> &ndash; full pixel wipe: clears the strip and erases all stored color memory slots (the module address is preserved).</li>
         <li><strong>M997</strong> &ndash; clears all pixels without affecting any memory.</li>
         <li><strong>M998</strong> &ndash; fills all pixels with the R/G/B color of the command, without using or modifying memory.</li>
       </ul>
@@ -964,7 +1006,7 @@ Use a single wire to solder and connect the input and output pins of the regulat
 
 ' IF D1 TO D98   DANCE
 '   D1 TO D92    VISUAL EFFECTS
-'   D93 TO D97   SOUND / MICROPHONE EFFECTS (ADC0 = PF0 = PIN 61, ATmega128 only)
+'   D93 TO D97   SOUND / MICROPHONE EFFECTS (ADC3 = PF3 = PIN 58, ATmega128 only)
 '   D98          RANDOM SELECT ONE OF THE SOUND EFFECTS D93 TO D97
 ' D99   FOR RANDOM SELECT DANCE (ONE OF THE VISUAL EFFECTS D1 TO D92)
 ' R: 0 TO 250   RED COLOR   251 TO 255 FOR RANDOM RED COLOR
@@ -1262,7 +1304,7 @@ void Red() {
         case 999:
           fill_solid(leds, NUM_LEDS, c); FastLED.show();
           EEPROM.update(3, Rr); EEPROM.update(4, Gg); EEPROM.update(5, Bb);
-          eePutW(6, 999);
+          eePut2W(6, 999);
           break;
       }
     }
@@ -1989,17 +2031,7 @@ Actual Code to Write for WS2811: R: 10, G: 44, B: 123</pre>
       </div>
     </div>
 
-    <div class="card" id="video">
-      <h2>RANGMANG Video Guide</h2>
-      <p>Watch the video guide: hardware assembly, wiring, programming and using the RANGMANG module.</p>
-      <div class="video-wrapper">
-        <iframe src="https://mega.nz/embed/CPQTEZpZ!mMmZM2ClYfYo8Cyg4IFJLAttlziGFJYxTHC9WIcu8oU"
-                allowfullscreen
-                loading="lazy"
-                title="RANGMANG Video Guide"></iframe>
-      </div>
-      <p style="margin-top:20px;"><strong>YouTube version (with subtitles):</strong> <a href="https://youtu.be/NytcNm8YBQc" target="_blank" rel="noopener">https://youtu.be/NytcNm8YBQc</a></p>
-    </div>
+
 
     <hr>
 
@@ -2126,200 +2158,4 @@ Actual Code to Write for WS2811: R: 10, G: 44, B: 123</pre>
       'swahili': { label: 'Swahili', dir: 'ltr' },
       'vietnamese': { label: 'Tiếng Việt', dir: 'ltr' },
       'hausa': { label: 'Hausa', dir: 'ltr' },
-      'gujarati': { label: 'ગુજરાતી', dir: 'ltr' },
-      'javanese': { label: 'Basa Jawa', dir: 'ltr' },
-      'polish': { label: 'Polski', dir: 'ltr' },
-      'dutch': { label: 'Nederlands', dir: 'ltr' },
-      'filipino': { label: 'Filipino', dir: 'ltr' },
-      'pashto': { label: 'پښتو', dir: 'rtl' },
-      'ukrainian': { label: 'Українська', dir: 'ltr' },
-      'romanian': { label: 'Română', dir: 'ltr' },
-      'czech': { label: 'Čeština', dir: 'ltr' },
-      'hungarian': { label: 'Magyar', dir: 'ltr' },
-      'swedish': { label: 'Svenska', dir: 'ltr' },
-      'norwegian': { label: 'Norsk', dir: 'ltr' },
-      'danish': { label: 'Dansk', dir: 'ltr' },
-      'greek': { label: 'Ελληνικά', dir: 'ltr' },
-      'azerbaijani': { label: 'Azərbaycanca', dir: 'ltr' },
-      'armenian': { label: 'Հայերեն', dir: 'ltr' },
-      'georgian': { label: 'ქართული', dir: 'ltr' },
-      'malay': { label: 'Melayu', dir: 'ltr' },
-      'bulgarian': { label: 'Български', dir: 'ltr' },
-      'serbian': { label: 'Srpski', dir: 'ltr' },
-      'afrikaans': { label: 'Afrikaans', dir: 'ltr' },
-      'amharic': { label: 'Amharic', dir: 'ltr' },
-      'spanish_latam': { label: 'Español (Latinoamérica)', dir: 'ltr' }
-    };
-
-    var DEFAULT_LANG = 'english';
-    var FALLBACK_CHANNELS = ['giteeAI', 'client.edge', 'siliconflow'];
-
-    var langBtn = document.getElementById('langBtn');
-    var langDropdown = document.getElementById('langDropdown');
-    var currentLangLabel = document.getElementById('currentLangLabel');
-
-    function buildLanguageList() {
-      var html = '';
-      for (var code in LANGUAGES) {
-        if (LANGUAGES.hasOwnProperty(code)) {
-          var lang = LANGUAGES[code];
-          html += '<a href="javascript:void(0)" class="lang-item ignore" data-lang="' + code + '" data-dir="' + lang.dir + '">' + lang.label + '</a>';
-        }
-      }
-      langDropdown.innerHTML = html;
-      var items = langDropdown.querySelectorAll('.lang-item');
-      for (var i = 0; i < items.length; i++) {
-        items[i].addEventListener('click', function(e) {
-          e.preventDefault();
-          changeLanguage(this.getAttribute('data-lang'), this.getAttribute('data-dir'));
-        });
-      }
-    }
-
-    function waitForTranslation(element, originalText, timeoutMs) {
-      return new Promise(function(resolve) {
-        var start = Date.now();
-        var timer = setInterval(function() {
-          if (element.textContent !== originalText) {
-            clearInterval(timer);
-            resolve(true);
-          } else if (Date.now() - start > timeoutMs) {
-            clearInterval(timer);
-            resolve(false);
-          }
-        }, 200);
-      });
-    }
-
-    function applyChannel(channel) {
-      try {
-        translate.service.use(channel);
-        return true;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    function resetToEnglish() {
-      try { localStorage.removeItem('soifgo-lang'); } catch (e) {}
-      document.documentElement.setAttribute('dir', 'ltr');
-      document.documentElement.setAttribute('lang', 'en');
-      currentLangLabel.textContent = LANGUAGES.english.label;
-      langDropdown.classList.remove('show');
-      setTimeout(function() {
-        location.reload();
-      }, 100);
-    }
-
-    function changeLanguage(langCode, langDir) {
-      if (langCode === 'english') {
-        resetToEnglish();
-        return;
-      }
-
-      var testElement = document.querySelector('h1');
-      var originalText = testElement ? testElement.textContent : '';
-
-      function tryChannel(index) {
-        if (index >= FALLBACK_CHANNELS.length) {
-          console.warn('All fallback channels failed.');
-          return;
-        }
-
-        var channel = FALLBACK_CHANNELS[index];
-        applyChannel(channel);
-
-        translate.changeLanguage(TRANSLATE_ID[langCode] || langCode);
-        if (typeof translate.execute === 'function') {
-          translate.execute();
-        }
-
-        waitForTranslation(testElement, originalText, 3000).then(function(success) {
-          if (!success) {
-            console.warn('Channel ' + channel + ' failed, trying next...');
-            tryChannel(index + 1);
-          } else {
-            try { localStorage.setItem('soifgo-lang', langCode); } catch (e) {}
-            document.documentElement.setAttribute('dir', langDir);
-            document.documentElement.setAttribute('lang', langCode === 'persian' ? 'fa' : langCode);
-            currentLangLabel.textContent = LANGUAGES[langCode].label;
-            langDropdown.classList.remove('show');
-          }
-        });
-      }
-
-      tryChannel(0);
-    }
-
-    langBtn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      langDropdown.classList.toggle('show');
-    });
-
-    document.addEventListener('click', function() {
-      langDropdown.classList.remove('show');
-    });
-
-    function getSavedLang() {
-      try {
-        var saved = localStorage.getItem('soifgo-lang');
-        if (saved && LANGUAGES[saved] && saved !== 'english') {
-          return saved;
-        }
-      } catch (e) {}
-      return null;
-    }
-
-    function initTranslate() {
-      var savedLang = getSavedLang();
-      if (!savedLang) {
-        document.documentElement.setAttribute('dir', 'ltr');
-        document.documentElement.setAttribute('lang', 'en');
-        currentLangLabel.textContent = LANGUAGES.english.label;
-        return;
-      }
-
-      translate.language.setLocal('english');
-      translate.service.use(FALLBACK_CHANNELS[0]);
-      translate.selectLanguageTag.show = false;
-      translate.execute();
-      if (translate.listener && translate.listener.start) {
-        translate.listener.start();
-      }
-    }
-
-    function restoreLanguageUI() {
-      var savedLang = getSavedLang();
-      if (savedLang) {
-        var lang = LANGUAGES[savedLang];
-        document.documentElement.setAttribute('dir', lang.dir);
-        document.documentElement.setAttribute('lang', savedLang === 'persian' ? 'fa' : savedLang);
-        currentLangLabel.textContent = lang.label;
-        return savedLang;
-      }
-      currentLangLabel.textContent = LANGUAGES[DEFAULT_LANG].label;
-      return null;
-    }
-
-    buildLanguageList();
-    var restored = restoreLanguageUI();
-
-    function bootTranslate() {
-      initTranslate();
-      if (restored) {
-        setTimeout(function() {
-          changeLanguage(restored, LANGUAGES[restored].dir);
-        }, 500);
-      }
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', bootTranslate);
-    } else {
-      bootTranslate();
-    }
-  })();
-  </script>
-
-</body>
-</html>
+      'gujarati': { label
