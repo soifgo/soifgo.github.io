@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoifGo Media Permission Test</title>
+<style>
+  body {
+    direction: rtl;
+    font-family: sans-serif;
+    background: #f4f4f4;
+    color: #222;
+    padding: 18px;
+    line-height: 1.8;
+  }
+  button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    font-size: 16px;
+  }
+  #result {
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 12px;
+    min-height: 150px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+</style>
+</head>
+<body>
+
+<h2>آزمایش دوربین و میکروفون سویفگو</h2>
+
+<p>
+این صفحه چیزی ضبط یا ارسال نمی‌کند.
+هر جریان رسانه‌ای پس از چند ثانیه متوقف می‌شود.
+</p>
+
+<button onclick="testCamera()">۱. آزمایش دوربین</button>
+<button onclick="testMicrophone()">۲. آزمایش میکروفون</button>
+<button onclick="stopAll()">توقف دسترسی‌ها</button>
+
+<h3>نتیجه:</h3>
+<div id="result">آماده آزمایش</div>
+
+<script>
+let activeStream = null;
+let cameraPending = false;
+let stopTimer = null;
+
+function log(message) {
+  const box = document.getElementById("result");
+  box.textContent += "\n" + message;
+  box.scrollTop = box.scrollHeight;
+}
+
+function stopAll() {
+  if (stopTimer) {
+    clearTimeout(stopTimer);
+    stopTimer = null;
+  }
+
+  if (activeStream) {
+    activeStream.getTracks().forEach(track => track.stop());
+    activeStream = null;
+    log("جریان رسانه متوقف شد.");
+  } else {
+    log("جریان فعالی برای توقف وجود ندارد.");
+  }
+}
+
+function startAutoStop() {
+  if (stopTimer) clearTimeout(stopTimer);
+
+  stopTimer = setTimeout(() => {
+    stopAll();
+    log("توقف خودکار پس از ۵ ثانیه انجام شد.");
+  }, 5000);
+}
+
+async function openMedia(kind) {
+  if (!navigator.mediaDevices ||
+      !navigator.mediaDevices.getUserMedia) {
+    log("خطا: getUserMedia در این محیط در دسترس نیست.");
+    return;
+  }
+
+  try {
+    const constraints = kind === "camera"
+      ? { video: true, audio: false }
+      : { video: false, audio: true };
+
+    log("درخواست واقعی " + kind + " به WebView ارسال شد.");
+
+    activeStream =
+      await navigator.mediaDevices.getUserMedia(constraints);
+
+    const tracks = activeStream.getTracks();
+
+    log("نتیجه: دسترسی موفق بود.");
+    log("تعداد Track: " + tracks.length);
+
+    tracks.forEach(track => {
+      log("نوع: " + track.kind + " | وضعیت: " + track.readyState);
+    });
+
+    log("جریان تا ۵ ثانیه فعال می‌ماند.");
+    startAutoStop();
+
+  } catch (error) {
+    log("دسترسی ناموفق بود.");
+    log("نام خطا: " + error.name);
+    log("شرح: " + error.message);
+  }
+}
+
+/* Camera: SoifGo permission bridge first */
+function testCamera() {
+  stopAll();
+
+  if (!window.soifgo ||
+      typeof window.soifgo.CallSub !== "function") {
+    log("پل soifgo در این صفحه در دسترس نیست.");
+    return;
+  }
+
+  if (cameraPending) {
+    log("درخواست دوربین قبلی هنوز پاسخ نگرفته است.");
+    return;
+  }
+
+  cameraPending = true;
+  log("درخواست camera_permission به سویفگو ارسال شد.");
+
+  try {
+    window.soifgo.CallSub("camera_permission", true);
+  } catch (error) {
+    cameraPending = false;
+    log("خطا در فراخوانی پل: " + error.message);
+  }
+}
+
+/* Official SoifGo camera response receiver */
+function html_camera_status(data) {
+  cameraPending = false;
+
+  log("پاسخ سویفگو: " + String(data));
+
+  if (data === "true") {
+    log("مجوز دوربین از سوی سویفگو تأیید شد.");
+    openMedia("camera");
+  } else {
+    log("سویفگو مجوز دوربین را تأیید نکرد.");
+  }
+}
+
+window.html_camera_status = html_camera_status;
+
+/* Microphone: standard browser request; no CallSub */
+function testMicrophone() {
+  stopAll();
+  log("درخواست استاندارد میکروفون؛ بدون فراخوانی CallSub.");
+  openMedia("microphone");
+}
+
+</script>
+</body>
+</html>
