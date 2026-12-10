@@ -86,7 +86,6 @@ If you cannot open or load the long Markdown file, use the short HTML manual ins
 
 These are separate projects that use SoifGo as the phone-side interface. The bridge rules above apply to any HTML they use.
 
-- [PROG209](https://soifgo.github.io/prog209/prog209_gude.html): Wireless AI-driven self-programming smart PLC (ATmega128). Studio page: https://soifgo.github.io/prog209/prog209.html . AI code-generation rules: https://soifgo.github.io/prog209/AI_INSTRUCTION.md
 - [CMI209](https://soifgo.github.io/cmi209/cmi209.html): CNC module (ATmega328P), Bluetooth and G-code controller.
 - [RANGMANG](https://soifgo.github.io/rangmang/Rangmang.html): ATmega128/328 serial RGB controller for addressable LEDs (WS2812/WS2811).
 - [GIF209](https://soifgo.github.io/gif209/gif209.html): STM32F030K6T6 open-source WS2812/WS2811 LED controller, 19 channels, 220 pixels per channel by default (`STRIP_LEN`), SD card record/play (raw sectors, no filesystem), skip-unchanged speed option and Bluetooth UART control (115200 baud). Bare-metal C firmware, no HAL. Quick reference and full source are at https://soifgo.github.io/gif209/gif209.html#for-ai . Plain-text firmware: https://soifgo.github.io/gif209/main.c

@@ -628,7 +628,6 @@ Everything below is hosted on the official site and is written so that both peop
 
 | Project | What it is | Link |
 |---|---|---|
-| PROG209 | Wireless AI-driven self-programming smart PLC (ATmega128) | [Guide](https://soifgo.github.io/prog209/prog209_gude.html) · [Studio](https://soifgo.github.io/prog209/prog209.html) |
 | CMI209 | CNC module (ATmega328P), Bluetooth and G-code controller | [Page](https://soifgo.github.io/cmi209/cmi209.html) |
 | RANGMANG | Serial RGB controller for addressable LEDs (ATmega128/328, Arduino and STM32 code) | [Page](https://soifgo.github.io/rangmang/Rangmang.html) |
 | GIF209 | STM32 WS2812 LED controller, 19 channels, SD card record/play | [Page](https://soifgo.github.io/gif209/gif209.html) · [Web app](https://soifgo.github.io/gif209/gif209_app.html) |

@@ -537,20 +537,6 @@
   </url>
 
   <url>
-    <loc>https://soifgo.github.io/prog209/prog209.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://soifgo.github.io/prog209/prog209_gude.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
     <loc>https://soifgo.github.io/note_out/soifgo_note_send_receive_simulator.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
