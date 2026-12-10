@@ -347,10 +347,11 @@
     :where(a) { color: var(--link); }
     :where(a:hover) { color: var(--link-hover); }
 
-    :root,
-[data-theme="light"] {
-      color-scheme: only light;
-      --primary: #2563eb;
+:root,
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --primary: #4f8cff;
+      --primary-light: #6aa0ff;
       --link: #7db4ff;
       --link-hover: #b3d2ff;
       --purple: #9b59b6;
@@ -385,6 +386,7 @@
     }
 
     [data-theme="light"] {
+      color-scheme: only light;
       --primary: #2563eb;
       --primary-light: #3b82f6;
       --link: #1d4ed8;
@@ -429,7 +431,7 @@
       transition: background 0.3s ease, color 0.3s ease;
     }
 
-    ::-webkit-scrollbar { width: 15px; }
+::-webkit-scrollbar { width: 15px; height: 12px; }
     ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
     ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
 
