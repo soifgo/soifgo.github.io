@@ -17,8 +17,8 @@
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="googlebot" content="index, follow" />
 
-  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" id="metaColorScheme" content="dark" />
+  <meta name="theme-color" id="metaThemeColor" content="#0f172a" />
 
   <link rel="canonical" href="https://soifgo.github.io/" />
   <link rel="alternate" type="text/plain" href="https://soifgo.github.io/llms.txt" title="llms.txt - SoifGo index for AI assistants" />
@@ -327,16 +327,18 @@
 <!-- ============ THEME BOOT (before render) - FIXED ============ -->
 <script>
   (function() {
+    var theme = 'dark';
     try {
       var savedTheme = localStorage.getItem('soifgo-theme');
       if (savedTheme === 'light' || savedTheme === 'dark') {
-        document.documentElement.setAttribute('data-theme', savedTheme);
-      } else {
-        document.documentElement.setAttribute('data-theme', 'dark');
+        theme = savedTheme;
       }
-    } catch (e) {
-      document.documentElement.setAttribute('data-theme', 'dark');
-    }
+    } catch (e) {}
+    document.documentElement.setAttribute('data-theme', theme);
+    var mc = document.getElementById('metaColorScheme');
+    if (mc) mc.setAttribute('content', theme === 'light' ? 'only light' : 'dark');
+    var mt = document.getElementById('metaThemeColor');
+    if (mt) mt.setAttribute('content', theme === 'light' ? '#f8fafc' : '#0f172a');
   })();
 </script>
   <style>
@@ -346,9 +348,9 @@
     :where(a:hover) { color: var(--link-hover); }
 
     :root,
-    [data-theme="dark"] {
-      --primary: #4f8cff;
-      --primary-light: #6aa0ff;
+[data-theme="light"] {
+      color-scheme: only light;
+      --primary: #2563eb;
       --link: #7db4ff;
       --link-hover: #b3d2ff;
       --purple: #9b59b6;
@@ -3260,7 +3262,7 @@ window.api_rx = api_rx;</code></pre><br>
       var themeToggle = document.getElementById('themeToggle');
       var themeIcon = document.getElementById('themeIcon');
 
-      function updateIcon(theme) {
+function updateIcon(theme) {
         if (theme === 'light') {
           themeIcon.textContent = '🌙';
           themeToggle.title = 'Switch to dark mode';
@@ -3268,6 +3270,10 @@ window.api_rx = api_rx;</code></pre><br>
           themeIcon.textContent = '☀️';
           themeToggle.title = 'Switch to light mode';
         }
+        var mc = document.getElementById('metaColorScheme');
+        if (mc) mc.setAttribute('content', theme === 'light' ? 'only light' : 'dark');
+        var mt = document.getElementById('metaThemeColor');
+        if (mt) mt.setAttribute('content', theme === 'light' ? '#f8fafc' : '#0f172a');
       }
 
       var currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
