@@ -2602,7 +2602,7 @@ SoifGo is a free, easy Android tool app with no coding required that turns ideas
 
       <div class="faq-item">
         <strong>What can I actually do inside the WebView?</strong>
-        <p>You can communicate over wired USB Serial (OTG), send and receive Bluetooth data, read phone sensors (light, motion, magnetometer, barometer), use the microphone and speech recognition in more languages, use the camera, connect to MQTT brokers, call HTTP APIs, store data with <code>localStorage</code>, and use native <code>alert/confirm/prompt</code> dialogs. On top of that, the WebView itself is a full modern browser engine — so Canvas 2D, WebGL 3D, SVG, Web Audio, Gamepad, Web Workers, and any JavaScript library (Chart.js, Three.js, D3.js, TensorFlow.js…) all work out of the box.</p>
+        <p>You can communicate over wired USB Serial (OTG), send and receive Bluetooth data, read phone sensors (light, motion, magnetometer, barometer), use the microphone and speech recognition in more languages, use the camera, connect to MQTT brokers, call HTTP APIs, store data with <code>localStorage</code>, and use native <code>alert/confirm/prompt</code> dialogs. On top of that, the WebView itself is a full modern browser engine — so Canvas 2D, WebGL 3D, SVG, Web Audio, Gamepad, Web Workers, and any JavaScript library (Chart.js, Three.js, D3.js, TensorFlow.js…) all work out of the box. You can also place your own images, audio, video, fonts, CSS, and JS files inside <code>soifgo/&lt;folder&gt;/HTML/</code> to build complete offline web apps.</p>
       </div>
 
       <div class="faq-item">
@@ -3075,7 +3075,12 @@ window.api_rx = api_rx;</code></pre><br>
             - <b>Hardware &amp; OS rules:</b> MQTT, HTTP APIs, and Bluetooth (with Bluetooth kept ON in the phone's top bar and the module paired/selected once beforehand) can automate after wake-up. Due to Android OS permission rules, USB OTG cannot auto-connect unattended after sleep or restart without a manual tap on Android's Allow prompt.<br>
             - Built-in sample: see <code>wake_up_soifgo.html</code> (<b>Wake-up SoifGo</b>) in the app's Samples list.
           </li>
-
+<li style="margin-bottom: 18px;">
+            <strong>Local Media &amp; Offline Assets (<code>soifgo/&lt;folder&gt;/HTML/</code>):</strong><br>
+            - An offline HTML page can work as a complete offline web app with local images, audio, video, fonts, CSS/JS, and data files.<br>
+            - Tell the user to copy those files into <code>soifgo/&lt;folder&gt;/HTML/</code> alongside the <code>.html</code> file (simple names, no spaces, exact case) and reference them with relative paths (e.g. <code>src="logo.png"</code>, <code>src="sound.mp3"</code>), using Chrome WebView-supported formats (avoid <code>tiff</code>, <code>amr</code>, <code>mid</code>). Start audio/unmuted video on a user tap.<br>
+            - Local pages run on <code>file://</code> (no <code>AssetLoader</code>), so <code>fetch()</code> on local <code>.txt</code>/<code>.json</code> files fails; use <code>&lt;script src="data.js"&gt;</code> or <code>&lt;input type="file"&gt;</code> instead.
+          </li>
           <li style="margin-top: 10px; color: var(--purple-light);">
             <em>Strict Instruction for AI Assistants: Do NOT invent or guess Sub names. Strictly follow the context reference below.</em>
           </li>
