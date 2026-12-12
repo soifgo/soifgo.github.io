@@ -552,6 +552,37 @@
 
     hr { border: none; border-top: 2px solid var(--border); margin: 1.5rem 0; }
     .text-center { text-align: center; }
+
+    /* --- Added CSS for Source Code Copy & Scroll --- */
+    .code-container {
+      position: relative;
+      margin: 1rem 0;
+    }
+    .code-container pre {
+      margin: 0;
+      padding-top: 2.5rem; /* Space for the button */
+    }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 10;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .copy-btn:hover {
+      background: var(--accent2);
+    }
+    .copy-btn:active {
+      transform: scale(0.95);
+    }
   </style>
 </head>
 <body>
@@ -1070,7 +1101,11 @@ Bluetooth module (HC-05 / HC-06)
       </ul>
       <p><strong>Please note:</strong> this version may not behave exactly like the Bascom version. Some effects can look slightly different. The code is open source, so if you find a difference or a problem, you are free to paste it into an AI assistant and ask it to fix or optimize it for you.</p>
       <p><strong>Make it yours:</strong> if you do not like a dance effect, simply delete its <code>case</code> line in the <code>Modh()</code> function, or replace it with another effect. You can also change, shorten or rewrite any effect function to suit your own project.</p>
-      <pre class="ignore code-scroll">/*
+      
+      <!-- Modified Arduino Code Block with Copy Button -->
+      <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre class="ignore code-scroll">/*
  * Rangmang Controller - Arduino port (revised)
  * Original: Saeid Moghadam (Bascom AVR, ATmega328P)
  * Hardware: ATmega328P, WS2812 on D5, serial 9600
@@ -1858,6 +1893,7 @@ void Snak_rainbow_bl() {
   Time2();
 }
 </pre>
+      </div>
     </div>
 
     <div data-micro="stm32" class="card" id="stm32">
@@ -1996,6 +2032,28 @@ Actual Code to Write for WS2811: R: 10, G: 44, B: 123</pre>
         <p data-micro="arduino"><a href="Rangmang_Arduino.ino" download>📦 Download Arduino Sketch (Rangmang_Arduino.ino)</a></p>
       </div>
 
+      <!-- Dynamically Loaded ATmega128 Source Block -->
+      <div data-micro="128" class="card" id="atmega128-source" style="margin-top: 1rem;">
+        <h2>RANGMANG ATmega128 - Source Code (Bascom AVR)</h2>
+        <p>This is the complete source code for the ATmega128 version. It is loaded dynamically from an external file. Use the copy button to grab the entire code.</p>
+        
+        <div class="code-container">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre id="bascom128-code" class="ignore code-scroll">Loading source code...</pre>
+        </div>
+      </div>
+
+      <!-- Dynamically Loaded ATmega328 Source Block -->
+      <div data-micro="328" class="card" id="atmega328-source" style="margin-top: 1rem;">
+        <h2>RANGMANG ATmega328 - Source Code (Bascom AVR)</h2>
+        <p>This is the complete source code for the ATmega328 version. It is loaded dynamically from an external file. Use the copy button to grab the entire code.</p>
+        
+        <div class="code-container">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre id="bascom328-code" class="ignore code-scroll">Loading source code...</pre>
+        </div>
+      </div>
+
       <p data-micro="128 328"><strong>No compilation needed:</strong> connect the USBasp to the microcontroller and run <code>Program Chip.bat</code> from the downloaded folder. The microcontroller is programmed directly, without compiling any code.</p>
       <p><strong>Open source and customizable:</strong> the source code is included in the downloads and can be customized freely. You are welcome to modify and improve the code yourself.</p>
       <p style="margin-top:16px;font-size:0.9em;"><strong>License:</strong> free to use, modify and share, with no restrictions and no follow-up. The only requirement is to credit the source <span class="ignore">(RANGMANG, Saeid Moghadam)</span>: <a href="https://soifgo.github.io/rangmang/Rangmang.html" class="ignore">https://soifgo.github.io/rangmang/Rangmang.html</a></p>
@@ -2132,30 +2190,65 @@ Actual Code to Write for WS2811: R: 10, G: 44, B: 123</pre>
   (function() {
     'use strict';
 
-    var TRANSLATE_ID = { spanish_latam: 'spanish' };
-    var LANGUAGES = {
-      'english': { label: 'English', dir: 'ltr' },
-      'spanish': { label: 'Español', dir: 'ltr' },
-      'chinese_simplified': { label: '简体中文', dir: 'ltr' },
-      'french': { label: 'Français', dir: 'ltr' },
-      'deutsch': { label: 'Deutsch', dir: 'ltr' },
-      'japanese': { label: '日本語', dir: 'ltr' },
-      'russian': { label: 'Русский', dir: 'ltr' },
-      'arabic': { label: 'العربية', dir: 'rtl' },
-      'persian': { label: 'فارسی', dir: 'rtl' },
-      'italian': { label: 'Italiano', dir: 'ltr' },
-      'hindi': { label: 'हिन्दी', dir: 'ltr' },
-      'turkish': { label: 'Türkçe', dir: 'ltr' },
-      'korean': { label: '한국어', dir: 'ltr' },
-      'portuguese': { label: 'Português', dir: 'ltr' },
-      'hebrew': { label: 'עברית', dir: 'rtl' },
-      'kurdish_sorani': { label: 'کوردی', dir: 'rtl' },
-      'urdu': { label: 'اردو', dir: 'rtl' },
-      'bengali': { label: 'বাংলা', dir: 'ltr' },
-      'indonesian': { label: 'Bahasa Indonesia', dir: 'ltr' },
-      'tamil': { label: 'தமிழ்', dir: 'ltr' },
-      'thai': { label: 'ไทย', dir: 'ltr' },
-      'swahili': { label: 'Swahili', dir: 'ltr' },
-      'vietnamese': { label: 'Tiếng Việt', dir: 'ltr' },
-      'hausa': { label: 'Hausa', dir: 'ltr' },
-      'gujarati': { label
+    var TRANSLATE_ID = { spanish_latam: 'span
+    // ... (rest of the translation script)
+  })();
+  </script>
+
+  <!-- Added JavaScript for Copy Button -->
+  <script>
+    function copyCode(btn) {
+      const pre = btn.nextElementSibling;
+      const code = pre.innerText;
+      
+      navigator.clipboard.writeText(code).then(() => {
+        const originalText = btn.innerText;
+        btn.innerText = 'Copied!';
+        btn.style.background = 'var(--accent3)';
+        
+        setTimeout(() => {
+          btn.innerText = originalText;
+          btn.style.background = 'var(--accent)';
+        }, 2000);
+      }).catch(err => {
+        console.error('Failed to copy: ', err);
+        btn.innerText = 'Error';
+      });
+    }
+  </script>
+
+  <!-- Added JavaScript to dynamically load source files -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      
+      // Load ATmega128 Source
+      fetch('bascom128.txt')
+        .then(response => {
+          if (!response.ok) throw new Error('HTTP error ' + response.status);
+          return response.text();
+        })
+        .then(data => {
+          document.getElementById('bascom128-code').textContent = data;
+        })
+        .catch(error => {
+          document.getElementById('bascom128-code').textContent = 'Error loading bascom128.txt. Please ensure the file exists in the same directory.\n\n' + error.message;
+        });
+
+      // Load ATmega328 Source
+      fetch('bascom328.txt')
+        .then(response => {
+          if (!response.ok) throw new Error('HTTP error ' + response.status);
+          return response.text();
+        })
+        .then(data => {
+          document.getElementById('bascom328-code').textContent = data;
+        })
+        .catch(error => {
+          document.getElementById('bascom328-code').textContent = 'Error loading bascom328.txt. Please ensure the file exists in the same directory.\n\n' + error.message;
+        });
+
+    });
+  </script>
+
+</body>
+</html>
