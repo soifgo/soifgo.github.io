@@ -1952,17 +1952,35 @@ Therefore, each module will respond and act to its assigned address (between 1 a
         When working with addressable LED strips like the WS2811 and WS2812, you might notice a classic issue: when you test your LEDs, the Red color displays perfectly, but Green and Blue are completely swapped.
       </p>
 
-      <h3>Why does this happen?</h3>
-      <p>
-        While the Red channel remains in its correct first position, the order of the Green and Blue channels varies due to hardware layout designs:
-      </p>
-      <ul>
-        <li><strong>WS2812</strong> LEDs typically use the internal GRB or standard RGB color ordering profile.</li>
-        <li><strong>WS2811</strong> ICs are external controllers often used in 12V strips or pixel strings. To simplify PCB routing and prevent copper traces from crossing over each other, manufacturers frequently cross-wire the Green and Blue output pins to the LED.</li>
-      </ul>
-      <p>
-        As a result, from a programmer's and user's perspective, the strip ends up behaving as an <strong>RBG (Red, Blue, Green)</strong> device instead of a standard RGB device.
-      </p>
+<h3>Why does this happen?</h3>
+<p>
+  In the <strong>RANGMANG</strong> protocol, color values are logically sent in <strong>RGB</strong> order (<code>R</code>, then <code>G</code>, then <code>B</code>). However, the actual channel order on the LED strip can vary depending on the IC type and hardware layout:
+</p>
+<ul>
+  <li>
+    <strong>WS2812 / WS2812B (and newer standard series up to WS2815):</strong> Typically follow an internal <strong>GRB</strong> or standard <strong>RGB</strong> color ordering profile, with byte-order mapping handled on the microcontroller side according to the target standard. Because these LEDs are widely available and treated as the standard baseline, we assume <strong>RGB</strong> for them to avoid confusing users.
+  </li>
+  <li>
+    <strong>WS2811:</strong> Often used as an external controller IC in 12V strips or pixel strings. To simplify PCB routing and prevent copper traces from crossing over each other, manufacturers frequently cross-wire the Green and Blue output pins to the LED.
+  </li>
+</ul>
+<p>
+  As a result, while the Red channel remains in its first position, the Green and Blue channels are swapped—causing the strip to behave as an <strong>RBG</strong> (Red, Blue, Green) device from a programmer's and user's perspective. To keep things intuitive and prevent user confusion—given the prevalence of WS2812 through WS2815 series—we treat standard LEDs as <strong>RGB</strong> and treat the earlier <strong>WS2811</strong> layout as <strong>RBG</strong> (effectively the inverse convention).
+</p>
+<p>
+  Supporting this configuration directly inside the microcontroller is also driven by the constraints and flexibility of <strong>RC5</strong> remote control operation: <strong>SOIFGO</strong> and your HTML interface can perform the channel swap on the sending side without reprogramming the module, whereas a remote control has limited logic flexibility. Therefore, if a single remote controls two strips or two modules—and you rely heavily on the remote control while one of the strips uses <strong>WS2811</strong>—it is best to configure the affected module with <code>SETRBG</code> over serial Bluetooth so the module itself handles the swap and matches <strong>WS2811</strong>.
+</p>
+<p>
+  You can handle this swap in two ways:
+</p>
+<ul>
+  <li>
+    <strong>From the sender side:</strong> Configure the channel swap when sending commands—<strong>SOIFGO</strong> and your HTML code support this and provide the tools to do it directly without changing the module's configuration.
+  </li>
+  <li>
+    <strong>By configuring the module:</strong> The module defaults to the standard <strong>WS2812</strong> mode. To swap colors and prepare the module for <strong>WS2811</strong> (especially when using an <strong>RC5</strong> remote across multiple strips), send <code>SETRBG</code> via the module's serial Bluetooth interface. To switch back to <strong>WS2812</strong>, send <code>SETRGB</code>.
+  </li>
+</ul>
 
       <h3>Why We Inverted the Logic in the Code</h3>
       <p>
