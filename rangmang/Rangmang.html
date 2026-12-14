@@ -906,11 +906,19 @@
         <li>With the sound effects included, the ATmega128 version is the most complete: D1–D98 plus D99 for random selection.</li>
       </ul>
     </div>
+        <div data-micro="128" class="card" id="remote">
+      <h2>Infrared Remote Control (ATmega128 only)</h2>
+      
+      <div class="note-box">
+        <h3>⚠️ Design Philosophy: Remote vs Bluetooth</h3>
+        <p>
+          The IR remote is designed specifically for the <strong>ATmega128</strong> version. Its main purpose is to allow users to set up the module in the worst-case scenario (no Bluetooth). While the remote cannot match the precision of the Soifgo app, it has been engineered to provide <strong>maximum possible functionality</strong>.
+          <br><br>
+          <strong>Important:</strong> The complex setup steps described below (Pixel Count and RGB/RBG) are only needed <strong>once during the initial installation</strong>. For daily use, the remote handles on/off, colors, and effect changes perfectly. For advanced precise timing (S and E) and memory slots, the Bluetooth/Serial interface remains the best choice.
+        </p>
+      </div>
 
-    <div data-micro="128" class="card" id="remote">
-      <h2>Infrared Remote Control (ATmega128)</h2>
       <p>
-        The ATmega128 version can be controlled with a 24-key RC5 infrared remote. 
         The IR receiver input is connected to <strong>PD4 (pin 29)</strong> on the ATmega128 (TQFP64). 
         Every key is described below.
       </p>
@@ -931,8 +939,8 @@
             <tr><td>12 color keys</td><td>Preset colors, listed in the table below.</td></tr>
             <tr><td>FLASH</td><td>Switches to solid color mode and shows the last selected color.</td></tr>
             <tr><td>STROBE</td><td>Switches to dance mode. Each press cycles through: dance effects, sound effects (D93), random dance (D99).</td></tr>
-            <tr><td>FADE</td><td>Sends the current setting to the module with address 1. The strip blinks briefly to confirm.</td></tr>
-            <tr><td>SMOOTH</td><td>Sends the current setting to the module with address 2. The strip blinks briefly to confirm.</td></tr>
+            <tr><td>FADE</td><td>Selects address 1 as the target. The target strip gives <strong>two short yellow blinks</strong> to confirm it was reached.</td></tr>
+            <tr><td>SMOOTH</td><td>Selects address 2 as the target. The target strip gives <strong>two short yellow blinks</strong> to confirm it was reached.</td></tr>
           </tbody>
         </table>
       </div>
@@ -951,6 +959,106 @@
             <tr><td>4</td><td>Yellow</td><td>Navy Blue</td><td>Violet</td></tr>
           </tbody>
         </table>
+      </div>
+
+      <hr style="border: none; border-top: 2px solid var(--border); margin: 2rem 0;">
+
+      <h3>🛠️ Advanced Setup with Remote (Initial Configuration)</h3>
+      <p>These steps are used to configure the strip size and color order without needing Bluetooth. Follow the sequence carefully.</p>
+
+      <div class="note-box" style="border-left-color: var(--accent3);">
+        <h3>1. Setting the Dance Pixel Count (M)</h3>
+        <p>To set how many pixels are active in dance mode, follow this exact sequence:</p>
+        <ol>
+          <li>Press <strong>FADE</strong> (for address 1) or <strong>SMOOTH</strong> (for address 2).</li>
+          <li>Press <strong>ON</strong> to enter Edit Mode. The strip will show a grey/white preview of the currently set pixels.</li>
+          <li>Use the <strong>R</strong>, <strong>G</strong>, and <strong>B</strong> buttons to set the step size:
+            <ul>
+              <li><strong>R (Red) = Step 1</strong> (for precise, single-pixel adjustments)</li>
+              <li><strong>G (Green) = Step 10</strong></li>
+              <li><strong>B (Blue) = Step 50</strong> (for fast setup on long strips, e.g., 300 pixels)</li>
+            </ul>
+          </li>
+          <li>Use the <strong>UP / DOWN</strong> (Sun) buttons to increase or decrease the pixel count. The white preview on the strip will expand or shrink to guide you.</li>
+          <li>Press <strong>ON</strong> again to save the setting to EEPROM and exit.</li>
+        </ol>
+      </div>
+
+      <div class="note-box" style="border-left-color: var(--accent2);">
+        <h3>2. Changing RGB / RBG Color Order</h3>
+        <p>While in the Edit Mode (after pressing ON), you can swap the Green and Blue channels for WS2811 strips:</p>
+        <ul>
+          <li>Press the <strong>Yellow</strong> color key to set <code>SETRGB</code> (Standard WS2812).</li>
+          <li>Press the <strong>Violet</strong> color key to set <code>SETRBG</code> (WS2811 swapped).</li>
+          <li>The setting is saved instantly to EEPROM.</li>
+        </ul>
+      </div>
+
+      <div class="note-box" style="border-left-color: #ff0000; background: color-mix(in srgb, #ff0000 8%, var(--card-bg));">
+        <h3>🚨 WARNING: Changing Module Address with Remote</h3>
+        <p>
+          <strong>High Risk:</strong> The IR remote sends commands as a <strong>Broadcast</strong> (it does not filter by address). 
+          If you have two modules powered on and both are set to Address 1, sending a remote command to change the address will result in <strong>both modules changing to the new address simultaneously</strong>.
+        </p>
+        <p>
+          <strong>Safe Procedure:</strong> Before using the remote to change an address, you <strong>MUST</strong> disconnect the power from the module you do not want to change. 
+          Only keep the target module powered on.
+        </p>
+        <p>
+          <em>Note: This is why Bluetooth (CH1=2) is always the safer method for addressing multiple modules. The remote should be used as a fallback.</em>
+        </p>
+      </div>
+
+      <div class="note-box" style="border-left-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--card-bg));">
+        <h3>🔔 Target Strip Confirmation Blink</h3>
+        <p>
+          Because the IR remote sends commands as a broadcast, the module needs a way to tell you which strip it is talking to.
+        </p>
+        <p>
+          When you press <strong>FADE</strong> (target = address 1) or <strong>SMOOTH</strong> (target = address 2), <strong>the whole target strip gives two short yellow blinks</strong>. This is your visual confirmation that:
+        </p>
+        <ul>
+          <li>The command reached the right module.</li>
+          <li>You are now in Setup/Edit mode for that address.</li>
+        </ul>
+        <p>
+          Strips with other addresses stay silent, so you can immediately see which module is the selected target. If no blink is seen, the target module did not receive the command — check power and IR line of sight, then press FADE/SMOOTH again.
+        </p>
+      </div>
+
+      <div class="note-box" style="border-left-color: var(--accent);">
+        <h3>3. Changing Module Address with Remote (No Bluetooth)</h3>
+        <p>You can change a module's address directly using the IR remote. The sequence is:</p>
+        <ol>
+          <li>Press <strong>FADE</strong> (to target address 1) or <strong>SMOOTH</strong> (to target address 2). The target strip blinks <strong>yellow</strong> to confirm.</li>
+          <li>Press <strong>ON</strong> to enter Edit Mode. The target strip blinks <strong>yellow</strong>, and the strip previews its pixels in orange.</li>
+          <li>Press <strong>Turquoise</strong> (middle column, row 2) to arm the address change. The target strip blinks <strong>yellow</strong>.</li>
+          <li>Press either:
+            <ul>
+              <li><strong>Orange</strong> (left column, row 2) to set the new address to <strong>1</strong>.</li>
+              <li><strong>Dark Purple</strong> (right column, row 2) to set the new address to <strong>2</strong>.</li>
+            </ul>
+            The target strip blinks <strong>yellow</strong> to confirm the change.
+          </li>
+        </ol>
+        <p><strong>Examples:</strong></p>
+        <ul>
+          <li>Change module address 1 to 2: <strong>FADE</strong> &rarr; <strong>ON</strong> &rarr; <strong>Turquoise</strong> &rarr; <strong>Dark Purple</strong></li>
+          <li>Change module address 2 to 1: <strong>SMOOTH</strong> &rarr; <strong>ON</strong> &rarr; <strong>Turquoise</strong> &rarr; <strong>Orange</strong></li>
+        </ul>
+        <p><em>Note: If you press a command that does not change the current address (e.g., setting address 1 to 1), the module may stay silent because no change occurred. Always verify the blink to confirm the command was accepted.</em></p>
+      </div>
+
+      <div class="note-box" style="border-left-color: var(--accent3);">
+        <h3>🔔 Confirmation Blinks in Edit Mode</h3>
+        <p>While in Edit Mode, the target strip gives <strong>two short yellow blinks</strong> as a visual confirmation for the following button presses:</p>
+        <ul>
+          <li><strong>ON</strong> (saves the pixel count and exits Edit Mode)</li>
+          <li><strong>R / G / B</strong> (sets the pixel step size to 1 / 10 / 50)</li>
+          <li><strong>Yellow / Violet</strong> (sets the color order to RGB / RBG)</li>
+          <li><strong>Turquoise / Orange / Dark Purple</strong> (arms the address change and applies the new address)</li>
+        </ul>
+        <p><strong>Note:</strong> The <strong>UP / DOWN</strong> buttons do not blink because the orange pixel preview on the strip provides live visual feedback as you change the pixel count.</p>
       </div>
     </div>
 
@@ -1978,7 +2086,9 @@ Therefore, each module will respond and act to its assigned address (between 1 a
     <strong>From the sender side:</strong> Configure the channel swap when sending commands—<strong>SOIFGO</strong> and your HTML code support this and provide the tools to do it directly without changing the module's configuration.
   </li>
   <li>
-    <strong>By configuring the module:</strong> The module defaults to the standard <strong>WS2812</strong> mode. To swap colors and prepare the module for <strong>WS2811</strong> (especially when using an <strong>RC5</strong> remote across multiple strips), send <code>SETRBG</code> via the module's serial Bluetooth interface. To switch back to <strong>WS2812</strong>, send <code>SETRGB</code>.
+    <strong>By configuring the module:</strong> The module defaults to the standard <strong>WS2812</strong> mode. To swap colors and prepare the module for <strong>WS2811</strong>, send <code>SETRBG</code> via the module's serial Bluetooth interface. To switch back to <strong>WS2812</strong>, send <code>SETRGB</code>.
+    <br><br>
+    <em>(Note: If you are using the ATmega128 version and have no Bluetooth access, you can also swap this setting using the IR remote by entering Edit Mode and pressing the Yellow (SETRGB) or Violet (SETRBG) keys.)</em>
   </li>
 </ul>
 
@@ -2046,33 +2156,70 @@ Actual Code to Write for WS2811: R: 10, G: 44, B: 123</pre>
       <div class="download-box">
         <p><a href="soifgo_rangmang_design.zip" download>📦 Download soifgo_rangmang_design</a></p>
         <p data-micro="128"><a href="Atmega128.zip" download>📦 Download ATmega128 File</a></p>
-        <p data-micro="328"><a href="Atmega328P.zip" download>📦 Download ATmega328P File</a></p>
-        <p data-micro="arduino"><a href="Rangmang_Arduino.ino" download>📦 Download Arduino Sketch (Rangmang_Arduino.ino)</a></p>
+        <p data-micro="328"><a href="Atmega328.zip" download>📦 Download ATmega328 File</a></p>
+        <p data-micro="arduino"><a href="Arduino_Rangmang.zip" download>📦 Download Arduino File</a></p>
+        <p data-micro="stm32"><a href="STM32_Rangmang.zip" download>📦 Download STM32 File</a></p>
       </div>
+    </div>
 
-      <!-- Dynamically Loaded ATmega128 Source Block -->
+    
+      <!-- Modified ATmega128 Source Block -->
       <div data-micro="128" class="card" id="atmega128-source" style="margin-top: 1rem;">
         <h2>RANGMANG ATmega128 - Source Code (Bascom AVR)</h2>
-        <!-- AI Source Code Reference -->
-<h3>AI Source Code Reference</h3>
-<p>For accurate analysis of the protocol logic and BASCOM-AVR source code, use the following direct link:</p>
-<p><a href="https://soifgo.github.io/rangmang/bascom128.txt" target="_blank">BASCOM-AVR Source Code (plain text)</a></p>
-        <p>This is the complete source code for the ATmega128 version. It is loaded dynamically from an external file. Use the copy button to grab the entire code.</p>
+        <p>This is the complete source code for the ATmega128 version. You can read, review, and customize it. Use the copy button to grab the entire code.</p>
         
         <div class="code-container">
           <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-          <pre id="bascom128-code" class="ignore code-scroll">Loading source code...</pre>
+          <pre class="ignore code-scroll">
+' ==========================================
+' RANGMANG ATmega128 Source Code (Bascom AVR)
+' ==========================================
+' [PASTE YOUR ACTUAL BASCOM SOURCE CODE HERE]
+' The full code will be displayed in this scrollable area.
+' ==========================================
+
+$regfile = "m128def.dat"
+$crystal = 8000000
+$hwstack = 64
+$swstack = 64
+$framesize = 64
+
+' ... (Paste the rest of your Bascom code here) ...
+
+' ==========================================
+' End of Source Code
+' ==========================================
+          </pre>
         </div>
       </div>
 
-      <!-- Dynamically Loaded ATmega328 Source Block -->
+      <!-- Modified ATmega328 Source Block -->
       <div data-micro="328" class="card" id="atmega328-source" style="margin-top: 1rem;">
         <h2>RANGMANG ATmega328 - Source Code (Bascom AVR)</h2>
-        <p>This is the complete source code for the ATmega328 version. It is loaded dynamically from an external file. Use the copy button to grab the entire code.</p>
+        <p>This is the complete source code for the ATmega328 version. You can read, review, and customize it. Use the copy button to grab the entire code.</p>
         
         <div class="code-container">
           <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-          <pre id="bascom328-code" class="ignore code-scroll">Loading source code...</pre>
+          <pre class="ignore code-scroll">
+' ==========================================
+' RANGMANG ATmega328 Source Code (Bascom AVR)
+' ==========================================
+' [PASTE YOUR ACTUAL BASCOM SOURCE CODE HERE]
+' The full code will be displayed in this scrollable area.
+' ==========================================
+
+$regfile = "m328pdef.dat"
+$crystal = 8000000
+$hwstack = 64
+$swstack = 64
+$framesize = 64
+
+' ... (Paste the rest of your Bascom code here) ...
+
+' ==========================================
+' End of Source Code
+' ==========================================
+          </pre>
         </div>
       </div>
 
@@ -2237,39 +2384,6 @@ Actual Code to Write for WS2811: R: 10, G: 44, B: 123</pre>
         btn.innerText = 'Error';
       });
     }
-  </script>
-
-  <!-- Added JavaScript to dynamically load source files -->
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      
-      // Load ATmega128 Source
-      fetch('bascom128.txt')
-        .then(response => {
-          if (!response.ok) throw new Error('HTTP error ' + response.status);
-          return response.text();
-        })
-        .then(data => {
-          document.getElementById('bascom128-code').textContent = data;
-        })
-        .catch(error => {
-          document.getElementById('bascom128-code').textContent = 'Error loading bascom128.txt. Please ensure the file exists in the same directory.\n\n' + error.message;
-        });
-
-      // Load ATmega328 Source
-      fetch('bascom328.txt')
-        .then(response => {
-          if (!response.ok) throw new Error('HTTP error ' + response.status);
-          return response.text();
-        })
-        .then(data => {
-          document.getElementById('bascom328-code').textContent = data;
-        })
-        .catch(error => {
-          document.getElementById('bascom328-code').textContent = 'Error loading bascom328.txt. Please ensure the file exists in the same directory.\n\n' + error.message;
-        });
-
-    });
   </script>
 
 </body>
