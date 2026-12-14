@@ -1431,8 +1431,8 @@
 
   <header>
     <div class="language-switcher ignore" id="languageSwitcher">
-      <button class="lang-btn" id="langBtn" type="button" aria-label="Change language">
-        🌐 <span id="currentLangLabel">English</span>
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Language guides" title="Quick guides in other languages">
+        🌐 <span id="currentLangLabel">📖</span>
       </button>
       <div class="lang-dropdown" id="langDropdown"></div>
     </div>
@@ -1507,7 +1507,7 @@
            class="cta-button cta-github">
           💬 GitHub Discussions
         </a>
-        <a href="./index.html" id="ctaNative" class="cta-button cta-native" title="Quick and easy start, in your language">
+        <a href="intro/en/index.html" id="ctaNative" class="cta-button cta-native" title="Quick and easy start, in your language">
           🚀 Quick &amp; easy start
         </a>
       </div>
@@ -2716,7 +2716,7 @@ SoifGo is a free, easy Android tool app with no coding required that turns ideas
     <section id="languages" class="ignore">
       <h2>🌐 SoifGo — 47 Languages</h2>
       <p class="lang-links">
-        <a href="./index.html" hreflang="en" lang="en">English</a>
+        <a href="intro/en/index.html" hreflang="en" lang="en">English</a>
         <a href="intro/fa/index.html" hreflang="fa" lang="fa">فارسی</a>
         <a href="intro/ar/index.html" hreflang="ar" lang="ar">العربية</a>
         <a href="intro/he/index.html" hreflang="he" lang="he">עברית</a>
@@ -2972,7 +2972,7 @@ SoifGo is a free, easy Android tool app with no coding required that turns ideas
 
     // folder: null => root index (English). Otherwise loads /intro/{folder}/
     var LANGUAGES = [
-      { code: 'en', folder: null, label: 'English', dir: 'ltr' },
+      { code: 'en', folder: 'en', label: 'English', dir: 'ltr' },
       { code: 'fa', folder: 'fa', label: 'فارسی', dir: 'rtl' },
       { code: 'ar', folder: 'ar', label: 'العربية', dir: 'rtl' },
       { code: 'he', folder: 'he', label: 'עברית', dir: 'rtl' },
@@ -3027,11 +3027,7 @@ SoifGo is a free, easy Android tool app with no coding required that turns ideas
     if (!langBtn || !langDropdown || !currentLangLabel) return;
 
     function urlFor(lang) {
-      // Relative paths + explicit index.html so file:// and servers both work
-      if (!lang.folder) {
-        // English -> root index
-        return './index.html';
-      }
+      // All languages (including English) open the short intro guide
       return 'intro/' + lang.folder + '/index.html';
     }
 
@@ -3045,13 +3041,8 @@ SoifGo is a free, easy Android tool app with no coding required that turns ideas
     }
 
     function setLabel(code) {
-      for (var i = 0; i < LANGUAGES.length; i++) {
-        if (LANGUAGES[i].code === code || LANGUAGES[i].folder === code) {
-          currentLangLabel.textContent = LANGUAGES[i].label;
-          return;
-        }
-      }
-      currentLangLabel.textContent = 'English';
+      // Keep a neutral icon so users don't think this page is fully translated
+      currentLangLabel.textContent = '📖';
     }
 
     function buildLanguageList() {
@@ -3101,7 +3092,7 @@ SoifGo is a free, easy Android tool app with no coding required that turns ideas
       if (chosen) {
         btn.setAttribute('href', 'intro/' + chosen + '/index.html');
       } else {
-        btn.setAttribute('href', './index.html');
+        btn.setAttribute('href', 'intro/en/index.html');
       }
     }
 
