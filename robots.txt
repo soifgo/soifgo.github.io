@@ -3,8 +3,32 @@
 
 User-agent: *
 Allow: /
+Allow: /SOIFGO_AI_CONTEXT.md
+Allow: /llms.txt
+Allow: /soifgo-bridge.json
+Allow: /feed.xml
+Allow: /ai.html
 
-# Explicitly welcome AI crawlers — they help users generate correct code
+# Major Search Engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+# Explicitly welcome AI Search & Training Crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 
@@ -14,6 +38,12 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
 User-agent: anthropic-ai
 Allow: /
 
@@ -21,6 +51,9 @@ User-agent: Google-Extended
 Allow: /
 
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
 Allow: /
 
 User-agent: DuckAssistBot
@@ -46,11 +79,6 @@ Allow: /
 
 User-agent: YouBot
 Allow: /
-
-# AI context files & Direct Reference — explicitly allowed
-Allow: /SOIFGO_AI_CONTEXT.md
-Allow: /llms.txt
-Allow: /ai.html
 
 # Sitemap
 Sitemap: https://soifgo.github.io/sitemap.xml

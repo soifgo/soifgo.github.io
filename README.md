@@ -48,6 +48,16 @@ It is **a runner and a bridge, not an app builder**. Your idea runs inside SoifG
 
 Built with **B4A (Basic4Android)**.
 
+### Why developers & makers use SoifGo instead of a mobile browser
+
+| Problem on Android | Standard Android Browser (Chrome) | SoifGo Native Bridge |
+|---|---|---|
+| **Web Serial API / USB OTG** | `navigator.serial` is not supported on Chrome for Android | Built-in USB OTG Serial (`CH340`, `CH341`, `CP210x`, `FTDI`, `PL2303`, `CDC ACM`) |
+| **Classic Bluetooth (HC-05 / HC-06)** | Web Bluetooth only supports BLE GATT, not Classic SPP (RFCOMM) | Supports both Classic SPP (`HC-05`, `HC-06`, `JDY-31`) and BLE (`JDY-23`, `DX-BT05`, `CC2541`) |
+| **Local HTML + Offline Storage** | `file://` friction & no saved button launcher | 40 saved buttons per page in folders with code editor & local assets |
+| **TCP MQTT & Local ESP8266 HTTP** | Requires WebSockets (`ws://`) & hits mixed-content/CORS limits | Native TCP MQTT v3.1.1 + direct HTTP GET/POST |
+| **Scheduled Alarms & Wake-up** | Browser tabs cannot wake Android from sleep | `wakeup_set` schedules wake-ups & opens `Main` automatically |
+
 ## Features
 
 | Area | What you get |
@@ -92,12 +102,14 @@ First-time setup inside the app is a fixed chain: **folder → page → button**
 
 ## Install
 
-SoifGo is **not on Google Play**.
+SoifGo is **not on Google Play** (due to regional restrictions on the developer's country, not any technical issue).
 
 - [APKPure](https://apkpure.com/soifgo/soifgo.saeidmoghadam)
-- [ZIP package](https://soifgo.github.io/soifgo.zip)
+- [GitHub Releases (v1.48)](https://github.com/soifgo/soifgo.github.io/releases/tag/1.48)
+- [Direct APK (v1.48)](https://soifgo.github.io/soifgo.apk)
+- [ZIP package (APK + Docs)](https://soifgo.github.io/soifgo.zip)
 
-Android will ask you to allow installs from unknown sources for the browser or file manager you open the file with. The APK is scanned by 65+ engines on [VirusTotal](https://www.virustotal.com/gui/file/5a28ee2acf881b4a300cc482e5691ee8313f1ca6fde0457e07e942e416d51d81) with no detections.
+Android will ask you to allow installs from unknown sources for the browser or file manager you open the file with.
 
 ## WebView bridge reference
 
@@ -668,6 +680,7 @@ Everything below is hosted on the official site and is written so that both peop
 | Quick start | https://soifgo.github.io/intro/en/ |
 | Complete user guide | https://soifgo.github.io/soifgo_info/soifgo_info.html |
 | Developer docs and examples | https://soifgo.github.io/docs.html |
+| AI crawler index | https://soifgo.github.io/llms.txt |
 | AI context (source of truth) | https://soifgo.github.io/SOIFGO_AI_CONTEXT.md |
 | Short AI manual | https://soifgo.github.io/ai.html |
 | Machine-readable bridge spec (JSON) | https://soifgo.github.io/soifgo-bridge.json |
@@ -677,7 +690,6 @@ Everything below is hosted on the official site and is written so that both peop
 ## Community
 
 - [GitHub Discussions](https://github.com/soifgo/soifgo.github.io/discussions) — questions, bug reports, project sharing
-- [Reddit r/SoifGoApp](https://www.reddit.com/r/SoifGoApp/)
 - Email: ssm20985@gmail.com
 
 ## License
