@@ -1,95 +1,115 @@
-                                                            ' ==============================================================================
+' ==============================================================================
+' RANGMANG - ATmega128 Firmware
 ' Developer: Saeid Moghadam
 ' Email: SSMQQMSS@gmail.com
 ' Project: SoifGo (Rangmang Controller)
 ' Hardware: ATmega128 (Supports up to 900 pixels)
-' Protocol Specification (30 Inputs / Dynamic Command Length)
+' Protocol: ADRGBSEM (A=Address, D=Mode, R/G/B=Color, S/E=Timing, M=Pixels/Memory)
 ' ==============================================================================
-' --- Data Packet Format ---
-' Pattern: A(adr) D(mode) R(red) G(green) B(blue) S(start/delay1) E(end/delay2) M(memory/pixels)
+' --- 1. SERIAL COMMANDS (Bluetooth / Serial) ---
+' Data Packet Format: A(adr) D(mode) R(red) G(green) B(blue) S(start/delay1) E(end/delay2) M(memory/pixels)
 ' Example: A1D0R255G0B0S0E180M0
-' --- [A] ADDRESS MODULE ---
-' A1 to A98 : Specific Module Address
-' A99        : Broadcast to All Modules
-' --- [D0] SOLID COLOR MODE (Static Display) ---
-' D0        : Activates Solid Color Mode
-' R0   - R255 : Red Intensity
-' G0   - G255 : Green Intensity
-' B0   - B255 : Blue Intensity
-' S0   - S999 : RGB Strip START Position for Colored Pixels
-' E0   - E999 : RGB Strip END Position for Colored Pixels
-' M0          : Preview Mode (Run without saving to EEPROM)
-' M1          : Save current settings to Slot 1 Memory
-' --- [D1 to D98] DANCE / EFFECT MODE ---
-' D1  - D92  : Visual effects (animations)
-' D93 - D97  : SOUND / MICROPHONE effects (react to the mic on ADC channel 0)
-' D98        : Random selection among the 5 sound effects (D93 - D97)
-' D99        : Auto-Random Selection (picks a random effect each cycle)
-' R0   - R250 : Fixed Red   | R251 to R255 : Random Red Intensity
-' G0   - G250 : Fixed Green | G251 to G255 : Random Green Intensity
-' B0   - B250 : Fixed Blue  | B251 to B255 : Random Blue Intensity
-' S0   - S999 : First Effect Delay (ms)
-' E0   - E999 : Second Effect Delay (ms)
-' M1   - M999 : Set Total Number of Active Dancing Pixels
-'               (in sound effects M also scales the bar length: higher M = shorter bar)
-' --- EFFECT LIST ---
-' D1-D3   Snake run / return / run+return (slow)
-' D4-D6   Snake run / return / run+return (fast)
-' D7-D9   Snake random color, slow (run / return / both)
-' D10-D12 Snake random color, fast (run / return / both)
-' D13     Snake run+return, slow, random color
-' D14-D16 Half snake out from middle (D16 alternates)
-' D17-D18 Half-half right / left
-' D19-D20 Star run slow (two variants)
-' D21     Star run+return slow
-' D22-D24 Star run / return / both (fast)
-' D25     Snake grow-up (slow)
-' D26-D27 Star playful / Snake-star playful
-' D28     Star fillers
-' D29     Movable light
-' D30     Snake run+return colored
-' D31-D33 Star diamonds blink (slow / fast / faster)
-' D34     Disco
-' D35     Fill stripe color
-' D36     Breathing
-' D37-D39 Percolate run / return / both
-' D40-D42 Snake 1-2 run / return / both
-' D43-D45 Snake 1-2 reversed run / return / both
-' D46-D48 Snake relax run / return / both
-' D49-D51 Snake rainbow (forward / reverse / both)
-' D52-D54 Snake rainbow LP (forward / reverse / both)
-' D55     Snake rainbow BL
-' D56-D57 Snake rise-fall blink (two variants)
-' D58     Comet bounce
-' D59     Twinkle fade
-' D60-D62 Wave pulse / reverse / RR
-' D63     Meteor rain
-' D64     Theater chase
-' D65-D68 Fire: flame / reverse / edges-in / center-out
-' D69     Rain drops
-' D70     Sparkle two
-' D71-D74 Stack fill: normal / reverse / edges-in / center-out
-' D75     Heart beat
-' D76     Lightning
-' D77     Plasma wave
-' D78     Snake cross
-' D79     Stripes slide
-' D80-D81 Meteor shower / reverse
-' D82     Pendulum
-' D83     Gradient scroll
-' D84     Pulse rings
-' D85-D88 Equalizer bar: normal / reverse / edges-in / center-out
-' D89     Color fade walk
-' D90     Wave collision
-' D91     Center bloom
-' D92     Wander block
-' D93     Sound echo
-' D94     Sound echo reverse
-' D95     Sound center-out
-' D96     Sound out-center
-' D97     Sound breathing
-' D98     Random sound effect (one of D93-D97)
-' D99     Random effect (all)
+' Address Change: CH(old)= (new)  -> e.g., CH1=2
+' Power Commands: "on" / "off" (standalone lines)
+' RGB/RBG Swap: "SETRGB" / "SETRBG" (standalone lines)
+' ------------------------------------------------------------------------------
+' --- 2. PROTOCOL PARAMETERS ---
+' [A] ADDRESS:
+'     A1 to A98 : Specific module address
+'     A99       : Broadcast to all modules
+'
+' [D] MODE:
+'     D0        : Solid Color Mode (Static Display)
+'     D1 to D98 : Dance / Effect Mode (Visual + Sound)
+'     D99       : Random Dance Selection
+'
+' [R/G/B] COLOR:
+'     D0 Mode   : R, G, B (0-255)
+'     Dance Mode: Fixed (0-250) | Random (251-255)
+'
+' [S/E] TIMING / POSITION:
+'     D0 Mode   : S = Start Pixel, E = End Pixel
+'     Dance Mode: S = First Delay (ms), E = Second Delay (ms)
+'
+' [M] PIXELS / MEMORY:
+'     Solid Mode: M0 (Preview) | M1-M98 (Save to Slot) | M996 (Clear All) | M997 (Clear Pixels) | M998 (Fill Pixels)
+'     Dance Mode: M1-M899 (Number of active pixels)
+' ==============================================================================
+' --- 3. DANCE EFFECTS LIST (D1 - D98) ---
+' D1-D3   : Snake run / return / run+return (slow)
+' D4-D6   : Snake run / return / run+return (fast)
+' D7-D9   : Snake random color, slow (run / return / both)
+' D10-D12 : Snake random color, fast (run / return / both)
+' D13     : Snake run+return, slow, random color
+' D14-D16 : Half snake out from middle (D16 alternates)
+' D17-D18 : Half-half right / left
+' D19-D20 : Star run slow (two variants)
+' D21     : Star run+return slow
+' D22-D24 : Star run / return / both (fast)
+' D25     : Snake grow-up (slow)
+' D26-D27 : Star playful / Snake-star playful
+' D28     : Star fillers
+' D29     : Movable light
+' D30     : Snake run+return colored
+' D31-D33 : Star diamonds blink (slow / fast / faster)
+' D34     : Disco
+' D35     : Fill stripe color
+' D36     : Breathing
+' D37-D39 : Percolate run / return / both
+' D40-D42 : Snake 1-2 run / return / both
+' D43-D45 : Snake 1-2 reversed run / return / both
+' D46-D48 : Snake relax run / return / both
+' D49-D51 : Snake rainbow (forward / reverse / both)
+' D52-D54 : Snake rainbow LP (forward / reverse / both)
+' D55     : Snake rainbow BL
+' D56-D57 : Snake rise-fall blink (two variants)
+' D58     : Comet bounce
+' D59     : Twinkle fade
+' D60-D62 : Wave pulse / reverse / RR
+' D63     : Meteor rain
+' D64     : Theater chase
+' D65-D68 : Fire: flame / reverse / edges-in / center-out
+' D69     : Rain drops
+' D70     : Sparkle two
+' D71-D74 : Stack fill: normal / reverse / edges-in / center-out
+' D75     : Heart beat
+' D76     : Lightning
+' D77     : Plasma wave
+' D78     : Snake cross
+' D79     : Stripes slide
+' D80-D81 : Meteor shower / reverse
+' D82     : Pendulum
+' D83     : Gradient scroll
+' D84     : Pulse rings
+' D85-D88 : Equalizer bar: normal / reverse / edges-in / center-out
+' D89     : Color fade walk
+' D90     : Wave collision
+' D91     : Center bloom
+' D92     : Wander block
+' D93     : Sound echo
+' D94     : Sound echo reverse
+' D95     : Sound center-out
+' D96     : Sound out-center
+' D97     : Sound breathing
+' D98     : Random sound effect (one of D93-D97)
+' ==============================================================================
+' --- 4. INFRARED REMOTE (IR) QUICK REFERENCE ---
+' FADE    : Target Address 1 (Blinks Yellow x2 on match)
+' SMOOTH  : Target Address 2 (Blinks Yellow x2 on match)
+' ON      : Turns on (Blinks Yellow x2 if target match). Enters Edit Mode if already in FADE/SMOOTH.
+' OFF     : Turns off.
+' FLASH   : Solid Color Mode.
+' STROBE  : Dance Mode (Cycles through Dance, Sound, Random).
+' Sun UP  : Solid: Brightness +10 | Dance: Next Effect | Edit: +Pixels
+' Sun DOWN: Solid: Brightness -10 | Dance: Prev Effect | Edit: -Pixels
+' R/G/B   : Color Intensity / Edit Step Size (1, 10, 50)
+' W       : White Color
+' 12 Colors: Preset colors (See HTML docs for layout).
+' Turquoise: Arm Address Change (in Edit Mode)
+' Orange    : Set Address to 1 (in Edit Mode)
+' Dark Purple: Set Address to 2 (in Edit Mode)
+' Yellow    : SETRGB (Standard WS2812)
+' Violet    : SETRBG (WS2811 Swapped)
 ' ==============================================================================
 
 $regfile = "m128def.dat"
@@ -97,11 +117,7 @@ $crystal = 8000000
 $hwstack = 256
 $swstack = 128
 $framesize = 128
-
-
-
-$prog &HFF , &HC4 , &H84 , &HFF       ' generated. Take care that the chip supports all fuse bytes.
-
+$prog &HFF , &HC4 , &H8C , &HFF       ' generated. Take care that the chip supports all fuse bytes.
    ' ----- RC5 & TIMER CONFIG -----
 Config Rc5 = Pind.4 , Timer = 1 , Mode = Background
 Config Timer2 = Timer , Prescale = 8
@@ -144,7 +160,7 @@ Ff:
    Dim Rr , Gg , Bb As Byte
    Dim Rx , Gx , Bx As Byte
    Dim Chc , Nnb , Mx , Rainbo , Irflag As Bit
-   Dim Jk , Kk , Lk , Irdan , Inawait As Word
+   Dim Jk , Kk , Lk , Inawait As Word
    Dim Modin , Modin1 As Byte
    Modin = 0 : Modin1 = 2
    Dim Rando As Byte
@@ -366,11 +382,19 @@ Ff:
    Dim Oldlevel As Word
 
    Dim Half , Half2 As Word
-
+   Dim Limh , Liml As Word
+   Limh = 899
+   Liml = 2
+   ' --- Global variables (add to Dim section) ---
+   Dim Editmode As Byte       ' 0 = normal, 1 = M-editing mode
+   Dim Editadd As Byte       'step  1 10 50
+   Dim Setch As Bit       ' channel being edited (1 or 2)
+   Dim Editm As Word       ' M value being edited
+  Dim Chir As Byte
 ''''''''''''''''''''''''''''''''''
    Dim Xfd , Yfd , Vfd , Bfd As Word
    Dim Pow As Byte       'power=1 >> off    0 >> on
-
+   Dim Setrgb As Byte
    Dim Memoclr As Byte
    Declare Sub Memclr       ' select first chann
    Declare Sub Chekm
@@ -382,6 +406,7 @@ Ff:
    Readeeprom Gg , 4
    Readeeprom Bb , 5
    Readeeprom Led , 6
+   Readeeprom Setrgb , 8
    Readeeprom Memoclr , 9
    Readeeprom Tim1 , 10
    Readeeprom Tim2 , 12
@@ -395,7 +420,7 @@ Ff:
    Else
       If Led > 899 Then Led = 899       ' dance max 899 (strip has 900 pixels)
    End If
-
+   If Setrgb > 2 Then Setrgb = 0
    If Memoclr > 1 Then
       Inm = 0
       Call Memclr
@@ -502,7 +527,7 @@ Ff:
    Declare Sub Strip_fill
 
    Declare Sub Poll_serial
-
+   Declare Sub Blinkyellow
 
 
 
@@ -515,7 +540,14 @@ Ff:
 
    Config Rainbow = 1 , Rb0_len = 900 , Rb0_port = Portf , Rb0_pin = 1
    Dim Color(3) As Byte
-   R Alias Color(_base) : G Alias Color(_base + 1) : B Alias Color(_base + 2)
+   Dim Col1 , Col2 , Col3 As Byte
+   If Setrgb = 0 Then
+      Col1 = 1 : Col2 = 2 : Col3 = 3       'RGB  WS2812
+   Else
+      Col1 = 1 : Col2 = 3 : Col3 = 2       'RBG  WS2811
+   End If
+   R Alias Color(col1) : G Alias Color(col2) : B Alias Color(col3)
+
    Rb_selectchannel 0
    Rb_clearstripe
    Waitms 100
@@ -539,15 +571,18 @@ Ff:
 
    Call Memo()
    Start Watchdog
-
+   Editmode = 0
+   Setch = 0
+   Editadd = 1
    Do
       Reset Watchdog
       If Polin = 1 Then
+         Polin = 0
          Call Readin
-         polin = 0
+
       End If
 
-      If Solid = 1 And Danc = 0 Then
+      If Solid = 1 And Danc = 0 And Editmode <> 2 Then
          Irwait = 2
          R = Rr : G = Gg : B = Bb
                       'Dim Mre As Byte
@@ -567,7 +602,7 @@ Ff:
 
       If Irflag = 1 Then Call Ir_down()
 
-      If Danc > 0 And Pow = 0 And Polin = 0 And Irflag = 0 Then Call Modh
+      If Danc > 0 And Pow = 0 And Polin = 0 And Irflag = 0 And Editmode <> 2 Then Call Modh
    Loop
 
 
@@ -649,90 +684,100 @@ Return
 
 Sub Ir_down()
    Waitms 100
-   Ch = Ch0
-   Print " " ; Irtxt(1) ; "  " ; Irtxt(2) ; "  " ; Irtxt(3)
 
+   If Chir = 0 Or Chir > 2 Then Chir = 1
+   Print " " ; Irtxt(1) ; "  " ; Irtxt(2) ; "  " ; Irtxt(3)       ' ; "e=" ; Editm ; "M =" ; Editmode
 
+    If Led < 10 Then Led = 10
    If Irtxt(1) = "3143" Then       'remot  Address
-      Irdan = Led
+
       If Rm = 0 And Gm = 0 And Bm = 0 Then
          Rm = 50 : Gm = 25 : Bm = 10
       End If
       Select Case Irtxt(2)
-
-         Case "121":       ' solid or danc key= FLASH
+         Case "141":       ' address 1   key= FADE
+            Chf = 1
+            Chir = 1
+            Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+          If Chir = Ch0 Then Call Blinkyellow
+         Case "963" :       ' address 2   key= SMOOTH
+            Chf = 1
+            Chir = 2
+            Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+          If Chir = Ch0 Then Call Blinkyellow
+         Case "121":       ' solid  key= FLASH
+          If Chir = Ch0 Then Call Blinkyellow
+            Editmode = 0
+            Setch = 0
             Modin = 0
             Dan = 0
-            Text = "A" + Str(ch) + "D0R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S0E900M1"
+            If Rm = 0 And Gm = 0 And Bm = 0 Then Gm = 55
+            Text = "A" + Str(chir) + "D0R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S0E900M1"
 
          Case "1163":       ' danc    key= STROBE
+          If Chir = Ch0 Then Call Blinkyellow
+            Editmode = 0
+            Setch = 0
             If Modin1 < 3 Then Incr Modin1
             If Modin1 = 3 Then Modin1 = 0
             If Modin1 = 0 Then       'danc
 
                Modin = 1
-               If Irdan < 5 Then Irdan = 150
+               'If Irdan < 5 Then Irdan = 150
+
                If Dan < 1 Or Dan > 98 Then
                   Dan = 1
-                  Text = "A" + Str(ch) + "D" + Str(dan) + "R12G34B55S1E1M" + Str(irdan)
+                  Text = "A" + Str(chir) + "D" + Str(dan) + "R12G34B55S1E1M" + Str(led)
                End If
             End If
             If Modin1 = 1 Then       'audio danc
 
                Modin = 2
-               If Irdan < 5 Then Irdan = 150
+               'If Irdan < 5 Then Irdan = 150
                If Dan < 93 Or Dan > 98 Then
                   Dan = 93
-                  Text = "A" + Str(ch) + "D93R12G34B55S1E1M" + Str(irdan)
+                  Text = "A" + Str(chir) + "D93R12G34B55S1E1M" + Str(led)
                End If
             End If
             If Modin1 = 2 Then       ' random danc
 
                Rb_fillstripe Color
                Modin = 1
-               If Irdan < 5 Then Irdan = 150
                If Rm = 0 And Gm = 0 And Bm = 0 Then
                   Rm = 252 : Gm = 252 : Bm = 252
-                  Text = "A" + Str(ch) + "D99R252G252B252S1E1M" + Str(irdan)
+                  Text = "A" + Str(chir) + "D99R252G252B252S1E1M" + Str(led)
                Else
-                  Text = "A" + Str(ch) + "D99R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
+                  Text = "A" + Str(chir) + "D99R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
                End If
 
             End If
-         Case "141":       ' address 1   key= FADE
-            Chf = 1
-            Ch = 1
-            Text = "A" + Str(ch) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
-         Case "963" :       ' address 2   key= SMOOTH
-            Chf = 1
-            Ch = 2
-            Text = "A" + Str(ch) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
+
          Case "166" :       'off=clear  key= OFF
             If Pow = 0 Then Text = "off"
-
+            Editmode = 0
+            Setch = 0
          Case "1562" :       'on         key= ON
+          If Chir = Ch0 And Pow = 0 Then Call Blinkyellow
             If Pow = 1 Then Text = "on"
-            If Pow = 0 And Modin > 0 Then       ' random color SET danc  AND PUSH ON
+            If Pow = 0 And Modin > 0 And Editmode <> 2 Then       ' random color SET danc  AND PUSH ON
                If Rando < 5 Then Incr Rando
                If Rando = 5 Then Rando = 0
-
-               If Irdan < 5 Then Irdan = 150
                Select Case Rando
                   Case 0:
                      Rm = 251 : Gm = 251 : Bm = 251
-                     Text = "A" + Str(ch) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
+                     Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
                   Case 1:
                      Rm = 252 : Gm = 252 : Bm = 252
-                     Text = "A" + Str(ch) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
+                     Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
                   Case 2:
                      Rm = 253 : Gm = 253 : Bm = 253
-                     Text = "A" + Str(ch) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
+                     Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
                   Case 3:
                      Rm = 254 : Gm = 254 : Bm = 254
-                     Text = "A" + Str(ch) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
+                     Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
                   Case 4:
                      Rm = 255 : Gm = 255 : Bm = 255
-                     Text = "A" + Str(ch) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
+                     Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
                End Select
             End If
       End Select
@@ -741,8 +786,6 @@ Sub Ir_down()
          Modin = 0
       Else
          Modin = 1
-         Irdan = Led
-         If Irdan < 5 Then Irdan = 150
          If Dan < 1 Or Dan > 98 Then Dan = 1
       End If
       ' Print "mod= " ; Modin ; "  ir1= " ; Irtxt(1); "  ir2= " ; Irtxt(2) ; " dan= " ; Dan
@@ -751,109 +794,109 @@ Sub Ir_down()
             Case "244" :       'red
                Behav = "red"
                Rm = 100 : Gm = 0 : Bm = 0
-               Text = "A" + Str(ch) + "D0R100G0B0S0E900M1"
+               Text = "A" + Str(chir) + "D0R100G0B0S0E900M1"
 
             Case "760" :       'green
                Behav = "green"
                Rm = 0 : Gm = 100 : Bm = 0
-               Text = "A" + Str(ch) + "D0R0G100B0S0E900M1"
+               Text = "A" + Str(chir) + "D0R0G100B0S0E900M1"
 
             Case "2356" :       'blue
                Behav = "blue"
                Rm = 0 : Gm = 0 : Bm = 100
-               Text = "A" + Str(ch) + "D0R0G0B100S0E900M1"
+               Text = "A" + Str(chir) + "D0R0G0B100S0E900M1"
 
             Case "80" :       'white
                Behav = "white"
                Rm = 100 : Gm = 100 : Bm = 100
-               Text = "A" + Str(ch) + "D0R100G100B100S0E900M1"
+               Text = "A" + Str(chir) + "D0R100G100B100S0E900M1"
 
             Case "285" :       'Peach
                Behav = "Peach"
                Rm = 211 : Gm = 39 : Bm = 13
-               Text = "A" + Str(ch) + "D0R211G39B13S0E900M1"
+               Text = "A" + Str(chir) + "D0R211G39B13S0E900M1"
 
             Case "2759" :       'Orange
                Rm = 211 : Gm = 30 : Bm = 0
-               Text = "A" + Str(ch) + "D0R211G30B0S0E900M1"
+               Text = "A" + Str(chir) + "D0R211G30B0S0E900M1"
 
             Case "305" :       'Coral
                Rm = 222 : Gm = 130 : Bm = 21
-               Text = "A" + Str(ch) + "D0R222G130B21S0E900M1"
+               Text = "A" + Str(chir) + "D0R222G130B21S0E900M1"
 
             Case "2559" :       'yellow
                Rm = 230 : Gm = 180 : Bm = 0
-               Text = "A" + Str(ch) + "D0R230G180B0S0E900M1"
+               Text = "A" + Str(chir) + "D0R230G180B0S0E900M1"
 
             Case "361" :       'Light Green
                Rm = 60 : Gm = 220 : Bm = 10
-               Text = "A" + Str(ch) + "D0R60G220B10S0E900M1"
+               Text = "A" + Str(chir) + "D0R60G220B10S0E900M1"
 
             Case "43" :       'Turquoise
                Rm = 0 : Gm = 174 : Bm = 210
-               Text = "A" + Str(ch) + "D0R0G174B210S0E900M1"
+               Text = "A" + Str(chir) + "D0R0G174B210S0E900M1"
 
             Case "161" :       'Dark Teal
                Rm = 0 : Gm = 80 : Bm = 110
-               Text = "A" + Str(ch) + "D0R0G80B110S0E900M1"
+               Text = "A" + Str(chir) + "D0R0G80B110S0E900M1"
 
             Case "63" :       'Navy Blue
                Rm = 0 : Gm = 0 : Bm = 80
-               Text = "A" + Str(ch) + "D0R0G0B80S0E900M1"
+               Text = "A" + Str(chir) + "D0R0G0B80S0E900M1"
 
             Case "1957" :       'Light Blue
                Rm = 0 : Gm = 0 : Bm = 244
-               Text = "A" + Str(ch) + "D0R0G0B244S0E900M1"
+               Text = "A" + Str(chir) + "D0R0G0B244S0E900M1"
 
             Case "207" :       'Dark Purple
                Rm = 10 : Gm = 0 : Bm = 60
-               Text = "A" + Str(ch) + "D0R10G0B60S0E900M1"
+               Text = "A" + Str(chir) + "D0R10G0B60S0E900M1"
 
             Case "1757" :       'Magenta
                Rm = 71 : Gm = 0 : Bm = 89
-               Text = "A" + Str(ch) + "D0R71G0B89S0E900M1"
+               Text = "A" + Str(chir) + "D0R71G0B89S0E900M1"
 
             Case "227" :       'Violet
                Rm = 210 : Gm = 0 : Bm = 210
-               Text = "A" + Str(ch) + "D0R210G0B210S0E900M1"
+               Text = "A" + Str(chir) + "D0R210G0B210S0E900M1"
          End Select
 
-         If Irtxt(2) = "3158" Then       'incr   KEY=UP
+         If Irtxt(2) = "3158" Then     ' Sun UP -> +1
             Select Case Behav
                Case "red":
                   If Rm < 250 Then Rm = Rm + 10
-                  Text = "A" + Str(ch) + "D0R" + Str(rm) + "G0B0S0E900M1"
+                  Text = "A" + Str(chir) + "D0R" + Str(rm) + "G0B0S0E900M1"
                Case "green":
                   If Gm < 250 Then Gm = Gm + 10
-                  Text = "A" + Str(ch) + "D0R0G" + Str(gm) + "B0S0E900M1"
+                  Text = "A" + Str(chir) + "D0R0G" + Str(gm) + "B0S0E900M1"
                Case "blue":
                   If Bm < 250 Then Bm = Bm + 10
-                  Text = "A" + Str(ch) + "D0R0G0B" + Str(bm) + "S0E900M1"
+                  Text = "A" + Str(chir) + "D0R0G0B" + Str(bm) + "S0E900M1"
                Case "white":
                   If Rm < 250 Then Rm = Rm + 10
                   If Gm < 250 Then Gm = Gm + 10
                   If Bm < 250 Then Bm = Bm + 10
-                  Text = "A" + Str(ch) + "D0R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S0E900M1"
+                  Text = "A" + Str(chir) + "D0R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S0E900M1"
 
             End Select
          End If
 
-         If Irtxt(2) = "02" Then       'decr    KEY=DOWN
+         If Irtxt(2) = "02" Then       ' Sun DOWN -> -1
             Select Case Behav
                Case "red":
                   If Rm > 10 Then Rm = Rm - 10
-                  Text = "A" + Str(ch) + "D0R" + Str(rm) + "G0B0S0E900M1"
+                  Text = "A" + Str(chir) + "D0R" + Str(rm) + "G0B0S0E900M1"
                Case "green":
                   If Gm > 10 Then Gm = Gm - 10
-                  Text = "A" + Str(ch) + "D0R0G" + Str(gm) + "B0S0E900M1"
+                  Text = "A" + Str(chir) + "D0R0G" + Str(gm) + "B0S0E900M1"
                Case "blue":
                   If Bm > 10 Then Bm = Bm - 10
-                  Text = "A" + Str(ch) + "D0R0G0B" + Str(bm) + "S0E900M1"
+                  Text = "A" + Str(chir) + "D0R0G0B" + Str(bm) + "S0E900M1"
                Case "white":
                   If Rm > 10 Then Rm = Rm - 10
                   If Gm > 10 Then Gm = Gm - 10
                   If Bm > 10 Then Bm = Bm - 10
-                  Text = "A" + Str(ch) + "D0R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S0E900M1"
+                  Text = "A" + Str(chir) + "D0R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S0E900M1"
 
             End Select
          End If
@@ -864,107 +907,229 @@ Sub Ir_down()
             Case "244" :       'red
                Behav = "red"
                Rm = 100 : Gm = 0 : Bm = 0
-               Text = "A" + Str(ch) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
 
             Case "760" :       'green
                Behav = "green"
                Rm = 0 : Gm = 100 : Bm = 0
-               Text = "A" + Str(ch) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
 
             Case "2356" :       'blue
                Behav = "blue"
                Rm = 0 : Gm = 0 : Bm = 100
-               Text = "A" + Str(ch) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
 
             Case "80" :       'white
                Behav = "white"
                Rm = 100 : Gm = 100 : Bm = 100
-               Text = "A" + Str(ch) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
 
             Case "285" :       'Peach
                Behav = "Peach"
                Rm = 211 : Gm = 39 : Bm = 13
-               Text = "A" + Str(ch) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
 
             Case "2759" :       'Orange
                Rm = 211 : Gm = 30 : Bm = 0
-               Text = "A" + Str(ch) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
 
             Case "305" :       'Coral
                Rm = 222 : Gm = 130 : Bm = 21
-               Text = "A" + Str(ch) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
 
             Case "2559" :       'yellow
                Rm = 230 : Gm = 180 : Bm = 0
-               Text = "A" + Str(ch) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
 
             Case "361" :       'Light Green
                Rm = 60 : Gm = 220 : Bm = 10
-               Text = "A" + Str(ch) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
 
             Case "43" :       'Turquoise
                Rm = 0 : Gm = 174 : Bm = 210
-               Text = "A" + Str(ch) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
 
             Case "161" :       'Dark Teal
                Rm = 0 : Gm = 80 : Bm = 110
-               Text = "A" + Str(ch) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
 
             Case "63" :       'Navy Blue
                Rm = 0 : Gm = 0 : Bm = 80
-               Text = "A" + Str(ch) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
 
             Case "1957" :       'Light Blue
                Rm = 0 : Gm = 0 : Bm = 244
-               Text = "A" + Str(ch) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
 
             Case "207" :       'Dark Purple
                Rm = 10 : Gm = 0 : Bm = 60
-               Text = "A" + Str(ch) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
 
             Case "1757" :       'Magenta
                Rm = 71 : Gm = 0 : Bm = 89
-               Text = "A" + Str(ch) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
 
             Case "227" :       'Violet
                Rm = 210 : Gm = 0 : Bm = 210
-               Text = "A" + Str(ch) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
          End Select
 
 
-         If Irtxt(2) = "3158" Then       'incr  KEY=UP
+         If Irtxt(2) = "3158" Then       'Sun UP -> +1
+          If Chir = Ch0 Then Call Blinkyellow
             If Dan < 97 Then Incr Dan
-            Text = "A" + Str(ch) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
+            Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
          End If
 
-         If Irtxt(2) = "02" Then       'decr  KEY=DOWN
+         If Irtxt(2) = "02" Then       ' Sun DOWN -> -1
+          If Chir = Ch0 Then Call Blinkyellow
             If Modin = 1 Then
                If Dan > 1 Then Decr Dan
             Else
                If Dan > 93 Then Decr Dan
             End If
-            Text = "A" + Str(ch) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(irdan)
+            Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
          End If
 
 
 
       End If
 
+' --- Inside Sub Ir_down(), before the main Select Case Irtxt(2) ---
+
+' --- M-editing mode ---
+
+      If Editmode = 2 Then
+         Select Case Irtxt(2)
+            Case "3158"       ' Sun UP -> +1
+               If Editm < Limh Then Editm = Editm + Editadd
+            Case "02"       ' Sun DOWN -> -1
+               If Editm > Liml Then Editm = Editm - Editadd
+            Case "760"       ' G -> +10
+             If Chir = Ch0 Then Call Blinkyellow
+               Editadd = 10
+               Liml = 11
+               Limh = 899 - 10
+            Case "2356"       ' B -> +50
+             If Chir = Ch0 Then Call Blinkyellow
+               Limh = 899 - 61
+               Liml = 61
+               Editadd = 50
+            Case "244"       ' R ->   step to 1
+             If Chir = Ch0 Then Call Blinkyellow
+               Limh = 899 - 1
+               Liml = 10
+               Editadd = 1
+            Case "2559"       'SETRGB
+             If Chir = Ch0 Then Call Blinkyellow
+               Setrgb = 0
+               Writeeeprom Setrgb , 8
+               Print "RGB"
+               Wait 2
+            Case "227"       'SETRBG
+             If Chir = Ch0 Then Call Blinkyellow
+               Setrgb = 1
+               Writeeeprom Setrgb , 8
+               Print "RBG"
+               Wait 2
+            Case "1562"       ' on -> save and exit
+
+               Editmode = 0
+               Setch = 0
+               Led = Editm
+               Writeeeprom Led , 6
+               Waitms 10
+              If Chir = Ch0 Then Call Blinkyellow
+              Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+              Print "Led=" ; Led
+            Case "43"       'set address
+             If Chir = Ch0 Then Call Blinkyellow
+              Setch = 1
+            Case "2759"
+             If Chir = Ch0 Then Call Blinkyellow
+            If Setch = 1 Then
+              Text = "CH" + Str(chir) + "=1"
+              Call Readin()
+              Wait 3
+            End If
+            Case "207"
+             If Chir = Ch0 Then Call Blinkyellow
+            If Setch = 1 Then
+              Text = "CH" + Str(chir) + "=2"
+              Call Readin()
+              Wait 3
+            End If
+         End Select
+
+
+      End If
+
+' --- Enter M-editing mode with FADE/SMOOTH ---
+      If Irtxt(2) = "141" Then Editmode = 1       'adress 1 edit
+      If Irtxt(2) = "963" Then Editmode = 1       'adress 2 edit
+      If Irtxt(2) = "1562" And Editmode = 1 Then       'on
+         Editmode = 2
+         Editm = Led
+         Danc = 0
+          'Print "Editmode=" ; Editmode
+      End If
+      If Editmode = 2 Then
+         R = 155 : G = 88 : B = 55
+         For N = 0 To Editm
+            Reset Watchdog
+            If N < 899 And N > 0 Then Rb_setcolor N , Color(1)
+         Next
+         R = 0 : G = 0 : B = 0
+         For N = Editm + 1 To 899
+            Reset Watchdog
+            If N < 899 And N > 0 Then Rb_setcolor N , Color(1)
+         Next
+         Waitms 100
+         Rb_send
+
+
+      End If
 
    End If
-   If Len(text) > 1 Then Polin = 1
+   If Len(text) > 1 Then
+      If Editmode <> 2 Or Text = "off" Then Polin = 1
+      Irflag = 0
+   End If
    For Iradd = 1 To 3
       Irtxt(iradd) = ""
    Next
    Iradd = 0
 End Sub
 
+Sub Blinkyellow
+                R = 0 : G = 0 : B = 0
+               Rb_fillstripe Color
+               Waitus 500
+               For I = 1 To 2
+                  For R = 0 To 20 Step 5
+                     G = R
+                     Rb_fillstripe Color
+                     Waitus 500
+                     Reset Watchdog
+                  Next
+               Next
+                Waitus 500
+               R = 0 : G = 0 : B = 0
+               Rb_fillstripe Color
+                  For I = 0 To 899
+                     Reset Watchdog
+                      Rb_setcolor I , Color(1)
+                  Next
+                  Rb_send
+                  Waitms 1
+
+End Sub
+
 Sub Readin()
    Waitms 10
-
    Text = Trim(text)
    Text = Ltrim(text)
-
+    Print Text
    If Instr(text , "On") > 0 Or Instr(text , "on") > 0 Or Instr(text , "ON") > 0 Then
       If Pow = 1 Then
 
@@ -999,7 +1164,18 @@ Sub Readin()
 
       Writeeeprom Pow , 14
    End If
-
+   If Instr(text , "SETRGB") > 0 Then
+      Setrgb = 0
+      Writeeeprom Setrgb , 8
+      Print "RGB"
+      Wait 2
+   End If
+   If Instr(text , "SETRBG") > 0 Then
+      Setrgb = 1
+      Writeeeprom Setrgb , 8
+      Print "RBG"
+      Wait 2
+   End If
 
   ''''''''''''''''''''''''''''''''''''''''''''ch
 
@@ -1157,21 +1333,21 @@ Sub Readin()
          If Applay = 1 Then
 
 
-                  If Irflag = 1 And Chf = 1 Then
-                     R = 0 : G = 0 : B = 0
+            If Irflag = 1 And Chf = 1 Then
+               R = 0 : G = 0 : B = 0
+               Rb_fillstripe Color
+               Waitus 500
+               For I = 1 To 3
+                  For R = 0 To 20 Step 2
+                     G = R
                      Rb_fillstripe Color
                      Waitus 500
-                     For I = 1 To 3
-                        For R = 0 To 20 Step 2
-                            G = R
-                           Rb_fillstripe Color
-                           Waitus 500
-                           Reset Watchdog
-                        Next
-                     Next
-                     R = 0 : G = 0 : B = 0
-                     Rb_fillstripe Color
-                  End If
+                     Reset Watchdog
+                  Next
+               Next
+               R = 0 : G = 0 : B = 0
+               Rb_fillstripe Color
+            End If
 
 
             If Dan = 0 Then
@@ -1234,48 +1410,48 @@ Sub Readin()
                   Writeeeprom Tim2 , 12       ' <--
 
                   If Irflag = 1 Then
-                   Select Case Modin1
+                     Select Case Modin1
 
-                    Case 0:
-                     R = 0 : G = 0 : B = 0
-                     Rb_fillstripe Color
-                     Waitus 500
-                     For I = 1 To 3
-                        For R = 0 To 50 Step 5
+                        Case 0:
+                           R = 0 : G = 0 : B = 0
                            Rb_fillstripe Color
                            Waitus 500
-                           Reset Watchdog
-                        Next
-                     Next
-                     R = 0 : G = 0 : B = 0
-                    Case 1:
-                     R = 0 : G = 0 : B = 0
-                     Rb_fillstripe Color
-                     Waitus 500
-                     For I = 1 To 3
-                        For G = 0 To 50 Step 5
+                           For I = 1 To 3
+                              For R = 0 To 50 Step 5
+                                 Rb_fillstripe Color
+                                 Waitus 500
+                                 Reset Watchdog
+                              Next
+                           Next
+                           R = 0 : G = 0 : B = 0
+                        Case 1:
+                           R = 0 : G = 0 : B = 0
                            Rb_fillstripe Color
                            Waitus 500
-                           Reset Watchdog
-                        Next
-                     Next
-                     R = 0 : G = 0 : B = 0
-                     Rb_fillstripe Color
-                    Case 2:
-                     R = 0 : G = 0 : B = 0
-                     Rb_fillstripe Color
-                     Waitus 500
-                     For I = 1 To 3
-                        For B = 0 To 50 Step 5
+                           For I = 1 To 3
+                              For G = 0 To 50 Step 5
+                                 Rb_fillstripe Color
+                                 Waitus 500
+                                 Reset Watchdog
+                              Next
+                           Next
+                           R = 0 : G = 0 : B = 0
+                           Rb_fillstripe Color
+                        Case 2:
+                           R = 0 : G = 0 : B = 0
                            Rb_fillstripe Color
                            Waitus 500
-                           Reset Watchdog
-                        Next
-                     Next
-                     R = 0 : G = 0 : B = 0
-                     Rb_fillstripe Color
+                           For I = 1 To 3
+                              For B = 0 To 50 Step 5
+                                 Rb_fillstripe Color
+                                 Waitus 500
+                                 Reset Watchdog
+                              Next
+                           Next
+                           R = 0 : G = 0 : B = 0
+                           Rb_fillstripe Color
 
-                   End Select
+                     End Select
 
                   End If
 
@@ -1300,8 +1476,8 @@ Sub Readin()
       Trigf = ""
       Trig2 = ""
       Ch = ""
-    Irflag = 0
-    Chf = 0
+      Irflag = 0
+      Chf = 0
 End Sub
 
 Sub Strip_send
