@@ -607,6 +607,7 @@
       <a href="#effects" data-micro="128">Effects</a>
       <a href="#sound" data-micro="128">Sound</a>
       <a href="#remote" data-micro="128">Remote</a>
+      <a href="#serial-chain" data-micro="128">Serial Chain</a>
       <a href="#solid-color">Solid Color</a>
       <a href="#arduino" data-micro="arduino">Arduino</a>
       <a href="#stm32" data-micro="stm32">STM32</a>
@@ -1125,6 +1126,78 @@ Use a single wire to solder and connect the input and output pins of the regulat
         <li>Note: To prevent reverse connection of the LED strip to the module, use a properly keyed connector. If necessary, add a diode in series with the microcontroller's power input to protect against polarity reversal.</li>
       </ul>
     </div>
+    <div class="card" id="serial-chain" data-micro="128">
+  <h2>Serial / Bluetooth Chain, Power Jumper and IR Remote Notes (ATmega128 only)</h2>
+
+  <div class="note-box" style="border-left-color: var(--accent3);">
+    <h3>🔗 Connecting modules through the serial (pin-header) socket</h3>
+    <p>
+      The modules are usually connected to each other through the <strong>three-wire serial</strong> link, and each
+      module has its <strong>own separate power supply</strong> so that it can work with either a 5 V or a 12 V LED
+      strip. The regulator output of each module is about <strong>4 V for a 5 V input</strong> and
+      <strong>5 V for a 12 V input</strong>.
+    </p>
+    <p>
+      If the Bluetooth or USB-to-serial adapter is an <strong>isolated four-wire type</strong> (TX, RX, VCC, GND),
+      connect it to the <strong>top-most module</strong> of the chain and let the remaining modules connect to that
+      one. In this way every module receives its own address command and acts on it.
+    </p>
+  </div>
+
+  <div class="note-box" style="border-left-color: var(--accent2);">
+    <h3>⚡ Bluetooth power jumper</h3>
+    <p>
+      It is better to connect the <strong>Bluetooth power jumper only on the module that is linked to the serial
+      line</strong> (the module connected to the Bluetooth / serial adapter). Otherwise, all modules would be
+      <strong>powered in parallel</strong>, which carries a higher risk.
+    </p>
+    <p>
+      In normal conditions nothing goes wrong, but it is enough for <strong>one module to have a short circuit or a
+      fault</strong> for <strong>all modules to be damaged</strong>. Therefore, leave the Bluetooth power jumper
+      disconnected on the other modules.
+    </p>
+  </div>
+
+  <div class="note-box" style="border-left-color: var(--accent2);">
+    <h3>🎛️ IR remote on every module</h3>
+    <p>
+      Each module also has its own IR receiver. However, when they receive a remote command, <strong>all of them
+      become active at the same time</strong> and all of them send the remote code / address command to the Bluetooth
+      serial line. This is sometimes not synchronized, and you may see a garbled output on the Bluetooth serial
+      monitor. That garbled output does not cause a real problem in normal use.
+    </p>
+    <p>
+      But if you are <strong>working on defining or developing the remote codes</strong>, always work with
+      <strong>one module only</strong>, connected to one Bluetooth module or one serial adapter. In that case the
+      output is unique and readable.
+    </p>
+  </div>
+
+  <div class="note-box" style="border-left-color: var(--accent);">
+    <h3>🔌 1117 Regulator Voltage Drop</h3>
+    <p>
+      The <strong>1117 5V regulator</strong> has a voltage drop of about <strong>1 V</strong> between input and
+      output (for example, with a 5 V input the output is around 4 V). If you prefer and you are confident about the
+      input supply, you can <strong>remove the regulator</strong> and let the 5 V go directly to the microcontroller.
+      Alternatively, using a suitable <strong>LDO regulator</strong> is also a good choice.
+    </p>
+  </div>
+
+  <p>
+    <strong>Note:</strong> The IR remote and the full serial/Bluetooth chain notes above apply to the
+    <strong>ATmega128</strong> version only. The other versions (ATmega328, Arduino, STM32) are example-level
+    implementations; they have been tested, but they do not include the IR receiver and are not as complete as the
+    ATmega128 version.
+  </p>
+
+  <p><strong>Summary:</strong></p>
+  <ul>
+    <li>Serial/Bluetooth chain: connect the isolated four-wire Bluetooth/serial adapter to the top module; the other modules connect through the three-wire serial socket.</li>
+    <li>Power jumpers: connect the Bluetooth power jumper <strong>only</strong> on the module linked to Bluetooth; leave the jumpers on the other modules disconnected.</li>
+    <li>IR remote: all modules react to the remote and send their code to the serial line, so the serial output can be garbled when several modules are powered. For remote-code development, use a single module with a single Bluetooth/serial adapter.</li>
+    <li>1117 regulator: about 1 V drop; you may remove it and feed 5 V directly to the microcontroller if the input supply is reliable, or use a suitable LDO regulator.</li>
+  </ul>
+</div>
 
     <div data-micro="128" class="card">
       <h2>RANGMANG ATmega128 – 900 Pixels</h2>
