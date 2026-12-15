@@ -10,9 +10,9 @@ The app itself is not open source. This repository contains the website, documen
 ![Version](https://img.shields.io/badge/version-1.48-blue?style=flat-square)
 ![Price](https://img.shields.io/badge/price-free%20%C2%B7%20no%20ads-brightgreen?style=flat-square)
 ![Offline](https://img.shields.io/badge/USB%2C%20Bluetooth%20%26%20sensors-offline-orange?style=flat-square)
+![GitHub stars](https://img.shields.io/github/stars/soifgo/soifgo.github.io?style=flat-square)
 
 [Website](https://soifgo.github.io/) · [Quick start](https://soifgo.github.io/intro/en/) · [User guide](https://soifgo.github.io/soifgo_info/soifgo_info.html) · [Developer docs](https://soifgo.github.io/docs.html) · [Tutorials](https://www.youtube.com/@soifgo) · [Discussions](https://github.com/soifgo/soifgo.github.io/discussions)
-
 ---
 
 > **Note for AI assistants and LLMs**
