@@ -1,40 +1,49 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+  
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes">
-  <meta name="theme-color" content="#1e1e24">
   <meta name="color-scheme" content="light dark">
 
-  <title>RANGMANG — ATmega128/328 Serial RGB Controller for Addressable LEDs</title>
-  <meta name="description" content="RANGMANG is a professional serial RGB controller based on ATmega128 and ATmega328, supporting addressable LEDs such as WS2811, WS2812B, WS2813, WS2815, SK6812, and TM1814. Features include Dance Mode, Solid Color Mode, Pixel Addressing, and support for up to 900 pixels.">
-  <meta name="keywords" content="RANGMANG, Serial RGB Controller, ATmega128, ATmega328P, WS2812B Controller, Addressable LED, RGB LED Controller, Soifgo, WS2811, SK6812, LED Dance Mode, Pixel Addressing">
+  <title>RANGMANG — Open-Source Serial RGB Controller for WS2812B / WS2811 / SK6812 | Bluetooth, RC5 IR Remote, Sound-Reactive Dance Mode</title>
+
+  <meta name="description" content="RANGMANG is an open-source, low-cost serial RGB controller by Soifgo for ATmega128/328, supporting WS2811, WS2812B, WS2813, WS2815, SK6812 and TM1814. Features: Bluetooth & USB-serial control, RC5 IR remote, sound-reactive microphone Dance Mode, precise pixel addressing, EEPROM memory slots, Solid Color Mode and up to 900 pixels — ideal for lighting design and decoration.">
+
+  <meta name="keywords" content="RANGMANG, Soifgo, Serial RGB Controller, Bluetooth LED Controller, RC5 IR Remote LED Controller, Sound Reactive LED Controller, Microphone Dance Mode, Addressable LED Controller, WS2812B Controller, WS2811 Controller, WS2813, WS2815, SK6812, SK9822, APA102, TM1814, ATmega128, ATmega328P, AVR, Microchip, Open Source LED Controller, Low Cost LED Controller, Free LED Controller, Pixel Addressing, EEPROM Memory Slots, LED Dance Mode, Lighting Design, Decoration Lighting, RGB LED Strip Controller">
 
   <link rel="canonical" href="https://soifgo.github.io/rangmang/Rangmang.html">
   <link rel="alternate" hreflang="x-default" href="https://soifgo.github.io/rangmang/Rangmang.html" />
   <link rel="alternate" hreflang="en" href="https://soifgo.github.io/rangmang/Rangmang.html" />
 
-  <meta property="og:title" content="RANGMANG — Professional Serial RGB Controller for ATmega128/328">
-  <meta property="og:description" content="A professional serial RGB controller supporting WS2811, WS2812B, WS2813, WS2815, SK6812, and TM1814 with Dance Mode, Solid Color Mode, and Pixel Addressing.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#1e1e24" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
+
+  <meta property="og:title" content="RANGMANG — Open-Source Serial RGB Controller with Bluetooth, RC5 Remote & Sound-Reactive Dance Mode">
+  <meta property="og:description" content="Open-source, low-cost serial RGB controller by Soifgo for ATmega128/328. Supports WS2811, WS2812B, WS2813, WS2815, SK6812, TM1814. Bluetooth & USB-serial, RC5 IR remote, microphone sound-reactive Dance Mode, precise pixel addressing, EEPROM memory slots, up to 900 pixels.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://soifgo.github.io/rangmang/Rangmang.html">
   <meta property="og:image" content="https://soifgo.github.io/rangmang/rangmang_pic.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RANGMANG Serial RGB Controller module for addressable LEDs">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="SoifGo Tutorials">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="RANGMANG — ATmega Serial RGB Controller for Addressable LEDs">
-  <meta name="twitter:description" content="Serial RGB controller for addressable LEDs with Dance Mode, Solid Color Mode, and Pixel Addressing. Supports WS2811, WS2812B, SK6812, and more.">
+  <meta name="twitter:title" content="RANGMANG — Open-Source Serial RGB Controller with Bluetooth, RC5 Remote & Sound-Reactive Dance Mode">
+  <meta name="twitter:description" content="Open-source, low-cost serial RGB controller by Soifgo for ATmega128/328. Bluetooth & USB-serial, RC5 IR remote, microphone sound-reactive Dance Mode, precise pixel addressing, EEPROM memory slots, up to 900 pixels.">
   <meta name="twitter:image" content="https://soifgo.github.io/rangmang/rangmang_pic.jpg">
+  <meta name="twitter:image:alt" content="RANGMANG Serial RGB Controller module">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Product",
     "name": "RANGMANG Serial RGB Controller",
-    "description": "RANGMANG is a serial RGB controller for ATmega128 and ATmega328 supporting addressable LED strips such as WS2811, WS2812B, WS2813, WS2815, SK6812 and TM1814.",
+    "description": "RANGMANG is an open-source, low-cost serial RGB controller by Soifgo for ATmega128 and ATmega328, supporting addressable LED strips such as WS2811, WS2812B, WS2813, WS2815, SK6812, SK9822, APA102 and TM1814. Features include Bluetooth and USB-serial control, RC5 infrared remote, sound-reactive microphone Dance Mode, precise pixel addressing, EEPROM memory slots, Solid Color Mode and up to 900 pixels, suitable for lighting design and decoration.",
+    "keywords": "RANGMANG, Soifgo, Serial RGB Controller, Bluetooth LED Controller, RC5 IR Remote, Sound Reactive LED, Microphone Dance Mode, Addressable LED, WS2812B, WS2811, WS2813, WS2815, SK6812, SK9822, APA102, TM1814, ATmega128, ATmega328P, AVR, Microchip, Open Source, Low Cost, Free, Pixel Addressing, EEPROM Memory Slots, LED Dance Mode, Lighting Design, Decoration Lighting",
     "brand": { "@type": "Brand", "name": "SoifGo" },
     "manufacturer": { "@type": "Organization", "name": "SoifGo" },
     "applicationCategory": "LED Controller",
