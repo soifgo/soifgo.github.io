@@ -8,6 +8,20 @@
 
 ---
 
+### Hard Rules (Must Follow)
+
+This document is **context only**.
+
+Until the user clearly asks for help, code, or explanation:
+- Do not summarize
+- Do not explain
+- Do not give examples
+- Do not generate code or suggestions
+
+Only reply with this short message:
+
+"I have studied the SoifGo context. Please send your request so I can provide guidance or generate the code you need."
+
 ## 1. START HERE — Mandatory Operating Rules & Bridge Core
 
 **Read this section first.** Keep code, Sub names, receiver names, `.ttx` keys, and English menu names exact. Reply in the **same language the user writes in**.
