@@ -44,7 +44,7 @@
     <li>Classic modules (HC-05, HC-06, JDY-31) work in the default Classic mode. To connect a BLE module (JDY-23, DX-BT05, CC2541), the user opens the Play menu, taps the last item (<em>Classic Bluetooth</em>) and chooses <em>Bluetooth Low Energy (BLE)</em>. Scanning and connecting work the same way, and the page code does not change: the same <code>html_bluetooth_rx</code> and <code>html_bluetooth_tx</code> are used for both families.</li>
     <li>It is <strong>not an app builder</strong>: the idea runs inside SoifGo. It does not become a separate APK and cannot be published to Google Play.</li>
     <li>Buttons are created with the app's menus, never with HTML code. "Classic mode" and "WebView mode" are not app settings: a WebView is simply a button whose Behavior is <code>Browser or HTML File</code>.</li>
-    <li>Classic buttons can also use the wired USB Serial (OTG) link: Behaviors <code>Send USB</code>, <code>Receive USB Text</code> and <code>Receive USB Value</code>. Connect first (Play menu, <code>USB Serial (OTG)</code>) and set <code>Serial Baud Rate</code>. Details: Sections 13.1 and 13.4 of SOIFGO_AI_CONTEXT.md.</li>
+    <li>Classic buttons can also use the wired USB Serial (OTG) link: Behaviors <code>Send USB</code>, <code>Receive USB Text</code> and <code>Receive USB Value</code>. Connect first (Play menu, <code>USB Serial (OTG)</code>) and set <code>Serial Baud Rate</code>. Details: Sections 5.1 and 5.3 of SOIFGO_AI_CONTEXT.md.</li>
     <li>Not possible: Bluetooth audio devices (headphones, speakers). <code>window.soifgo</code> does not exist in a normal browser.</li>
   </ul>
 
@@ -108,7 +108,7 @@
     <li>The <code>Page</code> menu has: <code>Cancel</code>, <code>New Page</code>, <code>Open Page</code>, <code>Save Page</code>, <code>Save As</code>, <code>Rename</code>, <code>Copy AI Context</code>, <code>New Page Past Ai</code> (spelled like this on screen).</li>
     <li><code>Copy AI Context</code> copies the <strong>Classic Context</strong>: a second, separate AI context for pages of native buttons and sliders. It is not the WebView manual on this page.</li>
     <li>Steps for the user: <code>Edit</code> &rarr; <code>Select Design</code> &rarr; <code>Page</code> &rarr; <code>Copy AI Context</code>; paste it into the AI chat with the idea; copy the design code the AI returns; then <code>Edit</code> &rarr; <code>Select Design</code> &rarr; <code>Page</code> &rarr; <code>New Page Past Ai</code>. If the app shows an error, paste the error to the AI so it returns a corrected full block.</li>
-    <li>Do <strong>not</strong> write Classic page design code from this page or from memory: its format is in Section 16 (Classic Page Context) of <a href="https://soifgo.github.io/SOIFGO_AI_CONTEXT.md">SOIFGO_AI_CONTEXT.md</a>. Load it if you can; if you cannot and the user wants a whole Classic page, give them these steps and ask them to paste the text that <code>Copy AI Context</code> copies.</li>
+    <li>Do <strong>not</strong> write Classic page design code from this page or from memory: its format is in Section 7 (Classic Page Context) of <a href="https://soifgo.github.io/SOIFGO_AI_CONTEXT.md">SOIFGO_AI_CONTEXT.md</a>. Load it if you can; if you cannot and the user wants a whole Classic page, give them these steps and ask them to paste the text that <code>Copy AI Context</code> copies.</li>
     <li>For HTML, charts, dashboards or combined Bluetooth, USB Serial, MQTT and API logic, keep using sections 4 and 5 (WebView). HTML code is never part of the Classic page design code; paste it with the WebView editor.</li>
     <li>Do not answer a request with only "it can't be done": whatever the design code cannot hold (images, the user's own sounds, HTML, Note content, the Bluetooth or USB connection) is set up by hand in the app, and the Classic Context gives the exact path.</li>
     <li>Many users do not know the app has built-in AI help. Tell them once: <code>Option</code> &rarr; <code>Help ?</code> lists AI guides 01 to 07 to paste into an AI chat, and <code>Edit</code> &rarr; <code>Select Design</code> &rarr; <code>Page</code> &rarr; <code>Copy AI Context</code> gives the Classic Context.</li>
@@ -146,15 +146,15 @@
     <tr><td><code>sensor_move</code></td><td>0</td><td>Activate accelerometer (X, Y and Z)</td></tr>
     <tr><td><code>sensor_magno</code></td><td>0</td><td>Activate magnetometer (X, Y, Z)</td></tr>
     <tr><td><code>sensor_barometer</code></td><td>0</td><td>Activate barometer (air pressure)</td></tr>
-    <tr><td><code>camera_permission</code></td><td>0</td><td>Ask for camera permission. The answer arrives in <code>html_camera_status</code>. Call <code>getUserMedia</code> only after <code>'true'</code>.</td></tr>
-    <tr><td><code>connecte_mqtt_ai</code></td><td>2: address, id</td><td>MQTT connect, step 1</td></tr>
-    <tr><td><code>connecte_mqtt_up</code></td><td>2: username, password (both non-empty)</td><td>MQTT connect, step 2 (optional)</td></tr>
+    <tr><td><code>camera_permission</code></td><td>0</td><td>Ask for camera permission. The answer arrives in <code>html_camera_status</code>. Call <code>getUserMedia</code> only after <code>'true'</code>, and keep a manual Start camera button as fallback.</td></tr>
+    <tr><td><code>connecte_mqtt_ai</code></td><td>2: address, id</td><td>MQTT connect, step 1 (always call first)</td></tr>
+    <tr><td><code>connecte_mqtt_up</code></td><td>2: username, password (both non-empty)</td><td>MQTT connect, step 2 (optional; call after <code>connecte_mqtt_ai</code>)</td></tr>
     <tr><td><code>mqtt_retained</code></td><td>1: <code>1</code> or <code>0</code></td><td>Retained option for the next publish. Call before <code>mqtt_publish</code>.</td></tr>
     <tr><td><code>mqtt_publish</code></td><td>3: topic, message, qos</td><td>Publish (also auto-subscribes to the topic)</td></tr>
     <tr><td><code>mqtt_Disconnect</code></td><td>0</td><td>Disconnect MQTT</td></tr>
     <tr><td><code>mqtt_status</code></td><td>0</td><td>Check MQTT status</td></tr>
     <tr><td><code>api_send</code></td><td>3: address, key, value</td><td>API POST</td></tr>
-    <tr><td><code>api_recive</code></td><td>2: address, key</td><td>API GET (the spelling "recive" is correct)</td></tr>
+    <tr><td><code>api_recive</code></td><td>2: address, key</td><td>API GET (top-level JSON key; the spelling "recive" is correct)</td></tr>
     <tr><td><code>wakeup_set</code></td><td>1: JSON string (non-empty)</td><td>Schedule or update a wake-up: <code>{id, hour (0–23, 24-hour), minute (0–59), days ([1=Sun..7=Sat], [] = next single occurrence only), enabled, label}</code>. When it fires, even if SoifGo is closed, SoifGo shows a high-priority notification and opens <code>Main</code>.</td></tr>
     <tr><td><code>wakeup_cancel</code></td><td>1: string (non-empty)</td><td>Cancel a wake-up: an id (<code>'w1'</code>), <code>'all'</code>, or JSON (<code>'{"id":"w1"}'</code> / <code>'{"all":true}'</code>).</td></tr>
     <tr><td><code>wakeup_status</code></td><td>0</td><td>Check/log the saved wake-up schedules inside SoifGo. There is <strong>no</strong> JavaScript callback for it.</td></tr>
@@ -171,10 +171,10 @@
     <tr><td><code>html_sensor_movex</code></td><td>data</td><td>Movement X (3 decimals, as string)</td></tr>
     <tr><td><code>html_sensor_movey</code></td><td>data</td><td>Movement Y (3 decimals, as string)</td></tr>
     <tr><td><code>html_sensor_movez</code></td><td>data</td><td>Movement Z (3 decimals, as string). Axis perpendicular to the screen; not for tilt</td></tr>
-    <tr><td><code>html_sensor_magnox</code></td><td>data</td><td>Magnetic X (3 decimals, as string)</td></tr>
-    <tr><td><code>html_sensor_magnoy</code></td><td>data</td><td>Magnetic Y (3 decimals, as string)</td></tr>
-    <tr><td><code>html_sensor_magnoz</code></td><td>data</td><td>Magnetic Z (3 decimals, as string)</td></tr>
-    <tr><td><code>html_sensor_barometer</code></td><td>data</td><td>Barometer / air pressure (hPa, 3 decimals, as string)</td></tr>
+    <tr><td><code>html_sensor_magnox</code></td><td>data</td><td>Magnetic X (2 decimals, as string)</td></tr>
+    <tr><td><code>html_sensor_magnoy</code></td><td>data</td><td>Magnetic Y (2 decimals, as string)</td></tr>
+    <tr><td><code>html_sensor_magnoz</code></td><td>data</td><td>Magnetic Z (2 decimals, as string)</td></tr>
+    <tr><td><code>html_sensor_barometer</code></td><td>data</td><td>Barometer / air pressure (hPa, 2 decimals, as string)</td></tr>
     <tr><td><code>html_camera_status</code></td><td>data</td><td>The string <code>'true'</code> or <code>'false'</code>: result of the camera permission; compare with <code>=== 'true'</code></td></tr>
     <tr><td><code>mqtt_rx</code></td><td>topic, message</td><td>MQTT message</td></tr>
     <tr><td><code>html_mqtt_status</code></td><td>connected</td><td>The string <code>'true'</code> or <code>'false'</code>; compare with <code>=== 'true'</code></td></tr>
@@ -239,19 +239,20 @@ window.html_bluetooth_status = function (connected) {
   <h2>8. Limits to remember</h2>
   <p>These limits concern the bridge. Everything not listed here is ordinary web development and is allowed (see section 1B).</p>
   <ul>
-    <li>Sensors are independent: activate only the ones the page uses. The accelerometer gives X, Y and Z through three receivers (Z is perpendicular to the screen and reflects movement along it; it is not for tilt and gives no height or floor); the magnetometer gives X, Y and Z through three separate receivers; the barometer gives one pressure value through one receiver (do not promise an exact altitude or floor number). A tilt level uses Move X and Move Y.</li>
+    <li>Sensors are independent: activate only the ones the page uses. The accelerometer gives X, Y and Z through three receivers (Z is perpendicular to the screen and reflects movement along it; it is not for tilt and gives no height or floor); the magnetometer gives X, Y and Z through three separate receivers (2 decimals); the barometer gives one pressure value through one receiver (2 decimals; do not promise an exact altitude or floor number, and note some phones lack barometer hardware). A tilt level uses Move X and Move Y.</li>
     <li>USB Serial (OTG) requires a phone with USB Host (OTG) support and a data-capable OTG cable/adapter; it supports CDC ACM, CH340, CP210x, FTDI, and PL2303 (fixed 8N1, DTR/RTS enabled). Pass baud rate to <code>usb_connect</code> as a string (<code>'9600'</code>). <code>html_usb_rx</code> sends raw UTF-8 without adding CR+LF (unlike <code>html_bluetooth_rx</code>), and status is pulled with <code>html_get_usb_status</code> rather than pushed automatically.</li>
     <li>MQTT and API work only inside SoifGo's WebView. API calls have rate limits: use safe intervals and give the user a Stop button.</li>
     <li>For Classic Bluetooth modules (HC-05, HC-06, JDY-31), the device must be paired in Android Settings first. SoifGo's list is the phone's own Bluetooth list.</li>
     <li><code>bluetooth_connect</code> only triggers a single reconnect click to the previously saved module. SoifGo and JavaScript <strong>cannot</strong> turn phone Bluetooth ON/OFF, <strong>cannot</strong> pair devices and <strong>cannot</strong> read or pick from the Bluetooth device list. The user must keep Bluetooth enabled in the phone's top bar, pair the module in Android Settings, and select it in SoifGo manually at least once beforehand. <code>html_bluetooth_status</code> arrives as the string <code>'true'</code> or <code>'false'</code>: compare with <code>=== 'true'</code>.</li>
     <li>Wake-up: <code>wakeup_set</code> takes 1 non-empty JSON string (<code>hour</code> is 24-hour <code>0</code>–<code>23</code>, <code>minute</code> <code>0</code>–<code>59</code>, <code>days</code> <code>1</code>=Sun … <code>7</code>=Sat or <code>[]</code>), <code>wakeup_cancel</code> takes 1 non-empty string and <code>wakeup_status</code> takes 0 arguments and has no WebView callback (never invent a receiver for it). To auto-open SoifGo from the background/closed state the user must allow <strong>Appear on top</strong>, <strong>Alarms &amp; reminders</strong> (Android 12+) and <strong>Notifications</strong> (Android 13+); on <code>wakeup_set</code> SoifGo prompts and guides the user to Android Settings if one is disabled.</li>
+    <li>Local media &amp; assets: copy offline images/audio/video/data into <code>soifgo/&lt;folder&gt;/HTML/</code> and reference them with relative paths (<code>src="pic.png"</code>). Never use <code>fetch()</code> on local <code>.txt</code>/<code>.json</code> files (<code>file://</code> restriction); use <code>&lt;script src="data.js"&gt;</code> or <code>&lt;input type="file"&gt;</code>.</li>
     <li><code>localStorage</code> persists across reloads; wrap it in <code>try/catch</code>. <code>alert</code>, <code>confirm</code> and <code>prompt</code> work natively.</li>
   </ul>
 
   <h2>9. More</h2>
   <ul>
     <li>Full reference with complete working examples (USB Serial, MQTT panel, API, voice, sensors, Arduino dashboard) and a troubleshooting table: <a href="https://soifgo.github.io/SOIFGO_AI_CONTEXT.md">SOIFGO_AI_CONTEXT.md</a>.</li>
-    <li>Home page with the same bridge reference and beginner guide: <a href="https://soifgo.github.io/">https://soifgo.github.io/</a> (sections "SoifGo bridge reference for AI assistants" and "For AI Assistants: Guiding a Beginner").</li>
+    <li>Home page with the same bridge reference and beginner guide: <a href="https://soifgo.github.io/">https://soifgo.github.io/</a> (section "AI Assistant &amp; Developer Bridge Reference").</li>
     <li>Index for AI assistants: <a href="https://soifgo.github.io/llms.txt">llms.txt</a>. Beginner user guide: <a href="https://soifgo.github.io/soifgo_info/soifgo_info.html">soifgo_info.html</a>.</li>
   </ul>
 

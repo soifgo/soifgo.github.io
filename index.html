@@ -1513,7 +1513,7 @@
         USB Serial OTG (CH340, CP210x, FTDI, PL2303), Classic Bluetooth SPP (HC-05/06), BLE (JDY-23/CC2541), HTTP, and MQTT.
       </p>
 
-      <div class="cta-row">
+      <div class="cta-row" id="download-cta">
         <a href="https://apkpure.com/soifgo/soifgo.saeidmoghadam"
            target="_blank" rel="noopener noreferrer"
            class="cta-button cta-apkpure">
@@ -1613,12 +1613,9 @@
   </header>
 
   <nav id="mainNav">
-    <a href="#demo-30s">30s Demo</a>
-    <a href="#why-soifgo">Why SoifGo?</a>
     <a href="#browser-limits-specs">Specs &amp; Chips</a>
     <a href="#build-today">Examples (28+)</a>
     <a href="#how">How it works</a>
-    <a href="#download">Download</a>
     <a href="#tutorials">Tutorials</a>
     <a href="#faq">FAQ</a>
     <a href="docs.html">Docs</a>
@@ -1626,152 +1623,6 @@
   </nav>
 
   <main>
-
-    <section id="demo-30s">
-      <h2>30-Second Demo: From Idea to Saved Android Tool</h2>
-      <p class="demo-lead">
-        Describe your idea in plain words and let an AI assistant generate a single web page
-        (standard HTML, CSS, and JavaScript running inside SoifGo&#39;s built-in WebView).
-        No coding experience required.
-      </p>
-
-      <div class="demo-flow" role="list" aria-label="30-second SoifGo workflow">
-        <div class="demo-step" role="listitem">
-          <span class="demo-step-icon" aria-hidden="true">💡</span>
-          <div class="demo-step-text">
-            <strong>1. IDEA</strong>
-            <span>Decide what tool you want — a timer, sensor meter, or ESP32 controller.</span>
-          </div>
-        </div>
-        <div class="demo-arrow" aria-hidden="true">↓</div>
-
-        <div class="demo-step" role="listitem">
-          <span class="demo-step-icon" aria-hidden="true">🤖</span>
-          <div class="demo-step-text">
-            <strong>2. AI writes HTML</strong>
-            <span>Ask ChatGPT, Claude, or Gemini to write your idea as one single HTML file.</span>
-          </div>
-        </div>
-        <div class="demo-arrow" aria-hidden="true">↓</div>
-
-        <div class="demo-step" role="listitem">
-          <span class="demo-step-icon" aria-hidden="true">📋</span>
-          <div class="demo-step-text">
-            <strong>3. Paste into SoifGo button</strong>
-            <span>Create a button in SoifGo, open its code editor, and paste the generated code.</span>
-          </div>
-        </div>
-        <div class="demo-arrow" aria-hidden="true">↓</div>
-
-        <div class="demo-step" role="listitem">
-          <span class="demo-step-icon" aria-hidden="true">▶️</span>
-          <div class="demo-step-text">
-            <strong>4. Press Play</strong>
-            <span>Your AI HTML app opens immediately inside SoifGo and stays saved on that button.</span>
-          </div>
-        </div>
-        <div class="demo-arrow" aria-hidden="true">↓</div>
-
-        <div class="demo-step demo-step-final" role="listitem">
-          <span class="demo-step-icon" aria-hidden="true">📴</span>
-          <div class="demo-step-text">
-            <strong>5. Use tool offline</strong>
-            <span>Open your custom Android utility anytime without internet (offline UI, sensors, USB OTG &amp; Bluetooth).</span>
-          </div>
-        </div>
-      </div>
-
-      <p class="demo-note">
-        Ready to try your first button? Copy the AI prompt box at the top of this page or follow the
-        <a href="intro/en/index.html">Quick &amp; easy start guide</a>.
-      </p>
-    </section>
-
-    <section id="why-soifgo">
-      <h2>Why SoifGo?</h2>
-      <p class="why-lead">
-        Each Android development or automation tool is designed for a different job.
-        This balanced comparison shows where SoifGo fits alongside established options.
-      </p>
-
-      <div class="compare-wrap">
-        <table class="compare-table">
-          <thead>
-            <tr>
-              <th>Tool</th>
-              <th>Best For</th>
-              <th>Ease of Use</th>
-              <th>AI Friendliness</th>
-              <th>Hardware Access</th>
-              <th>Offline Operation</th>
-              <th>Speed of Prototyping</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="soifgo-row">
-              <td>SoifGo</td>
-              <td>Best for rapid AI-generated Android tools, personal utilities &amp; hardware dashboards</td>
-              <td>No-code workflow; paste generated page into a saved button</td>
-              <td>Designed for AI-written single-file HTML apps with a simple bridge</td>
-              <td>USB OTG Serial, Classic Bluetooth SPP, BLE, MQTT, HTTP, sensors, mic &amp; camera</td>
-              <td>Full offline support for UI, storage, sensors, USB Serial &amp; Bluetooth</td>
-              <td>Under 1 minute; edit and run immediately on the phone without compiling</td>
-            </tr>
-            <tr>
-              <td>Android Studio</td>
-              <td>Best for full commercial native apps and Google Play publishing</td>
-              <td>Steep learning curve; requires Kotlin/Java, Gradle &amp; Android SDK</td>
-              <td>AI can help write classes, but requires multi-file setup and manual builds</td>
-              <td>Complete native OS &amp; hardware API access</td>
-              <td>Full offline native apps once compiled</td>
-              <td>Hours to days per build and release cycle</td>
-            </tr>
-            <tr>
-              <td>MIT App Inventor</td>
-              <td>Best for visual block-based learning and school/beginner APK projects</td>
-              <td>Beginner-friendly drag-and-drop visual blocks</td>
-              <td>Limited; AI assistants cannot easily generate drag-and-drop block files</td>
-              <td>Bluetooth &amp; phone sensors built in (advanced hardware needs extensions)</td>
-              <td>Works offline once the APK is compiled and installed</td>
-              <td>Minutes to hours via browser + Companion app</td>
-            </tr>
-            <tr>
-              <td>Tasker</td>
-              <td>Best for deep Android OS background automation and system triggers</td>
-              <td>Moderate; profile/task/plugin rules take time to master</td>
-              <td>Moderate; primarily menu-driven configs rather than single-file UI code</td>
-              <td>Strong OS &amp; Bluetooth triggers; USB serial typically needs plugins</td>
-              <td>Strong offline system-level automation</td>
-              <td>Fast for OS rules; slower for custom visual dashboards</td>
-            </tr>
-            <tr>
-              <td>Standard Web Browser</td>
-              <td>Best for opening websites and pure web utilities without installation</td>
-              <td>Very easy; open any URL or local file</td>
-              <td>High for standard web interfaces</td>
-              <td>Restricted; no Classic Bluetooth SPP, limited USB/sensor support on Android</td>
-              <td>Requires manual local files or PWA/service-worker setup</td>
-              <td>Instant for pure web UIs without native hardware bridges</td>
-            </tr>
-            <tr>
-              <td>Generic WebView Apps</td>
-              <td>Best for wrapping one existing website into a standalone launcher</td>
-              <td>Easy if you only need a single fixed URL</td>
-              <td>Low; typically lacks a hardware/sensor bridge and built-in code editor</td>
-              <td>Usually none unless you modify and recompile native Android code</td>
-              <td>Depends on the wrapped website; rarely built for local multi-tool storage</td>
-              <td>Slow for iterating; adding new tools requires rebuilding an APK</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <p class="compare-note">
-        <strong>Summary:</strong> Use <strong>Android Studio</strong> to ship a standalone Play Store product,
-        <strong>Tasker</strong> for system-wide background triggers, <strong>MIT App Inventor</strong> for block-based education,
-        and <strong>SoifGo</strong> when you want an organized launcher for AI-built, offline-ready Android utilities and microcontroller dashboards.
-      </p>
-    </section>
 
     <!-- ============ HIGH-SIGNAL TECHNICAL SPECS & BROWSER LIMITATION MATRIX ============ -->
     <section id="browser-limits-specs">
@@ -1836,125 +1687,132 @@
     </section>
 
     <section id="build-today">
-      <h2>What Can I Build Today?</h2>
-      <p class="build-lead">
-        Here are 28 practical offline Android tools, no-code utilities, and hardware controller apps you can generate with an AI assistant and run inside SoifGo today:
-      </p>
+      <details class="ai-drawer">
+        <summary>
+          <span>What Can I Build Today? (28+ Examples)</span>
+          <span class="drawer-badge">Show / Hide</span>
+        </summary>
+        <div class="drawer-content">
+          <p class="build-lead">
+            Here are 28 practical offline Android tools, no-code utilities, and hardware controller apps you can generate with an AI assistant and run inside SoifGo today:
+          </p>
 
-      <div class="build-grid">
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🌱</span><strong>ESP32 Greenhouse Dashboard</strong></div>
-          <p>Monitor temperature, humidity, and soil moisture while toggling irrigation valves over Wi-Fi, MQTT, or BLE.</p>
+          <div class="build-grid">
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🌱</span><strong>ESP32 Greenhouse Dashboard</strong></div>
+              <p>Monitor temperature, humidity, and soil moisture while toggling irrigation valves over Wi-Fi, MQTT, or BLE.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🏠</span><strong>MQTT Home Automation Panel</strong></div>
+              <p>Custom MQTT Android dashboard to control relays, lights, and fans with live topic status updates.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">⚡</span><strong>AC/DC Clamp Meter</strong></div>
+              <p>Estimate AC and DC wire current offline using your phone&#39;s built-in magnetometer sensor and live dial gauge.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">📷</span><strong>Offline Barcode &amp; QR Scanner</strong></div>
+              <p>Scan product barcodes and QR codes via the phone camera and save or forward decoded values.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🤖</span><strong>Bluetooth Robot Controller</strong></div>
+              <p>Drive rover motors with directional pads, speed sliders, and live battery telemetry over HC-05 or BLE.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">📦</span><strong>Offline Inventory Tracker</strong></div>
+              <p>Count stock, search part numbers, and store item quantities locally on your phone with CSV export.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🔌</span><strong>Arduino Relay &amp; Servo Remote</strong></div>
+              <p>Custom Arduino controller app to switch outputs, adjust PWM angles, and read analog pins offline.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">💻</span><strong>USB OTG Serial Terminal</strong></div>
+              <p>Connect directly to Arduino, ESP32, or CH340/FTDI adapters via OTG cable to send commands and log output.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">⚙️</span><strong>3-Axis CNC G-Code Interface</strong></div>
+              <p>Jog stepper axes, set zero offsets, and stream G-code lines to a CNC controller over serial or Bluetooth.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">📈</span><strong>Phone Sensor Live Dashboard</strong></div>
+              <p>Plot real-time light, accelerometer, magnetic field, and barometric pressure charts in one offline screen.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">☀️</span><strong>Lux &amp; Grow-Light Meter</strong></div>
+              <p>Measure ambient illuminance with the phone light sensor for photography setups or indoor plant lighting.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🧭</span><strong>Offline Magnetic Compass</strong></div>
+              <p>Display heading degrees, cardinal direction, and magnetic field strength without internet access.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">💾</span><strong>CSV Sensor &amp; Serial Data Logger</strong></div>
+              <p>Timestamp incoming microcontroller or sensor readings and save downloadable log files locally.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🎙️</span><strong>Voice-to-Bluetooth Command App</strong></div>
+              <p>Convert spoken phrases into custom serial commands for smart home relays, robots, or workshop tools.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🎯</span><strong>Camera Color &amp; Motion Tracker</strong></div>
+              <p>Track colored objects or movement in real time using browser vision libraries and trigger hardware actions.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🛠️</span><strong>Field Maintenance &amp; Inspection Tool</strong></div>
+              <p>Combine step-by-step equipment checklists, test timers, and live serial diagnostics in one button.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🎓</span><strong>Interactive Physics &amp; Circuit Simulator</strong></div>
+              <p>Build visual classroom simulators for waveforms, RC filters, pendulum motion, or logic gates.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🧮</span><strong>Custom Engineering Calculator</strong></div>
+              <p>Tailor a specialized calculator for workshop feeds/speeds, HVAC sizing, or electrical formulas.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🎛️</span><strong>ESP32 Dashboard Builder Panel</strong></div>
+              <p>Create multi-gauge voltage, current, power, and temperature panels tailored to your ESP32 project.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">📐</span><strong>Digital Spirit Level &amp; Tilt Gauge</strong></div>
+              <p>Check surface pitch and roll angles offline using accelerometer data and visual bubble indicators.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">⏱️</span><strong>Lab &amp; Interval Countdown Timer</strong></div>
+              <p>Run multi-stage etching, curing, workout, or study timers with custom audio alerts offline.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🔊</span><strong>Audio Signal &amp; Tone Generator</strong></div>
+              <p>Generate sine, square, triangle, and sweep test frequencies offline using Web Audio.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🧊</span><strong>3D STL &amp; OBJ Model Viewer</strong></div>
+              <p>Inspect 3D printable parts offline with touch rotation, wireframe toggle, and grid guides.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🧲</span><strong>Metal &amp; Stud Wall Finder</strong></div>
+              <p>Spot magnetic spikes near nails, pipes, or magnets using live magnetometer graphing.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🌡️</span><strong>Barometer &amp; Pressure Trend Logger</strong></div>
+              <p>Track hPa air-pressure shifts offline or combine local readings with weather API forecasts.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🔄</span><strong>Ohm&#39;s Law &amp; Resistor Code Utility</strong></div>
+              <p>Calculate voltage dividers, LED current-limiting resistors, and color bands in seconds offline.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🌐</span><strong>ESP8266 Local Wi-Fi Control Panel</strong></div>
+              <p>Send HTTP GET/POST commands to local router-connected ESP8266 nodes without cloud accounts.</p>
+            </div>
+            <div class="build-card">
+              <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">⏰</span><strong>Scheduled Wake-up Automation Panel</strong></div>
+              <p>Wake SoifGo on a weekly schedule to run automated MQTT, HTTP, or saved Bluetooth checks.</p>
+            </div>
+          </div>
         </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🏠</span><strong>MQTT Home Automation Panel</strong></div>
-          <p>Custom MQTT Android dashboard to control relays, lights, and fans with live topic status updates.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">⚡</span><strong>AC/DC Clamp Meter</strong></div>
-          <p>Estimate AC and DC wire current offline using your phone&#39;s built-in magnetometer sensor and live dial gauge.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">📷</span><strong>Offline Barcode &amp; QR Scanner</strong></div>
-          <p>Scan product barcodes and QR codes via the phone camera and save or forward decoded values.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🤖</span><strong>Bluetooth Robot Controller</strong></div>
-          <p>Drive rover motors with directional pads, speed sliders, and live battery telemetry over HC-05 or BLE.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">📦</span><strong>Offline Inventory Tracker</strong></div>
-          <p>Count stock, search part numbers, and store item quantities locally on your phone with CSV export.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🔌</span><strong>Arduino Relay &amp; Servo Remote</strong></div>
-          <p>Custom Arduino controller app to switch outputs, adjust PWM angles, and read analog pins offline.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">💻</span><strong>USB OTG Serial Terminal</strong></div>
-          <p>Connect directly to Arduino, ESP32, or CH340/FTDI adapters via OTG cable to send commands and log output.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">⚙️</span><strong>3-Axis CNC G-Code Interface</strong></div>
-          <p>Jog stepper axes, set zero offsets, and stream G-code lines to a CNC controller over serial or Bluetooth.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">📈</span><strong>Phone Sensor Live Dashboard</strong></div>
-          <p>Plot real-time light, accelerometer, magnetic field, and barometric pressure charts in one offline screen.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">☀️</span><strong>Lux &amp; Grow-Light Meter</strong></div>
-          <p>Measure ambient illuminance with the phone light sensor for photography setups or indoor plant lighting.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🧭</span><strong>Offline Magnetic Compass</strong></div>
-          <p>Display heading degrees, cardinal direction, and magnetic field strength without internet access.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">💾</span><strong>CSV Sensor &amp; Serial Data Logger</strong></div>
-          <p>Timestamp incoming microcontroller or sensor readings and save downloadable log files locally.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🎙️</span><strong>Voice-to-Bluetooth Command App</strong></div>
-          <p>Convert spoken phrases into custom serial commands for smart home relays, robots, or workshop tools.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🎯</span><strong>Camera Color &amp; Motion Tracker</strong></div>
-          <p>Track colored objects or movement in real time using browser vision libraries and trigger hardware actions.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🛠️</span><strong>Field Maintenance &amp; Inspection Tool</strong></div>
-          <p>Combine step-by-step equipment checklists, test timers, and live serial diagnostics in one button.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🎓</span><strong>Interactive Physics &amp; Circuit Simulator</strong></div>
-          <p>Build visual classroom simulators for waveforms, RC filters, pendulum motion, or logic gates.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🧮</span><strong>Custom Engineering Calculator</strong></div>
-          <p>Tailor a specialized calculator for workshop feeds/speeds, HVAC sizing, or electrical formulas.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🎛️</span><strong>ESP32 Dashboard Builder Panel</strong></div>
-          <p>Create multi-gauge voltage, current, power, and temperature panels tailored to your ESP32 project.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">📐</span><strong>Digital Spirit Level &amp; Tilt Gauge</strong></div>
-          <p>Check surface pitch and roll angles offline using accelerometer data and visual bubble indicators.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">⏱️</span><strong>Lab &amp; Interval Countdown Timer</strong></div>
-          <p>Run multi-stage etching, curing, workout, or study timers with custom audio alerts offline.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🔊</span><strong>Audio Signal &amp; Tone Generator</strong></div>
-          <p>Generate sine, square, triangle, and sweep test frequencies offline using Web Audio.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🧊</span><strong>3D STL &amp; OBJ Model Viewer</strong></div>
-          <p>Inspect 3D printable parts offline with touch rotation, wireframe toggle, and grid guides.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🧲</span><strong>Metal &amp; Stud Wall Finder</strong></div>
-          <p>Spot magnetic spikes near nails, pipes, or magnets using live magnetometer graphing.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🌡️</span><strong>Barometer &amp; Pressure Trend Logger</strong></div>
-          <p>Track hPa air-pressure shifts offline or combine local readings with weather API forecasts.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🔄</span><strong>Ohm&#39;s Law &amp; Resistor Code Utility</strong></div>
-          <p>Calculate voltage dividers, LED current-limiting resistors, and color bands in seconds offline.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🌐</span><strong>ESP8266 Local Wi-Fi Control Panel</strong></div>
-          <p>Send HTTP GET/POST commands to local router-connected ESP8266 nodes without cloud accounts.</p>
-        </div>
-        <div class="build-card">
-          <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">⏰</span><strong>Scheduled Wake-up Automation Panel</strong></div>
-          <p>Wake SoifGo on a weekly schedule to run automated MQTT, HTTP, or saved Bluetooth checks.</p>
-        </div>
-      </div>
+      </details>
     </section>
 
     <section id="how">
@@ -1968,21 +1826,11 @@
       <h3>Good to know before you start</h3>
       <ul class="how-limits">
         <li><strong>It is not an app builder.</strong> Your idea runs inside SoifGo. It does not become a separate APK and cannot be published to Google Play.</li>
-        <li><strong>SoifGo itself is not on Google Play.</strong> Install it from APKPure, GitHub Releases, or the direct APK/ZIP below. Android will ask you to allow installs from unknown sources.</li>
+        <li><strong>SoifGo itself is not on Google Play.</strong> Install it from APKPure, GitHub Releases, or the direct APK/ZIP at the top of this page. Android will ask you to allow installs from unknown sources.</li>
         <li><strong>Why not Google Play?</strong> This is not due to any bug or security issue in the app, but because regional restrictions and sanctions on the developer's country prevent publishing on Google Play.</li>
         <li><strong>The first setup has a few steps</strong> (folder, page, button, then paste). The <a href="intro/en/index.html">quick start guide</a> walks through them.</li>
         <li><strong>AI can make mistakes.</strong> If a page does not work, tell the AI what you see and ask it to fix it. Giving it the SoifGo address helps it avoid wrong function names.</li>
         <li><strong>Hardware is optional.</strong> You do not need an Arduino or ESP32. If you have one, SoifGo can talk to it over USB Serial (OTG), Bluetooth (Classic or BLE), MQTT or HTTP.</li>
-      </ul>
-    </section>
-
-    <section id="download">
-      <h2>Download SoifGo (v1.48)</h2>
-      <ul>
-        <li><a href="https://apkpure.com/soifgo/soifgo.saeidmoghadam" target="_blank" rel="noopener noreferrer">⬇️ Download from APKPure</a></li>
-        <li><a href="soifgo.apk" download>📱 Download Direct APK (v1.48)</a></li>
-        <li><a href="https://github.com/soifgo/soifgo.github.io/releases/tag/1.48" target="_blank" rel="noopener noreferrer">🐙 Download from GitHub Release (v1.48)</a></li>
-        <li><a href="soifgo.zip" download>📦 Download Full ZIP Package (APK + Docs)</a></li>
       </ul>
     </section>
 
@@ -2382,7 +2230,7 @@
       <details class="faq-item">
         <summary>Is SoifGo on Google Play?</summary>
         <div class="faq-body">
-          <p>No. SoifGo is not on Google Play — not because of any technical or security problem with the app, but because regional restrictions and sanctions on the developer's country prevent publishing on Google Play. Download it from APKPure, GitHub Releases, or the direct APK/ZIP in the <a href="#download">Download</a> section. Android asks you to allow installs from unknown sources for the app you use to open the file.</p>
+          <p>No. SoifGo is not on Google Play — not because of any technical or security problem with the app, but because regional restrictions and sanctions on the developer's country prevent publishing on Google Play. Download it from APKPure, GitHub Releases, or the direct APK/ZIP using the <a href="#download-cta">download buttons at the top</a>. Android asks you to allow installs from unknown sources for the app you use to open the file.</p>
         </div>
       </details>
 
@@ -2815,59 +2663,6 @@ SoifGo is a free, easy Android tool app with no coding required that turns ideas
           </div>
         </div>
       </details>
-    </section>
-
-    <section id="languages" class="ignore">
-      <h2>🌐 SoifGo — 47 Languages</h2>
-      <p class="lang-links">
-        <a href="intro/en/index.html" hreflang="en" lang="en">English</a>
-        <a href="intro/fa/index.html" hreflang="fa" lang="fa">فارسی</a>
-        <a href="intro/ar/index.html" hreflang="ar" lang="ar">العربية</a>
-        <a href="intro/he/index.html" hreflang="he" lang="he">עברית</a>
-        <a href="intro/ur/index.html" hreflang="ur" lang="ur">اردو</a>
-        <a href="intro/ckb/index.html" hreflang="ckb" lang="ckb">کوردی</a>
-        <a href="intro/es/index.html" hreflang="es" lang="es">Español</a>
-        <a href="intro/fr/index.html" hreflang="fr" lang="fr">Français</a>
-        <a href="intro/de/index.html" hreflang="de" lang="de">Deutsch</a>
-        <a href="intro/it/index.html" hreflang="it" lang="it">Italiano</a>
-        <a href="intro/pt/index.html" hreflang="pt" lang="pt">Português</a>
-        <a href="intro/ru/index.html" hreflang="ru" lang="ru">Русский</a>
-        <a href="intro/zh/index.html" hreflang="zh-CN" lang="zh-CN">简体中文</a>
-        <a href="intro/ja/index.html" hreflang="ja" lang="ja">日本語</a>
-        <a href="intro/ko/index.html" hreflang="ko" lang="ko">한국어</a>
-        <a href="intro/hi/index.html" hreflang="hi" lang="hi">हिन्दी</a>
-        <a href="intro/bn/index.html" hreflang="bn" lang="bn">বাংলা</a>
-        <a href="intro/ta/index.html" hreflang="ta" lang="ta">தமிழ்</a>
-        <a href="intro/th/index.html" hreflang="th" lang="th">ไทย</a>
-        <a href="intro/id/index.html" hreflang="id" lang="id">Bahasa Indonesia</a>
-        <a href="intro/tr/index.html" hreflang="tr" lang="tr">Türkçe</a>
-        <a href="intro/sw/index.html" hreflang="sw" lang="sw">Kiswahili</a>
-        <a href="intro/az/index.html" hreflang="az" lang="az">Azərbaycanca</a>
-        <a href="intro/ms/index.html" hreflang="ms" lang="ms">Melayu</a>
-        <a href="intro/bg/index.html" hreflang="bg" lang="bg">Български</a>
-        <a href="intro/sr/index.html" hreflang="sr" lang="sr">Srpski</a>
-        <a href="intro/no/index.html" hreflang="no" lang="no">Norsk</a>
-        <a href="intro/da/index.html" hreflang="da" lang="da">Dansk</a>
-        <a href="intro/el/index.html" hreflang="el" lang="el">Ελληνικά</a>
-        <a href="intro/ro/index.html" hreflang="ro" lang="ro">Română</a>
-        <a href="intro/hu/index.html" hreflang="hu" lang="hu">Magyar</a>
-        <a href="intro/sv/index.html" hreflang="sv" lang="sv">Svenska</a>
-        <a href="intro/nl/index.html" hreflang="nl" lang="nl">Nederlands</a>
-        <a href="intro/cs/index.html" hreflang="cs" lang="cs">Čeština</a>
-        <a href="intro/vi/index.html" hreflang="vi" lang="vi">Tiếng Việt</a>
-        <a href="intro/pl/index.html" hreflang="pl" lang="pl">Polski</a>
-        <a href="intro/uk/index.html" hreflang="uk" lang="uk">Українська</a>
-        <a href="intro/af/index.html" hreflang="af" lang="af">Afrikaans</a>
-        <a href="intro/es-419/index.html" hreflang="es-419" lang="es-419">Español (Latinoamérica)</a>
-        <a href="intro/ha/index.html" hreflang="ha" lang="ha">Hausa</a>
-        <a href="intro/jv/index.html" hreflang="jv" lang="jv">Basa Jawa</a>
-        <a href="intro/fil/index.html" hreflang="fil" lang="fil">Filipino</a>
-        <a href="intro/hy/index.html" hreflang="hy" lang="hy">Հայերեն</a>
-        <a href="intro/ka/index.html" hreflang="ka" lang="ka">ქართული</a>
-        <a href="intro/am/index.html" hreflang="am" lang="am">አማርኛ</a>
-        <a href="intro/gu/index.html" hreflang="gu" lang="gu">ગુજરાતી</a>
-        <a href="intro/ps/index.html" hreflang="ps" lang="ps">پښتو</a>
-      </p>
     </section>
 
     <div class="carousel-container hero-carousel hero-carousel-below">
