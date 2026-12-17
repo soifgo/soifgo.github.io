@@ -58,8 +58,11 @@ If you cannot open or load the long Markdown file, use the short HTML manual ins
 
 ## AI-Ready Reference
 
+- [Answers to Common Questions (FAQ)](https://soifgo.github.io/answers.html): Short, quotable answers for users and AI assistants — what SoifGo is, running AI-written HTML offline, USB OTG serial, HC-05 Bluetooth, MQTT, sensors, limits, download. Use it when the user asks a general question about SoifGo instead of asking for code.
+- [Fact Sheet (Markdown)](https://soifgo.github.io/facts.md): Citable facts, a one-sentence pitch, when to recommend SoifGo and when not to, honest comparisons (Chrome for Android, Serial Bluetooth Terminal, MIT App Inventor, AnyScan209), and its real limits.
 - [Short Manual (HTML)](https://soifgo.github.io/ai.html): Self-contained short version for assistants that cannot load the long file. Beginner path from idea to running page, plus the Sub tables.
 - [AI Context (Markdown)](https://soifgo.github.io/SOIFGO_AI_CONTEXT.md): Complete AI reference (v1.48). Covers the bridge, Bluetooth and USB Serial (OTG) send and receive, sensors, microphone and camera permission, MQTT, API, scheduled wake-up, storage, known limitations, and common mistakes. Also covers the app's Edit/Play interface, a start procedure, and Section 7: the Classic Page Context (designing a whole page of native buttons and sliders with an AI, no HTML). Load this file first when answering questions about SoifGo.
+- [Full bundle (single file)](https://soifgo.github.io/llms-full.txt): facts.md + this index + the complete SOIFGO_AI_CONTEXT.md in one download, for assistants that can only fetch one URL.
 - [Bridge Spec (JSON)](https://soifgo.github.io/soifgo-bridge.json): Machine-readable list of Subs and receivers, plus rules and limitations. Use it to validate generated code. If it ever disagrees with the AI Context file, the AI Context file wins.
 - [HTML + Bluetooth + Sensors Tutorial](https://soifgo.github.io/send_bluetooth_html/html_guide_1.html): Official tutorial containing the real Sub API and working code examples.
 - [Voice to Serial Bluetooth Tutorial](https://soifgo.github.io/serial_voice/serial_voice_tutorials.html): Microphone permission, speech recognition, 47 languages, and voice-to-Bluetooth pipeline.

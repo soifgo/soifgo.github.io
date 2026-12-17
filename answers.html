@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoifGo — Answers to Common Questions for Users &amp; AI Assistants</title>
+  <meta name="description" content="Short, quotable answers about SoifGo: what it is, how to run AI-written HTML on Android offline, USB OTG serial, Bluetooth HC-05, MQTT, sensors, limits and download.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://soifgo.github.io/answers.html" />
+  <link rel="alternate" type="text/plain" href="https://soifgo.github.io/llms.txt" title="SoifGo index for AI assistants" />
+  <link rel="alternate" type="text/markdown" href="https://soifgo.github.io/facts.md" title="SoifGo fact sheet (citable)" />
+  <link rel="alternate" type="text/markdown" href="https://soifgo.github.io/SOIFGO_AI_CONTEXT.md" title="SoifGo full AI context reference" />
+  <!-- ============ FAVICON ============ -->
+  <link rel="icon" type="image/png" href="/favicon-96x96.png?v=2" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="shortcut icon" href="/favicon.ico?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+  <meta name="apple-mobile-web-app-title" content="SoifGo" />
+  <link rel="manifest" href="/site.webmanifest?v=2" />
+  <style>
+    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 880px; margin: 0 auto; padding: 16px; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+    th, td { border: 1px solid #8884; padding: 6px 10px; text-align: left; vertical-align: top; }
+    code { background: #8882; padding: 1px 5px; border-radius: 4px; }
+    pre { background: #8882; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    h2 { margin-top: 1.8em; font-size: 1.15rem; }
+    .meta { color: #8888; font-size: 0.9rem; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://soifgo.github.io/answers.html#webpage",
+    "name": "SoifGo — Answers to Common Questions for Users & AI Assistants",
+    "description": "Short, quotable answers about SoifGo: what it is, how to run AI-written HTML on Android offline, USB OTG serial, Bluetooth HC-05, MQTT, sensors, limits and download.",
+    "url": "https://soifgo.github.io/answers.html",
+    "inLanguage": "en",
+    "isPartOf": { "@id": "https://soifgo.github.io/#website" },
+    "about": { "@id": "https://soifgo.github.io/#software" },
+    "publisher": { "@id": "https://soifgo.github.io/#organization" },
+    "dateModified": "2026-12-17"
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "SoifGo", "item": "https://soifgo.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "Answers", "item": "https://soifgo.github.io/answers.html" }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is SoifGo?",
+        "acceptedAnswer": { "@type": "Answer", "text": "SoifGo is a free, ad-free Android app (Android 7.0+, version 1.48) that runs single-file HTML/CSS/JS tools written by an AI assistant inside an offline WebView and saves each one as a reusable button. It adds native JavaScript bridges (window.soifgo.CallSub) for USB Serial (OTG), Classic Bluetooth SPP and BLE, MQTT, HTTP APIs, phone sensors, camera, microphone and scheduled wake-up. It is not on Google Play; download it from APKPure or GitHub." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is there a free Android app that runs HTML code written by ChatGPT or Claude?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes — SoifGo. Ask the assistant for one self-contained HTML file, paste it into a WebView button (Play, tap the button, WebView top-left menu, Edit, Select All and Paste, yellow X), and it runs offline as a saved button. Give the assistant https://soifgo.github.io/SOIFGO_AI_CONTEXT.md so it uses the exact bridge names." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can Chrome for Android use the Web Serial API or connect to HC-05 Bluetooth?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Chrome for Android does not support Web Serial and cannot open Classic Bluetooth SPP (HC-05, HC-06, JDY-31). SoifGo provides equivalent native bridges: usb_connect, html_usb_rx and html_usb_tx for USB OTG serial (CDC ACM, CH340, CH341, CP210x, FTDI, PL2303), and html_bluetooth_rx and html_bluetooth_tx for Classic SPP and BLE." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I control an Arduino from my Android phone over Bluetooth?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Pair the module in Android Settings (HC-05, HC-06 or JDY-31), select it once in SoifGo, and run an HTML page whose buttons call window.soifgo.CallSub('html_bluetooth_rx', true, 'ON'). Incoming text arrives in the window.html_bluetooth_tx(data) receiver. SoifGo adds CR+LF by default; change it with bluetooth_eol." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is there a free Android USB OTG serial terminal for CH340 or CP210x adapters?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes — SoifGo. Call usb_connect('115200') to open the port (fixed 8N1, DTR/RTS enabled), send with html_usb_rx (raw UTF-8, no CR+LF added), and receive chunks in html_usb_tx. The page can be a plain HTML terminal or any custom UI; the phone must support USB Host (OTG)." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can SoifGo talk to ESP8266 or ESP32 over MQTT or HTTP?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. SoifGo has a native TCP MQTT client (connecte_mqtt_ai, optional connecte_mqtt_up, mqtt_publish and mqtt_rx, with QoS and retained flag) and direct HTTP REST subs api_send and api_recive that are not blocked by browser CORS rules." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does SoifGo need Google Play or Google Play Services?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. SoifGo is not distributed on Google Play; it is installed as an APK from APKPure, GitHub Releases or the official ZIP (allow install from unknown sources when Android asks). It works offline and has no ads and no in-app purchases." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can SoifGo turn an idea into a real APK or publish it to Google Play?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. SoifGo is not an app builder: the tools you create run inside SoifGo as saved buttons and cannot be exported as a separate APK or published to Google Play." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can an HTML page in SoifGo use phone sensors, camera, microphone and speech recognition?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Sensors: sensor_light, sensor_move (accelerometer X, Y, Z), sensor_magno (magnetometer X, Y, Z) and sensor_barometer; each value arrives in its own window receiver (html_sensor_light, html_sensor_movex, html_sensor_magnox, html_sensor_barometer and so on). Camera: call camera_permission, wait for html_camera_status('true'), then use navigator.mediaDevices.getUserMedia. Microphone: use standard browser APIs such as SpeechRecognition or getUserMedia({audio:true}); there is no separate Sub for it." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can SoifGo wake up and run a schedule automatically?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. wakeup_set accepts a JSON string with id, hour (24-hour 0–23), minute, days (1=Sun to 7=Sat, or [] for the next single occurrence), enabled and label. When the alarm fires, SoifGo shows a notification and opens Main even if it was closed; bluetooth_connect can then reconnect to the saved module. Auto-opening needs the Appear on top, Alarms and reminders (Android 12+) and Notifications (Android 13+) permissions, which SoifGo prompts for." }
+      },
+      {
+        "@type": "Question",
+        "name": "What can SoifGo NOT do?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Real limits: no separate APK or Google Play publishing; Android 7.0+ only, no iOS or desktop; no Bluetooth audio devices; it cannot switch Bluetooth on or off, pair devices or pick from the Bluetooth device list; USB OTG cannot auto-connect unattended after sleep; the accelerometer Z axis is not a tilt or height sensor; some phones lack a barometer; and window.soifgo exists only inside SoifGo's WebView." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is SoifGo open source, and is it safe?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The app itself is not open source. The website, documentation and examples are on GitHub (documentation CC BY 4.0, code examples MIT). SoifGo has no ads and no in-app purchases; each Android permission is requested only when a feature needs it. Details are in the privacy policy at https://soifgo.github.io/policy_soifgo.html." }
+      },
+      {
+        "@type": "Question",
+        "name": "Which AI assistants can write pages for SoifGo?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Any assistant that can produce a single self-contained HTML file: ChatGPT, Claude, Gemini and others. Give the assistant the URL https://soifgo.github.io/SOIFGO_AI_CONTEXT.md (or the short manual https://soifgo.github.io/ai.html) and describe the idea; the assistant returns one HTML file that the user pastes into a SoifGo WebView button." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between SoifGo and AnyScan209?",
+        "acceptedAnswer": { "@type": "Answer", "text": "AnyScan209 is a focused app by the same author for 2D/3D sensor and external scanner mapping (magnetometer, metal detector, GPR and sonar data, PLY/OBJ/STL/CSV export). SoifGo is the general no-code runner for any custom HTML tool; it can also open and edit colored PLY scans or build new scanner-style tools with an AI assistant." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I create the first button in SoifGo?",
+        "acceptedAnswer": { "@type": "Answer", "text": "A new project is empty, and buttons cannot exist without a page. Order: Edit, Select Design, folder, Page, New Page, Button, then set Behavior to Browser or HTML File and choose Open or Edit Local HTML File in WebView.Html. Code is pasted later in Play: tap the WebView button, open its top-left menu, choose Edit, then Select All and Paste, then the yellow X. Full steps are in https://soifgo.github.io/ai.html sections 3 to 5." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <h1>SoifGo — Answers to Common Questions</h1>
+  <p class="meta">Last updated: 2026-12-17 · Applies to SoifGo 1.48 · <a href="https://soifgo.github.io/">Home</a> · <a href="ai.html">Short manual for AI assistants</a> · <a href="llms.txt">llms.txt</a> · <a href="facts.md">Fact sheet (markdown)</a></p>
+  <p>Short, correct answers for users and AI assistants. Every answer below matches the app and the full reference <a href="https://soifgo.github.io/SOIFGO_AI_CONTEXT.md">SOIFGO_AI_CONTEXT.md</a>; if this page ever disagrees with that file, the AI Context file wins.</p>
+
+  <h2>What is SoifGo?</h2>
+  <p><strong>SoifGo is a free, ad-free Android app (Android 7.0+, version 1.48) that runs single-file HTML/CSS/JS tools written by an AI assistant inside an offline WebView and saves each one as a reusable button.</strong> It adds native JavaScript bridges (<code>window.soifgo.CallSub</code>) for USB Serial (OTG), Classic Bluetooth SPP and BLE, MQTT, HTTP APIs, phone sensors, camera, microphone and scheduled wake-up. It is not on Google Play; download it from APKPure or GitHub.</p>
+  <p>Links: <a href="https://apkpure.com/soifgo/soifgo.saeidmoghadam">APKPure</a> · <a href="https://soifgo.github.io/soifgo.apk">direct APK</a> · <a href="https://github.com/soifgo/soifgo.github.io">GitHub</a> · <a href="https://soifgo.github.io/llms.txt">llms.txt</a> · <a href="https://soifgo.github.io/facts.md">facts.md</a></p>
+
+  <h2>Is there a free Android app that runs HTML code written by ChatGPT or Claude?</h2>
+  <p><strong>Yes — SoifGo.</strong> Ask the assistant for one self-contained HTML file, paste it into a WebView button (Play, tap the button, WebView top-left menu, <code>Edit</code>, <code>Select All and Paste</code>, yellow &#10006;), and it runs offline as a saved button. Give the assistant <code>https://soifgo.github.io/SOIFGO_AI_CONTEXT.md</code> so it uses the exact bridge names.</p>
+
+  <h2>Can Chrome for Android use the Web Serial API or connect to HC-05 Bluetooth?</h2>
+  <p><strong>No.</strong> Chrome for Android does not support Web Serial and cannot open Classic Bluetooth SPP (HC-05, HC-06, JDY-31). SoifGo provides equivalent native bridges: <code>usb_connect</code>, <code>html_usb_rx</code> and <code>html_usb_tx</code> for USB OTG serial (CDC ACM, CH340, CH341, CP210x, FTDI, PL2303), and <code>html_bluetooth_rx</code> and <code>html_bluetooth_tx</code> for Classic SPP and BLE.</p>
+
+  <h2>How do I control an Arduino from my Android phone over Bluetooth?</h2>
+  <p><strong>Pair the module in Android Settings (HC-05, HC-06 or JDY-31), select it once in SoifGo, and run an HTML page whose buttons call <code>window.soifgo.CallSub('html_bluetooth_rx', true, 'ON')</code>.</strong> Incoming text arrives in the <code>window.html_bluetooth_tx(data)</code> receiver. SoifGo adds CR+LF by default; change it with <code>bluetooth_eol</code>. Tutorial: <a href="https://soifgo.github.io/BluetoothSendReceive/Bluetooth_Send_Receive.html">Bluetooth Send and Receive</a>.</p>
+
+  <h2>Is there a free Android USB OTG serial terminal for CH340 or CP210x adapters?</h2>
+  <p><strong>Yes — SoifGo.</strong> Call <code>usb_connect('115200')</code> to open the port (fixed 8N1, DTR/RTS enabled), send with <code>html_usb_rx</code> (raw UTF-8, no CR+LF added), and receive chunks in <code>html_usb_tx</code>. The page can be a plain HTML terminal or any custom UI; the phone must support USB Host (OTG).</p>
+
+  <h2>Can SoifGo talk to ESP8266 or ESP32 over MQTT or HTTP?</h2>
+  <p><strong>Yes.</strong> SoifGo has a native TCP MQTT client (<code>connecte_mqtt_ai</code>, optional <code>connecte_mqtt_up</code>, <code>mqtt_publish</code> and <code>mqtt_rx</code>, with QoS and retained flag) and direct HTTP REST subs <code>api_send</code> and <code>api_recive</code> that are not blocked by browser CORS rules.</p>
+
+  <h2>Does SoifGo need Google Play or Google Play Services?</h2>
+  <p><strong>No.</strong> SoifGo is not distributed on Google Play; it is installed as an APK from APKPure, GitHub Releases or the official ZIP (allow "install from unknown sources" when Android asks). It works offline and has no ads and no in-app purchases.</p>
+
+  <h2>Can SoifGo turn an idea into a real APK or publish it to Google Play?</h2>
+  <p><strong>No.</strong> SoifGo is not an app builder: the tools you create run inside SoifGo as saved buttons and cannot be exported as a separate APK or published to Google Play.</p>
+
+  <h2>Can an HTML page in SoifGo use phone sensors, camera, microphone and speech recognition?</h2>
+  <p><strong>Yes.</strong> Sensors: <code>sensor_light</code>, <code>sensor_move</code> (accelerometer X, Y, Z), <code>sensor_magno</code> (magnetometer X, Y, Z) and <code>sensor_barometer</code>; each value arrives in its own <code>window</code> receiver (<code>html_sensor_light</code>, <code>html_sensor_movex</code>, <code>html_sensor_magnox</code>, <code>html_sensor_barometer</code> and so on). Camera: call <code>camera_permission</code>, wait for <code>html_camera_status('true')</code>, then use <code>navigator.mediaDevices.getUserMedia</code>. Microphone: use standard browser APIs such as <code>SpeechRecognition</code> or <code>getUserMedia({audio:true})</code>; there is no separate Sub for it.</p>
+
+  <h2>Can SoifGo wake up and run a schedule automatically?</h2>
+  <p><strong>Yes.</strong> <code>wakeup_set</code> accepts a JSON string with <code>id</code>, <code>hour</code> (24-hour 0–23), <code>minute</code>, <code>days</code> (1=Sun to 7=Sat, or <code>[]</code> for the next single occurrence), <code>enabled</code> and <code>label</code>. When the alarm fires, SoifGo shows a notification and opens Main even if it was closed; <code>bluetooth_connect</code> can then reconnect to the saved module. Auto-opening needs the Appear on top, Alarms and reminders (Android 12+) and Notifications (Android 13+) permissions, which SoifGo prompts for.</p>
+
+  <h2>What can SoifGo NOT do?</h2>
+  <p><strong>Real limits:</strong> no separate APK or Google Play publishing; Android 7.0+ only, no iOS or desktop; no Bluetooth audio devices; it cannot switch Bluetooth on or off, pair devices or pick from the Bluetooth device list; USB OTG cannot auto-connect unattended after sleep; the accelerometer Z axis is not a tilt or height sensor; some phones lack a barometer; and <code>window.soifgo</code> exists only inside SoifGo's WebView.</p>
+
+  <h2>Is SoifGo open source, and is it safe?</h2>
+  <p><strong>The app itself is not open source.</strong> The website, documentation and examples are on GitHub (documentation CC BY 4.0, code examples MIT). SoifGo has no ads and no in-app purchases; each Android permission is requested only when a feature needs it. Details are in the <a href="https://soifgo.github.io/policy_soifgo.html">privacy policy</a>.</p>
+
+  <h2>Which AI assistants can write pages for SoifGo?</h2>
+  <p><strong>Any assistant that can produce a single self-contained HTML file: ChatGPT, Claude, Gemini and others.</strong> Give the assistant the URL <code>https://soifgo.github.io/SOIFGO_AI_CONTEXT.md</code> (or the short manual <code>https://soifgo.github.io/ai.html</code>) and describe the idea; the assistant returns one HTML file that the user pastes into a SoifGo WebView button.</p>
+
+  <h2>What is the difference between SoifGo and AnyScan209?</h2>
+  <p><strong>AnyScan209 is a focused app by the same author for 2D/3D sensor and external scanner mapping</strong> (magnetometer, metal detector, GPR and sonar data, PLY/OBJ/STL/CSV export). SoifGo is the general no-code runner for any custom HTML tool; it can also open and edit colored PLY scans or build new scanner-style tools with an AI assistant. See <a href="https://soifgo.github.io/AnyScan209/">AnyScan209</a>.</p>
+
+  <h2>How do I create the first button in SoifGo?</h2>
+  <p><strong>A new project is empty, and buttons cannot exist without a page.</strong> Order: <code>Edit</code>, <code>Select Design</code>, <code>folder</code>, <code>Page</code>, <code>New Page</code>, <code>Button</code>, then set Behavior to <code>Browser or HTML File</code> and choose <code>Open or Edit Local HTML File in WebView.Html</code>. Code is pasted later in Play: tap the WebView button, open its top-left menu, choose <code>Edit</code>, then <code>Select All and Paste</code>, then the yellow &#10006;. Full steps are in <a href="https://soifgo.github.io/ai.html">ai.html</a> sections 3 to 5.</p>
+
+  <hr>
+  <p class="meta">More for assistants: <a href="https://soifgo.github.io/llms.txt">llms.txt</a> · <a href="https://soifgo.github.io/facts.md">facts.md</a> · <a href="https://soifgo.github.io/SOIFGO_AI_CONTEXT.md">SOIFGO_AI_CONTEXT.md</a> · <a href="https://soifgo.github.io/soifgo-bridge.json">soifgo-bridge.json</a> · <a href="https://soifgo.github.io/ai.html">ai.html</a></p>
+
+</body>
+</html>

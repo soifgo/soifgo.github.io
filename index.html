@@ -23,6 +23,7 @@
   <link rel="canonical" href="https://soifgo.github.io/" />
   <link rel="alternate" type="text/plain" href="https://soifgo.github.io/llms.txt" title="llms.txt - SoifGo index for AI assistants" />
   <link rel="alternate" type="text/markdown" href="https://soifgo.github.io/SOIFGO_AI_CONTEXT.md" title="SoifGo full AI context reference" />
+  <link rel="alternate" type="text/markdown" href="https://soifgo.github.io/facts.md" title="SoifGo fact sheet for AI assistants and reviewers" />
   <link rel="alternate" type="application/json" href="https://soifgo.github.io/soifgo-bridge.json" title="SoifGo WebView Bridge Specification (JSON)" />
   <link rel="alternate" type="application/rss+xml" href="https://soifgo.github.io/feed.xml" title="SoifGo Updates &amp; Technical Feed" />
   <link rel="alternate" hreflang="x-default" href="https://soifgo.github.io/" />
@@ -130,6 +131,7 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": "https://soifgo.github.io/#software",
     "name": "SoifGo",
     "alternateName": ["SoifGo AI HTML Apps for Android", "SoifGo Free Android Tool Builder", "So If Go"],
     "operatingSystem": "Android 7.0+",
@@ -147,13 +149,10 @@
     "isAccessibleForFree": true,
     "author": {
       "@type": "Person",
-      "name": "saeid moghadam"
+      "name": "saeid moghadam",
+      "url": "https://github.com/soifgo"
     },
-    "publisher": {
-      "@type": "Organization",
-      "name": "SoifGo",
-      "url": "https://soifgo.github.io/"
-    },
+    "publisher": { "@id": "https://soifgo.github.io/#organization" },
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -186,20 +185,42 @@
   }
   </script>
 
+  <!-- ============ JSON-LD: Organization (entity hub) ============ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://soifgo.github.io/#organization",
+    "name": "SoifGo",
+    "url": "https://soifgo.github.io/",
+    "logo": "https://soifgo.github.io/soifgo-logo.png",
+    "email": "ssm20985@gmail.com",
+    "founder": {
+      "@type": "Person",
+      "name": "saeid moghadam",
+      "url": "https://github.com/soifgo"
+    },
+    "sameAs": [
+      "https://www.youtube.com/@soifgo",
+      "https://github.com/soifgo/soifgo.github.io",
+      "https://apkpure.com/soifgo/soifgo.saeidmoghadam",
+      "https://soifgo.github.io/AnyScan209/",
+      "https://github.com/soifgo/AnyScan209"
+    ]
+  }
+  </script>
+
   <!-- ============ JSON-LD: WebSite ============ -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": "https://soifgo.github.io/#website",
     "name": "SoifGo",
     "alternateName": ["SoifGo AI HTML Apps for Android", "SoifGo Free Android Tool Builder", "So If Go"],
     "url": "https://soifgo.github.io/",
     "inLanguage": "en",
-    "publisher": {
-      "@type": "Organization",
-      "name": "SoifGo",
-      "url": "https://soifgo.github.io/"
-    }
+    "publisher": { "@id": "https://soifgo.github.io/#organization" }
   }
   </script>
 
@@ -2287,6 +2308,8 @@
         <a href="https://soifgo.github.io/llms.txt" class="cta-button" style="padding:8px 16px; font-size:0.88rem;">🧭 llms.txt</a>
         <a href="https://soifgo.github.io/SOIFGO_AI_CONTEXT.md" class="cta-button cta-native" style="padding:8px 16px; font-size:0.88rem;">📄 SOIFGO_AI_CONTEXT.md</a>
         <a href="ai.html" class="cta-button cta-github" style="padding:8px 16px; font-size:0.88rem;">📋 ai.html (Compact)</a>
+        <a href="answers.html" class="cta-button" style="padding:8px 16px; font-size:0.88rem;">❓ Answers (FAQ)</a>
+        <a href="facts.md" class="cta-button cta-native" style="padding:8px 16px; font-size:0.88rem;">📌 facts.md</a>
       </div>
 
       <!-- Drawer 1: Complete Sub Reference Table & Rules (open by default so crawlers & AI assistants read every Sub) -->
@@ -2695,6 +2718,10 @@ SoifGo is a free, easy Android tool app with no coding required that turns ideas
       <a href="docs.html">Documentation</a>
       &nbsp;|&nbsp;
       <a href="https://soifgo.github.io/llms.txt">llms.txt</a>
+      &nbsp;|&nbsp;
+      <a href="answers.html">❓ Answers</a>
+      &nbsp;|&nbsp;
+      <a href="facts.md">📌 Facts for AI</a>
       &nbsp;|&nbsp;
       <a href="https://soifgo.github.io/SOIFGO_AI_CONTEXT.md">🤖 AI Context</a>
       &nbsp;|&nbsp;

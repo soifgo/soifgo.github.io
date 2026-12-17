@@ -1,0 +1,26 @@
+name: IndexNow ping
+
+on:
+  push:
+    branches: [soifgo]
+  workflow_dispatch:
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Submit all sitemap URLs to IndexNow (Bing, Yandex, Seznam, Naver)
+        env:
+          INDEXNOW_KEY: 21c70c62858b1a58ef3774762863b976
+        run: |
+          URLS=$(grep -o '<loc>[^<]*</loc>' sitemap.xml \
+            | sed 's/<[^>]*>//g' \
+            | python3 -c "import sys,json; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))")
+          HTTP=$(curl -sS -o /tmp/indexnow.out -w '%{http_code}' -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "{\"host\":\"soifgo.github.io\",\"key\":\"$INDEXNOW_KEY\",\"keyLocation\":\"https://soifgo.github.io/$INDEXNOW_KEY.txt\",\"urlList\":$URLS}")
+          echo "IndexNow HTTP status: $HTTP"
+          cat /tmp/indexnow.out || true
+          test "$HTTP" = "200" -o "$HTTP" = "202"
