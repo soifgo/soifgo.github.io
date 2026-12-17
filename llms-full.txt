@@ -22,7 +22,7 @@
 | Name | SoifGo (pronounced "So, If, Go" — "so, if you have an idea, go") |
 | Platform | Android 7.0 (Nougat) or later only. No iOS, no desktop. |
 | Price | Free. No ads. No in-app purchases. |
-| Availability | Not on Google Play (regional restrictions). Distributed as APK via APKPure, GitHub Releases and the official ZIP; sideloading ("install from unknown sources") is required. |
+| Availability | Not on Google Play (regional restrictions). Distributed as an APK via APKPure, GitHub Releases and the official site; sideloading ("install from unknown sources") is required. |
 | Current version | 1.48 (VersionCode 148) |
 | License | The app itself is not open source. Website and documentation are CC BY 4.0 (credit required); code examples are MIT. |
 | Offline | Pages run offline inside the app's WebView. Only internet features the user's page uses (HTTP API, MQTT) need a connection. |
@@ -348,7 +348,7 @@ window.onload = function () {
 
 ### 2.2 Step 0 (Install) & Creating the First Button (Mandatory Chain)
 
-- **Install:** SoifGo is **not on Google Play**. Download from APKPure (`https://apkpure.com/soifgo/soifgo.saeidmoghadam`), GitHub Releases, or ZIP (`https://soifgo.github.io/soifgo.zip`), Android 7.0+. Allow "install from unknown sources" for the browser/file manager opening the APK. Permissions are requested when needed (`https://soifgo.github.io/policy_soifgo.html`).
+- **Install:** SoifGo is **not on Google Play**. Download from APKPure (`https://apkpure.com/soifgo/soifgo.saeidmoghadam`), GitHub Releases, or the direct APK (`https://soifgo.github.io/soifgo.apk`), Android 7.0+. Allow "install from unknown sources" for the browser/file manager opening the APK. Permissions are requested when needed (`https://soifgo.github.io/policy_soifgo.html`).
 - **Empty project chain:** A Button cannot be created until a **folder** and a **page** exist (**`folder → Page → New Page → objects (Button / SeekBar / Background / btnstartup)`**). Never tell a user simply to "add a button":
 
 | Step | Screen | Action | What you see |

@@ -153,7 +153,7 @@ window.onload = function () {
 
 ### 2.2 Step 0 (Install) & Creating the First Button (Mandatory Chain)
 
-- **Install:** SoifGo is **not on Google Play**. Download from APKPure (`https://apkpure.com/soifgo/soifgo.saeidmoghadam`), GitHub Releases, or ZIP (`https://soifgo.github.io/soifgo.zip`), Android 7.0+. Allow "install from unknown sources" for the browser/file manager opening the APK. Permissions are requested when needed (`https://soifgo.github.io/policy_soifgo.html`).
+- **Install:** SoifGo is **not on Google Play**. Download from APKPure (`https://apkpure.com/soifgo/soifgo.saeidmoghadam`), GitHub Releases, or the direct APK (`https://soifgo.github.io/soifgo.apk`), Android 7.0+. Allow "install from unknown sources" for the browser/file manager opening the APK. Permissions are requested when needed (`https://soifgo.github.io/policy_soifgo.html`).
 - **Empty project chain:** A Button cannot be created until a **folder** and a **page** exist (**`folder → Page → New Page → objects (Button / SeekBar / Background / btnstartup)`**). Never tell a user simply to "add a button":
 
 | Step | Screen | Action | What you see |

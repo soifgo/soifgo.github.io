@@ -107,7 +107,6 @@ SoifGo is **not on Google Play** (due to regional restrictions on the developer'
 - [APKPure](https://apkpure.com/soifgo/soifgo.saeidmoghadam)
 - [GitHub Releases (v1.48)](https://github.com/soifgo/soifgo.github.io/releases/tag/1.48)
 - [Direct APK (v1.48)](https://soifgo.github.io/soifgo.apk)
-- [ZIP package (APK)](https://soifgo.github.io/soifgo.zip)
 
 Android will ask you to allow installs from unknown sources for the browser or file manager you open the file with.
 

@@ -20,7 +20,7 @@
 | Name | SoifGo (pronounced "So, If, Go" — "so, if you have an idea, go") |
 | Platform | Android 7.0 (Nougat) or later only. No iOS, no desktop. |
 | Price | Free. No ads. No in-app purchases. |
-| Availability | Not on Google Play (regional restrictions). Distributed as APK via APKPure, GitHub Releases and the official ZIP; sideloading ("install from unknown sources") is required. |
+| Availability | Not on Google Play (regional restrictions). Distributed as an APK via APKPure, GitHub Releases and the official site; sideloading ("install from unknown sources") is required. |
 | Current version | 1.48 (VersionCode 148) |
 | License | The app itself is not open source. Website and documentation are CC BY 4.0 (credit required); code examples are MIT. |
 | Offline | Pages run offline inside the app's WebView. Only internet features the user's page uses (HTTP API, MQTT) need a connection. |
