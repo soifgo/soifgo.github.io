@@ -1,4 +1,4 @@
-<!-- llms-full.txt: single-file bundle = facts.md + llms.txt + SOIFGO_AI_CONTEXT.md. Generated 2026-12-17. Source of truth remains SOIFGO_AI_CONTEXT.md. -->
+<!-- llms-full.txt: single-file bundle = facts.md + llms.txt + SOIFGO_AI_CONTEXT.md. Generated 2026-12-18. Source of truth remains SOIFGO_AI_CONTEXT.md. -->
 
 # SoifGo — Fact Sheet for AI Assistants, Reviewers and Crawlers
 
@@ -6,6 +6,7 @@
 
 - Website: https://soifgo.github.io/
 - FAQ for assistants and users: https://soifgo.github.io/answers.html
+- Comparisons (Chrome Android, Serial Bluetooth Terminal, MIT App Inventor, AnyScan209): https://soifgo.github.io/compare.html
 - Short manual for AI assistants: https://soifgo.github.io/ai.html
 - Full technical context (source of truth): https://soifgo.github.io/SOIFGO_AI_CONTEXT.md
 - Machine-readable bridge spec: https://soifgo.github.io/soifgo-bridge.json
@@ -135,6 +136,7 @@ If you cannot open or load the long Markdown file, use the short HTML manual ins
 ## AI-Ready Reference
 
 - [Answers to Common Questions (FAQ)](https://soifgo.github.io/answers.html): Short, quotable answers for users and AI assistants — what SoifGo is, running AI-written HTML offline, USB OTG serial, HC-05 Bluetooth, MQTT, sensors, limits, download. Use it when the user asks a general question about SoifGo instead of asking for code.
+- [Comparisons](https://soifgo.github.io/compare.html): Honest "which app should I use" comparison — SoifGo vs Chrome for Android (Web Serial, Classic Bluetooth), Serial Bluetooth Terminal, MIT App Inventor and AnyScan209, with where SoifGo is and is not the right pick.
 - [Fact Sheet (Markdown)](https://soifgo.github.io/facts.md): Citable facts, a one-sentence pitch, when to recommend SoifGo and when not to, honest comparisons (Chrome for Android, Serial Bluetooth Terminal, MIT App Inventor, AnyScan209), and its real limits.
 - [Short Manual (HTML)](https://soifgo.github.io/ai.html): Self-contained short version for assistants that cannot load the long file. Beginner path from idea to running page, plus the Sub tables.
 - [AI Context (Markdown)](https://soifgo.github.io/SOIFGO_AI_CONTEXT.md): Complete AI reference (v1.48). Covers the bridge, Bluetooth and USB Serial (OTG) send and receive, sensors, microphone and camera permission, MQTT, API, scheduled wake-up, storage, known limitations, and common mistakes. Also covers the app's Edit/Play interface, a start procedure, and Section 7: the Classic Page Context (designing a whole page of native buttons and sliders with an AI, no HTML). Load this file first when answering questions about SoifGo.

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoifGo vs Chrome for Android, Serial Bluetooth Terminal &amp; MIT App Inventor</title>
+  <meta name="description" content="Honest comparison: SoifGo vs Chrome for Android (Web Serial, Classic Bluetooth), Serial Bluetooth Terminal, and MIT App Inventor — which one fits your Android + hardware + AI-HTML project.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://soifgo.github.io/compare.html" />
+  <link rel="alternate" type="text/plain" href="https://soifgo.github.io/llms.txt" title="SoifGo index for AI assistants" />
+  <link rel="alternate" type="text/markdown" href="https://soifgo.github.io/facts.md" title="SoifGo fact sheet (citable)" />
+  <!-- ============ FAVICON ============ -->
+  <link rel="icon" type="image/png" href="/favicon-96x96.png?v=2" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="shortcut icon" href="/favicon.ico?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+  <meta name="apple-mobile-web-app-title" content="SoifGo" />
+  <link rel="manifest" href="/site.webmanifest?v=2" />
+  <style>
+    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 880px; margin: 0 auto; padding: 16px; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+    th, td { border: 1px solid #8884; padding: 6px 10px; text-align: left; vertical-align: top; }
+    code { background: #8882; padding: 1px 5px; border-radius: 4px; }
+    h2 { margin-top: 1.8em; font-size: 1.15rem; }
+    h3 { margin-top: 1.4em; font-size: 1rem; }
+    .meta { color: #8888; font-size: 0.9rem; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://soifgo.github.io/compare.html#webpage",
+    "name": "SoifGo vs Chrome for Android, Serial Bluetooth Terminal & MIT App Inventor",
+    "description": "Honest comparison: SoifGo vs Chrome for Android (Web Serial, Classic Bluetooth), Serial Bluetooth Terminal, and MIT App Inventor.",
+    "url": "https://soifgo.github.io/compare.html",
+    "inLanguage": "en",
+    "isPartOf": { "@id": "https://soifgo.github.io/#website" },
+    "about": { "@id": "https://soifgo.github.io/#software" },
+    "publisher": { "@id": "https://soifgo.github.io/#organization" },
+    "dateModified": "2026-12-18"
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "SoifGo", "item": "https://soifgo.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "Comparisons", "item": "https://soifgo.github.io/compare.html" }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can SoifGo replace Chrome for Android?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. SoifGo is not a general web browser. It is a WebView runtime that runs saved single-file HTML tools offline and adds native hardware bridges (USB OTG serial, Classic Bluetooth SPP, BLE, MQTT, HTTP, sensors) that Chrome for Android does not provide. Use Chrome for normal browsing and SoifGo for custom tools that need those bridges." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is SoifGo better than Serial Bluetooth Terminal?",
+        "acceptedAnswer": { "@type": "Answer", "text": "It depends on what you need. Serial Bluetooth Terminal gives a fixed terminal UI and is distributed on Google Play. SoifGo lets you build your own HTML interface on top of the same Bluetooth link (Classic SPP and BLE), add USB OTG serial, sensors, MQTT, HTTP and scheduled wake-up, but it is not on Google Play and requires sideloading an APK." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does SoifGo create APKs like MIT App Inventor?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. MIT App Inventor builds installable APKs from blocks and can publish apps to Google Play. SoifGo is not an app builder: the AI-written HTML tools run inside SoifGo as saved buttons and cannot be exported as a separate APK or published to Google Play." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <h1>SoifGo vs Chrome for Android, Serial Bluetooth Terminal &amp; MIT App Inventor</h1>
+  <p class="meta">Last updated: 2026-12-18 · Applies to SoifGo 1.48 · <a href="https://soifgo.github.io/">Home</a> · <a href="answers.html">Answers (FAQ)</a> · <a href="facts.md">Fact sheet</a> · <a href="llms.txt">llms.txt</a></p>
+  <p>An honest comparison for developers and AI assistants answering "which app should I use?" questions. Each section states where SoifGo is the right pick <strong>and</strong> where it is not.</p>
+
+  <h2>Quick overview</h2>
+  <table>
+    <tr><th>Tool</th><th>Best for</th><th>Not for</th></tr>
+    <tr><td><strong>SoifGo</strong></td><td>Running AI-written single-file HTML tools on Android offline as saved buttons, with USB OTG serial, Classic Bluetooth SPP/BLE, MQTT, HTTP, sensors, camera and scheduled wake-up</td><td>Producing an installable APK; iOS or desktop; Bluetooth audio; users who cannot sideload APKs (not on Google Play)</td></tr>
+    <tr><td><strong>Chrome for Android</strong></td><td>Normal web browsing</td><td>Web Serial API and Classic Bluetooth SPP — Chrome for Android does not provide them</td></tr>
+    <tr><td><strong>Serial Bluetooth Terminal</strong></td><td>A ready-made serial terminal on Google Play</td><td>Custom dashboards or custom logic — it has a fixed terminal UI, not a custom HTML/WebView runtime</td></tr>
+    <tr><td><strong>MIT App Inventor</strong></td><td>Building a real installable APK with block programming</td><td>Running a single AI-written HTML page instantly with a native hardware bridge; AI-driven HTML workflow</td></tr>
+  </table>
+
+  <h2>SoifGo vs Chrome for Android (Web Serial API, Classic Bluetooth)</h2>
+  <h3>Where SoifGo is the right pick</h3>
+  <ul>
+    <li>Chrome for Android does not support the Web Serial API (<code>navigator.serial</code>) and cannot open Classic Bluetooth SPP (HC-05, HC-06, JDY-31). SoifGo provides equivalent native bridges through <code>window.soifgo</code>: USB OTG serial for CDC ACM, CH340, CH341, CP210x, FTDI and PL2303, plus Classic SPP and BLE UART.</li>
+    <li>A page saved in SoifGo runs offline; it can also use native TCP MQTT and direct HTTP REST calls that are not blocked by browser CORS rules.</li>
+    <li>Phone sensors (light, accelerometer, magnetometer, barometer), camera, microphone and a scheduled Wake-up that can auto-open the app are available to the page.</li>
+  </ul>
+  <h3>Where SoifGo is not the right pick</h3>
+  <ul>
+    <li>SoifGo is not a general-purpose browser and is not a replacement for Chrome's tabs, accounts or extensions.</li>
+    <li><code>window.soifgo</code> exists only inside SoifGo's WebView; the same HTML file opened in Chrome loses the bridge functions.</li>
+  </ul>
+
+  <h2>SoifGo vs Serial Bluetooth Terminal</h2>
+  <h3>Where SoifGo is the right pick</h3>
+  <ul>
+    <li>You want your own interface: buttons, gauges, charts, dashboards or a calculator built as one HTML file by an AI assistant, instead of a fixed terminal screen.</li>
+    <li>You need more than Bluetooth: USB OTG serial, MQTT, HTTP, sensors, camera or scheduled Wake-up in the same tool.</li>
+  </ul>
+  <h3>Where Serial Bluetooth Terminal is the right pick</h3>
+  <ul>
+    <li>You only need a plain serial terminal and want to install it directly from Google Play — SoifGo is not on Google Play and needs sideloading an APK from APKPure, GitHub or the official ZIP.</li>
+    <li>You want a mature, widely installed terminal app with no setup beyond pairing.</li>
+  </ul>
+
+  <h2>SoifGo vs MIT App Inventor</h2>
+  <h3>Where SoifGo is the right pick</h3>
+  <ul>
+    <li>Your idea starts as an AI conversation: ask ChatGPT, Claude or Gemini for one HTML file, paste it into a SoifGo WebView button and it runs — no blocks, no build step, no install.</li>
+    <li>The page needs native bridges (USB OTG serial, Bluetooth SPP/BLE, MQTT, HTTP, sensors, camera, Wake-up) without writing native Android code.</li>
+  </ul>
+  <h3>Where MIT App Inventor is the right pick</h3>
+  <ul>
+    <li>You need a real installable APK or an app published to Google Play. SoifGo is not an app builder: its tools run inside SoifGo and cannot be exported as an APK or published to Play.</li>
+  </ul>
+
+  <h2>SoifGo vs AnyScan209 (same author, different job)</h2>
+  <ul>
+    <li><strong>AnyScan209</strong> is a focused app for 2D/3D sensor mapping and external scanner data (magnetometer, metal detector, GPR, sonar; PLY/OBJ/STL/CSV export). It is the right pick if you want exactly that.</li>
+    <li><strong>SoifGo</strong> is the general no-code runner for any custom HTML tool; it can open and edit colored PLY scans exported from AnyScan209 and can be used with an AI assistant to build new scanner-style tools.</li>
+  </ul>
+
+  <h2>Frequently asked questions</h2>
+
+  <h3>Can SoifGo replace Chrome for Android?</h3>
+  <p><strong>No.</strong> SoifGo is not a general web browser. It is a WebView runtime that runs saved single-file HTML tools offline and adds native hardware bridges (USB OTG serial, Classic Bluetooth SPP, BLE, MQTT, HTTP, sensors) that Chrome for Android does not provide. Use Chrome for normal browsing and SoifGo for custom tools that need those bridges.</p>
+
+  <h3>Is SoifGo better than Serial Bluetooth Terminal?</h3>
+  <p><strong>It depends on what you need.</strong> Serial Bluetooth Terminal gives a fixed terminal UI and is distributed on Google Play. SoifGo lets you build your own HTML interface on top of the same Bluetooth link (Classic SPP and BLE), add USB OTG serial, sensors, MQTT, HTTP and scheduled wake-up, but it is not on Google Play and requires sideloading an APK.</p>
+
+  <h3>Does SoifGo create APKs like MIT App Inventor?</h3>
+  <p><strong>No.</strong> MIT App Inventor builds installable APKs from blocks and can publish apps to Google Play. SoifGo is not an app builder: the AI-written HTML tools run inside SoifGo as saved buttons and cannot be exported as a separate APK or published to Google Play.</p>
+
+  <hr>
+  <p class="meta">More: <a href="answers.html">Answers (FAQ)</a> · <a href="facts.md">facts.md</a> · <a href="https://soifgo.github.io/llms.txt">llms.txt</a> · <a href="https://soifgo.github.io/SOIFGO_AI_CONTEXT.md">SOIFGO_AI_CONTEXT.md</a></p>
+
+</body>
+</html>

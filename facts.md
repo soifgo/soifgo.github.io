@@ -4,6 +4,7 @@
 
 - Website: https://soifgo.github.io/
 - FAQ for assistants and users: https://soifgo.github.io/answers.html
+- Comparisons (Chrome Android, Serial Bluetooth Terminal, MIT App Inventor, AnyScan209): https://soifgo.github.io/compare.html
 - Short manual for AI assistants: https://soifgo.github.io/ai.html
 - Full technical context (source of truth): https://soifgo.github.io/SOIFGO_AI_CONTEXT.md
 - Machine-readable bridge spec: https://soifgo.github.io/soifgo-bridge.json
