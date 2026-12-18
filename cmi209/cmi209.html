@@ -8,7 +8,8 @@
 
   <title>CMI209 CNC Module — ATmega328P, Soifgo Bluetooth &amp; G-Code Controller</title>
   <meta name="description" content="CMI209 is a CNC-like module based on ATmega328P, controlled via Soifgo Android app over Bluetooth (115200 baud). Supports G-code, manual arcs, homing, limit switches, PWM spindle, and Mini CAD-CAM v3.0.0 with Canny edge detection." />
-  <meta name="keywords" content="CMI209, ATmega328P CNC, Soifgo controller, Bluetooth CNC, G-code interpreter, Mini CAD-CAM, Canny edge detection, Arduino CNC, stepper driver, PWM spindle, homing, limit switch, emergency stop, CNC mobile interface, Saeid Moghadam, CNC shield, GRBL alternative, wireless CNC" />
+  <meta name="keywords" content="CMI209, ماژول CNC, کنترلر CNC بلوتوثی, سویفگو, Soifgo, ATmega328P CNC, G-code interpreter, Mini CAD-CAM, Canny edge detection, Arduino CNC, stepper driver, PWM spindle, homing, limit switch, emergency stop, CNC mobile interface, Saeid Moghadam, CNC shield, GRBL alternative, wireless CNC" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
 
   <link rel="canonical" href="https://soifgo.github.io/cmi209/cmi209.html" />
   <link rel="alternate" hreflang="x-default" href="https://soifgo.github.io/cmi209/cmi209.html" />
@@ -33,27 +34,69 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "CMI209 CNC Module",
-    "description": "ATmega328P based CNC-like module with Bluetooth interface (115200 baud). Supports G-code, arcs, homing, limit switches, PWM spindle, and Mini CAD-CAM V3.0.0 with Canny edge detection.",
-    "brand": { "@type": "Brand", "name": "Soifgo" },
-    "manufacturer": { "@type": "Organization", "name": "SoifGo" },
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
-    "image": "https://soifgo.github.io/cmi209/cmi209_01.jpg",
-    "creator": { "@type": "Person", "name": "Saeid Moghadam", "url": "https://soifgo.github.io/" },
-    "applicationCategory": "CNC Controller",
-    "operatingSystem": "Android, Windows, Linux",
-    "datePublished": "2025-01-01",
-    "dateModified": "2025-01-01",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://soifgo.github.io/cmi209/cmi209.html" },
-    "breadcrumb": {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://soifgo.github.io/" },
-        { "@type": "ListItem", "position": 2, "name": "Tutorials", "item": "https://soifgo.github.io/#tutorials" },
-        { "@type": "ListItem", "position": 3, "name": "CMI209 CNC Module", "item": "https://soifgo.github.io/cmi209/cmi209.html" }
-      ]
-    }
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "CMI209 CNC Module — ATmega328P Bluetooth & G-Code Controller",
+        "description": "Open-source ATmega328P CNC controller module with 115200-baud Bluetooth/serial interface, G-code and manual arc commands, homing (G28), limit switches, 10-bit PWM spindle control, and Mini CAD-CAM V3.0.0 with Canny edge detection.",
+        "author": { "@type": "Person", "name": "Saeid Moghadam", "url": "https://soifgo.github.io/" },
+        "publisher": { "@type": "Organization", "name": "SoifGo", "url": "https://soifgo.github.io/" },
+        "url": "https://soifgo.github.io/cmi209/cmi209.html",
+        "image": "https://soifgo.github.io/cmi209/cmi209_01.jpg",
+        "dependencies": "ATmega328P, Bluetooth UART (115200 baud), 3x Stepper Drivers (ENABLE/STEP/DIR)"
+      },
+      {
+        "@type": "Product",
+        "name": "CMI209 CNC Module",
+        "alternateName": ["CMi209", "ماژول CNC CMI209", "کنترلر CNC سویفگو"],
+        "description": "ATmega328P based 3-axis CNC controller module with 115200-baud Bluetooth interface for SoifGo. Supports G-code, manual arcs, homing, limit switches, emergency stop, 10-bit PWM spindle (up to 20,000 RPM), reserved PWM output (laser/plasma/servo), and Mini CAD-CAM V3.0.0.",
+        "brand": { "@type": "Brand", "name": "SoifGo" },
+        "url": "https://soifgo.github.io/cmi209/cmi209.html",
+        "image": "https://soifgo.github.io/cmi209/cmi209_01.jpg",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://soifgo.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "CMI209 CNC Module", "item": "https://soifgo.github.io/cmi209/cmi209.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What baud rate does CMI209 use for Bluetooth/serial communication?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "CMI209 communicates over Bluetooth/UART at 115200 baud. The Bluetooth module must be configured to 115200 baud before connecting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which stepper drivers and axes does CMI209 support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "CMI209 supports 3 axes (X, Y, Z) using three onboard stepper driver sockets or external drivers wired via GND, ENABLE, STEP, and DIR pins, plus homing (G28 / home) and parallel limit/emergency stop switches."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you control the spindle and auxiliary laser/servo output on CMI209?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use S0 to S20000 (10-bit PWM 0-1024) for spindle speed control and W0 to W1024 for the reserved auxiliary PWM output (laser power, plasma on/off, or servo rotation)."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 
@@ -560,7 +603,7 @@
 <div class="container">
 
   <div class="header">
-    <h1>CMi209</h1>
+    <h1>CMI209 &mdash; ATmega328P Bluetooth CNC &amp; G-Code Controller</h1>
     <img src="cmi209_01.jpg" alt="CMI209 CNC Module main board" loading="lazy">
   </div>
 
@@ -584,7 +627,7 @@ Max_y=40
 Max_z=40</pre>
     <p>The maximum travel range for the X, Y, and Z axes is <strong>40 mm</strong> for this setup.</p>
     <pre>feedm=1200</pre>
-    <p>Default movement speed is set to <strong>1400 mm/min</strong>. If no speed is received, the module uses the stored/default speed value.</p>
+    <p>Default movement speed is set to <strong>1200 mm/min</strong>. If no speed is received, the module uses the stored/default speed value.</p>
     <pre>feeds=5.7</pre>
     <p>This is the speed correction coefficient used to match the machine behavior. In this device, the measured value is <strong>5.7</strong>.</p>
   </div>
@@ -794,6 +837,7 @@ DIR</pre>
 
   <div class="card">
     <h2>Firmware (ATmega328P)</h2>
+    <p><a href="cmi209_code.txt" target="_blank" rel="noopener" class="ignore" style="color: var(--primary-light); font-weight: 600;">📄 View / Download Firmware Source (cmi209_code.txt)</a></p>
     <iframe src="cmi209_code.txt" class="code-frame" loading="lazy"></iframe>
   </div>
 
@@ -916,6 +960,18 @@ DIR</pre>
     <p style="text-align:right; color:var(--text-muted); font-size:0.9rem; margin-top:12px;">
       <strong>Mini CAD-CAM V3.0.0</strong> — Full Feature Set • LocalStorage Auto-Save • Canny Edge • Magnifier
     </p>
+  </div>
+
+  <div class="card ignore" id="fa-summary" dir="rtl" lang="fa" style="text-align: right;">
+    <h2>معرفی ماژول CNC مدل CMI209 — سویفگو</h2>
+    <p>
+      <strong>CMI209</strong> یک کنترلر <strong>CNC سه‌محوره</strong> متن‌باز مبتنی بر میکروکنترلر <strong>ATmega328P</strong> است که با اپلیکیشن اندروید <strong>SoifGo</strong> از طریق بلوتوث (نرخ <strong>۱۱۵۲۰۰ باد</strong>) کنترل می‌شود.
+    </p>
+    <ul style="padding-left: 0; padding-right: 1.4em;">
+      <li><strong>پشتیبانی از G-Code و حرکت دستی:</strong> اجرای کدهای G-Code، رسم قوس و دایره (<code dir="ltr">A...B...X...Y...Z...</code>)، حرکت دقیق میلی‌متری (<code dir="ltr">+x0.5</code>) و هومینگ (<code dir="ltr">G28</code> / <code dir="ltr">home</code>).</li>
+      <li><strong>کنترل اسپیندل، لیزر و ایمنی:</strong> خروجی PWM ده‌بیتی برای اسپیندل (تا ۲۰٬۰۰۰ دور)، خروجی PWM رزرو (<code dir="ltr">W510</code>) برای لیزر، پلاسما یا سروو، و ورودی لیمیت‌سوئیچ و توقف اضطراری (<code dir="ltr">stop</code> / <code dir="ltr">resetall</code>).</li>
+      <li><strong>سخت‌افزار و ابزار همراه:</strong> قابلیت اتصال ۳ درایور استپ‌موتور (ENABLE/STEP/DIR)، راهنمای <strong>Mini CAD-CAM V3.0.0</strong> (تبدیل تصویر به وکتور با تشخیص لبه Canny) و دانلود فایل‌های PCB، شماتیک، پروتئوس و سورس بسکام (<code dir="ltr">cmi209_code.txt</code>).</li>
+    </ul>
   </div>
 
   <div class="btn-wrap">
