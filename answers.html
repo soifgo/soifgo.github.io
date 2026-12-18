@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SoifGo — Answers to Common Questions for Users &amp; AI</title>
-  <meta name="description" content="Short, quotable answers about SoifGo: running AI-written HTML offline on Android, USB OTG serial, HC-05 Bluetooth, MQTT, sensors, limits and download.">
+  <meta name="description" content="Short, quotable answers about SoifGo: running AI-written HTML offline on Android, Classic .ttx pages, USB OTG serial, HC-05 Bluetooth, MQTT, sensors, limits and comparisons.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://soifgo.github.io/answers.html" />
   <link rel="alternate" type="text/plain" href="https://soifgo.github.io/llms.txt" title="SoifGo index for AI assistants" />
@@ -33,13 +33,13 @@
     "@type": "WebPage",
     "@id": "https://soifgo.github.io/answers.html#webpage",
     "name": "SoifGo — Answers to Common Questions for Users & AI",
-    "description": "Short, quotable answers about SoifGo: running AI-written HTML offline on Android, USB OTG serial, HC-05 Bluetooth, MQTT, sensors, limits and download.",
+    "description": "Short, quotable answers about SoifGo: running AI-written HTML offline on Android, Classic .ttx pages, USB OTG serial, HC-05 Bluetooth, MQTT, sensors, limits and comparisons.",
     "url": "https://soifgo.github.io/answers.html",
     "inLanguage": "en",
     "isPartOf": { "@id": "https://soifgo.github.io/#website" },
     "about": { "@id": "https://soifgo.github.io/#software" },
     "publisher": { "@id": "https://soifgo.github.io/#organization" },
-    "dateModified": "2026-12-17"
+    "dateModified": "2026-12-18"
   }
   </script>
 
@@ -62,7 +62,17 @@
       {
         "@type": "Question",
         "name": "What is SoifGo?",
-        "acceptedAnswer": { "@type": "Answer", "text": "SoifGo is a free, ad-free Android app (Android 7.0+, version 1.48) that runs single-file HTML/CSS/JS tools written by an AI assistant inside an offline WebView and saves each one as a reusable button. It adds native JavaScript bridges (window.soifgo.CallSub) for USB Serial (OTG), Classic Bluetooth SPP and BLE, MQTT, HTTP APIs, phone sensors, camera, microphone and scheduled wake-up. It is not on Google Play; download it from APKPure or GitHub." }
+        "acceptedAnswer": { "@type": "Answer", "text": "SoifGo is a free, ad-free Android app (Android 7.0+, version 1.48) that runs single-file HTML/CSS/JS tools written by an AI assistant inside an offline WebView (alongside Classic .ttx button/slider pages) and saves each one as a reusable button. It adds native JavaScript bridges (window.soifgo.CallSub) for USB Serial (OTG), Classic Bluetooth SPP and BLE, MQTT, HTTP APIs, phone sensors, camera, microphone and scheduled wake-up. It is not on Google Play; download it from APKPure or GitHub." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is SoifGo a replacement for Blynk?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Only in specific offline or local-hardware scenarios. SoifGo fits phone-hosted control panels over Classic Bluetooth SPP, BLE, USB OTG serial, or local/custom MQTT without cloud subscriptions. It is not a drop-in replacement for Blynk if you need managed cloud fleets, OTA firmware dashboards, or iOS support." }
+      },
+      {
+        "@type": "Question",
+        "name": "How is SoifGo different from Sketchware or MIT App Inventor?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Sketchware and MIT App Inventor build standalone installable APKs. SoifGo is a no-code runner for Classic (.ttx) layouts and single-file AI-written HTML/WebView tools directly on Android without a build step, and it cannot export a separate APK or publish to Google Play." }
       },
       {
         "@type": "Question",
@@ -141,12 +151,18 @@
 <body>
 
   <h1>SoifGo — Answers to Common Questions</h1>
-  <p class="meta">Last updated: 2026-12-17 · Applies to SoifGo 1.48 · <a href="https://soifgo.github.io/">Home</a> · <a href="ai.html">Short manual for AI assistants</a> · <a href="llms.txt">llms.txt</a> · <a href="facts.md">Fact sheet (markdown)</a></p>
+  <p class="meta">Last updated: 2026-12-18 · Applies to SoifGo 1.48 · <a href="https://soifgo.github.io/">Home</a> · <a href="ai.html">Short manual for AI assistants</a> · <a href="llms.txt">llms.txt</a> · <a href="facts.md">Fact sheet (markdown)</a></p>
   <p>Short, correct answers for users and AI assistants. Every answer below matches the app and the full reference <a href="https://soifgo.github.io/SOIFGO_AI_CONTEXT.md">SOIFGO_AI_CONTEXT.md</a>; if this page ever disagrees with that file, the AI Context file wins.</p>
 
   <h2>What is SoifGo?</h2>
-  <p><strong>SoifGo is a free, ad-free Android app (Android 7.0+, version 1.48) that runs single-file HTML/CSS/JS tools written by an AI assistant inside an offline WebView and saves each one as a reusable button.</strong> It adds native JavaScript bridges (<code>window.soifgo.CallSub</code>) for USB Serial (OTG), Classic Bluetooth SPP and BLE, MQTT, HTTP APIs, phone sensors, camera, microphone and scheduled wake-up. It is not on Google Play; download it from APKPure or GitHub.</p>
+  <p><strong>SoifGo is a free, ad-free Android app (Android 7.0+, version 1.48) that runs single-file HTML/CSS/JS tools written by an AI assistant inside an offline WebView (alongside Classic <code>.ttx</code> button/slider pages) and saves each one as a reusable button.</strong> It adds native JavaScript bridges (<code>window.soifgo.CallSub</code>) for USB Serial (OTG), Classic Bluetooth SPP and BLE, MQTT, HTTP APIs, phone sensors, camera, microphone and scheduled wake-up. It is not on Google Play; download it from APKPure or GitHub.</p>
   <p>Links: <a href="https://apkpure.com/soifgo/soifgo.saeidmoghadam">APKPure</a> · <a href="https://soifgo.github.io/soifgo.apk">direct APK</a> · <a href="https://github.com/soifgo/soifgo.github.io">GitHub</a> · <a href="https://soifgo.github.io/llms.txt">llms.txt</a> · <a href="https://soifgo.github.io/facts.md">facts.md</a></p>
+
+  <h2>Is SoifGo a replacement for Blynk?</h2>
+  <p><strong>Only in specific offline or local-hardware scenarios.</strong> SoifGo fits phone-hosted control panels over Classic Bluetooth SPP, BLE, USB OTG serial, or local/custom MQTT without cloud subscriptions. It is not a drop-in replacement for Blynk if you need managed cloud fleets, OTA firmware dashboards, or iOS support. See <a href="compare.html">compare.html</a>.</p>
+
+  <h2>How is SoifGo different from Sketchware or MIT App Inventor?</h2>
+  <p><strong>Sketchware and MIT App Inventor build standalone installable APKs.</strong> SoifGo is a no-code runner for Classic (<code>.ttx</code>) layouts and single-file AI-written HTML/WebView tools directly on Android without a build step, and it cannot export a separate APK or publish to Google Play.</p>
 
   <h2>Is there a free Android app that runs HTML code written by ChatGPT or Claude?</h2>
   <p><strong>Yes — SoifGo.</strong> Ask the assistant for one self-contained HTML file, paste it into a WebView button (Play, tap the button, WebView top-left menu, <code>Edit</code>, <code>Select All and Paste</code>, yellow &#10006;), and it runs offline as a saved button. Give the assistant <code>https://soifgo.github.io/SOIFGO_AI_CONTEXT.md</code> so it uses the exact bridge names.</p>

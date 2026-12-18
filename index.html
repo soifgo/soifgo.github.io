@@ -22,6 +22,7 @@
 
   <link rel="canonical" href="https://soifgo.github.io/" />
   <link rel="alternate" type="text/plain" href="https://soifgo.github.io/llms.txt" title="llms.txt - SoifGo index for AI assistants" />
+  <link rel="alternate" type="text/plain" href="https://soifgo.github.io/llms-full.txt" title="llms-full.txt - SoifGo full reference for AI assistants" />
   <link rel="alternate" type="text/markdown" href="https://soifgo.github.io/SOIFGO_AI_CONTEXT.md" title="SoifGo full AI context reference" />
   <link rel="alternate" type="text/markdown" href="https://soifgo.github.io/facts.md" title="SoifGo fact sheet for AI assistants and reviewers" />
   <link rel="alternate" type="application/json" href="https://soifgo.github.io/soifgo-bridge.json" title="SoifGo WebView Bridge Specification (JSON)" />
@@ -144,7 +145,7 @@
     "softwareHelp": "https://soifgo.github.io/docs.html",
     "softwareVersion": "1.48",
     "datePublished": "2025-01-01",
-    "dateModified": "2026-10-06",
+    "dateModified": "2026-12-18",
     "inLanguage": ["en","es","zh-CN","fr","de","ja","ru","ar","fa","it","hi","tr","ko","pt","he","ckb","ur","bn","id","ta","th","sw","vi","ha","gu","jv","pl","nl","fil","ps","uk","ro","cs","hu","sv","no","da","el","az","hy","ka","ms","bg","sr","af","am","es-419"],
     "isAccessibleForFree": true,
     "author": {
@@ -351,7 +352,7 @@
       } catch (e) {}
       document.documentElement.setAttribute('data-theme', theme);
       var mc = document.getElementById('metaColorScheme');
-      if (mc) mc.setAttribute('content', theme === 'light' ? 'only light' : 'dark');
+      if (mc) mc.setAttribute('content', theme === 'light' ? 'light' : 'dark');
       var mt = document.getElementById('metaThemeColor');
       if (mt) mt.setAttribute('content', theme === 'light' ? '#f8fafc' : '#0f172a');
     })();
@@ -402,7 +403,7 @@
     }
 
     [data-theme="light"] {
-      color-scheme: only light;
+      color-scheme: light;
       --primary: #2563eb;
       --primary-light: #3b82f6;
       --link: #1d4ed8;
@@ -834,6 +835,18 @@
       color: var(--text-muted);
       margin-top: 6px;
     }
+
+    .sub-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .sub-table th,
+    .sub-table td {
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+    }
+    .sub-table th { text-align: left; }
 
     /* ============ COLLAPSIBLE FAQ ITEMS ============ */
     details.faq-item {
@@ -2203,14 +2216,14 @@
     <section id="faq">
       <h2>Frequently Asked Questions</h2>
 
-      <details class="faq-item" open>
+      <details class="faq-item">
         <summary>What is a good, free, easy Android tool for making custom utilities without coding?</summary>
         <div class="faq-body">
           <p>SoifGo is a free, ad-free Android app that lets you turn ideas into saved buttons without writing code. Ask an AI assistant to write a single HTML page for your tool—such as a calculator, timer, digital level, dashboard, or hardware controller—paste it into SoifGo, and run it offline.</p>
         </div>
       </details>
 
-      <details class="faq-item" open>
+      <details class="faq-item">
         <summary>How do I run the HTML code an AI assistant gave me on my Android phone?</summary>
         <div class="faq-body">
           <p>Install SoifGo, create a button, set its behavior to a local HTML file, and paste the code into the editor. The page then runs inside the app and stays saved as a button. The <a href="intro/en/index.html">quick start guide</a> shows each step.</p>
@@ -2388,39 +2401,39 @@
 
           <h3>Sub reference: name and exact argument count after <code>true</code></h3>
           <div style="overflow-x:auto; margin-bottom:14px;">
-            <table style="width:100%; border-collapse:collapse; font-size:0.88rem;">
+            <table class="sub-table">
               <thead>
                 <tr>
-                  <th style="text-align:left; padding:6px 8px; border:1px solid var(--border);">Sub name</th>
-                  <th style="text-align:left; padding:6px 8px; border:1px solid var(--border);">Args</th>
-                  <th style="text-align:left; padding:6px 8px; border:1px solid var(--border);">Exact call and meaning</th>
+                  <th>Sub name</th>
+                  <th>Args</th>
+                  <th>Exact call and meaning</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>html_bluetooth_rx</code></td><td style="padding:6px 8px; border:1px solid var(--border);">1</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('html_bluetooth_rx', true, txt)</code>: SENDS text over Bluetooth, Classic or BLE (name looks swapped, this is send)</td></tr>
-                <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>bluetooth_eol</code></td><td style="padding:6px 8px; border:1px solid var(--border);">1</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('bluetooth_eol', true, mode)</code>: line ending for <code>html_bluetooth_rx</code>: <code>'CRLF'</code> (default), <code>'CR'</code>, <code>'LF'</code>, <code>'STXETX'</code>, <code>'NULL'</code>, <code>'NON'</code></td></tr>
-                <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>bluetooth_connect</code></td><td style="padding:6px 8px; border:1px solid var(--border);">0</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('bluetooth_connect', true)</code>: triggers one reconnect click to the previously saved Bluetooth module</td></tr>
-                <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>bluetooth_status</code></td><td style="padding:6px 8px; border:1px solid var(--border);">0</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('bluetooth_status', true)</code>: queries Bluetooth connection state; answer arrives in <code>html_bluetooth_status</code></td></tr>
-                <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>usb_connect</code></td><td style="padding:6px 8px; border:1px solid var(--border);">1</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('usb_connect', true, baudStr)</code>: opens USB OTG serial port at baud rate string (e.g. <code>'9600'</code>, <code>'115200'</code>)</td></tr>
-                <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>usb_disconnect</code></td><td style="padding:6px 8px; border:1px solid var(--border);">0</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('usb_disconnect', true)</code>: closes active USB OTG serial port</td></tr>
-                <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>html_usb_rx</code></td><td style="padding:6px 8px; border:1px solid var(--border);">1</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('html_usb_rx', true, data)</code>: SENDS raw UTF-8 text over USB Serial (does NOT add CR+LF automatically)</td></tr>
-                <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>html_get_usb_status</code></td><td style="padding:6px 8px; border:1px solid var(--border);">0</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('html_get_usb_status', true)</code>: queries USB status; answer arrives in <code>html_usb_status_response</code></td></tr>
-                <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>sensor_light</code></td><td style="padding:6px 8px; border:1px solid var(--border);">0</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('sensor_light', true)</code>: starts the light sensor</td></tr>
-                <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>sensor_move</code></td><td style="padding:6px 8px; border:1px solid var(--border);">0</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('sensor_move', true)</code>: starts the movement sensor</td></tr>
-                <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>sensor_magno</code></td><td style="padding:6px 8px; border:1px solid var(--border);">0</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('sensor_magno', true)</code>: starts the magnetic sensor</td></tr>
-                <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>sensor_barometer</code></td><td style="padding:6px 8px; border:1px solid var(--border);">0</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('sensor_barometer', true)</code>: starts the barometer (air pressure)</td></tr>
-                <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>camera_permission</code></td><td style="padding:6px 8px; border:1px solid var(--border);">0</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('camera_permission', true)</code>: asks camera permission; answer arrives in <code>html_camera_status</code></td></tr>
-                <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>connecte_mqtt_ai</code></td><td style="padding:6px 8px; border:1px solid var(--border);">2</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('connecte_mqtt_ai', true, address, id)</code>: connects to the broker</td></tr>
-                <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>connecte_mqtt_up</code></td><td style="padding:6px 8px; border:1px solid var(--border);">2</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('connecte_mqtt_up', true, username, password)</code>: connects with login (both values must be non-empty)</td></tr>
-                <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>mqtt_publish</code></td><td style="padding:6px 8px; border:1px solid var(--border);">3</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('mqtt_publish', true, topic, message, qos)</code>: publishes (also auto-subscribes to topic)</td></tr>
-                <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>mqtt_retained</code></td><td style="padding:6px 8px; border:1px solid var(--border);">1</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('mqtt_retained', true, 1)</code>: retained option, 1 = ON, 0 = OFF; call before mqtt_publish</td></tr>
-                <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>mqtt_status</code></td><td style="padding:6px 8px; border:1px solid var(--border);">0</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('mqtt_status', true)</code>: answer arrives in <code>html_mqtt_status</code></td></tr>
-                <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>mqtt_Disconnect</code></td><td style="padding:6px 8px; border:1px solid var(--border);">0</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('mqtt_Disconnect', true)</code>: disconnects (note capital D)</td></tr>
-                <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>api_send</code></td><td style="padding:6px 8px; border:1px solid var(--border);">3</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('api_send', true, address, key, value)</code>: HTTP POST of {"key":"value"}</td></tr>
-                <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>api_recive</code></td><td style="padding:6px 8px; border:1px solid var(--border);">2</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('api_recive', true, address, key)</code>: HTTP GET (spelled exactly <code>api_recive</code>); answer arrives in <code>api_rx</code></td></tr>
-                <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>wakeup_set</code></td><td style="padding:6px 8px; border:1px solid var(--border);">1</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('wakeup_set', true, jsonString)</code>: schedules/updates wake-up (<code>id</code>, <code>hour</code> 0–23, <code>minute</code> 0–59, <code>days</code> 1=Sun..7=Sat or <code>[]</code>, <code>enabled</code>, <code>label</code>)</td></tr>
-                <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>wakeup_cancel</code></td><td style="padding:6px 8px; border:1px solid var(--border);">1</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('wakeup_cancel', true, target)</code>: cancels wake-up by id (<code>'w1'</code>), <code>'all'</code>, or JSON</td></tr>
-                <tr><td style="padding:6px 8px; border:1px solid var(--border);"><code>wakeup_status</code></td><td style="padding:6px 8px; border:1px solid var(--border);">0</td><td style="padding:6px 8px; border:1px solid var(--border);"><code>CallSub('wakeup_status', true)</code>: logs saved wake-up schedules internally (no JS callback)</td></tr>
+                <tr><td><code>html_bluetooth_rx</code></td><td>1</td><td><code>CallSub('html_bluetooth_rx', true, txt)</code>: SENDS text over Bluetooth, Classic or BLE (name looks swapped, this is send)</td></tr>
+                <tr><td><code>bluetooth_eol</code></td><td>1</td><td><code>CallSub('bluetooth_eol', true, mode)</code>: line ending for <code>html_bluetooth_rx</code>: <code>'CRLF'</code> (default), <code>'CR'</code>, <code>'LF'</code>, <code>'STXETX'</code>, <code>'NULL'</code>, <code>'NON'</code></td></tr>
+                <tr><td><code>bluetooth_connect</code></td><td>0</td><td><code>CallSub('bluetooth_connect', true)</code>: triggers one reconnect click to the previously saved Bluetooth module</td></tr>
+                <tr><td><code>bluetooth_status</code></td><td>0</td><td><code>CallSub('bluetooth_status', true)</code>: queries Bluetooth connection state; answer arrives in <code>html_bluetooth_status</code></td></tr>
+                <tr><td><code>usb_connect</code></td><td>1</td><td><code>CallSub('usb_connect', true, baudStr)</code>: opens USB OTG serial port at baud rate string (e.g. <code>'9600'</code>, <code>'115200'</code>)</td></tr>
+                <tr><td><code>usb_disconnect</code></td><td>0</td><td><code>CallSub('usb_disconnect', true)</code>: closes active USB OTG serial port</td></tr>
+                <tr><td><code>html_usb_rx</code></td><td>1</td><td><code>CallSub('html_usb_rx', true, data)</code>: SENDS raw UTF-8 text over USB Serial (does NOT add CR+LF automatically)</td></tr>
+                <tr><td><code>html_get_usb_status</code></td><td>0</td><td><code>CallSub('html_get_usb_status', true)</code>: queries USB status; answer arrives in <code>html_usb_status_response</code></td></tr>
+                <tr><td><code>sensor_light</code></td><td>0</td><td><code>CallSub('sensor_light', true)</code>: starts the light sensor</td></tr>
+                <tr><td><code>sensor_move</code></td><td>0</td><td><code>CallSub('sensor_move', true)</code>: starts the movement sensor</td></tr>
+                <tr><td><code>sensor_magno</code></td><td>0</td><td><code>CallSub('sensor_magno', true)</code>: starts the magnetic sensor</td></tr>
+                <tr><td><code>sensor_barometer</code></td><td>0</td><td><code>CallSub('sensor_barometer', true)</code>: starts the barometer (air pressure)</td></tr>
+                <tr><td><code>camera_permission</code></td><td>0</td><td><code>CallSub('camera_permission', true)</code>: asks camera permission; answer arrives in <code>html_camera_status</code></td></tr>
+                <tr><td><code>connecte_mqtt_ai</code></td><td>2</td><td><code>CallSub('connecte_mqtt_ai', true, address, id)</code>: connects to the broker</td></tr>
+                <tr><td><code>connecte_mqtt_up</code></td><td>2</td><td><code>CallSub('connecte_mqtt_up', true, username, password)</code>: connects with login (both values must be non-empty)</td></tr>
+                <tr><td><code>mqtt_publish</code></td><td>3</td><td><code>CallSub('mqtt_publish', true, topic, message, qos)</code>: publishes (also auto-subscribes to topic)</td></tr>
+                <tr><td><code>mqtt_retained</code></td><td>1</td><td><code>CallSub('mqtt_retained', true, 1)</code>: retained option, 1 = ON, 0 = OFF; call before mqtt_publish</td></tr>
+                <tr><td><code>mqtt_status</code></td><td>0</td><td><code>CallSub('mqtt_status', true)</code>: answer arrives in <code>html_mqtt_status</code></td></tr>
+                <tr><td><code>mqtt_Disconnect</code></td><td>0</td><td><code>CallSub('mqtt_Disconnect', true)</code>: disconnects (note capital D)</td></tr>
+                <tr><td><code>api_send</code></td><td>3</td><td><code>CallSub('api_send', true, address, key, value)</code>: HTTP POST of {"key":"value"}</td></tr>
+                <tr><td><code>api_recive</code></td><td>2</td><td><code>CallSub('api_recive', true, address, key)</code>: HTTP GET (spelled exactly <code>api_recive</code>); answer arrives in <code>api_rx</code></td></tr>
+                <tr><td><code>wakeup_set</code></td><td>1</td><td><code>CallSub('wakeup_set', true, jsonString)</code>: schedules/updates wake-up (<code>id</code>, <code>hour</code> 0–23, <code>minute</code> 0–59, <code>days</code> 1=Sun..7=Sat or <code>[]</code>, <code>enabled</code>, <code>label</code>)</td></tr>
+                <tr><td><code>wakeup_cancel</code></td><td>1</td><td><code>CallSub('wakeup_cancel', true, target)</code>: cancels wake-up by id (<code>'w1'</code>), <code>'all'</code>, or JSON</td></tr>
+                <tr><td><code>wakeup_status</code></td><td>0</td><td><code>CallSub('wakeup_status', true)</code>: logs saved wake-up schedules internally (no JS callback)</td></tr>
               </tbody>
             </table>
           </div>
@@ -2699,7 +2712,11 @@ SoifGo is a free, easy Android tool app with no coding required that turns ideas
         <div class="carousel-slide"><img src="icon/pic17.jpg" alt="Screenshot 17: a page an AI assistant built from an idea, running in SoifGo" loading="lazy" /></div>
         <div class="carousel-slide"><img src="icon/pic18.jpg" alt="Screenshot 18: a page an AI assistant built from an idea, running in SoifGo" loading="lazy" /></div>
       </div>
-      <div class="carousel-indicators"></div>
+      <button type="button" class="carousel-arrow prev" aria-label="Previous screenshot">&#8249;</button>
+      <button type="button" class="carousel-arrow next" aria-label="Next screenshot">&#8250;</button>
+      <div class="carousel-indicators">
+        <button type="button" class="carousel-pause" aria-label="Pause slideshow">&#10074;&#10074;</button>
+      </div>
     </div>
     <p class="carousel-caption">
       Pages built by an AI assistant from a plain-language idea and run inside SoifGo:
@@ -2750,7 +2767,7 @@ SoifGo is a free, easy Android tool app with no coding required that turns ideas
           themeToggle.title = 'Switch to light mode';
         }
         var mc = document.getElementById('metaColorScheme');
-        if (mc) mc.setAttribute('content', theme === 'light' ? 'only light' : 'dark');
+        if (mc) mc.setAttribute('content', theme === 'light' ? 'light' : 'dark');
         var mt = document.getElementById('metaThemeColor');
         if (mt) mt.setAttribute('content', theme === 'light' ? '#f8fafc' : '#0f172a');
       }
