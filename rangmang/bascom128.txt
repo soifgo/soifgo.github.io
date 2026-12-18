@@ -147,218 +147,53 @@ Dim Rxline As String * 44
 
 Ff:
 '----[MAIN]---------------------------------------------------------------------
-   Dim Danc , Dan , Dans , Inm , Dan_saved , Irwait As Byte
-   Dim N , Nd , Ns , Nf , Jj , Led , S , Ii , I , T As Word
+   Dim Danc , Dan , Dans , Inm , Irwait As Byte
+   Dim N , Nd , Ns , Nf , Jj , Led , S , Ii , I , Ic , T As Word
    Dim Ch , Ch0 , A1 , A2 , A3 As Byte
    Dim Text As String * 44
    Dim Trig , Trigf As String * 5
    Dim Trig2 As String * 5
-   Dim Solid , Polin , Chf As Bit
-   Dim Rgb As Byte
+   Dim Solid , Polin , Chf , Exitsub As Bit
    Dim Mmr , Mmg , Mmb As Word
    Dim Tim1 , Tim2 , Tt1 , Tt2 , Ado , Ll , Adss , Adss2 , Adsm , Adsm2 As Word
    Dim Rr , Gg , Bb As Byte
    Dim Rx , Gx , Bx As Byte
    Dim Chc , Nnb , Mx , Rainbo , Irflag As Bit
-   Dim Jk , Kk , Lk , Inawait As Word
+   Dim Jk , Kk , Lk As Word
    Dim Modin , Modin1 As Byte
    Modin = 0 : Modin1 = 2
    Dim Rando As Byte
    Rando = 0
    Dim Dvado As Word
-   Dim Wp As Word
-   Dim Wk As Word
-   Dim Wv As Word
-   Dim Wlen As Word
-   Dim Mq As Word
-   Dim Mh As Word
-   Dim Mw As Word
-   Dim Tc As Word
-   Dim Tq As Word
-   Dim Fq As Word
-   Dim Fh As Word
-   Dim Fm As Word
-   Dim Fp As Word
-   Dim Fv As Word
-   Dim Fc As Byte
-   Dim Fmode As Byte
-   Dim Flim As Word
-   Dim Fmid As Word
-   Dim Fa As Word
-   Dim Fb As Word
-   Dim Dc As Byte
-   Dim Dn As Byte
-   Dim Dw As Word
-   Dim Dpos As Word
-   Dim Dmax As Word
-   Dim Da As Word
-   Dim Db As Word
-   Dim Dv As Word
-   Dim Kc As Word
-   Dim Kn As Byte
-   Dim Kq As Word
-   Dim Kr As Byte
-   Dim Kg As Byte
-   Dim Kb As Byte
-   Dim Zb As Word
-   Dim Zn As Word
-   Dim Zp As Word
-   Dim Zs As Word
-   Dim Zl As Word
-   Dim Zt As Word
-   Dim Ze As Word
-   Dim Zk As Word
-   Dim Zy As Word
-   Dim Zx As Word
-   Dim Za As Word
-   Dim Zc As Word
-   Dim Zv As Word
-   Dim Zmid As Word
-   Dim Zlast As Word
-   Dim Zmode As Byte
-   Dim Hc As Byte
-   Dim Hn As Byte
-   Dim Hl As Word
-   Dim Hp As Word
-   Dim Hmax As Word
-   Dim Lc As Byte
-   Dim Lf As Byte
-   Dim Lp As Word
-   Dim Lw As Word
-   Dim Lmax As Word
-   Dim La As Word
-   Dim Lb As Word
-   Dim Pc As Word
-   Dim Pa As Word
-   Dim Pb As Word
-   Dim Pk As Word
-   Dim Pv As Word
-   Dim Pw As Word
-   Dim Pq As Word
-   Dim Qc As Byte
-   Dim Qp As Word
-   Dim Qk As Word
-   Dim Qa As Word
-   Dim Qb As Word
-   Dim Qv As Word
-   Dim Qlen As Word
-   Dim Qr As Byte
-   Dim Qg As Byte
-   Dim Qbl As Byte
-   Dim Qh As Word
-   Dim Qhr As Byte
-   Dim Qhg As Byte
-   Dim Qhb As Byte
-   Dim Tsc As Byte
-   Dim Tsw As Word
-   Dim Tsp As Word
-   Dim Tsq As Word
-   Dim Tsk As Word
-   Dim Tsh As Word
-   Dim Tsr As Byte
-   Dim Tsg As Byte
-   Dim Tsb As Byte
+   '---- Shared scratch pool for effects D59-D92 (only one effect runs at a time) ----
+   Dim Ew0 As Word
+   Dim Ew1 As Word
+   Dim Ew2 As Word
+   Dim Ew3 As Word
+   Dim Ew4 As Word
+   Dim Ew5 As Word
+   Dim Ew6 As Word
+   Dim Ew7 As Word
+   Dim Ew8 As Word
+   Dim Ew9 As Word
+   Dim Ew10 As Word
+   Dim Ew11 As Word
+   Dim Ew12 As Word
+   Dim Ew13 As Word
+   Dim Ew14 As Word
+   Dim Eb0 As Byte
+   Dim Eb1 As Byte
+   Dim Eb2 As Byte
+   Dim Eb3 As Byte
+   Dim Eb4 As Byte
+   Dim Eb5 As Byte
+   Dim Eb6 As Byte
+   Dim Eb7 As Byte
    Dim Mtp(4) As Word
    Dim Mtl(4) As Byte
-   Dim Mti As Byte
-   Dim Mtf As Word
-   Dim Mtk As Word
-   Dim Mta As Word
-   Dim Mtv As Word
-   Dim Mtc As Word
-   Dim Mtd As Byte
-   Dim Pdc As Byte
-   Dim Pdt As Word
-   Dim Pdk As Word
-   Dim Pdx As Word
-   Dim Pda As Word
-   Dim Pdb As Word
-   Dim Pdv As Word
-   Dim Pdw As Word
-   Dim Pdr As Byte
-   Dim Pdg As Byte
-   Dim Pdbl As Byte
-   Dim Gsc As Byte
-   Dim Gsp As Word
-   Dim Gsk As Word
-   Dim Gsh As Word
-   Dim Gsv As Word
-   Dim Gsw As Word
-   Dim Gsr As Byte
-   Dim Gsg As Byte
-   Dim Gsb As Byte
-   Dim Prc As Byte
-   Dim Prp As Word
-   Dim Prd As Word
-   Dim Prk As Word
-   Dim Prh As Word
-   Dim Prw As Word
-   Dim Prv As Word
-   Dim Prm As Word
-   Dim Prz As Byte
-   Dim Prr As Byte
-   Dim Prg As Byte
-   Dim Prbl As Byte
-   Dim Evc As Word
-   Dim Evl As Word
-   Dim Evt As Word
-   Dim Evk As Word
-   Dim Evs As Word
-   Dim Evw As Word
-   Dim Eva As Word
-   Dim Evh As Byte
-   Dim Evr As Byte
-   Dim Evg As Byte
-   Dim Evb As Byte
-   Dim Evm As Byte
-   Dim Evv As Word
-   Dim Evx As Word
-   Dim Evy As Word
-   Dim Evz As Word
-   Dim Evd As Word
-   Dim Cfc As Byte
-   Dim Cfs As Byte
-   Dim Cfw As Word
    Dim Cfa(3) As Byte
    Dim Cfb(3) As Byte
    Dim Cfg(3) As Byte
-   Dim Cfi As Byte
-   Dim Cfj As Byte
-   Dim Wcc As Byte
-   Dim Wcp As Word
-   Dim Wck As Word
-   Dim Wcw As Word
-   Dim Wch As Word
-   Dim Wca As Word
-   Dim Wcb As Word
-   Dim Wcv As Word
-   Dim Wcr As Byte
-   Dim Wcg As Byte
-   Dim Wcb2 As Byte
-   Dim Bmcnt As Byte
-   Dim Bmrad As Word
-   Dim Bmdist As Word
-   Dim Bmmid As Word
-   Dim Bmstep As Word
-   Dim Bmwgt As Word
-   Dim Bmbri As Word
-   Dim Bmfade As Word
-   Dim Bmrot1 As Byte
-   Dim Bmrot2 As Byte
-   Dim Bmrot3 As Byte
-   Dim Wglfrm As Word
-   Dim Wglctr As Word
-   Dim Wgldir As Byte
-   Dim Wglcnt As Word
-   Dim Wglhlf As Word
-   Dim Wglstp As Word
-   Dim Wglbeg As Word
-   Dim Wglend As Word
-   Dim Wgldst As Word
-   Dim Wglwgt As Word
-   Dim Wglidx As Word
-   Dim Wglbrt As Word
-   Dim Wglphs As Word
    Dim Tpos(20) As Word
 
    Dim Pos_equal As Byte
@@ -390,7 +225,7 @@ Ff:
    Dim Editadd As Byte       'step  1 10 50
    Dim Setch As Bit       ' channel being edited (1 or 2)
    Dim Editm As Word       ' M value being edited
-  Dim Chir As Byte
+   Dim Chir As Byte
 ''''''''''''''''''''''''''''''''''
    Dim Xfd , Yfd , Vfd , Bfd As Word
    Dim Pow As Byte       'power=1 >> off    0 >> on
@@ -411,6 +246,7 @@ Ff:
    Readeeprom Tim1 , 10
    Readeeprom Tim2 , 12
    Readeeprom Pow , 14
+   Rm = Rr : Gm = Gg : Bm = Bb
    If Pow > 1 Then Pow = 0
    Call Chekm
    If Ch0 > 98 Or Ch0 < 1 Then Ch0 = 1
@@ -528,14 +364,9 @@ Ff:
 
    Declare Sub Poll_serial
    Declare Sub Blinkyellow
-
-
-
-  ' Config Serialin = Buffered , Size = 44 , Bytematch = 13
-
-
-
-
+   Declare Sub Eep_write(byval Newval As Word , Byval Addr As Word )
+   Declare Sub Eep_write_b(byval Newval As Byte , Byval Addr As Word)
+   Declare Sub In
    Danc = Dan
 
    Config Rainbow = 1 , Rb0_len = 900 , Rb0_port = Portf , Rb0_pin = 1
@@ -576,6 +407,7 @@ Ff:
    Editadd = 1
    Do
       Reset Watchdog
+      Call Poll_serial
       If Polin = 1 Then
          Polin = 0
          Call Readin
@@ -585,9 +417,9 @@ Ff:
       If Solid = 1 And Danc = 0 And Editmode <> 2 Then
          Irwait = 2
          R = Rr : G = Gg : B = Bb
-                      'Dim Mre As Byte
-                   'For Mre = 1 To 5
+
          For I = Ns To Nf
+            Call In
             Rb_setcolor I , Color(1)
             Reset Watchdog
          Next
@@ -600,12 +432,33 @@ Ff:
       End If
 
 
-      If Irflag = 1 Then Call Ir_down()
+      If Irflag = 1 Then
+         Call Ir_down()
+         Exitsub = 0
+      End If
 
-      If Danc > 0 And Pow = 0 And Polin = 0 And Irflag = 0 And Editmode <> 2 Then Call Modh
+      If Danc > 0 And Pow = 0 And Polin = 0 And Irflag = 0 And Editmode <> 2 Then
+         Call Modh
+         Exitsub = 0
+      End If
+
    Loop
 
-
+' ===== EEPROM Write Helpers (only write if changed) =====
+Sub Eep_write_b(byval Newval As Byte , Byval Addr As Word)
+   Dim Oldb As Byte
+   Readeeprom Oldb , Addr
+   If Oldb <> Newval Then
+      Writeeeprom Newval , Addr
+   End If
+End Sub
+Sub Eep_write(byval Newval As Word , Byval Addr As Word )
+   Dim Old As Word
+   Readeeprom Old , Addr
+   If Old <> Newval Then
+      Writeeeprom Newval , Addr
+   End If
+End Sub
 
 Sub Memo()
 
@@ -628,6 +481,7 @@ Sub Memo()
                   Readeeprom Adsm , Adss
                   Readeeprom Adsm2 , Adss2
                   For S = Adsm To Adsm2
+                     call in:if exitsub=1 then exit sub
                      If S < 900 Then Rb_setcolor S , Color(1)
                      Reset Watchdog
                   Next
@@ -649,17 +503,33 @@ Sub Memo()
 
 End Sub
 
-Sub Poll_serial
+'Sub Poll_serial
 
+'   While Ischarwaiting() = 1
+'      Rxb = Inkey()
+'      If Rxb = 13 Then
+'         If Polin = 0 Then
+'            Text = Rxline
+'            Polin = 1
+'         End If
+'         Rxline = ""
+'         Exit While
+'      Elseif Rxb > 31 Then
+'         If Len(Rxline) < 40 Then Rxline = Rxline + Chr(Rxb)
+'      End If
+'   Wend
+'End Sub
+Sub Poll_serial
+   If Polin = 1 Then Exit Sub
    While Ischarwaiting() = 1
       Rxb = Inkey()
-      If Rxb = 13 Then
-         If Polin = 0 Then
+      If Rxb = 13 Or Rxb = 10 Then
+         If Len(Rxline) > 0 Then
             Text = Rxline
             Polin = 1
+            Rxline = ""
+            Exit While
          End If
-         Rxline = ""
-         Exit While
       Elseif Rxb > 31 Then
          If Len(Rxline) < 40 Then Rxline = Rxline + Chr(Rxb)
       End If
@@ -667,28 +537,35 @@ Sub Poll_serial
 End Sub
 
 
-
 ' ============================================
 ' TIMER INTERRUPT
 ' ============================================
 Timerinterrupt:
-
    If _rc5_bits.4 = 1 Then
       _rc5_bits.4 = 0
       If Iradd < 3 Then Incr Iradd
       Irtxt(iradd) = Str(rc5_address) + Str(rc5_command)
       Irflag = 1
    End If
-   If Irflag = 0 Then Call Poll_serial
 Return
+'Timerinterrupt:
+
+'   If _rc5_bits.4 = 1 Then
+'      _rc5_bits.4 = 0
+'      If Iradd < 3 Then Incr Iradd
+'      Irtxt(iradd) = Str(rc5_address) + Str(rc5_command)
+'      Irflag = 1
+'   End If
+'   If Irflag = 0 Then Call Poll_serial
+'Return
 
 Sub Ir_down()
    Waitms 100
-
+   Call Chekm
    If Chir = 0 Or Chir > 2 Then Chir = 1
    Print " " ; Irtxt(1) ; "  " ; Irtxt(2) ; "  " ; Irtxt(3)       ' ; "e=" ; Editm ; "M =" ; Editmode
 
-    If Led < 10 Then Led = 10
+   If Led < 10 Then Led = 10
    If Irtxt(1) = "3143" Then       'remot  Address
 
       If Rm = 0 And Gm = 0 And Bm = 0 Then
@@ -698,15 +575,15 @@ Sub Ir_down()
          Case "141":       ' address 1   key= FADE
             Chf = 1
             Chir = 1
-            Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
-          If Chir = Ch0 Then Call Blinkyellow
+            Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
+            If Chir = Ch0 Then Call Blinkyellow
          Case "963" :       ' address 2   key= SMOOTH
             Chf = 1
             Chir = 2
-            Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
-          If Chir = Ch0 Then Call Blinkyellow
+            Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
+            If Chir = Ch0 Then Call Blinkyellow
          Case "121":       ' solid  key= FLASH
-          If Chir = Ch0 Then Call Blinkyellow
+            If Chir = Ch0 Then Call Blinkyellow
             Editmode = 0
             Setch = 0
             Modin = 0
@@ -715,7 +592,7 @@ Sub Ir_down()
             Text = "A" + Str(chir) + "D0R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S0E900M1"
 
          Case "1163":       ' danc    key= STROBE
-          If Chir = Ch0 Then Call Blinkyellow
+            If Chir = Ch0 Then Call Blinkyellow
             Editmode = 0
             Setch = 0
             If Modin1 < 3 Then Incr Modin1
@@ -727,7 +604,7 @@ Sub Ir_down()
 
                If Dan < 1 Or Dan > 98 Then
                   Dan = 1
-                  Text = "A" + Str(chir) + "D" + Str(dan) + "R12G34B55S1E1M" + Str(led)
+                  Text = "A" + Str(chir) + "D" + Str(dan) + "R12G34B55S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
                End If
             End If
             If Modin1 = 1 Then       'audio danc
@@ -736,7 +613,7 @@ Sub Ir_down()
                'If Irdan < 5 Then Irdan = 150
                If Dan < 93 Or Dan > 98 Then
                   Dan = 93
-                  Text = "A" + Str(chir) + "D93R12G34B55S1E1M" + Str(led)
+                  Text = "A" + Str(chir) + "D93R12G34B55S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
                End If
             End If
             If Modin1 = 2 Then       ' random danc
@@ -745,9 +622,9 @@ Sub Ir_down()
                Modin = 1
                If Rm = 0 And Gm = 0 And Bm = 0 Then
                   Rm = 252 : Gm = 252 : Bm = 252
-                  Text = "A" + Str(chir) + "D99R252G252B252S1E1M" + Str(led)
+                 Text = "A" + Str(chir) + "D99R252G252B252S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
                Else
-                  Text = "A" + Str(chir) + "D99R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+                  Text = "A" + Str(chir) + "D99R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
                End If
 
             End If
@@ -757,7 +634,7 @@ Sub Ir_down()
             Editmode = 0
             Setch = 0
          Case "1562" :       'on         key= ON
-          If Chir = Ch0 And Pow = 0 Then Call Blinkyellow
+            If Chir = Ch0 And Pow = 0 Then Call Blinkyellow
             If Pow = 1 Then Text = "on"
             If Pow = 0 And Modin > 0 And Editmode <> 2 Then       ' random color SET danc  AND PUSH ON
                If Rando < 5 Then Incr Rando
@@ -765,19 +642,19 @@ Sub Ir_down()
                Select Case Rando
                   Case 0:
                      Rm = 251 : Gm = 251 : Bm = 251
-                     Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+                     Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
                   Case 1:
                      Rm = 252 : Gm = 252 : Bm = 252
-                     Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+                     Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
                   Case 2:
                      Rm = 253 : Gm = 253 : Bm = 253
-                     Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+                     Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
                   Case 3:
                      Rm = 254 : Gm = 254 : Bm = 254
-                     Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+                     Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
                   Case 4:
                      Rm = 255 : Gm = 255 : Bm = 255
-                     Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+                     Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
                End Select
             End If
       End Select
@@ -907,88 +784,88 @@ Sub Ir_down()
             Case "244" :       'red
                Behav = "red"
                Rm = 100 : Gm = 0 : Bm = 0
-               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
 
             Case "760" :       'green
                Behav = "green"
                Rm = 0 : Gm = 100 : Bm = 0
-               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
 
             Case "2356" :       'blue
                Behav = "blue"
                Rm = 0 : Gm = 0 : Bm = 100
-               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
 
             Case "80" :       'white
                Behav = "white"
                Rm = 100 : Gm = 100 : Bm = 100
-               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
 
             Case "285" :       'Peach
                Behav = "Peach"
                Rm = 211 : Gm = 39 : Bm = 13
-               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
 
             Case "2759" :       'Orange
                Rm = 211 : Gm = 30 : Bm = 0
-               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
 
             Case "305" :       'Coral
                Rm = 222 : Gm = 130 : Bm = 21
-               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
 
             Case "2559" :       'yellow
                Rm = 230 : Gm = 180 : Bm = 0
-               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
 
             Case "361" :       'Light Green
                Rm = 60 : Gm = 220 : Bm = 10
-               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
 
             Case "43" :       'Turquoise
                Rm = 0 : Gm = 174 : Bm = 210
-               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
 
             Case "161" :       'Dark Teal
                Rm = 0 : Gm = 80 : Bm = 110
-               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
 
             Case "63" :       'Navy Blue
                Rm = 0 : Gm = 0 : Bm = 80
-               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
 
             Case "1957" :       'Light Blue
                Rm = 0 : Gm = 0 : Bm = 244
-               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
 
             Case "207" :       'Dark Purple
                Rm = 10 : Gm = 0 : Bm = 60
-               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
 
             Case "1757" :       'Magenta
                Rm = 71 : Gm = 0 : Bm = 89
-               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
 
             Case "227" :       'Violet
                Rm = 210 : Gm = 0 : Bm = 210
-               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
          End Select
 
 
          If Irtxt(2) = "3158" Then       'Sun UP -> +1
-          If Chir = Ch0 Then Call Blinkyellow
+            If Chir = Ch0 Then Call Blinkyellow
             If Dan < 97 Then Incr Dan
-            Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+            Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
          End If
 
          If Irtxt(2) = "02" Then       ' Sun DOWN -> -1
-          If Chir = Ch0 Then Call Blinkyellow
+            If Chir = Ch0 Then Call Blinkyellow
             If Modin = 1 Then
                If Dan > 1 Then Decr Dan
             Else
                If Dan > 93 Then Decr Dan
             End If
-            Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
+            Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M"+ Str(led)
          End If
 
 
@@ -1006,30 +883,30 @@ Sub Ir_down()
             Case "02"       ' Sun DOWN -> -1
                If Editm > Liml Then Editm = Editm - Editadd
             Case "760"       ' G -> +10
-             If Chir = Ch0 Then Call Blinkyellow
+               If Chir = Ch0 Then Call Blinkyellow
                Editadd = 10
                Liml = 11
                Limh = 899 - 10
             Case "2356"       ' B -> +50
-             If Chir = Ch0 Then Call Blinkyellow
+               If Chir = Ch0 Then Call Blinkyellow
                Limh = 899 - 61
                Liml = 61
                Editadd = 50
             Case "244"       ' R ->   step to 1
-             If Chir = Ch0 Then Call Blinkyellow
+               If Chir = Ch0 Then Call Blinkyellow
                Limh = 899 - 1
                Liml = 10
                Editadd = 1
             Case "2559"       'SETRGB
-             If Chir = Ch0 Then Call Blinkyellow
+               If Chir = Ch0 Then Call Blinkyellow
                Setrgb = 0
-               Writeeeprom Setrgb , 8
+               Call Eep_write_b( Setrgb , 8)
                Print "RGB"
                Wait 2
             Case "227"       'SETRBG
-             If Chir = Ch0 Then Call Blinkyellow
+               If Chir = Ch0 Then Call Blinkyellow
                Setrgb = 1
-               Writeeeprom Setrgb , 8
+               Call Eep_write_b( Setrgb , 8)
                Print "RBG"
                Wait 2
             Case "1562"       ' on -> save and exit
@@ -1037,28 +914,28 @@ Sub Ir_down()
                Editmode = 0
                Setch = 0
                Led = Editm
-               Writeeeprom Led , 6
+               Call Eep_write( Led , 6)
                Waitms 10
-              If Chir = Ch0 Then Call Blinkyellow
-              Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S1E1M" + Str(led)
-              Print "Led=" ; Led
+               If Chir = Ch0 Then Call Blinkyellow
+               Text = "A" + Str(chir) + "D" + Str(dan) + "R" + Str(rm) + "G" + Str(gm) + "B" + Str(bm) + "S" + Str(tim1) + "E" + Str(tim2) + "M" + Str(led)
+               Print "Led=" ; Led
             Case "43"       'set address
-             If Chir = Ch0 Then Call Blinkyellow
-              Setch = 1
+               If Chir = Ch0 Then Call Blinkyellow
+               Setch = 1
             Case "2759"
-             If Chir = Ch0 Then Call Blinkyellow
-            If Setch = 1 Then
-              Text = "CH" + Str(chir) + "=1"
-              Call Readin()
-              Wait 3
-            End If
+               If Chir = Ch0 Then Call Blinkyellow
+               If Setch = 1 Then
+                  Text = "CH" + Str(chir) + "=1"
+                  Call Readin()
+                  Wait 3
+               End If
             Case "207"
-             If Chir = Ch0 Then Call Blinkyellow
-            If Setch = 1 Then
-              Text = "CH" + Str(chir) + "=2"
-              Call Readin()
-              Wait 3
-            End If
+               If Chir = Ch0 Then Call Blinkyellow
+               If Setch = 1 Then
+                  Text = "CH" + Str(chir) + "=2"
+                  Call Readin()
+                  Wait 3
+               End If
          End Select
 
 
@@ -1077,11 +954,13 @@ Sub Ir_down()
          R = 155 : G = 88 : B = 55
          For N = 0 To Editm
             Reset Watchdog
+            call in:if exitsub=1 then exit sub
             If N < 899 And N > 0 Then Rb_setcolor N , Color(1)
          Next
          R = 0 : G = 0 : B = 0
          For N = Editm + 1 To 899
             Reset Watchdog
+            call in:if exitsub=1 then exit sub
             If N < 899 And N > 0 Then Rb_setcolor N , Color(1)
          Next
          Waitms 100
@@ -1091,10 +970,14 @@ Sub Ir_down()
       End If
 
    End If
+'   If Len(text) > 1 Then
+'      If Editmode <> 2 Or Text = "off" Then Polin = 1
+'      Irflag = 0
+'   End If
    If Len(text) > 1 Then
       If Editmode <> 2 Or Text = "off" Then Polin = 1
-      Irflag = 0
    End If
+   Irflag = 0
    For Iradd = 1 To 3
       Irtxt(iradd) = ""
    Next
@@ -1102,26 +985,26 @@ Sub Ir_down()
 End Sub
 
 Sub Blinkyellow
-                R = 0 : G = 0 : B = 0
-               Rb_fillstripe Color
-               Waitus 500
-               For I = 1 To 2
-                  For R = 0 To 20 Step 5
-                     G = R
-                     Rb_fillstripe Color
-                     Waitus 500
-                     Reset Watchdog
-                  Next
-               Next
-                Waitus 500
-               R = 0 : G = 0 : B = 0
-               Rb_fillstripe Color
-                  For I = 0 To 899
-                     Reset Watchdog
-                      Rb_setcolor I , Color(1)
-                  Next
-                  Rb_send
-                  Waitms 1
+   R = 0 : G = 0 : B = 0
+   Rb_fillstripe Color
+   Waitus 500
+   For Ic = 1 To 2
+      For R = 0 To 20 Step 5
+         G = R
+         Rb_fillstripe Color
+         Waitus 500
+         Reset Watchdog
+      Next
+   Next
+   Waitus 500
+   R = 0 : G = 0 : B = 0
+   Rb_fillstripe Color
+   For Ic = 0 To 899
+      Reset Watchdog
+      Rb_setcolor Ic , Color(1)
+   Next
+   Rb_send
+   Waitms 1
 
 End Sub
 
@@ -1129,13 +1012,13 @@ Sub Readin()
    Waitms 10
    Text = Trim(text)
    Text = Ltrim(text)
-    Print Text
+
    If Instr(text , "On") > 0 Or Instr(text , "on") > 0 Or Instr(text , "ON") > 0 Then
       If Pow = 1 Then
 
          Print "RANGMANG ON"
          Pow = 0
-         Writeeeprom Pow , 14
+         Call Eep_write_b( Pow , 14)
          Waitms 10
          R = 0 : B = 0
          For G = 1 To 50
@@ -1162,17 +1045,17 @@ Sub Readin()
          Next
       End If
 
-      Writeeeprom Pow , 14
+      Call Eep_write_b(pow , 14)
    End If
    If Instr(text , "SETRGB") > 0 Then
       Setrgb = 0
-      Writeeeprom Setrgb , 8
+      Call Eep_write_b(setrgb , 8)
       Print "RGB"
       Wait 2
    End If
    If Instr(text , "SETRBG") > 0 Then
       Setrgb = 1
-      Writeeeprom Setrgb , 8
+      Call Eep_write_b(setrgb , 8)
       Print "RBG"
       Wait 2
    End If
@@ -1199,7 +1082,7 @@ Sub Readin()
             Ch = Val(trig2)
             If Ch > 0 And Ch < 99 Then
                Ch0 = Ch
-               Writeeeprom Ch0 , 1
+               Call Eep_write_b(ch0 , 1 )
                Print "New Address=" ; Ch0
             End If
          End If
@@ -1213,7 +1096,7 @@ Sub Readin()
          Applay = 0
 
      '''''''''''''''''''''''''''''''''''''''''''A
-         If Instr(text , "S") > 0 Then
+         If Instr(text , "A") > 0 Then
             Pos = Instr(text , "A")
             Pos = Pos + 1
             Trigf = Mid(text , Pos , 2)
@@ -1233,7 +1116,7 @@ Sub Readin()
                   Danc = Val(trigf)
                   Dan = Danc
                   'If Dan <> Dan_saved Then
-                  Writeeeprom Dan , 2       ' <--
+                  Call Eep_write_b(dan , 2)       ' <--
                     ' Dan_saved = Dan
                   'End If
                End If
@@ -1331,7 +1214,9 @@ Sub Readin()
 
 
          If Applay = 1 Then
-
+            If Led < 990 Then
+               Rm = Rr : Gm = Gg : Bm = Bb
+            End If
 
             If Irflag = 1 And Chf = 1 Then
                R = 0 : G = 0 : B = 0
@@ -1353,23 +1238,24 @@ Sub Readin()
             If Dan = 0 Then
 
                If Led > 0 And Led < 99 Then
-                  Writeeeprom Led , 6       ' <--
+                  'Writeeeprom Led , 6       ' <--
                   Adss = Led * 4
                   Adss = Adss - 2
                   Adss = 790 - Adss
-                  Writeeeprom Ns , Adss       ' <--
+                  Call Eep_write( Ns , Adss )      ' <--
                   Adss = Adss + 2
-                  Writeeeprom Nf , Adss       ' <--
+                  Call Eep_write( Nf , Adss  )     ' <--
                   Mmr = 199 - Led
                   Mmg = 299 - Led
                   Mmb = 399 - Led
-                  Writeeeprom Rr , Mmr       ' <--
-                  Writeeeprom Gg , Mmg       ' <--
-                  Writeeeprom Bb , Mmb       ' <--
+                  Call Eep_write_b(rr , Mmr )       ' <--
+                  Call Eep_write_b(gg , Mmg )       ' <--
+                  Call Eep_write_b(bb , Mmb )       ' <--
 
                   R = Rr : G = Gg : B = Bb
                   For I = Ns To Nf
                      Reset Watchdog
+                     call in:if exitsub=1 then exit sub
                      If i < 900 Then Rb_setcolor i , Color(1)
                   Next
                   Rb_send
@@ -1402,12 +1288,12 @@ Sub Readin()
 
                Call Chekm
                If Danc > 0 And Danc < 100 Then
-                  Writeeeprom Rr , 3       ' <--
-                  Writeeeprom Gg , 4       ' <--
-                  Writeeeprom Bb , 5       ' <--
-                  Writeeeprom Led , 6       ' <--
-                  Writeeeprom Tim1 , 10       ' <--
-                  Writeeeprom Tim2 , 12       ' <--
+                  Call Eep_write_b( Rr , 3  )     ' <--
+                  Call Eep_write_b(gg , 4 )       ' <--
+                  Call Eep_write_b(bb , 5 )       ' <--
+                  Call Eep_write( Led , 6 )      ' <--
+                  Call Eep_write( Tim1 , 10 )      ' <--
+                  Call Eep_write( Tim2 , 12   )    ' <--
 
                   If Irflag = 1 Then
                      Select Case Modin1
@@ -1475,17 +1361,20 @@ Sub Readin()
       Trig = ""
       Trigf = ""
       Trig2 = ""
-      Ch = ""
+      Ch = 0
       Irflag = 0
       Chf = 0
+      Polin = 0
 End Sub
 
-Sub Strip_send
+Sub Strip_send:if exitsub=1 then exit sub
+   call in:if exitsub=1 then exit sub
    Reset Watchdog
    If Pow = 0 Then Rb_send          ' draw only when power is on
 End Sub
 
 Sub Strip_fill
+   call in:if exitsub=1 then exit sub
    Reset Watchdog
    If Pow = 0 Then Rb_fillstripe Color
 End Sub
@@ -1710,9 +1599,8 @@ Sub Modh
       Case 95 : Call Sound_out_center
       Case 96 : Call Sound_breathing
       Case 97 :
-         Dim Sound_rnd As Byte
-         Sound_rnd = Rnd(5)
-         Select Case Sound_rnd
+         Eb0 = Rnd(5)
+         Select Case Eb0
             Case 0 : Call Sound_echo
             Case 1 : Call Sound_echo_rev
             Case 2 : Call Sound_center_out
@@ -1732,24 +1620,29 @@ Sub Chekm
    If Tim1 > 999 Or Tim1 < 1 Then Tim1 = 1
    If Tim2 > 999 Or Tim2 < 1 Then Tim2 = 1
 End Sub
+Sub In
+   Call Poll_serial
+   If Polin = 1 Then
+      Polin = 0
+      Call Readin
+      Exitsub = 1
+   End If
+
+   If Irflag = 1 Then
+      Call Ir_down()
+      Exitsub = 1
+   End If
+End Sub
 
 Sub Time1
    Call Chekm
    For Tt1 = 0 To Tim1
       Waitms 1
       Reset Watchdog
+      Call Poll_serial
       If Irflag = 1 Or Polin = 1 Then Exit For
    Next
-   If Polin = 1 Then
-      Call Readin
-      Polin = 0
-      Exit Sub
-   End If
-
-   If Irflag = 1 Then
-      Call Ir_down()
-      Exit Sub
-   End If
+   call in:if exitsub=1 then exit sub
 End Sub
 
 Sub Time2
@@ -1757,18 +1650,10 @@ Sub Time2
    For Tt2 = 0 To Tim2
       Waitms 1
       Reset Watchdog
+      Call Poll_serial
       If Irflag = 1 Or Polin = 1 Then Exit For
    Next
-   If Polin = 1 Then
-      Call Readin
-      Polin = 0
-      Exit Sub
-   End If
-
-   If Irflag = 1 Then
-      Call Ir_down()
-      Exit Sub
-   End If
+   Call In : If Exitsub = 1 Then Exit Sub
 End Sub
 
 Sub Memclr
@@ -1777,13 +1662,13 @@ Sub Memclr
    Print " Rangmang Wait "
 
    For Ii = Inm To 800
-      Writeeeprom R , Ii
+      Call Eep_write_b( R , Ii)
       Reset Watchdog
    Next
    Print " Clear :) "
    Rb_clearstripe
    Memoclr = 1
-   Writeeeprom Memoclr , 9
+   Call Eep_write_b( Memoclr , 9)
 End Sub
 
 
@@ -1795,15 +1680,15 @@ Sub Snak_run_slow
    R = Rx : G = Gx : B = Bx
    For Nd = 0 To Led
 
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      Call Time1
+      If Nd < led Then Rb_setcolor Nd , Color(1)
+      Call Time1:if exitsub=1 then exit sub
       Rb_send
    Next
    R = 0 : G = 0 : B = 0
    For Nd = 0 To Led
 
       If nd< 900 Then Rb_setcolor nd , Color(1)
-      Call Time2
+      Call Time2:if exitsub=1 then exit sub
       Rb_send
    Next
 End Sub
@@ -1816,32 +1701,32 @@ Sub Snak_return_slow
    For Nd = Led To 0 Step -1
 
       If nd< 900 Then Rb_setcolor nd , Color(1)
-      Call Time1
-      call Strip_send
+      Call Time1:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
    Next
    R = 0 : G = 0 : B = 0
    For Nd = Led To 0 Step -1
 
       If nd< 900 Then Rb_setcolor nd , Color(1)
-      Call Time2
-      call Strip_send
+      Call Time2:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
    Next
 End Sub
 
-Sub Snak_run_fast       '
+Sub Snak_run_fast
    R = Rx : G = Gx : B = Bx
    For Nd = 0 To Led Step 5
       Xfd = Nd + 1
       Yfd = Nd + 2
       Vfd = Nd + 3
       Bfd = Nd + 4
-      If nd< 900 Then Rb_setcolor nd , Color(1)
-      If Xfd < 900 Then Rb_setcolor Xfd , Color(1)
-      If Yfd < 900 Then Rb_setcolor Yfd , Color(1)
-      If Vfd < 900 Then Rb_setcolor Vfd , Color(1)
-      If Bfd < 900 Then Rb_setcolor Bfd , Color(1)
-      Call Time1
-      call Strip_send
+      If Nd <= Led And Nd < led Then Rb_setcolor Nd , Color(1)
+      If Xfd <= Led And Xfd < 900 Then Rb_setcolor Xfd , Color(1)
+      If Yfd <= Led And Yfd < 900 Then Rb_setcolor Yfd , Color(1)
+      If Vfd <= Led And Vfd < 900 Then Rb_setcolor Vfd , Color(1)
+      If Bfd <= Led And Bfd < 900 Then Rb_setcolor Bfd , Color(1)
+      Call Time1:if exitsub=1 then exit sub
+      Call Strip_send:if exitsub=1 then exit sub
    Next
 
    R = 0 : G = 0 : B = 0
@@ -1850,79 +1735,104 @@ Sub Snak_run_fast       '
       Yfd = Nd + 2
       Vfd = Nd + 3
       Bfd = Nd + 4
-      If nd< 900 Then Rb_setcolor nd , Color(1)
-      If Xfd < 900 Then Rb_setcolor Xfd , Color(1)
-      If Yfd < 900 Then Rb_setcolor Yfd , Color(1)
-      If Vfd < 900 Then Rb_setcolor Vfd , Color(1)
-      If Bfd < 900 Then Rb_setcolor Bfd , Color(1)
-      Call Time2
-      call Strip_send
+      If Nd <= Led And Nd < led Then Rb_setcolor Nd , Color(1)
+      If Xfd <= Led And Xfd < 900 Then Rb_setcolor Xfd , Color(1)
+      If Yfd <= Led And Yfd < 900 Then Rb_setcolor Yfd , Color(1)
+      If Vfd <= Led And Vfd < 900 Then Rb_setcolor Vfd , Color(1)
+      If Bfd <= Led And Bfd < 900 Then Rb_setcolor Bfd , Color(1)
+      Call Time2:if exitsub=1 then exit sub
+      Call Strip_send:if exitsub=1 then exit sub
    Next
 End Sub
-
 Sub Snak_return_fast
    R = Rx : G = Gx : B = Bx
    For Nd = Led To 0 Step -5
-      Xfd = Nd + 1
-      Yfd = Nd + 2
-      Vfd = Nd + 3
-      Bfd = Nd + 4
-      If nd< 900 Then Rb_setcolor nd , Color(1)
-      If Xfd < 900 Then Rb_setcolor Xfd , Color(1)
-      If Yfd < 900 Then Rb_setcolor Yfd , Color(1)
-      If Vfd < 900 Then Rb_setcolor Vfd , Color(1)
-      If Bfd < 900 Then Rb_setcolor Bfd , Color(1)
-      Call Time1
-      call Strip_send
+      If Nd <= Led And Nd < led Then Rb_setcolor Nd , Color(1)
+      If Nd >= 1 Then
+         Xfd = Nd - 1
+         If Xfd <= Led And Xfd < 900 Then Rb_setcolor Xfd , Color(1)
+      End If
+      If Nd >= 2 Then
+         Yfd = Nd - 2
+         If Yfd <= Led And Yfd < 900 Then Rb_setcolor Yfd , Color(1)
+      End If
+      If Nd >= 3 Then
+         Vfd = Nd - 3
+         If Vfd <= Led And Vfd < 900 Then Rb_setcolor Vfd , Color(1)
+      End If
+      If Nd >= 4 Then
+         Bfd = Nd - 4
+         If Bfd <= Led And Bfd < 900 Then Rb_setcolor Bfd , Color(1)
+      End If
+      Call Time1:if exitsub=1 then exit sub
+      Call Strip_send:if exitsub=1 then exit sub
    Next
 
    R = 0 : G = 0 : B = 0
    For Nd = Led To 0 Step -5
-      Xfd = Nd + 1
-      Yfd = Nd + 2
-      Vfd = Nd + 3
-      Bfd = Nd + 4
-      If nd< 900 Then Rb_setcolor nd , Color(1)
-      If Xfd < 900 Then Rb_setcolor Xfd , Color(1)
-      If Yfd < 900 Then Rb_setcolor Yfd , Color(1)
-      If Vfd < 900 Then Rb_setcolor Vfd , Color(1)
-      If Bfd < 900 Then Rb_setcolor Bfd , Color(1)
-      Call Time2
-      call Strip_send
+      If Nd <= Led And Nd < led Then Rb_setcolor Nd , Color(1)
+      If Nd >= 1 Then
+         Xfd = Nd - 1
+         If Xfd <= Led And Xfd < 900 Then Rb_setcolor Xfd , Color(1)
+      End If
+      If Nd >= 2 Then
+         Yfd = Nd - 2
+         If Yfd <= Led And Yfd < 900 Then Rb_setcolor Yfd , Color(1)
+      End If
+      If Nd >= 3 Then
+         Vfd = Nd - 3
+         If Vfd <= Led And Vfd < 900 Then Rb_setcolor Vfd , Color(1)
+      End If
+      If Nd >= 4 Then
+         Bfd = Nd - 4
+         If Bfd <= Led And Bfd < 900 Then Rb_setcolor Bfd , Color(1)
+      End If
+      Call Time2:if exitsub=1 then exit sub
+      Call Strip_send:if exitsub=1 then exit sub
    Next
 End Sub
 
 Sub Snak_run_slow_random
    For Nd = 0 To Led
-
       Jj = Nd Mod 2
-      If Jj = 0 Then R = Rnd(rx) : G = Rnd(gx) : B = Rnd(bx)
-      If nd< 900 Then Rb_setcolor nd , Color(1)
-      Call Time1
-      call Strip_send
+      If Jj = 0 Then
+         If Rx > 1 Then R = Rnd(rx) Else R = Rx
+         If Gx > 1 Then G = Rnd(gx) Else G = Gx
+         If Bx > 1 Then B = Rnd(bx) Else B = Bx
+      End If
+      If Nd <= Led And Nd < led Then Rb_setcolor Nd , Color(1)
+      Call Time1:if exitsub=1 then exit sub
+      Call Strip_send:if exitsub=1 then exit sub
    Next
-   R = Rx : G = Gx : B = Bx
-   For N = 1 To Led -1
 
-      Rb_shiftright 0 , Led
-      Call Time2
-      call Strip_send
+   If Led > 1 Then
+      For N = 1 To Led - 1
+         Rb_shiftright 0 , Led
+         Call Time2:if exitsub=1 then exit sub
+         Call Strip_send:if exitsub=1 then exit sub
+      Next
+   End If
+
+   R = 0 : G = 0 : B = 0
+   For Nd = 0 To Led
+      call in:if exitsub=1 then exit sub
+      If Nd < led Then Rb_setcolor Nd , Color(1)
    Next
-   Rb_clearstripe
+   Call Strip_send:if exitsub=1 then exit sub
 End Sub
 Sub Snak_return_slow_random
    For Nd = Led To 0 Step -1
       Jj = Nd Mod 2
       If Jj = 0 Then R = Rnd(rx) : G = Rnd(gx) : B = Rnd(bx)
       If nd< 900 Then Rb_setcolor nd , Color(1)
-      Call Time1
-      call Strip_send
+      Call Time1:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
    Next
    R = Rx : G = Gx : B = Bx
    For N = 1 To Led -1
       Rb_shiftleft 0 , Led
-      Call Time2
-      call Strip_send
+      Call Time2:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
    Next
    Rb_clearstripe
 End Sub
@@ -1930,34 +1840,38 @@ End Sub
 Sub Snak_run_fast_random
    For Nd = 0 To Led Step 5
       Jj = Nd Mod 2
-      If Jj = 0 Then R = Rnd(rx) : G = Rnd(gx) : B = Rnd(bx)
+      If Jj = 0 Then
+         If Rx > 1 Then R = Rnd(rx) Else R = Rx
+         If Gx > 1 Then G = Rnd(gx) Else G = Gx
+         If Bx > 1 Then B = Rnd(bx) Else B = Bx
+      End If
       Xfd = Nd + 1
       Yfd = Nd + 2
       Vfd = Nd + 3
       Bfd = Nd + 4
-      If nd< 900 Then Rb_setcolor nd , Color(1)
-      If Xfd < 900 Then Rb_setcolor Xfd , Color(1)
-      If Yfd < 900 Then Rb_setcolor Yfd , Color(1)
-      If Vfd < 900 Then Rb_setcolor Vfd , Color(1)
-      If Bfd < 900 Then Rb_setcolor Bfd , Color(1)
-      call Strip_send
-      Call Time1
+      If Nd <= Led And Nd < led Then Rb_setcolor Nd , Color(1)
+      If Xfd <= Led And Xfd < 900 Then Rb_setcolor Xfd , Color(1)
+      If Yfd <= Led And Yfd < 900 Then Rb_setcolor Yfd , Color(1)
+      If Vfd <= Led And Vfd < 900 Then Rb_setcolor Vfd , Color(1)
+      If Bfd <= Led And Bfd < 900 Then Rb_setcolor Bfd , Color(1)
+      Call Strip_send:if exitsub=1 then exit sub
+      Call Time1:if exitsub=1 then exit sub
    Next
+
    R = 0 : G = 0 : B = 0
    For Nd = 0 To Led Step 5
       Xfd = Nd + 1
       Yfd = Nd + 2
       Vfd = Nd + 3
       Bfd = Nd + 4
-      If nd< 900 Then Rb_setcolor nd , Color(1)
-      If Xfd < 900 Then Rb_setcolor Xfd , Color(1)
-      If Yfd < 900 Then Rb_setcolor Yfd , Color(1)
-      If Vfd < 900 Then Rb_setcolor Vfd , Color(1)
-      If Bfd < 900 Then Rb_setcolor Bfd , Color(1)
-      call Strip_send
-      Call Time2
+      If Nd <= Led And Nd < led Then Rb_setcolor Nd , Color(1)
+      If Xfd <= Led And Xfd < 900 Then Rb_setcolor Xfd , Color(1)
+      If Yfd <= Led And Yfd < 900 Then Rb_setcolor Yfd , Color(1)
+      If Vfd <= Led And Vfd < 900 Then Rb_setcolor Vfd , Color(1)
+      If Bfd <= Led And Bfd < 900 Then Rb_setcolor Bfd , Color(1)
+      Call Strip_send:if exitsub=1 then exit sub
+      Call Time2:if exitsub=1 then exit sub
    Next
-   Rb_clearstripe
 End Sub
 
 Sub Snak_return_fast_random
@@ -1973,8 +1887,8 @@ Sub Snak_return_fast_random
       If Yfd < 900 Then Rb_setcolor Yfd , Color(1)
       If Vfd < 900 Then Rb_setcolor Vfd , Color(1)
       If Bfd < 900 Then Rb_setcolor Bfd , Color(1)
-      Call Time1
-      Call Strip_send
+      Call Time1:if exitsub=1 then exit sub
+      Call Strip_send:if exitsub=1 then exit sub
    Next
    R = 0 : G = 0 : B = 0
    For Nd = Led To 4 Step -5
@@ -1987,8 +1901,8 @@ Sub Snak_return_fast_random
       If Yfd < 900 Then Rb_setcolor Yfd , Color(1)
       If Vfd < 900 Then Rb_setcolor Vfd , Color(1)
       If Bfd < 900 Then Rb_setcolor Bfd , Color(1)
-      Call Time2
-      call Strip_send
+      Call Time2:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
    Next
    Rb_clearstripe
 End Sub
@@ -1998,60 +1912,74 @@ Sub Snak_runreturn_slow_random
 
       Jj = Nd Mod 2
       If Jj = 0 Then R = Rnd(rx) : G = Rnd(gx) : B = Rnd(bx)
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      Call Time1
-      call Strip_send
+      If Nd < led Then Rb_setcolor Nd , Color(1)
+      Call Time1:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
    Next
    R = Rx : G = Gx : B = Bx
    For N = 1 To Led -1
 
       Rb_shiftright 0 , Led
-      Call Time2
-      call Strip_send
+      Call Time2:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
    Next
 
    For Nd = 0 To Led
 
       Jj = Nd Mod 2
       If Jj = 0 Then R = Rnd(rx) : G = Rnd(gx) : B = Rnd(bx)
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      Call Time1
-      call Strip_send
+      If Nd < led Then Rb_setcolor Nd , Color(1)
+      Call Time1:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
    Next
    R = Rx : G = Gx : B = Bx
    For N = 1 To Led -1
 
       Rb_shiftleft 0 , Led
-      Call Time2
-      call Strip_send
+      Call Time2:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
    Next
 End Sub
 
 
 Sub Half_snak_out_mid_slow
-   R = Rx : G = Gx : B = Bx
+   Rb_clearcolors
    Jk = Led / 2
    If Nnb = 0 Then
+      R = Rx : G = Gx : B = Bx
       For Nd = 0 To Jk
          Kk = Led - Nd
-         If Nd < 900 Then Rb_setcolor Nd , Color(1)
+         If Nd < led Then Rb_setcolor Nd , Color(1)
          If Kk < 900 Then Rb_setcolor Kk , Color(1)
-         Call Time1
-         call Strip_send
+         Call Time1:if exitsub=1 then exit sub
+         Call Strip_send:if exitsub=1 then exit sub
       Next
-
+      R = 0 : G = 0 : B = 0
+      For Nd = 0 To Jk
+         Kk = Led - Nd
+         If Nd < led Then Rb_setcolor Nd , Color(1)
+         If Kk < 900 Then Rb_setcolor Kk , Color(1)
+         Call Time2:if exitsub=1 then exit sub
+         Call Strip_send:if exitsub=1 then exit sub
+      Next
    Else
-
+      R = Rx : G = Gx : B = Bx
       For Nd = Jk To 0 Step -1
          Kk = Led - Nd
-         If Nd < 900 Then Rb_setcolor Nd , Color(1)
+         If Nd < led Then Rb_setcolor Nd , Color(1)
          If Kk < 900 Then Rb_setcolor Kk , Color(1)
-         Call Time1
-         call Strip_send
+         Call Time1:if exitsub=1 then exit sub
+         Call Strip_send:if exitsub=1 then exit sub
       Next
-
+      R = 0 : G = 0 : B = 0
+      For Nd = Jk To 0 Step -1
+         Kk = Led - Nd
+         If Nd < led Then Rb_setcolor Nd , Color(1)
+         If Kk < 900 Then Rb_setcolor Kk , Color(1)
+         Call Time2:if exitsub=1 then exit sub
+         Call Strip_send:if exitsub=1 then exit sub
+      Next
    End If
-
 End Sub
 
 
@@ -2061,10 +1989,10 @@ Sub Half_half_right_slow
    Jk = Led / 2
    For Nd = 0 To Jk
       Kk = Jk + Nd
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
+      If Nd < led Then Rb_setcolor Nd , Color(1)
       If Kk < 900 Then Rb_setcolor Kk , Color(1)
-      Call Time1
-      call Strip_send
+      Call Time1:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
    Next
 
 End Sub
@@ -2075,10 +2003,10 @@ Sub Half_half_left_slow
    Jk = Led / 2
    For Nd = Jk To 0 Step -1
       Kk = Jk + Nd
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
+      If Nd < led Then Rb_setcolor Nd , Color(1)
       If Kk < 900 Then Rb_setcolor Kk , Color(1)
-      Call Time1
-      call Strip_send
+      Call Time1:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
    Next
 
 End Sub
@@ -2098,10 +2026,10 @@ Sub Star_run_slow
          R = Rnd(rx) : G = Rnd(gx) : B = Rnd(bx)
       End If
       Dvado = Nd + 1
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
+      If Nd < led Then Rb_setcolor Nd , Color(1)
       If Dvado < 900 Then Rb_setcolor Dvado , Color(1)
-      call Strip_send
-      Call Time1
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time1:if exitsub=1 then exit sub
       Rb_clearcolors
    Next
    If Mx = 0 Then
@@ -2117,13 +2045,14 @@ Sub Star_run_slow
 
       Dvado = Ado / 10
       For Nd = Ado To Ado + Dvado
-         If Nd < 900 Then Rb_setcolor Nd , Color(1)
+         call in:if exitsub=1 then exit sub
+         If Nd < led Then Rb_setcolor Nd , Color(1)
       Next
    Else
-      If Ado < 900 Then Rb_setcolor Ado , Color(1)
+      If Ado < led Then Rb_setcolor Ado , Color(1)
    End If
-   call Strip_send
-   Call Time2
+   call Strip_send:if exitsub=1 then exit sub
+   Call Time2:if exitsub=1 then exit sub
    If Chc = 1 Then
       If Ado > 10 Then
          Ado = Ado - Dvado
@@ -2134,30 +2063,35 @@ Sub Star_run_slow
 
 End Sub
 
-
 Sub Star_runreturn_slow
    R = Rx : G = Gx : B = Bx
    For Nd = 0 To Led Step 2
+      If Nd <= Led And Nd < led Then Rb_setcolor Nd , Color(1)
       Dvado = Nd + 1
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      If Dvado < 900 Then Rb_setcolor Dvado , Color(1)
+      If Dvado <= Led And Dvado < 900 Then Rb_setcolor Dvado , Color(1)
       Dvado = Nd + 2
-      If Dvado < 900 Then Rb_setcolor Dvado , Color(1)
-      call Strip_send
-      Call Time1
+      If Dvado <= Led And Dvado < 900 Then Rb_setcolor Dvado , Color(1)
+      Call Strip_send:if exitsub=1 then exit sub
+      Call Time1:if exitsub=1 then exit sub
       Rb_clearcolors
-   Next       'call time1
+   Next
+
    For Nd = Led To 0 Step -2
-      Dvado = Nd + 1
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      If Dvado < 900 Then Rb_setcolor Dvado , Color(1)
-      Dvado = Nd + 2
-      If Dvado < 900 Then Rb_setcolor Dvado , Color(1)
-      call Strip_send
-      Call Time2
+      If Nd <= Led And Nd < led Then Rb_setcolor Nd , Color(1)
+      If Nd >= 1 Then
+         Dvado = Nd - 1
+         If Dvado <= Led And Dvado < 900 Then Rb_setcolor Dvado , Color(1)
+      End If
+      If Nd >= 2 Then
+         Dvado = Nd - 2
+         If Dvado <= Led And Dvado < 900 Then Rb_setcolor Dvado , Color(1)
+      End If
+      Call Strip_send:if exitsub=1 then exit sub
+      Call Time2:if exitsub=1 then exit sub
       Rb_clearcolors
    Next
 End Sub
+
 Sub Star_run_fast
    R = Rx : G = Gx : B = Bx
    For Nd = 0 To Led Step 5
@@ -2165,182 +2099,183 @@ Sub Star_run_fast
       Yfd = Nd + 2
       Vfd = Nd + 3
       Bfd = Nd + 4
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      If Xfd < 900 Then Rb_setcolor Xfd , Color(1)
-      If Yfd < 900 Then Rb_setcolor Yfd , Color(1)
-      If Vfd < 900 Then Rb_setcolor Vfd , Color(1)
-      If Bfd < 900 Then Rb_setcolor Bfd , Color(1)
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      call Strip_send
-      Call Time1
+      If Nd <= Led And Nd < led Then Rb_setcolor Nd , Color(1)
+      If Xfd <= Led And Xfd < 900 Then Rb_setcolor Xfd , Color(1)
+      If Yfd <= Led And Yfd < 900 Then Rb_setcolor Yfd , Color(1)
+      If Vfd <= Led And Vfd < 900 Then Rb_setcolor Vfd , Color(1)
+      If Bfd <= Led And Bfd < 900 Then Rb_setcolor Bfd , Color(1)
+      Call Strip_send:if exitsub=1 then exit sub
+      Call Time1:if exitsub=1 then exit sub
       Rb_clearcolors
    Next
 End Sub
-Sub Star_return_fast       'call time1
+
+
+Sub Star_return_fast       'Call Time1:if exitsub=1 then exit sub
    R = Rx : G = Gx : B = Bx
    For Nd = Led To 5 Step -5
       Xfd = Nd - 1
       Yfd = Nd - 2
       Vfd = Nd - 3
       Bfd = Nd - 4
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
+      If Nd < led Then Rb_setcolor Nd , Color(1)
       If Xfd < 900 Then Rb_setcolor Xfd , Color(1)
       If Yfd < 900 Then Rb_setcolor Yfd , Color(1)
       If Vfd < 900 Then Rb_setcolor Vfd , Color(1)
       If Bfd < 900 Then Rb_setcolor Bfd , Color(1)
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      call Strip_send
-      Call Time2
+      If Nd < led Then Rb_setcolor Nd , Color(1)
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time2:if exitsub=1 then exit sub
       Rb_clearcolors
    Next
 End Sub
 Sub Snak_growup_slow
    R = Rx : G = Gx : B = Bx
    For Nd = 1 To 4
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
+      call in:if exitsub=1 then exit sub
+      If Nd < led Then Rb_setcolor Nd , Color(1)
    Next
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 
    If T < Led Then T = T + 5
    If T => Led Then T = 1
 
    For N = 1 To Led -t
       Rb_shiftright 0 , Led
-      Call Time1
-      call Strip_send
+      Call Time1:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
    Next
 
 
    For Nd = Led -1 To Led -3 Step -1
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      call Strip_send
+      If Nd < led Then Rb_setcolor Nd , Color(1)
+      call Strip_send:if exitsub=1 then exit sub
 
    Next
 
    For N = 1 To Led -t
 
       Rb_shiftleft 0 , Led
-      Call Time2
-      call Strip_send
+      Call Time2:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
    Next
 End Sub
 
 Sub Star_playful
    R = Rx : G = Gx : B = Bx
    For Nd = 1 To 4
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
+      call in:if exitsub=1 then exit sub
+      If Nd < led Then Rb_setcolor Nd , Color(1)
    Next
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
    Yfd = Rnd(5)
    If T < Led Then T = T + Yfd
    If T => Led Then T = 1
 
    For N = 1 To Led -t
       Rb_shiftright 0 , Led
-      Call Time1
-      call Strip_send
+      Call Time1:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
    Next
 
    Xfd = Rnd(5)
    For Nd = Led -1 To Led -xfd Step -5
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      call Strip_send
+      If Nd < led Then Rb_setcolor Nd , Color(1)
+      call Strip_send:if exitsub=1 then exit sub
 
    Next
    Vfd = Rnd(t)
    For N = 1 To Led -vfd
 
       Rb_shiftleft 0 , Led
-      Call Time2
-      call Strip_send
+      Call Time2:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
    Next
 End Sub
 
 Sub Snak_star_playful
    If Led < 5 Then Led = 5
-   Dim Pp As Byte
-   Pp = Rnd(10) : If Pp = 0 Then Pp = 1
+   Eb0 = Rnd(10) : If Eb0 = 0 Then Eb0 = 1
    R = Rx : G = Gx : B = Bx
-   For Nd = 1 To Pp
-      Call Strip_send
+   For Nd = 1 To Eb0
+      Call Strip_send:if exitsub=1 then exit sub
    Next
 
-   Pp = Rnd(10) : If Pp = 0 Then Pp = 1
+   Eb0 = Rnd(10) : If Eb0 = 0 Then Eb0 = 1
    If T < Led Then T = T + 1
    If T => Led Then T = 1
    T = Rnd(t)
-   T = T + Pp
+   T = T + Eb0
    If T = 0 Then T = 1
    If T => Led Then T = Led - 1                 ' <-- clamp
-   For N = 1 To Led -t Step Pp
+   For N = 1 To Led -t Step Eb0
       If N > 0 Then
          Rb_shiftright 0 , Led
          Rb_send
       End If
-      Call Time1
+      Call Time1:if exitsub=1 then exit sub
    Next
 
 
    For Nd = Led -1 To Led -t Step -3
       If Nd > 0 Then
-         Call Strip_send
+         Call Strip_send:if exitsub=1 then exit sub
       End If
       Reset Watchdog
    Next
 
-   Pp = Rnd(10) : If Pp = 0 Then Pp = 3
-   For N = 1 To Led -t Step Pp
+   Eb0 = Rnd(10) : If Eb0 = 0 Then Eb0 = 3
+   For N = 1 To Led -t Step Eb0
       If N > 0 Then
          Rb_shiftleft 0 , Led
          Rb_send
       End If
-      Call Time2
+      Call Time2:if exitsub=1 then exit sub
    Next
 
    ''''''''''''''''''''''''''''''''''''''''
-   Pp = Rnd(10) : If Pp = 0 Then Pp = 1
+   Eb0 = Rnd(10) : If Eb0 = 0 Then Eb0 = 1
 
-   Pp = Rnd(10) : If Pp = 0 Then Pp = 1
+   Eb0 = Rnd(10) : If Eb0 = 0 Then Eb0 = 1
    If T < Led Then T = T + 1
    If T => Led Then T = 1
    T = Rnd(t)
-   T = T + Pp
+   T = T + Eb0
    If T = 0 Then T = 1
    If T => Led Then T = Led - 1                 ' <-- clamp
-   Dim Jd , Md As Word
-   Md = Rnd(led) : If Md < T Then Md = T + 1
-   For N = 1 To Md -t Step Pp
-      Jd = Led - Pp
+   Ew0 = Rnd(led) : If Ew0 < T Then Ew0 = T + 1
+   For N = 1 To Ew0 -t Step Eb0
+      Ew1 = Led - Eb0
       If N > 0 Then
          Rb_setcolor N , Color(1)
          Rb_send
       End If
-      If Jd > 0 And Jd < 900 Then
-         Rb_setcolor Jd , Color(1)
+      If Ew1 > 0 And Ew1 < 900 Then
+         Rb_setcolor Ew1 , Color(1)
          Rb_send
       End If
-      Call Time1
+      Call Time1:if exitsub=1 then exit sub
    Next
 
 
    For Nd = Led -t To Led -1 Step -3
       If Nd > 0 Then
-         Call Strip_send
+         Call Strip_send:if exitsub=1 then exit sub
       End If
       Reset Watchdog
    Next
 
-   Pp = Rnd(10) : If Pp = 0 Then Pp = 3
-   For N = Led -t To 1 Step Pp
+   Eb0 = Rnd(10) : If Eb0 = 0 Then Eb0 = 3
+   For N = Led -t To 1 Step Eb0
       If N > 0 Then
          Rb_shiftright 0 , Led
          Rb_send
       End If
-      Call Time2
+      Call Time2:if exitsub=1 then exit sub
    Next
 
-   For Nd = 1 To Pp
-      Call Strip_send
+   For Nd = 1 To Eb0
+      Call Strip_send:if exitsub=1 then exit sub
    Next
 End Sub
 Sub Star_fillers
@@ -2348,8 +2283,8 @@ Sub Star_fillers
    If Ado => Led Then Ado = 1
    R = Rx : G = Gx : B = Bx
    For Nd = 1 To Ado Step 4
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      call Strip_send
+      If Nd < led Then Rb_setcolor Nd , Color(1)
+      call Strip_send:if exitsub=1 then exit sub
 
    Next
 
@@ -2358,54 +2293,61 @@ Sub Star_fillers
    For N = 1 To Led -ado Step -4
 
       Rb_shiftright 0 , Led
-      Call Time1
-      call Strip_send
+      Call Time1:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
    Next
 
 
    For Nd = Led -1 To Led -ado Step -5
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      call Strip_send
+      If Nd < led Then Rb_setcolor Nd , Color(1)
+      call Strip_send:if exitsub=1 then exit sub
 
    Next
 
    For N = 1 To Led -ado
 
       Rb_shiftleft 0 , Led
-      Call Time2
-      call Strip_send
+      Call Time2:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
    Next
 End Sub
 
+
 Sub Movable_light
-   Xfd = Rnd(rx) : Yfd = Rnd(gx) : Vfd = Rnd(bx)
+   If Rx > 1 Then Xfd = Rnd(rx) Else Xfd = Rx
+   If Gx > 1 Then Yfd = Rnd(gx) Else Yfd = Gx
+   If Bx > 1 Then Vfd = Rnd(bx) Else Vfd = Bx
+
    For Nd = 0 To Led
       R = 222 : G = 222 : B = 222
       Jk = Nd + 1
       Kk = Nd + 2
       Lk = Nd + 3
-      If Lk < 900 Then Rb_setcolor Lk , Color(1)
-      If Kk < 900 Then Rb_setcolor Kk , Color(1)
-      If Jk < 900 Then Rb_setcolor Jk , Color(1)
+      If Lk <= Led And Lk < 900 Then Rb_setcolor Lk , Color(1)
+      If Kk <= Led And Kk < 900 Then Rb_setcolor Kk , Color(1)
+      If Jk <= Led And Jk < 900 Then Rb_setcolor Jk , Color(1)
       R = Xfd : G = Yfd : B = Vfd
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      Call Time1
-      call Strip_send
+      If Nd <= Led And Nd < led Then Rb_setcolor Nd , Color(1)
+      Call Time1:if exitsub=1 then exit sub
+      Call Strip_send:if exitsub=1 then exit sub
    Next
-   Xfd = Rnd(rx) : Yfd = Rnd(gx) : Vfd = Rnd(bx)
-   For Nd = Led To 0 Step -1
 
+   If Rx > 1 Then Xfd = Rnd(rx) Else Xfd = Rx
+   If Gx > 1 Then Yfd = Rnd(gx) Else Yfd = Gx
+   If Bx > 1 Then Vfd = Rnd(bx) Else Vfd = Bx
+
+   For Nd = Led To 0 Step -1
       R = 222 : G = 222 : B = 222
       Jk = Nd + 1
       Kk = Nd + 2
       Lk = Nd + 3
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      If Jk < 900 Then Rb_setcolor Jk , Color(1)
-      If Kk < 900 Then Rb_setcolor Kk , Color(1)
+      If Nd <= Led And Nd < led Then Rb_setcolor Nd , Color(1)
+      If Jk <= Led And Jk < 900 Then Rb_setcolor Jk , Color(1)
+      If Kk <= Led And Kk < 900 Then Rb_setcolor Kk , Color(1)
       R = Xfd : G = Yfd : B = Vfd
-      If Lk < 900 Then Rb_setcolor Lk , Color(1)
-      Call Time2
-      call Strip_send
+      If Lk <= Led And Lk < 900 Then Rb_setcolor Lk , Color(1)
+      Call Time2:if exitsub=1 then exit sub
+      Call Strip_send:if exitsub=1 then exit sub
    Next
 End Sub
 
@@ -2413,59 +2355,59 @@ Sub Snak_runreturn_colored
    R = Rnd(rx) : G = Rnd(gx) : B = Rnd(bx)
    For Nd = 0 To Led
 
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      Call Time1
-      call Strip_send
+      If Nd < led Then Rb_setcolor Nd , Color(1)
+      Call Time1:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
    Next
    R = Rnd(rx) : G = Rnd(gx) : B = Rnd(bx)
    For Nd = Led To 0 Step -1
 
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      Call Time2
-      call Strip_send
+      If Nd < led Then Rb_setcolor Nd , Color(1)
+      Call Time2:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
    Next
 End Sub
 Sub Star_diamonds_blink_slow
    R = Rnd(rx) : G = Rnd(gx) : B = Rnd(bx)
    Nd = Rnd(led)
-   If Nd < 900 Then Rb_setcolor Nd , Color(1)
-   Call Time1
+   If Nd < led Then Rb_setcolor Nd , Color(1)
+   Call Time1:if exitsub=1 then exit sub
    Nd = Rnd(led)
-   If Nd < 900 Then Rb_setcolor Nd , Color(1)
-   Call Time2
-   call Strip_send
+   If Nd < led Then Rb_setcolor Nd , Color(1)
+   Call Time2:if exitsub=1 then exit sub
+   call Strip_send:if exitsub=1 then exit sub
 End Sub
 Sub Star_diamonds_blink_fast
    R = Rx : G = Gx : B = Bx
-   Call Time1
-   Call Time2
+   Call Time1:if exitsub=1 then exit sub
+   Call Time2:if exitsub=1 then exit sub
    Nd = Rnd(led)
-   If Nd < 900 Then Rb_setcolor Nd , Color(1)
-   call Strip_send
+   If Nd < led Then Rb_setcolor Nd , Color(1)
+   call Strip_send:if exitsub=1 then exit sub
    Rb_clearcolors
 End Sub
 
 Sub Star_diamonds_blink_faster
    R = Rx : G = Gx : B = Bx
-   Call Time1
-   Call Time2
+   Call Time1:if exitsub=1 then exit sub
+   Call Time2:if exitsub=1 then exit sub
    Nd = Rnd(led)
-   If Nd < 900 Then Rb_setcolor Nd , Color(1)
+   If Nd < led Then Rb_setcolor Nd , Color(1)
    Nd = Rnd(led)
-   If Nd < 900 Then Rb_setcolor Nd , Color(1)
+   If Nd < led Then Rb_setcolor Nd , Color(1)
    Nd = Rnd(led)
-   If Nd < 900 Then Rb_setcolor Nd , Color(1)
+   If Nd < led Then Rb_setcolor Nd , Color(1)
    Nd = Rnd(led)
-   If Nd < 900 Then Rb_setcolor Nd , Color(1)
+   If Nd < led Then Rb_setcolor Nd , Color(1)
    Nd = Rnd(led)
-   If Nd < 900 Then Rb_setcolor Nd , Color(1)
+   If Nd < led Then Rb_setcolor Nd , Color(1)
    Nd = Rnd(led)
-   If Nd < 900 Then Rb_setcolor Nd , Color(1)
+   If Nd < led Then Rb_setcolor Nd , Color(1)
    Nd = Rnd(led)
-   If Nd < 900 Then Rb_setcolor Nd , Color(1)
+   If Nd < led Then Rb_setcolor Nd , Color(1)
    Nd = Rnd(led)
-   If Nd < 900 Then Rb_setcolor Nd , Color(1)
-   call Strip_send
+   If Nd < led Then Rb_setcolor Nd , Color(1)
+   call Strip_send:if exitsub=1 then exit sub
    Rb_clearcolors
 
 End Sub
@@ -2473,61 +2415,61 @@ End Sub
 Sub Disco
    R = Rx : G = Gx : B = Bx
    For I = 0 To Led
-      Call Time1
+      Call Time1:if exitsub=1 then exit sub
       Nd = Rnd(led)
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
+      If Nd < led Then Rb_setcolor Nd , Color(1)
    Next
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
    R = 0 : G = 0 : B = 0
    For I = 0 To Led
-      Call Time2
+      Call Time2:if exitsub=1 then exit sub
       Nd = Rnd(led)
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
+      If Nd < led Then Rb_setcolor Nd , Color(1)
 
    Next
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 End Sub
 
 Sub Fillstripe_color
    R = Rnd(rx) : G = Rnd(gx) : B = Rnd(bx)
-   call Strip_fill
+   Call Strip_fill
    For I = 0 To 200
-      Call Time1
-      Call Time2
+      Call Time1:if exitsub=1 then exit sub
+      Call Time2:if exitsub=1 then exit sub
    Next
 End Sub
 
+
 Sub Breathing
 
-   Dim Bstep As Word
 
    A1 = Rx : A2 = Gx : A3 = Bx
 
 
-   Bstep = 255
-   If A1 > 0 And A1 < Bstep Then Bstep = A1
-   If A2 > 0 And A2 < Bstep Then Bstep = A2
-   If A3 > 0 And A3 < Bstep Then Bstep = A3
+   Ew0 = 255
+   If A1 > 0 And A1 < Ew0 Then Ew0 = A1
+   If A2 > 0 And A2 < Ew0 Then Ew0 = A2
+   If A3 > 0 And A3 < Ew0 Then Ew0 = A3
 
 
    If Rx = 0 And Gx = 0 And Bx = 0 Then Exit Sub
 
-   For Ll = 1 To Bstep
+   For Ll = 1 To Ew0
       If A1 > 0 Then Decr A1
       If A2 > 0 Then Decr A2
       If A3 > 0 Then Decr A3
       R = A1 : G = A2 : B = A3
       Call Strip_fill
-      Call Time1
+      Call Time1:if exitsub=1 then exit sub
    Next
 
-   For Ll = 1 To Bstep
+   For Ll = 1 To Ew0
       If A1 < Rx Then Incr A1
       If A2 < Gx Then Incr A2
       If A3 < Bx Then Incr A3
       R = A1 : G = A2 : B = A3
       Call Strip_fill
-      Call Time2
+      Call Time2:if exitsub=1 then exit sub
    Next
 End Sub
 
@@ -2537,10 +2479,10 @@ Sub Percolate_run
    Jk = Led / 2
    For Nd = 0 To Jk
       Kk = Led - Nd
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
+      If Nd < led Then Rb_setcolor Nd , Color(1)
       if kk<900 then Rb_setcolor Kk , Color(1)
-      Call Time1
-      call Strip_send
+      Call Time1:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
       Rb_clearcolors
 
    Next
@@ -2551,10 +2493,10 @@ Sub Percolate_return
    Jk = Led / 2
    For Nd = Jk To 0 Step -1
       Kk = Led - Nd
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
+      If Nd < led Then Rb_setcolor Nd , Color(1)
       If Kk < 900 Then Rb_setcolor Kk , Color(1)
-      Call Time1
-      call Strip_send
+      Call Time1:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
       Rb_clearcolors
 
    Next
@@ -2568,18 +2510,18 @@ Sub Snak_1_2_run
    Rb_clearcolors
    R = Rx : G = Gx : B = Bx
    For Nd = 0 To Led Step 2
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      call Strip_send
-      Call Time1
+      If Nd < led Then Rb_setcolor Nd , Color(1)
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time1:if exitsub=1 then exit sub
    Next
    R = Rnd(rx) : G = Rnd(gx) : B = Rnd(bx)
    If R < 10 Then R = 10
    If G < 10 Then G = 10
    If B < 10 Then B = 10
    For Nd = 1 To Led Step 2
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      call Strip_send
-      Call Time2
+      If Nd < led Then Rb_setcolor Nd , Color(1)
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time2:if exitsub=1 then exit sub
    Next
 End Sub
 
@@ -2588,18 +2530,18 @@ Sub Snak_1_2_return
    Rb_clearcolors
    R = Rx : G = Gx : B = Bx
    For Nd = Led To 0 Step -2
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      call Strip_send
-      Call Time1
+      If Nd < led Then Rb_setcolor Nd , Color(1)
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time1:if exitsub=1 then exit sub
    Next
    R = Rnd(rx) : G = Rnd(gx) : B = Rnd(bx)
    If R < 10 Then R = 10
    If G < 10 Then G = 10
    If B < 10 Then B = 10
    For Nd = Dvado To 0 Step -2
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      call Strip_send
-      Call Time2
+      If Nd < led Then Rb_setcolor Nd , Color(1)
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time2:if exitsub=1 then exit sub
    Next
 End Sub
 
@@ -2608,18 +2550,18 @@ Sub Snak_1_2_run_rev
    Rb_clearcolors
    R = Rx : G = Gx : B = Bx
    For Nd = 0 To Led Step 2
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      call Strip_send
-      Call Time1
+      If Nd < led Then Rb_setcolor Nd , Color(1)
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time1:if exitsub=1 then exit sub
    Next
    R = Rnd(rx) : G = Rnd(gx) : B = Rnd(bx)
    If R < 10 Then R = 10
    If G < 10 Then G = 10
    If B < 10 Then B = 10
    For Nd = Led To 0 Step -2
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      call Strip_send
-      Call Time2
+      If Nd < led Then Rb_setcolor Nd , Color(1)
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time2:if exitsub=1 then exit sub
    Next
 End Sub
 
@@ -2628,18 +2570,18 @@ Sub Snak_1_2_return_rev
    Rb_clearcolors
    R = Rx : G = Gx : B = Bx
    For Nd = Led To 0 Step -2
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      call Strip_send
-      Call Time1
+      If Nd < led Then Rb_setcolor Nd , Color(1)
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time1:if exitsub=1 then exit sub
    Next
    R = Rnd(rx) : G = Rnd(gx) : B = Rnd(bx)
    If R < 10 Then R = 10
    If G < 10 Then G = 10
    If B < 10 Then B = 10
    For Nd = 0 To Led Step 2
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      call Strip_send
-      Call Time2
+      If Nd < led Then Rb_setcolor Nd , Color(1)
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time2:if exitsub=1 then exit sub
    Next
 End Sub
 
@@ -2652,20 +2594,20 @@ Sub Snak_relax_run
    R = 0 : G = 0 : B = 0
    For Nd = Led To Led -10 Step -1
       R = Xfd + R : G = Yfd + G : B = Vfd + B
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
+      If Nd < led Then Rb_setcolor Nd , Color(1)
 
    Next
    For Nd = Led -11 To Led -20 Step -1
       R = R -xfd : G = G -yfd : B = B -vfd
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
+      If Nd < led Then Rb_setcolor Nd , Color(1)
 
    Next
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 
    For N = 0 To Led
       Rb_shiftleft 0 , Led
-      Call Time1
-      call Strip_send
+      Call Time1:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
 
    Next
 
@@ -2679,22 +2621,22 @@ Sub Snak_relax_return
    If G > 10 Then Yfd = G / 10
    If B > 10 Then Vfd = B / 10
    R = 0 : G = 0 : B = 0
-   For Nd = 0 To 10
+   For Nd = 0 To Led / 2
       R = Xfd + R : G = Yfd + G : B = Vfd + B
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
+      If Nd < Led Then Rb_setcolor Nd , Color(1)
 
    Next
-   For Nd = 11 To 21
+   For Nd = Led / 2 To Led
       R = R -xfd : G = G -yfd : B = B -vfd
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
+      If Nd < Led Then Rb_setcolor Nd , Color(1)
 
    Next
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 
    For N = 0 To Led
       Rb_shiftright 0 , Led
-      Call Time1
-      call Strip_send
+      Call Time1:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
 
    Next
 
@@ -2715,24 +2657,24 @@ Sub Snak_rainbow
       Lk = 20 + Bfd
       For Nd = Bfd To Jk
          R = Xfd + R : G = Yfd + G : B = Vfd + B
-         If Nd < 900 Then Rb_setcolor Nd , Color(1)
+         If Nd < Led Then Rb_setcolor Nd , Color(1)
 
       Next
       For Nd = Jk To Lk
          R = R -xfd : G = G -yfd : B = B -vfd
-         If Nd < 900 Then Rb_setcolor Nd , Color(1)
+         If Nd < Led Then Rb_setcolor Nd , Color(1)
 
       Next
 
    Next
 
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 
    For N = 0 To Led
       If Rainbo = 0 Then Rb_rotateright 0 , Led
       If Rainbo = 1 Then Rb_rotateleft 0 , Led
-      Call Time1
-      call Strip_send
+      Call Time1:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
 
    Next
 
@@ -2756,7 +2698,7 @@ Sub Snak_rainbow_lp
          If R > 10 Then Xfd = R / 10
          If G > 10 Then Yfd = G / 10
          If B > 10 Then Vfd = B / 10
-         If Nd < 900 Then Rb_setcolor Nd , Color(1)
+         If Nd < Led Then Rb_setcolor Nd , Color(1)
 
       Next
       For Nd = Jk To Lk
@@ -2764,19 +2706,19 @@ Sub Snak_rainbow_lp
          If R > 10 Then Xfd = R / 10
          If G > 10 Then Yfd = G / 10
          If B > 10 Then Vfd = B / 10
-         If Nd < 900 Then Rb_setcolor Nd , Color(1)
+         If Nd < Led Then Rb_setcolor Nd , Color(1)
 
       Next
 
    Next
 
-   call Strip_send
+   Call Strip_send:if exitsub=1 then exit sub
 
    For N = 0 To Led
       If Rainbo = 0 Then Rb_rotateright 0 , Led
       If Rainbo = 1 Then Rb_rotateleft 0 , Led
-      Call Time1
-      call Strip_send
+      Call Time1:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
 
    Next
 
@@ -2800,17 +2742,18 @@ Sub Snak_rainbow_bl
          If R > 10 Then Xfd = R / 10
          If G > 10 Then Yfd = G / 10
          If B > 10 Then Vfd = B / 10
-         If Nd < 900 Then Rb_setcolor Nd , Color(1)
-
+         If Nd < Led Then Rb_setcolor Nd , Color(1)
+         call in:if exitsub=1 then exit sub
       Next
+      Call In : If Exitsub = 1 Then Exit Sub
    Next
-   call Strip_send
-   Call Time1
+   call Strip_send:if exitsub=1 then exit sub
+   Call Time1:if exitsub=1 then exit sub
    Rb_rotateleft 0 , Led
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 
    Rb_clearcolors
-   Call Time2
+   Call Time2:if exitsub=1 then exit sub
 
 End Sub
 
@@ -2824,15 +2767,15 @@ Sub Snak_rise_fall_blink
       G = Gx
       B = Bx
 
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      Call Time1
-      call Strip_send
+      If Nd < led Then Rb_setcolor Nd , Color(1)
+      Call Time1:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
       Ii = Led - nd
-      if ii<900 then Rb_setcolor Ii , Color(1)
-      Call Time1
-      call Strip_send
+      If Ii < Led Then Rb_setcolor Ii , Color(1)
+      Call Time1:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
 
-      Call Time1
+      Call Time1:if exitsub=1 then exit sub
 
    Next
 
@@ -2846,15 +2789,15 @@ Sub Snak_rise_fall_blink
       G = 0
       B = 0
 
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
-      Call Time1
-      call Strip_send
+      If Nd < led Then Rb_setcolor Nd , Color(1)
+      Call Time1:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
       Ii = Led - nd
       if ii<900 then Rb_setcolor Ii , Color(1)
-      Call Time1
-      call Strip_send
+      Call Time1:if exitsub=1 then exit sub
+      call Strip_send:if exitsub=1 then exit sub
 
-      Call Time1
+      Call Time1:if exitsub=1 then exit sub
 
    Next
 
@@ -2870,12 +2813,12 @@ Sub Snak_rise_fall_blink
          if kk<900 then Rb_setcolor Kk , Color(1)
       Next
 
-      call Strip_send
+      call Strip_send:if exitsub=1 then exit sub
 
-      Call Time1
+      Call Time1:if exitsub=1 then exit sub
 
    Next
-   Call Time2
+   Call Time2:if exitsub=1 then exit sub
 End Sub
 
 Sub Comet_bounce
@@ -2895,8 +2838,8 @@ Sub Comet_bounce
             End If
          End If
       Next
-      call Strip_send
-      Call Time1
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time1:if exitsub=1 then exit sub
    Next
 
 
@@ -2914,301 +2857,298 @@ Sub Comet_bounce
             if jk<900 then Rb_setcolor Jk , Color(1)
          End If
       Next
-      call Strip_send
-      Call Time2
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time2:if exitsub=1 then exit sub
    Next
 End Sub
 
 Sub Twinkle_fade
-   Dim Tw As Byte
-   Dim Tn As Word
-   Dim Tlev As Word
 
-   Tn = Led / 8
-   If Tn < 3 Then Tn = 3
-   If Tn > 20 Then Tn = 20
+   Ew0 = Led / 8
+   If Ew0 < 3 Then Ew0 = 3
+   If Ew0 > 20 Then Ew0 = 20
 
-   For Tw = 1 To Tn
-      Tpos(tw) = Rnd(Led)
+   For Eb0 = 1 To Ew0
+      Tpos(Eb0) = Rnd(Led)
    Next
 
-   For Tlev = 8 To 0 Step -1
-      Xfd = Rx : Xfd = Xfd * Tlev : Xfd = Xfd / 8
-      Yfd = Gx : Yfd = Yfd * Tlev : Yfd = Yfd / 8
-      Vfd = Bx : Vfd = Vfd * Tlev : Vfd = Vfd / 8
+   For Ew1 = 8 To 0 Step -1
+      Xfd = Rx : Xfd = Xfd * Ew1 : Xfd = Xfd / 8
+      Yfd = Gx : Yfd = Yfd * Ew1 : Yfd = Yfd / 8
+      Vfd = Bx : Vfd = Vfd * Ew1 : Vfd = Vfd / 8
       R = Xfd : G = Yfd : B = Vfd
       Rb_clearcolors
-      For Tw = 1 To Tn
-         if tpos(tw)<900 then  Rb_setcolor Tpos(tw) , Color(1)
+      For Eb0 = 1 To Ew0
+         if tpos(Eb0)<900 then  Rb_setcolor Tpos(Eb0) , Color(1)
       Next
-      call Strip_send
-      Call Time1
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time1:if exitsub=1 then exit sub
    Next
 
-   Call Time2
+   Call Time2:if exitsub=1 then exit sub
 End Sub
 
 Sub Wave_pulse
 
 
-   Wlen = 32                       ' wave length in pixels (even number)
+   Ew0 = 32                       ' wave length in pixels (even number)
 
-   For Wp = 0 To Wlen - 1          ' shift wave by one pixel each pass
+   For Ew1 = 0 To Ew0 - 1          ' shift wave by one pixel each pass
       For Nd = 0 To Led
-         Wk = Nd + Wp
-         Wk = Wk Mod Wlen          ' position inside wave: 0 to 31
+         Ew2 = Nd + Ew1
+         Ew2 = Ew2 Mod Ew0          ' position inside wave: 0 to 31
 
-         If Wk < 16 Then           ' rising half
-            Wv = Wk
+         If Ew2 < 16 Then           ' rising half
+            Ew3 = Ew2
          Else                      ' falling half
-            Wv = Wlen - 1
-            Wv = Wv - Wk
+            Ew3 = Ew0 - 1
+            Ew3 = Ew3 - Ew2
          End If                    ' Wv is 0 to 15
 
-         Xfd = Rx : Xfd = Xfd * Wv : Xfd = Xfd / 15
-         Yfd = Gx : Yfd = Yfd * Wv : Yfd = Yfd / 15
-         Vfd = Bx : Vfd = Vfd * Wv : Vfd = Vfd / 15
+         Xfd = Rx : Xfd = Xfd * Ew3 : Xfd = Xfd / 15
+         Yfd = Gx : Yfd = Yfd * Ew3 : Yfd = Yfd / 15
+         Vfd = Bx : Vfd = Vfd * Ew3 : Vfd = Vfd / 15
 
          R = Xfd : G = Yfd : B = Vfd
-         If Nd < 900 Then Rb_setcolor Nd , Color(1)
+         If Nd < led Then Rb_setcolor Nd , Color(1)
       Next
-      call Strip_send
-      Call Time1
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time1:if exitsub=1 then exit sub
    Next
 
-   Call Time2
+   Call Time2:if exitsub=1 then exit sub
 End Sub
 
 Sub Wave_pulse_rev
 
 
-   Wlen = 32                       ' wave length in pixels (even number)
+   Ew0 = 32                       ' wave length in pixels (even number)
 
-   For Wp = 0 To Wlen - 1
+   For Ew1 = 0 To Ew0 - 1
       For Nd = 0 To Led
-         Wk = Nd + Wlen
-         Wk = Wk - Wp              ' minus Wp = opposite direction
-         Wk = Wk Mod Wlen
+         Ew2 = Nd + Ew0
+         Ew2 = Ew2 - Ew1              ' minus Wp = opposite direction
+         Ew2 = Ew2 Mod Ew0
 
-         If Wk < 16 Then
-            Wv = Wk
+         If Ew2 < 16 Then
+            Ew3 = Ew2
          Else
-            Wv = Wlen - 1
-            Wv = Wv - Wk
+            Ew3 = Ew0 - 1
+            Ew3 = Ew3 - Ew2
          End If
 
-         Xfd = Rx : Xfd = Xfd * Wv : Xfd = Xfd / 15
-         Yfd = Gx : Yfd = Yfd * Wv : Yfd = Yfd / 15
-         Vfd = Bx : Vfd = Vfd * Wv : Vfd = Vfd / 15
+         Xfd = Rx : Xfd = Xfd * Ew3 : Xfd = Xfd / 15
+         Yfd = Gx : Yfd = Yfd * Ew3 : Yfd = Yfd / 15
+         Vfd = Bx : Vfd = Vfd * Ew3 : Vfd = Vfd / 15
 
          R = Xfd : G = Yfd : B = Vfd
-         If Nd < 900 Then Rb_setcolor Nd , Color(1)
+         If Nd < led Then Rb_setcolor Nd , Color(1)
       Next
-      call Strip_send
-      Call Time1
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time1:if exitsub=1 then exit sub
    Next
 
-   Call Time2
+   Call Time2:if exitsub=1 then exit sub
 End Sub
 
 Sub Wave_pulse_rr
 
 
-   Wlen = 32                       ' wave length in pixels (even number)
+   Ew0 = 32                       ' wave length in pixels (even number)
 
    ' ---- forward pass ----
-   For Wp = 0 To Wlen - 1
+   For Ew1 = 0 To Ew0 - 1
       For Nd = 0 To Led
-         Wk = Nd + Wp
-         Wk = Wk Mod Wlen
+         Ew2 = Nd + Ew1
+         Ew2 = Ew2 Mod Ew0
 
-         If Wk < 16 Then
-            Wv = Wk
+         If Ew2 < 16 Then
+            Ew3 = Ew2
          Else
-            Wv = Wlen - 1
-            Wv = Wv - Wk
+            Ew3 = Ew0 - 1
+            Ew3 = Ew3 - Ew2
          End If
 
-         Xfd = Rx : Xfd = Xfd * Wv : Xfd = Xfd / 15
-         Yfd = Gx : Yfd = Yfd * Wv : Yfd = Yfd / 15
-         Vfd = Bx : Vfd = Vfd * Wv : Vfd = Vfd / 15
+         Xfd = Rx : Xfd = Xfd * Ew3 : Xfd = Xfd / 15
+         Yfd = Gx : Yfd = Yfd * Ew3 : Yfd = Yfd / 15
+         Vfd = Bx : Vfd = Vfd * Ew3 : Vfd = Vfd / 15
 
          R = Xfd : G = Yfd : B = Vfd
-         If Nd < 900 Then Rb_setcolor Nd , Color(1)
+         If Nd < led Then Rb_setcolor Nd , Color(1)
       Next
-      call Strip_send
-      Call Time1
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time1:if exitsub=1 then exit sub
    Next
 
    ' ---- backward pass ----
-   For Wp = 0 To Wlen - 1
+   For Ew1 = 0 To Ew0 - 1
       For Nd = 0 To Led
-         Wk = Nd + Wlen
-         Wk = Wk - Wp
-         Wk = Wk Mod Wlen
+         Ew2 = Nd + Ew0
+         Ew2 = Ew2 - Ew1
+         Ew2 = Ew2 Mod Ew0
 
-         If Wk < 16 Then
-            Wv = Wk
+         If Ew2 < 16 Then
+            Ew3 = Ew2
          Else
-            Wv = Wlen - 1
-            Wv = Wv - Wk
+            Ew3 = Ew0 - 1
+            Ew3 = Ew3 - Ew2
          End If
 
-         Xfd = Rx : Xfd = Xfd * Wv : Xfd = Xfd / 15
-         Yfd = Gx : Yfd = Yfd * Wv : Yfd = Yfd / 15
-         Vfd = Bx : Vfd = Vfd * Wv : Vfd = Vfd / 15
+         Xfd = Rx : Xfd = Xfd * Ew3 : Xfd = Xfd / 15
+         Yfd = Gx : Yfd = Yfd * Ew3 : Yfd = Yfd / 15
+         Vfd = Bx : Vfd = Vfd * Ew3 : Vfd = Vfd / 15
 
          R = Xfd : G = Yfd : B = Vfd
-         If Nd < 900 Then Rb_setcolor Nd , Color(1)
+         If Nd < led Then Rb_setcolor Nd , Color(1)
       Next
-      call Strip_send
-      Call Time2
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time2:if exitsub=1 then exit sub
    Next
 End Sub
 
 Sub Meteor_rain
-   Mh = Led / 2
+   Ew0 = Led / 2
 
    ' ---- two meteors move toward the middle ----
-   For Mq = 0 To Mh
+   For Ew1 = 0 To Ew0
       Rb_clearcolors
       R = Rx : G = Gx : B = Bx
-      if mq<900 then Rb_setcolor Mq , Color(1)
-      Mw = Led - Mq
-      if mw <900 then Rb_setcolor Mw , Color(1)
+      if Ew1<900 then Rb_setcolor Ew1 , Color(1)
+      Ew2 = Led - Ew1
+      if Ew2 <900 then Rb_setcolor Ew2 , Color(1)
 
       ' dim trail behind each meteor
-      If Mq > 0 Then
+      If Ew1 > 0 Then
          Xfd = Rx / 4 : Yfd = Gx / 4 : Vfd = Bx / 4
          R = Xfd : G = Yfd : B = Vfd
-         Jk = Mq - 1
+         Jk = Ew1 - 1
          If Jk < 900 Then Rb_setcolor Jk , Color(1)
-         Kk = Mw + 1
+         Kk = Ew2 + 1
          if kk<900 then  Rb_setcolor Kk , Color(1)
       End If
 
-      call Strip_send
-      Call Time1
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time1:if exitsub=1 then exit sub
    Next
 
    ' ---- explosion in the middle: grows outward ----
    R = Rx : G = Gx : B = Bx
-   For Mq = 0 To Mh
-      Jk = Mh - Mq
-      Kk = Mh + Mq
+   For Ew1 = 0 To Ew0
+      Jk = Ew0 - Ew1
+      Kk = Ew0 + Ew1
       If Jk < 900 Then Rb_setcolor Jk , Color(1)
       If Kk < 900 Then Rb_setcolor Kk , Color(1)
-      call Strip_send
-      Call Time1
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time1:if exitsub=1 then exit sub
    Next
 
-   Call Time2
+   Call Time2:if exitsub=1 then exit sub
    Rb_clearcolors
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 End Sub
 
 Sub Theater_chase
    ' ---- forward chase ----
-   For Tq = 1 To 10
-      For Tc = 0 To 2
+   For Ew0 = 1 To 10
+      For Ew1 = 0 To 2
          Rb_clearcolors
          R = Rx : G = Gx : B = Bx
-         For Nd = Tc To Led Step 3
-            If Nd < 900 Then Rb_setcolor Nd , Color(1)
+         For Nd = Ew1 To Led Step 3
+            If Nd < led Then Rb_setcolor Nd , Color(1)
 
          Next
-         call Strip_send
-         Call Time1
+         call Strip_send:if exitsub=1 then exit sub
+         Call Time1:if exitsub=1 then exit sub
       Next
    Next
 
    ' ---- backward chase ----
-   For Tq = 1 To 10
-      For Tc = 2 To 0 Step -1
+   For Ew0 = 1 To 10
+      For Ew1 = 2 To 0 Step -1
          Rb_clearcolors
          R = Rx : G = Gx : B = Bx
-         For Nd = Tc To Led Step 3
-            If Nd < 900 Then Rb_setcolor Nd , Color(1)
+         For Nd = Ew1 To Led Step 3
+            If Nd < led Then Rb_setcolor Nd , Color(1)
 
          Next
-         call Strip_send
-         Call Time2
+         call Strip_send:if exitsub=1 then exit sub
+         Call Time2:if exitsub=1 then exit sub
       Next
    Next
 
    ' ---- clear at end ----
    Rb_clearcolors
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 End Sub
 
 Sub Fire_flame
-   Fmode = 0
+   Eb0 = 0
    Call Fire_core
 End Sub
 
 Sub Fire_flame_rev
-   Fmode = 1
+   Eb0 = 1
    Call Fire_core
 End Sub
 
 Sub Fire_edges_in
-   Fmode = 2
+   Eb0 = 2
    Call Fire_core
 End Sub
 
 Sub Fire_center_out
-   Fmode = 3
+   Eb0 = 3
    Call Fire_core
 End Sub
 
 Sub Fire_core
    ' Fmode: 0 = base at start, 1 = base at end
    '        2 = both edges to middle, 3 = middle to both edges
-   Flim = Led
-   If Fmode > 1 Then Flim = Led / 2
-   If Flim < 2 Then Flim = 2
-   Fmid = Led / 2
+   Ew0 = Led
+   If Eb0 > 1 Then Ew0 = Led / 2
+   If Ew0 < 2 Then Ew0 = 2
+   Ew1 = Led / 2
 
-   For Fc = 1 To 100
+   For Eb1 = 1 To 100
 
       ' random flame height, at least one third of the available length
-      Fh = Rnd(Flim)
-      Fm = Flim / 3
-      If Fh < Fm Then Fh = Fm
-      If Fh > 600 Then Fh = 600
-      If Fh > Flim Then Fh = Flim
+      Ew2 = Rnd(Ew0)
+      Ew3 = Ew0 / 3
+      If Ew2 < Ew3 Then Ew2 = Ew3
+      If Ew2 > 600 Then Ew2 = 600
+      If Ew2 > Ew0 Then Ew2 = Ew0
 
       ' middle of the flame
-      Fm = Fh / 2
+      Ew3 = Ew2 / 2
 
       Rb_clearcolors
 
-      For Fp = 0 To Fh
+      For Ew4 = 0 To Ew2
 
          ' brightness: 255 at the base down to 0 at the top
-         Fv = Fh - Fp
-         Fv = Fv * 100
-         If Fh > 0 Then Fv = Fv / Fh
-         Fv = Fv * 255
-         Fv = Fv / 100
+         Ew5 = Ew2 - Ew4
+         Ew5 = Ew5 * 100
+         If Ew2 > 0 Then Ew5 = Ew5 / Ew2
+         Ew5 = Ew5 * 255
+         Ew5 = Ew5 / 100
 
          ' random flicker per pixel
-         Fq = Rnd(60)
-         If Fv > Fq Then Fv = Fv - Fq
+         Ew6 = Rnd(60)
+         If Ew5 > Ew6 Then Ew5 = Ew5 - Ew6
 
          ' scale the input color by brightness Fv (0 to 255)
          Xfd = Rx
-         Xfd = Xfd * Fv
+         Xfd = Xfd * Ew5
          Xfd = Xfd / 255
          Yfd = Gx
-         Yfd = Yfd * Fv
+         Yfd = Yfd * Ew5
          Yfd = Yfd / 255
          Vfd = Bx
-         Vfd = Vfd * Fv
+         Vfd = Vfd * Ew5
          Vfd = Vfd / 255
 
          ' upper half of the flame is dimmer
-         If Fp > Fm Then
+         If Ew4 > Ew3 Then
             Xfd = Xfd / 2
             Yfd = Yfd / 2
             Vfd = Vfd / 2
@@ -3219,65 +3159,65 @@ Sub Fire_core
          B = Vfd
 
          ' pixel positions for each mode
-         Select Case Fmode
+         Select Case Eb0
             Case 0
-               Fa = Fp
+               Ew7 = Ew4
             Case 1
-               Fa = Led - Fp
+               Ew7 = Led - Ew4
             Case 2
-               Fa = Fp
-               Fb = Led - Fp
+               Ew7 = Ew4
+               Ew8 = Led - Ew4
             Case 3
-               Fa = Fmid + Fp
-               Fb = Fmid - Fp
+               Ew7 = Ew1 + Ew4
+               Ew8 = Ew1 - Ew4
          End Select
 
-         if fa<900 then Rb_setcolor Fa , Color(1)
-         If Fmode > 1 Then
-            If Fb < 900 Then Rb_setcolor Fb , Color(1)
+         if Ew7<900 then Rb_setcolor Ew7 , Color(1)
+         If Eb0 > 1 Then
+            If Ew8 < 900 Then Rb_setcolor Ew8 , Color(1)
          End If
 
       Next
 
-      call Strip_send
-      Call Time1
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time1:if exitsub=1 then exit sub
    Next
 
-   Call Time2
+   Call Time2:if exitsub=1 then exit sub
 
    ' clear at end
    Rb_clearcolors
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 End Sub
 
 Sub Rain_drops
    ' maximum wave radius is one eighth of the strip, 4 to 60
-   Dmax = Led / 8
-   If Dmax < 4 Then Dmax = 4
-   If Dmax > 60 Then Dmax = 60
+   Ew0 = Led / 8
+   If Ew0 < 4 Then Ew0 = 4
+   If Ew0 > 60 Then Ew0 = 60
 
-   For Dn = 1 To 8
+   For Eb0 = 1 To 8
 
       ' random drop position
-      Dpos = Rnd(Led)
+      Ew1 = Rnd(Led)
 
       ' wave expands from the drop point
-      For Dw = 0 To Dmax
+      For Ew2 = 0 To Ew0
          Rb_clearcolors
 
          ' brightness falls as the wave grows
-         Dv = Dmax - Dw
-         Dv = Dv * 100
-         Dv = Dv / Dmax
+         Ew3 = Ew0 - Ew2
+         Ew3 = Ew3 * 100
+         Ew3 = Ew3 / Ew0
 
          Xfd = Rx
-         Xfd = Xfd * Dv
+         Xfd = Xfd * Ew3
          Xfd = Xfd / 100
          Yfd = Gx
-         Yfd = Yfd * Dv
+         Yfd = Yfd * Ew3
          Yfd = Yfd / 100
          Vfd = Bx
-         Vfd = Vfd * Dv
+         Vfd = Vfd * Ew3
          Vfd = Vfd / 100
 
          R = Xfd
@@ -3285,39 +3225,39 @@ Sub Rain_drops
          B = Vfd
 
          ' right side of the ring, only inside the strip
-         Da = Dpos + Dw
-         If Da <= Led Then Rb_setcolor Da , Color(1)
+         Ew4 = Ew1 + Ew2
+         If Ew4 <= Led Then Rb_setcolor Ew4 , Color(1)
 
          ' left side of the ring, only if not below zero
-         If Dpos >= Dw Then
-            Db = Dpos - Dw
-            if db <900 then Rb_setcolor Db , Color(1)
+         If Ew1 >= Ew2 Then
+            Ew5 = Ew1 - Ew2
+            if Ew5 <900 then Rb_setcolor Ew5 , Color(1)
          End If
 
-         call Strip_send
-         Call Time1
+         call Strip_send:if exitsub=1 then exit sub
+         Call Time1:if exitsub=1 then exit sub
       Next
 
-      Call Time2
+      Call Time2:if exitsub=1 then exit sub
    Next
 
    ' clear at end
    Rb_clearcolors
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 End Sub
 
 Sub Sparkle_two
    ' complement color: 255 minus each channel
-   Kr = 255 - Rx
-   Kg = 255 - Gx
-   Kb = 255 - Bx
+   Eb0 = 255 - Rx
+   Eb1 = 255 - Gx
+   Eb2 = 255 - Bx
 
    ' number of sparkles per frame
-   Kq = Led / 10
-   If Kq < 3 Then Kq = 3
-   If Kq > 40 Then Kq = 40
+   Ew0 = Led / 10
+   If Ew0 < 3 Then Ew0 = 3
+   If Ew0 > 40 Then Ew0 = 40
 
-   For Kc = 1 To 60
+   For Ew1 = 1 To 60
 
       ' dim background of the main color (one eighth)
       Xfd = Rx / 8
@@ -3332,50 +3272,50 @@ Sub Sparkle_two
       R = Rx
       G = Gx
       B = Bx
-      For Kn = 1 To Kq
+      For Eb3 = 1 To Ew0
          Nd = Rnd(Led)
-         If Nd < 900 Then Rb_setcolor Nd , Color(1)
+         If Nd < led Then Rb_setcolor Nd , Color(1)
 
       Next
 
       ' sparkles with the complement color
-      R = Kr
-      G = Kg
-      B = Kb
-      For Kn = 1 To Kq
+      R = Eb0
+      G = Eb1
+      B = Eb2
+      For Eb3 = 1 To Ew0
          Nd = Rnd(Led)
-         If Nd < 900 Then Rb_setcolor Nd , Color(1)
+         If Nd < led Then Rb_setcolor Nd , Color(1)
 
       Next
 
-      call Strip_send
-      Call Time1
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time1:if exitsub=1 then exit sub
    Next
 
-   Call Time2
+   Call Time2:if exitsub=1 then exit sub
 
    ' clear at end
    Rb_clearcolors
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 End Sub
 
 Sub Stack_fill
-   Zmode = 0
+   Eb0 = 0
    Call Stack_core
 End Sub
 
 Sub Stack_fill_rev
-   Zmode = 1
+   Eb0 = 1
    Call Stack_core
 End Sub
 
 Sub Stack_edges_in
-   Zmode = 2
+   Eb0 = 2
    Call Stack_core
 End Sub
 
 Sub Stack_center_out
-   Zmode = 3
+   Eb0 = 3
    Call Stack_core
 End Sub
 
@@ -3383,98 +3323,98 @@ Sub Stack_put
    ' Zx = virtual position, converted to real pixel(s) by mode
    ' Zmode: 0 = start to end, 1 = end to start
    '        2 = edges to middle, 3 = middle to edges
-   Select Case Zmode
+   Select Case Eb0
       Case 0 :
-         Za = Zx
+         Ew13 = Ew11
       Case 1 :
-         Za = Led - Zx
+         Ew13 = Led - Ew11
       Case 2 :
-         Za = Zx
-         Zc = Led - Zx
+         Ew13 = Ew11
+         Ew14 = Led - Ew11
       Case 3 :
-         Za = Zmid + Zx
-         Zc = Zmid - Zx
+         Ew13 = Ew1 + Ew11
+         Ew14 = Ew1 - Ew11
    End Select
 
-   if za<900 then Rb_setcolor Za , Color(1)
-   If Zmode > 1 Then
-      If Zc < 900 Then Rb_setcolor Zc , Color(1)
+   if Ew13<900 then Rb_setcolor Ew13 , Color(1)
+   If Eb0 > 1 Then
+      If Ew14 < 900 Then Rb_setcolor Ew14 , Color(1)
    End If
 End Sub
 
 Sub Stack_core
    ' virtual strip length: full strip, or half for the middle modes
-   Zv = Led
-   If Zmode > 1 Then Zv = Led / 2
-   If Zv < 2 Then Zv = 2
-   Zmid = Led / 2
+   Ew0 = Led
+   If Eb0 > 1 Then Ew0 = Led / 2
+   If Ew0 < 2 Then Ew0 = 2
+   Ew1 = Led / 2
 
    ' block size so there are at most 40 bricks
-   Zb = Zv / 40
-   If Zb < 1 Then Zb = 1
-   Zn = Zv / Zb
+   Ew2 = Ew0 / 40
+   If Ew2 < 1 Then Ew2 = 1
+   Ew3 = Ew0 / Ew2
 
    ' last pixel of the last brick, and brick width minus one
-   Ze = Zn * Zb
-   Ze = Ze - 1
-   Zk = Zb - 1
+   Ew4 = Ew3 * Ew2
+   Ew4 = Ew4 - 1
+   Ew5 = Ew2 - 1
 
    ' last stack step
-   Zlast = Zn - 1
+   Ew6 = Ew3 - 1
 
    R = Rx : G = Gx : B = Bx
 
    ' Zs = bricks already stacked
-   For Zs = 0 To Zlast
+   For Ew7 = 0 To Ew6
 
       ' last position of the moving brick
-      Zl = Zn - Zs
-      Zl = Zl - 1
+      Ew8 = Ew3 - Ew7
+      Ew8 = Ew8 - 1
 
-      For Zp = 0 To Zl
+      For Ew9 = 0 To Ew8
          Rb_clearcolors
 
          ' draw stacked bricks
-         If Zs > 0 Then
-            Zt = Zn - Zs
-            Zt = Zt * Zb
-            For Zx = Zt To Ze
+         If Ew7 > 0 Then
+            Ew10 = Ew3 - Ew7
+            Ew10 = Ew10 * Ew2
+            For Ew11 = Ew10 To Ew4
                Call Stack_put
             Next
          End If
 
          ' draw the moving brick
-         Zt = Zp * Zb
-         For Zy = 0 To Zk
-            Zx = Zt + Zy
+         Ew10 = Ew9 * Ew2
+         For Ew12 = 0 To Ew5
+            Ew11 = Ew10 + Ew12
             Call Stack_put
          Next
 
-         call Strip_send
-         Call Time1
+         call Strip_send:if exitsub=1 then exit sub
+         Call Time1:if exitsub=1 then exit sub
       Next
 
    Next
 
-   Call Time2
+   Call Time2:if exitsub=1 then exit sub
 
    ' clear at end
    Rb_clearcolors
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 End Sub
 
 Sub Heart_pulse
    ' Hmax = peak level 0 to 100 (percent of the input color)
    ' rise quickly, then fall in steps
-   For Hl = 0 To Hmax Step 20
+   For Ew1 = 0 To Ew0 Step 20
       Xfd = Rx
-      Xfd = Xfd * Hl
+      Xfd = Xfd * Ew1
       Xfd = Xfd / 100
       Yfd = Gx
-      Yfd = Yfd * Hl
+      Yfd = Yfd * Ew1
       Yfd = Yfd / 100
       Vfd = Bx
-      Vfd = Vfd * Hl
+      Vfd = Vfd * Ew1
       Vfd = Vfd / 100
       R = Xfd
       G = Yfd
@@ -3484,81 +3424,81 @@ Sub Heart_pulse
 
    Next
 
-   For Hl = Hmax To 0 Step -5
+   For Ew1 = Ew0 To 0 Step -5
       Xfd = Rx
-      Xfd = Xfd * Hl
+      Xfd = Xfd * Ew1
       Xfd = Xfd / 100
       Yfd = Gx
-      Yfd = Yfd * Hl
+      Yfd = Yfd * Ew1
       Yfd = Yfd / 100
       Vfd = Bx
-      Vfd = Vfd * Hl
+      Vfd = Vfd * Ew1
       Vfd = Vfd / 100
       R = Xfd
       G = Yfd
       B = Vfd
       call Strip_fill
-      Call Time1
+      Call Time1:if exitsub=1 then exit sub
    Next
 End Sub
 
 Sub Heart_beat
-   For Hc = 1 To 6
+   For Eb0 = 1 To 6
 
       ' first beat (strong)
-      Hmax = 100
+      Ew0 = 100
       Call Heart_pulse
 
       ' short gap between the two beats
-      For Hp = 0 To 60
-         Call Time1
+      For Ew2 = 0 To 60
+         Call Time1:if exitsub=1 then exit sub
       Next
 
       ' second beat (weaker)
-      Hmax = 60
+      Ew0 = 60
       Call Heart_pulse
 
       ' long rest, controlled by E
-      Call Time2
-      Call Time2
+      Call Time2:if exitsub=1 then exit sub
+      Call Time2:if exitsub=1 then exit sub
    Next
 
    ' clear at end
    Rb_clearcolors
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 End Sub
 
 Sub Lightning
    ' maximum branch length: one third of the strip
-   Lmax = Led / 3
-   If Lmax < 4 Then Lmax = 4
+   Ew0 = Led / 3
+   If Ew0 < 4 Then Ew0 = 4
 
-   For Lc = 1 To 5
+   For Eb0 = 1 To 5
 
       ' random strike position
-      Lp = Rnd(Led)
+      Ew1 = Rnd(Led)
 
       ' ---- branch spreads from the strike point ----
       R = Rx : G = Gx : B = Bx
       Rb_clearcolors
-      For Lw = 0 To Lmax
+      For Ew2 = 0 To Ew0
 
          ' right side, only inside the strip
-         La = Lp + Lw
-         If La <= Led Then Rb_setcolor La , Color(1)
+         Ew3 = Ew1 + Ew2
+         If Ew3 <= Led Then Rb_setcolor Ew3 , Color(1)
 
          ' left side, only if not below zero
-         If Lp >= Lw Then
-            Lb = Lp - Lw
-            if lb <900 then  Rb_setcolor Lb , Color(1)
+         If Ew1 >= Ew2 Then
+            Ew4 = Ew1 - Ew2
+            if Ew4 <900 then  Rb_setcolor Ew4 , Color(1)
          End If
 
-         call Strip_send
-         Call Time1
+         call Strip_send:if exitsub=1 then exit sub
+         Call Time1:if exitsub=1 then exit sub
       Next
 
       ' ---- quick flicker of the whole strip ----
-      For Lf = 1 To 3
+      For Eb1 = 1 To 3
          R = Rx : G = Gx : B = Bx
          call Strip_fill
          Waitms 30
@@ -3569,221 +3509,221 @@ Sub Lightning
 
       ' ---- fade out ----
       Rb_clearcolors
-      call Strip_send
+      call Strip_send:if exitsub=1 then exit sub
 
       ' long pause before next strike, controlled by E
-      Call Time2
-      Call Time2
+      Call Time2:if exitsub=1 then exit sub
+      Call Time2:if exitsub=1 then exit sub
    Next
 
    ' clear at end
    Rb_clearcolors
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 End Sub
 
 Sub Plasma_wave
-   For Pc = 0 To 400
+   For Ew0 = 0 To 400
 
       For Nd = 0 To Led
 
          ' wave A: period 40 pixels, moves forward
-         Pa = Nd + Pc
-         Pa = Pa Mod 40
-         If Pa > 19 Then
-            Pa = 39 - Pa
+         Ew1 = Nd + Ew0
+         Ew1 = Ew1 Mod 40
+         If Ew1 > 19 Then
+            Ew1 = 39 - Ew1
          End If
 
          ' wave B: period 62 pixels, moves backward
-         Pb = Nd + 62
-         Pb = Pb * 1
-         Pq = Pc * 2
-         Pq = Pq Mod 62
-         If Pb < Pq Then Pb = Pb + 62
-         Pb = Pb - Pq
-         Pb = Pb Mod 62
-         If Pb > 30 Then
-            Pb = 61 - Pb
+         Ew2 = Nd + 62
+         Ew2 = Ew2 * 1
+         Ew3 = Ew0 * 2
+         Ew3 = Ew3 Mod 62
+         If Ew2 < Ew3 Then Ew2 = Ew2 + 62
+         Ew2 = Ew2 - Ew3
+         Ew2 = Ew2 Mod 62
+         If Ew2 > 30 Then
+            Ew2 = 61 - Ew2
          End If
 
          ' Pa is 0 to 19, Pb is 0 to 30, sum is 0 to 49
-         Pv = Pa + Pb
+         Ew4 = Ew1 + Ew2
 
          Xfd = Rx
-         Xfd = Xfd * Pv
+         Xfd = Xfd * Ew4
          Xfd = Xfd / 49
          Yfd = Gx
-         Yfd = Yfd * Pv
+         Yfd = Yfd * Ew4
          Yfd = Yfd / 49
          Vfd = Bx
-         Vfd = Vfd * Pv
+         Vfd = Vfd * Ew4
          Vfd = Vfd / 49
 
          R = Xfd
          G = Yfd
          B = Vfd
-         If Nd < 900 Then Rb_setcolor Nd , Color(1)
+         If Nd < led Then Rb_setcolor Nd , Color(1)
       Next
 
-      call Strip_send
-      Call Time1
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time1:if exitsub=1 then exit sub
 
    Next
 
-   Call Time2
+   Call Time2:if exitsub=1 then exit sub
 
    ' clear at end
    Rb_clearcolors
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 End Sub
 
 Sub Snake_cross
    ' snake body length: one twentieth of the strip, 6 to 40
-   Qlen = Led / 20
-   If Qlen < 6 Then Qlen = 6
-   If Qlen > 40 Then Qlen = 40
+   Ew0 = Led / 20
+   If Ew0 < 6 Then Ew0 = 6
+   If Ew0 > 40 Then Ew0 = 40
 
    ' head length: about one quarter of the body, at least 2
-   Qh = Qlen / 4
-   If Qh < 2 Then Qh = 2
+   Ew1 = Ew0 / 4
+   If Ew1 < 2 Then Ew1 = 2
 
    ' both snakes use the input color for the body
-   Qr = Rx
-   Qg = Gx
-   Qbl = Bx
+   Eb1 = Rx
+   Eb2 = Gx
+   Eb3 = Bx
 
    ' head color: input channels rotated (R to G to B to R)
-   Qhr = Bx
-   Qhg = Rx
-   Qhb = Gx
+   Eb4 = Bx
+   Eb5 = Rx
+   Eb6 = Gx
 
-   For Qc = 1 To 4
+   For Eb0 = 1 To 4
 
-      For Qp = 0 To Led
+      For Ew2 = 0 To Led
 
          Rb_clearcolors
 
-         For Qk = 0 To Qlen
+         For Ew3 = 0 To Ew0
 
             ' brightness: full at the head, zero at the tail
-            Qv = Qlen - Qk
-            Qv = Qv * 100
-            Qv = Qv / Qlen
+            Ew4 = Ew0 - Ew3
+            Ew4 = Ew4 * 100
+            Ew4 = Ew4 / Ew0
 
             ' ---- snake A: moves start to end ----
-            If Qp >= Qk Then
-               Qa = Qp - Qk
+            If Ew2 >= Ew3 Then
+               Ew5 = Ew2 - Ew3
 
-               If Qk < Qh Then
-                  Xfd = Qhr
-                  Yfd = Qhg
-                  Vfd = Qhb
+               If Ew3 < Ew1 Then
+                  Xfd = Eb4
+                  Yfd = Eb5
+                  Vfd = Eb6
                Else
                   Xfd = Rx
                   Yfd = Gx
                   Vfd = Bx
                End If
 
-               Xfd = Xfd * Qv
+               Xfd = Xfd * Ew4
                Xfd = Xfd / 100
-               Yfd = Yfd * Qv
+               Yfd = Yfd * Ew4
                Yfd = Yfd / 100
-               Vfd = Vfd * Qv
+               Vfd = Vfd * Ew4
                Vfd = Vfd / 100
                R = Xfd
                G = Yfd
                B = Vfd
-               if qa<900 then Rb_setcolor Qa , Color(1)
+               if Ew5<900 then Rb_setcolor Ew5 , Color(1)
             End If
 
             ' ---- snake B: moves end to start ----
-            Qb = Led - Qp
-            Qb = Qb + Qk
-            If Qb <= Led Then
+            Ew6 = Led - Ew2
+            Ew6 = Ew6 + Ew3
+            If Ew6 <= Led Then
 
-               If Qk < Qh Then
-                  Xfd = Qhr
-                  Yfd = Qhg
-                  Vfd = Qhb
+               If Ew3 < Ew1 Then
+                  Xfd = Eb4
+                  Yfd = Eb5
+                  Vfd = Eb6
                Else
-                  Xfd = Qr
-                  Yfd = Qg
-                  Vfd = Qbl
+                  Xfd = Eb1
+                  Yfd = Eb2
+                  Vfd = Eb3
                End If
 
-               Xfd = Xfd * Qv
+               Xfd = Xfd * Ew4
                Xfd = Xfd / 100
-               Yfd = Yfd * Qv
+               Yfd = Yfd * Ew4
                Yfd = Yfd / 100
-               Vfd = Vfd * Qv
+               Vfd = Vfd * Ew4
                Vfd = Vfd / 100
                R = Xfd
                G = Yfd
                B = Vfd
-               If Qb < 900 Then Rb_setcolor Qb , Color(1)
+               If Ew6 < 900 Then Rb_setcolor Ew6 , Color(1)
             End If
 
          Next
 
-         call Strip_send
-         Call Time1
+         call Strip_send:if exitsub=1 then exit sub
+         Call Time1:if exitsub=1 then exit sub
       Next
 
-      Call Time2
+      Call Time2:if exitsub=1 then exit sub
    Next
 
    ' clear at end
    Rb_clearcolors
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 End Sub
 
 Sub Stripes_slide
    ' stripe width: one tenth of the strip, 4 to 60
-   Tsw = Led / 10
-   If Tsw < 4 Then Tsw = 4
-   If Tsw > 60 Then Tsw = 60
+   Ew0 = Led / 10
+   If Ew0 < 4 Then Ew0 = 4
+   If Ew0 > 60 Then Ew0 = 60
 
    ' pattern period is two stripes
-   Tsh = Tsw * 2
+   Ew1 = Ew0 * 2
 
    ' second color: input channels rotated
-   Tsr = Bx
-   Tsg = Rx
-   Tsb = Gx
+   Eb1 = Bx
+   Eb2 = Rx
+   Eb3 = Gx
 
-   For Tsc = 1 To 2
+   For Eb0 = 1 To 2
 
       ' ---- slide forward, speed S ----
-      For Tsp = 0 To Tsh
+      For Ew2 = 0 To Ew1
          For Nd = 0 To Led
-            Tsk = Nd + Tsp
-            Tsk = Tsk Mod Tsh
-            If Tsk < Tsw Then
+            Ew3 = Nd + Ew2
+            Ew3 = Ew3 Mod Ew1
+            If Ew3 < Ew0 Then
                R = Rx : G = Gx : B = Bx
             Else
-               R = Tsr : G = Tsg : B = Tsb
+               R = Eb1 : G = Eb2 : B = Eb3
             End If
-            If Nd < 900 Then Rb_setcolor Nd , Color(1)
+            If Nd < led Then Rb_setcolor Nd , Color(1)
          Next
-         call Strip_send
-         Call Time1
+         call Strip_send:if exitsub=1 then exit sub
+         Call Time1:if exitsub=1 then exit sub
 
       Next
 
       ' ---- slide backward, speed E ----
-      For Tsp = 0 To Tsh
+      For Ew2 = 0 To Ew1
          For Nd = 0 To Led
-            Tsk = Nd + Tsh
-            Tsk = Tsk - Tsp
-            Tsk = Tsk Mod Tsh
-            If Tsk < Tsw Then
+            Ew3 = Nd + Ew1
+            Ew3 = Ew3 - Ew2
+            Ew3 = Ew3 Mod Ew1
+            If Ew3 < Ew0 Then
                R = Rx : G = Gx : B = Bx
             Else
-               R = Tsr : G = Tsg : B = Tsb
+               R = Eb1 : G = Eb2 : B = Eb3
             End If
-            If Nd < 900 Then Rb_setcolor Nd , Color(1)
+            If Nd < led Then Rb_setcolor Nd , Color(1)
          Next
-         call Strip_send
-         Call Time2
+         call Strip_send:if exitsub=1 then exit sub
+         Call Time2:if exitsub=1 then exit sub
 
       Next
 
@@ -3791,62 +3731,62 @@ Sub Stripes_slide
 
    ' clear at end
    Rb_clearcolors
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 End Sub
 
 Sub Meteor_shower
-   Mtd = 0
+   Eb0 = 0
    Call Meteor_core
 End Sub
 
 Sub Meteor_shower_rev
-   Mtd = 1
+   Eb0 = 1
    Call Meteor_core
 End Sub
 
 Sub Meteor_core
    ' Mtd: 0 = start to end, 1 = end to start
    ' spawn 4 meteors at random positions with random tail lengths
-   For Mti = 1 To 4
-      Mtp(mti) = Rnd(Led)
-      Mtl(mti) = Rnd(10)
-      Mtl(mti) = Mtl(mti) + 6
+   For Ew0 = 1 To 4
+      Mtp(Ew0) = Rnd(Led)
+      Mtl(Ew0) = Rnd(10)
+      Mtl(Ew0) = Mtl(Ew0) + 6
    Next
 
    ' run for a fixed number of frames
-   For Mtf = 1 To 400
+   For Ew1 = 1 To 400
 
       Rb_clearcolors
 
-      For Mti = 1 To 4
+      For Ew0 = 1 To 4
 
-         For Mtk = 0 To Mtl(mti)
+         For Ew2 = 0 To Mtl(Ew0)
 
             ' virtual position of this tail part, only if not below zero
-            Mta = Mtp(mti)
-            If Mta >= Mtk Then
-               Mta = Mta - Mtk
-               If Mta <= Led Then
+            Ew3 = Mtp(Ew0)
+            If Ew3 >= Ew2 Then
+               Ew3 = Ew3 - Ew2
+               If Ew3 <= Led Then
 
                   ' brightness: full at the head, zero at the tail end
-                  Mtv = Mtl(mti)
-                  Mtv = Mtv - Mtk
-                  Mtv = Mtv * 100
-                  Mtc = Mtl(mti)
-                  Mtv = Mtv / Mtc
+                  Ew4 = Mtl(Ew0)
+                  Ew4 = Ew4 - Ew2
+                  Ew4 = Ew4 * 100
+                  Ew5 = Mtl(Ew0)
+                  Ew4 = Ew4 / Ew5
 
                   Xfd = Rx
-                  Xfd = Xfd * Mtv
+                  Xfd = Xfd * Ew4
                   Xfd = Xfd / 100
                   Yfd = Gx
-                  Yfd = Yfd * Mtv
+                  Yfd = Yfd * Ew4
                   Yfd = Yfd / 100
                   Vfd = Bx
-                  Vfd = Vfd * Mtv
+                  Vfd = Vfd * Ew4
                   Vfd = Vfd / 100
 
                   ' the head is whiter: add 80 to each channel
-                  If Mtk = 0 Then
+                  If Ew2 = 0 Then
                      Xfd = Xfd + 80
                      Yfd = Yfd + 80
                      Vfd = Vfd + 80
@@ -3860,166 +3800,166 @@ Sub Meteor_core
                   B = Vfd
 
                   ' convert virtual position to real pixel
-                  If Mtd = 1 Then Mta = Led - Mta
-                  If Mta < 900 Then Rb_setcolor Mta , Color(1)
+                  If Eb0 = 1 Then Ew3 = Led - Ew3
+                  If Ew3 < 900 Then Rb_setcolor Ew3 , Color(1)
                End If
             End If
          Next
 
          ' move this meteor one step forward
-         Mtc = Mtp(mti)
-         Incr Mtc
-         Mtp(mti) = Mtc
+         Ew5 = Mtp(Ew0)
+         Incr Ew5
+         Mtp(Ew0) = Ew5
 
          ' when the whole meteor left the strip, respawn it
-         Mtc = Led + Mtl(mti)
-         If Mtp(mti) > Mtc Then
-            Mtp(mti) = 0
-            Mtl(mti) = Rnd(10)
-            Mtl(mti) = Mtl(mti) + 6
+         Ew5 = Led + Mtl(Ew0)
+         If Mtp(Ew0) > Ew5 Then
+            Mtp(Ew0) = 0
+            Mtl(Ew0) = Rnd(10)
+            Mtl(Ew0) = Mtl(Ew0) + 6
          End If
 
       Next
 
-      call Strip_send
-      Call Time1
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time1:if exitsub=1 then exit sub
    Next
 
-   Call Time2
+   Call Time2:if exitsub=1 then exit sub
 
    ' clear at end
    Rb_clearcolors
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 End Sub
 
 Sub Pendulum
    ' second color: input channels rotated
-   Pdr = Bx
-   Pdg = Rx
-   Pdbl = Gx
+   Eb1 = Bx
+   Eb2 = Rx
+   Eb3 = Gx
 
-   For Pdc = 1 To 6
+   For Eb0 = 1 To 6
 
       ' Pdt = time step 0 to 64, one full swing
-      For Pdt = 0 To 64
+      For Ew0 = 0 To 64
 
          ' triangle time 0 to 32 to 0
-         If Pdt <= 32 Then
-            Pdx = Pdt
+         If Ew0 <= 32 Then
+            Ew1 = Ew0
          Else
-            Pdx = 64 - Pdt
+            Ew1 = 64 - Ew0
          End If
 
          ' ease in and out: x * (64 - x) is 0 to 1024 at x = 32
-         Pdv = 64 - Pdx
-         Pdv = Pdv * Pdx
+         Ew2 = 64 - Ew1
+         Ew2 = Ew2 * Ew1
 
          ' position A = Led * Pdv / 1024, split to avoid overflow
-         Pda = Pdv / 16
-         Pda = Pda * Led
-         Pda = Pda / 64
-         If Pda > Led Then Pda = Led
+         Ew3 = Ew2 / 16
+         Ew3 = Ew3 * Led
+         Ew3 = Ew3 / 64
+         If Ew3 > Led Then Ew3 = Led
 
          ' position B is the mirror
-         Pdb = Led - Pda
+         Ew4 = Led - Ew3
 
          Rb_clearcolors
 
          ' tail of 3 pixels behind each dot
-         For Pdk = 0 To 3
-            Pdw = 4 - Pdk
-            Pdw = Pdw * 25
+         For Ew5 = 0 To 3
+            Ew6 = 4 - Ew5
+            Ew6 = Ew6 * 25
 
             ' dot A
             Xfd = Rx
-            Xfd = Xfd * Pdw
+            Xfd = Xfd * Ew6
             Xfd = Xfd / 100
             Yfd = Gx
-            Yfd = Yfd * Pdw
+            Yfd = Yfd * Ew6
             Yfd = Yfd / 100
             Vfd = Bx
-            Vfd = Vfd * Pdw
+            Vfd = Vfd * Ew6
             Vfd = Vfd / 100
             R = Xfd
             G = Yfd
             B = Vfd
-            If Pda >= Pdk Then
-               Pdx = Pda - Pdk
-               If Pdx < 900 Then Rb_setcolor Pdx , Color(1)
+            If Ew3 >= Ew5 Then
+               Ew1 = Ew3 - Ew5
+               If Ew1 < 900 Then Rb_setcolor Ew1 , Color(1)
             End If
 
             ' dot B
-            Xfd = Pdr
-            Xfd = Xfd * Pdw
+            Xfd = Eb1
+            Xfd = Xfd * Ew6
             Xfd = Xfd / 100
-            Yfd = Pdg
-            Yfd = Yfd * Pdw
+            Yfd = Eb2
+            Yfd = Yfd * Ew6
             Yfd = Yfd / 100
-            Vfd = Pdbl
-            Vfd = Vfd * Pdw
+            Vfd = Eb3
+            Vfd = Vfd * Ew6
             Vfd = Vfd / 100
             R = Xfd
             G = Yfd
             B = Vfd
-            Pdx = Pdb + Pdk
-            If Pdx <= Led Then Rb_setcolor Pdx , Color(1)
+            Ew1 = Ew4 + Ew5
+            If Ew1 <= Led Then Rb_setcolor Ew1 , Color(1)
          Next
 
-         call Strip_send
-         Call Time1
+         call Strip_send:if exitsub=1 then exit sub
+         Call Time1:if exitsub=1 then exit sub
       Next
 
-      Call Time2
+      Call Time2:if exitsub=1 then exit sub
    Next
 
    ' clear at end
    Rb_clearcolors
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 End Sub
 
 Sub Gradient_scroll
    ' gradient period in pixels: Led / 2, at least 20, at most 200
-   Gsh = Led / 2
-   If Gsh < 20 Then Gsh = 20
-   If Gsh > 200 Then Gsh = 200
+   Ew0 = Led / 2
+   If Ew0 < 20 Then Ew0 = 20
+   If Ew0 > 200 Then Ew0 = 200
 
    ' half period (rise then fall)
-   Gsw = Gsh / 2
+   Ew1 = Ew0 / 2
 
    ' second color: input channels rotated
-   Gsr = Bx
-   Gsg = Rx
-   Gsb = Gx
+   Eb1 = Bx
+   Eb2 = Rx
+   Eb3 = Gx
 
-   For Gsc = 1 To 3
+   For Eb0 = 1 To 3
 
       ' ---- scroll forward, speed S ----
-      For Gsp = 0 To Gsh
+      For Ew2 = 0 To Ew0
          For Nd = 0 To Led
 
             ' position inside the period
-            Gsk = Nd + Gsp
-            Gsk = Gsk Mod Gsh
+            Ew3 = Nd + Ew2
+            Ew3 = Ew3 Mod Ew0
 
             ' triangle: 0 to Gsw then back to 0
-            If Gsk <= Gsw Then
-               Gsv = Gsk
+            If Ew3 <= Ew1 Then
+               Ew4 = Ew3
             Else
-               Gsv = Gsh - Gsk
+               Ew4 = Ew0 - Ew3
             End If
 
             ' mix weight 0 to 100 (percent of second color)
-            Gsv = Gsv * 100
-            Gsv = Gsv / Gsw
+            Ew4 = Ew4 * 100
+            Ew4 = Ew4 / Ew1
 
             ' mix = first * (100 - w) + second * w, divided by 100
             Xfd = Rx
             Xfd = Xfd * 100
             Yfd = Rx
-            Yfd = Yfd * Gsv
+            Yfd = Yfd * Ew4
             Xfd = Xfd - Yfd
-            Yfd = Gsr
-            Yfd = Yfd * Gsv
+            Yfd = Eb1
+            Yfd = Yfd * Ew4
             Xfd = Xfd + Yfd
             Xfd = Xfd / 100
             R = Xfd
@@ -4027,10 +3967,10 @@ Sub Gradient_scroll
             Xfd = Gx
             Xfd = Xfd * 100
             Yfd = Gx
-            Yfd = Yfd * Gsv
+            Yfd = Yfd * Ew4
             Xfd = Xfd - Yfd
-            Yfd = Gsg
-            Yfd = Yfd * Gsv
+            Yfd = Eb2
+            Yfd = Yfd * Ew4
             Xfd = Xfd + Yfd
             Xfd = Xfd / 100
             G = Xfd
@@ -4038,45 +3978,45 @@ Sub Gradient_scroll
             Xfd = Bx
             Xfd = Xfd * 100
             Yfd = Bx
-            Yfd = Yfd * Gsv
+            Yfd = Yfd * Ew4
             Xfd = Xfd - Yfd
-            Yfd = Gsb
-            Yfd = Yfd * Gsv
+            Yfd = Eb3
+            Yfd = Yfd * Ew4
             Xfd = Xfd + Yfd
             Xfd = Xfd / 100
             B = Xfd
 
-            If Nd < 900 Then Rb_setcolor Nd , Color(1)
+            If Nd < led Then Rb_setcolor Nd , Color(1)
          Next
-         call Strip_send
-         Call Time1
+         call Strip_send:if exitsub=1 then exit sub
+         Call Time1:if exitsub=1 then exit sub
 
       Next
 
       ' ---- scroll backward, speed E ----
-      For Gsp = 0 To Gsh
+      For Ew2 = 0 To Ew0
          For Nd = 0 To Led
 
-            Gsk = Nd + Gsh
-            Gsk = Gsk - Gsp
-            Gsk = Gsk Mod Gsh
+            Ew3 = Nd + Ew0
+            Ew3 = Ew3 - Ew2
+            Ew3 = Ew3 Mod Ew0
 
-            If Gsk <= Gsw Then
-               Gsv = Gsk
+            If Ew3 <= Ew1 Then
+               Ew4 = Ew3
             Else
-               Gsv = Gsh - Gsk
+               Ew4 = Ew0 - Ew3
             End If
 
-            Gsv = Gsv * 100
-            Gsv = Gsv / Gsw
+            Ew4 = Ew4 * 100
+            Ew4 = Ew4 / Ew1
 
             Xfd = Rx
             Xfd = Xfd * 100
             Yfd = Rx
-            Yfd = Yfd * Gsv
+            Yfd = Yfd * Ew4
             Xfd = Xfd - Yfd
-            Yfd = Gsr
-            Yfd = Yfd * Gsv
+            Yfd = Eb1
+            Yfd = Yfd * Ew4
             Xfd = Xfd + Yfd
             Xfd = Xfd / 100
             R = Xfd
@@ -4084,10 +4024,10 @@ Sub Gradient_scroll
             Xfd = Gx
             Xfd = Xfd * 100
             Yfd = Gx
-            Yfd = Yfd * Gsv
+            Yfd = Yfd * Ew4
             Xfd = Xfd - Yfd
-            Yfd = Gsg
-            Yfd = Yfd * Gsv
+            Yfd = Eb2
+            Yfd = Yfd * Ew4
             Xfd = Xfd + Yfd
             Xfd = Xfd / 100
             G = Xfd
@@ -4095,18 +4035,18 @@ Sub Gradient_scroll
             Xfd = Bx
             Xfd = Xfd * 100
             Yfd = Bx
-            Yfd = Yfd * Gsv
+            Yfd = Yfd * Ew4
             Xfd = Xfd - Yfd
-            Yfd = Gsb
-            Yfd = Yfd * Gsv
+            Yfd = Eb3
+            Yfd = Yfd * Ew4
             Xfd = Xfd + Yfd
             Xfd = Xfd / 100
             B = Xfd
 
-            If Nd < 900 Then Rb_setcolor Nd , Color(1)
+            If Nd < led Then Rb_setcolor Nd , Color(1)
          Next
-         call Strip_send
-         Call Time2
+         call Strip_send:if exitsub=1 then exit sub
+         Call Time2:if exitsub=1 then exit sub
 
       Next
 
@@ -4114,204 +4054,204 @@ Sub Gradient_scroll
 
    ' clear at end
    Rb_clearcolors
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 End Sub
 
 Sub Pulse_rings
    ' middle of the strip
-   Prm = Led / 2
+   Ew0 = Led / 2
 
    ' ring band width: one twentieth of the strip, 4 to 30
-   Prw = Led / 20
-   If Prw < 4 Then Prw = 4
-   If Prw > 30 Then Prw = 30
+   Ew1 = Led / 20
+   If Ew1 < 4 Then Ew1 = 4
+   If Ew1 > 30 Then Ew1 = 30
 
    ' ring period is 2 bands (ring + gap)
-   Prh = Prw * 2
+   Ew2 = Ew1 * 2
 
    ' second color: input channels rotated
-   Prr = Bx
-   Prg = Rx
-   Prbl = Gx
+   Eb2 = Bx
+   Eb3 = Rx
+   Eb4 = Gx
 
-   For Prc = 1 To 3
+   For Eb0 = 1 To 3
 
       ' rings move outward, speed S
-      For Prp = 0 To Prh
+      For Ew3 = 0 To Ew2
          Call Pulse_rings_draw
-         Call Time1
+         Call Time1:if exitsub=1 then exit sub
       Next
 
       ' rings move inward, speed E
-      For Prp = 0 To Prh
+      For Ew3 = 0 To Ew2
          Call Pulse_rings_draw_in
-         Call Time2
+         Call Time2:if exitsub=1 then exit sub
       Next
 
    Next
 
    ' clear at end
    Rb_clearcolors
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 End Sub
 
 Sub Pulse_rings_draw
    For Nd = 0 To Led
 
       ' distance from the middle
-      If Nd >= Prm Then
-         Prd = Nd - Prm
+      If Nd >= Ew0 Then
+         Ew4 = Nd - Ew0
       Else
-         Prd = Prm - Nd
+         Ew4 = Ew0 - Nd
       End If
 
       ' ring index and position inside the period (moves outward)
-      Prk = Prd + Prh
-      Prk = Prk - Prp
-      Prv = Prk Mod Prh
+      Ew5 = Ew4 + Ew2
+      Ew5 = Ew5 - Ew3
+      Ew6 = Ew5 Mod Ew2
 
       ' which ring: even uses input color, odd uses rotated
-      Prk = Prk / Prh
-      Prz = Prk Mod 2
+      Ew5 = Ew5 / Ew2
+      Eb1 = Ew5 Mod 2
 
-      If Prv < Prw Then
-         If Prz = 0 Then
+      If Ew6 < Ew1 Then
+         If Eb1 = 0 Then
             R = Rx : G = Gx : B = Bx
          Else
-            R = Prr : G = Prg : B = Prbl
+            R = Eb2 : G = Eb3 : B = Eb4
          End If
       Else
          R = 0 : G = 0 : B = 0
       End If
 
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
+      If Nd < led Then Rb_setcolor Nd , Color(1)
    Next
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 
 End Sub
 
 Sub Pulse_rings_draw_in
    For Nd = 0 To Led
 
-      If Nd >= Prm Then
-         Prd = Nd - Prm
+      If Nd >= Ew0 Then
+         Ew4 = Nd - Ew0
       Else
-         Prd = Prm - Nd
+         Ew4 = Ew0 - Nd
       End If
 
       ' same as outward, but the phase runs the other way
-      Prk = Prd + Prp
-      Prv = Prk Mod Prh
+      Ew5 = Ew4 + Ew3
+      Ew6 = Ew5 Mod Ew2
 
-      Prk = Prk / Prh
-      Prz = Prk Mod 2
+      Ew5 = Ew5 / Ew2
+      Eb1 = Ew5 Mod 2
 
-      If Prv < Prw Then
-         If Prz = 0 Then
+      If Ew6 < Ew1 Then
+         If Eb1 = 0 Then
             R = Rx : G = Gx : B = Bx
          Else
-            R = Prr : G = Prg : B = Prbl
+            R = Eb2 : G = Eb3 : B = Eb4
          End If
       Else
          R = 0 : G = 0 : B = 0
       End If
 
-      If Nd < 900 Then Rb_setcolor Nd , Color(1)
+      If Nd < led Then Rb_setcolor Nd , Color(1)
    Next
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 
 End Sub
 
 Sub Equalizer_bar
-   Evm = 0
+   Eb0 = 0
    Call Eq_core
 End Sub
 
 Sub Equalizer_bar_rev
-   Evm = 1
+   Eb0 = 1
    Call Eq_core
 End Sub
 
 Sub Equalizer_edges_in
-   Evm = 2
+   Eb0 = 2
    Call Eq_core
 End Sub
 
 Sub Equalizer_center_out
-   Evm = 3
+   Eb0 = 3
    Call Eq_core
 End Sub
 
 Sub Eq_put
    ' Evx = virtual position, converted to real pixel(s) by mode
    ' Evm: 0 = start up, 1 = end down, 2 = edges to middle, 3 = middle to edges
-   Select Case Evm
+   Select Case Eb0
       Case 0 :
-         Evy = Evx
+         Ew10 = Ew9
       Case 1 :
-         Evy = Led - Evx
+         Ew10 = Led - Ew9
       Case 2 :
-         Evy = Evx
-         Evz = Led - Evx
+         Ew10 = Ew9
+         Ew11 = Led - Ew9
       Case 3 :
-         Evy = Evd + Evx
-         Evz = Evd - Evx
+         Ew10 = Ew8 + Ew9
+         Ew11 = Ew8 - Ew9
    End Select
 
-   if evy<900 then Rb_setcolor Evy , Color(1)
-   If Evm > 1 Then
-      If Evz < 900 Then Rb_setcolor Evz , Color(1)
+   if Ew10<900 then Rb_setcolor Ew10 , Color(1)
+   If Eb0 > 1 Then
+      If Ew11 < 900 Then Rb_setcolor Ew11 , Color(1)
    End If
 End Sub
 
 Sub Eq_core
    ' virtual length: full strip, or half for the two middle modes
-   Evv = Led
-   If Evm > 1 Then Evv = Led / 2
-   If Evv < 4 Then Evv = 4
-   Evd = Led / 2
+   Ew7 = Led
+   If Eb0 > 1 Then Ew7 = Led / 2
+   If Ew7 < 4 Then Ew7 = 4
+   Ew8 = Led / 2
 
    ' step per frame: one twentieth of the length, at least 1
-   Evs = Evv / 20
-   If Evs < 1 Then Evs = 1
+   Ew4 = Ew7 / 20
+   If Ew4 < 1 Then Ew4 = 1
 
    ' peak dot width: one fiftieth of the length, at least 2
-   Evw = Evv / 50
-   If Evw < 2 Then Evw = 2
+   Ew5 = Ew7 / 50
+   If Ew5 < 2 Then Ew5 = 2
 
    ' peak color: input channels rotated
-   Evr = Bx
-   Evg = Rx
-   Evb = Gx
+   Eb2 = Bx
+   Eb3 = Rx
+   Eb4 = Gx
 
-   Evl = 0
-   Evk = 0
-   Evh = 0
-   Evt = Rnd(Evv)
+   Ew1 = 0
+   Ew3 = 0
+   Eb1 = 0
+   Ew2 = Rnd(Ew7)
 
-   For Evc = 1 To 300
+   For Ew0 = 1 To 300
 
       ' move the bar level toward the target
-      If Evl < Evt Then
-         Eva = Evt - Evl
-         If Eva > Evs Then Eva = Evs
-         Evl = Evl + Eva
-      ElseIf Evl > Evt Then
-         Eva = Evl - Evt
-         If Eva > Evs Then Eva = Evs
-         Evl = Evl - Eva
+      If Ew1 < Ew2 Then
+         Ew6 = Ew2 - Ew1
+         If Ew6 > Ew4 Then Ew6 = Ew4
+         Ew1 = Ew1 + Ew6
+      ElseIf Ew1 > Ew2 Then
+         Ew6 = Ew1 - Ew2
+         If Ew6 > Ew4 Then Ew6 = Ew4
+         Ew1 = Ew1 - Ew6
       Else
-         Evt = Rnd(Evv)
+         Ew2 = Rnd(Ew7)
       End If
 
       ' peak dot: follows the bar up, holds, then falls one pixel per frame
-      If Evl > Evk Then
-         Evk = Evl
-         Evh = 0
+      If Ew1 > Ew3 Then
+         Ew3 = Ew1
+         Eb1 = 0
       Else
-         If Evh < 250 Then Incr Evh
-         If Evh > 8 Then
-            If Evk > Evl Then Decr Evk
+         If Eb1 < 250 Then Incr Eb1
+         If Eb1 > 8 Then
+            If Ew3 > Ew1 Then Decr Ew3
          End If
       End If
 
@@ -4319,28 +4259,28 @@ Sub Eq_core
 
       ' draw the bar
       R = Rx : G = Gx : B = Bx
-      For Evx = 0 To Evl
+      For Ew9 = 0 To Ew1
          Call Eq_put
       Next
 
       ' draw the peak dot
-      R = Evr : G = Evg : B = Evb
-      Eva = Evk + Evw
-      If Eva > Evv Then Eva = Evv
-      For Evx = Evk To Eva
+      R = Eb2 : G = Eb3 : B = Eb4
+      Ew6 = Ew3 + Ew5
+      If Ew6 > Ew7 Then Ew6 = Ew7
+      For Ew9 = Ew3 To Ew6
          Call Eq_put
       Next
 
-      call Strip_send
-      Call Time1
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time1:if exitsub=1 then exit sub
 
    Next
 
-   Call Time2
+   Call Time2:if exitsub=1 then exit sub
 
    ' clear at end
    Rb_clearcolors
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 End Sub
 
 Sub Color_fade_walk
@@ -4355,139 +4295,139 @@ Sub Color_fade_walk
    Cfb(3) = Bx
    Cfg(3) = Rx
 
-   For Cfc = 1 To 3
+   For Eb0 = 1 To 3
 
       ' go from key color Cfi to the next key color
-      For Cfi = 1 To 3
-         Cfj = Cfi + 1
-         If Cfj > 3 Then Cfj = 1
+      For Eb1 = 1 To 3
+         Eb2 = Eb1 + 1
+         If Eb2 > 3 Then Eb2 = 1
 
          ' weight 0 to 100 percent of the next color
-         For Cfw = 0 To 100
+         For Ew0 = 0 To 100
 
             ' red channel: first * (100 - w) + second * w, divided by 100
-            Xfd = Cfa(cfi)
+            Xfd = Cfa(Eb1)
             Xfd = Xfd * 100
-            Yfd = Cfa(cfi)
-            Yfd = Yfd * Cfw
+            Yfd = Cfa(Eb1)
+            Yfd = Yfd * Ew0
             Xfd = Xfd - Yfd
-            Yfd = Cfa(cfj)
-            Yfd = Yfd * Cfw
+            Yfd = Cfa(Eb2)
+            Yfd = Yfd * Ew0
             Xfd = Xfd + Yfd
             Xfd = Xfd / 100
             R = Xfd
 
             ' green channel
-            Xfd = Cfb(cfi)
+            Xfd = Cfb(Eb1)
             Xfd = Xfd * 100
-            Yfd = Cfb(cfi)
-            Yfd = Yfd * Cfw
+            Yfd = Cfb(Eb1)
+            Yfd = Yfd * Ew0
             Xfd = Xfd - Yfd
-            Yfd = Cfb(cfj)
-            Yfd = Yfd * Cfw
+            Yfd = Cfb(Eb2)
+            Yfd = Yfd * Ew0
             Xfd = Xfd + Yfd
             Xfd = Xfd / 100
             G = Xfd
 
             ' blue channel
-            Xfd = Cfg(cfi)
+            Xfd = Cfg(Eb1)
             Xfd = Xfd * 100
-            Yfd = Cfg(cfi)
-            Yfd = Yfd * Cfw
+            Yfd = Cfg(Eb1)
+            Yfd = Yfd * Ew0
             Xfd = Xfd - Yfd
-            Yfd = Cfg(cfj)
-            Yfd = Yfd * Cfw
+            Yfd = Cfg(Eb2)
+            Yfd = Yfd * Ew0
             Xfd = Xfd + Yfd
             Xfd = Xfd / 100
             B = Xfd
 
             call Strip_fill
-            Call Time1
+            Call Time1:if exitsub=1 then exit sub
 
          Next
       Next
    Next
 
-   Call Time2
+   Call Time2:if exitsub=1 then exit sub
 
    ' clear at end
    Rb_clearcolors
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 End Sub
 
 Sub Wave_collision
    ' half of the strip
-   Wch = Led / 2
+   Ew3 = Led / 2
 
    ' half width of each block: one twentieth of the strip, 4 to 40
-   Wcw = Led / 20
-   If Wcw < 4 Then Wcw = 4
-   If Wcw > 40 Then Wcw = 40
+   Ew2 = Led / 20
+   If Ew2 < 4 Then Ew2 = 4
+   If Ew2 > 40 Then Ew2 = 40
 
    ' second color: input channels rotated
-   Wcr = Bx
-   Wcg = Rx
-   Wcb2 = Gx
+   Eb1 = Bx
+   Eb2 = Rx
+   Eb3 = Gx
 
-   For Wcc = 1 To 3
+   For Eb0 = 1 To 3
 
       ' ---- blocks move toward the middle ----
-      For Wcp = 0 To Wch
+      For Ew0 = 0 To Ew3
          Rb_clearcolors
 
-         For Wck = 0 To Wcw
+         For Ew1 = 0 To Ew2
 
             ' brightness: full at the center of the block, zero at the edge
-            Wcv = Wcw - Wck
-            Wcv = Wcv * 100
-            Wcv = Wcv / Wcw
+            Ew6 = Ew2 - Ew1
+            Ew6 = Ew6 * 100
+            Ew6 = Ew6 / Ew2
 
             ' ---- block A, input color, center at Wcp ----
             Xfd = Rx
-            Xfd = Xfd * Wcv
+            Xfd = Xfd * Ew6
             Xfd = Xfd / 100
             Yfd = Gx
-            Yfd = Yfd * Wcv
+            Yfd = Yfd * Ew6
             Yfd = Yfd / 100
             Vfd = Bx
-            Vfd = Vfd * Wcv
+            Vfd = Vfd * Ew6
             Vfd = Vfd / 100
             R = Xfd
             G = Yfd
             B = Vfd
 
-            Wca = Wcp + Wck
-            If Wca <= Led Then Rb_setcolor Wca , Color(1)
-            If Wcp >= Wck Then
-               Wca = Wcp - Wck
-               if wca <900 then Rb_setcolor Wca , Color(1)
+            Ew4 = Ew0 + Ew1
+            If Ew4 <= Led Then Rb_setcolor Ew4 , Color(1)
+            If Ew0 >= Ew1 Then
+               Ew4 = Ew0 - Ew1
+               if Ew4 <900 then Rb_setcolor Ew4 , Color(1)
             End If
 
             ' ---- block B, rotated color, center at Led - Wcp ----
-            Xfd = Wcr
-            Xfd = Xfd * Wcv
+            Xfd = Eb1
+            Xfd = Xfd * Ew6
             Xfd = Xfd / 100
-            Yfd = Wcg
-            Yfd = Yfd * Wcv
+            Yfd = Eb2
+            Yfd = Yfd * Ew6
             Yfd = Yfd / 100
-            Vfd = Wcb2
-            Vfd = Vfd * Wcv
+            Vfd = Eb3
+            Vfd = Vfd * Ew6
             Vfd = Vfd / 100
             R = Xfd
             G = Yfd
             B = Vfd
 
-            Wcb = Led - Wcp
-            Wca = Wcb + Wck
-            If Wca <= Led Then Rb_setcolor Wca , Color(1)
-            If Wcb >= Wck Then
-               Wca = Wcb - Wck
-               If Wca < 900 Then Rb_setcolor Wca , Color(1)
+            Ew5 = Led - Ew0
+            Ew4 = Ew5 + Ew1
+            If Ew4 <= Led Then Rb_setcolor Ew4 , Color(1)
+            If Ew5 >= Ew1 Then
+               Ew4 = Ew5 - Ew1
+               If Ew4 < 900 Then Rb_setcolor Ew4 , Color(1)
             End If
          Next
 
-         call Strip_send
-         Call Time1
+         call Strip_send:if exitsub=1 then exit sub
+         Call Time1:if exitsub=1 then exit sub
 
       Next
 
@@ -4499,124 +4439,124 @@ Sub Wave_collision
       Waitms 40
 
       ' ---- blocks continue to the opposite ends ----
-      For Wcp = 0 To Wch
+      For Ew0 = 0 To Ew3
          Rb_clearcolors
 
-         For Wck = 0 To Wcw
-            Wcv = Wcw - Wck
-            Wcv = Wcv * 100
-            Wcv = Wcv / Wcw
+         For Ew1 = 0 To Ew2
+            Ew6 = Ew2 - Ew1
+            Ew6 = Ew6 * 100
+            Ew6 = Ew6 / Ew2
 
             ' block A continues from the middle to the end
             Xfd = Rx
-            Xfd = Xfd * Wcv
+            Xfd = Xfd * Ew6
             Xfd = Xfd / 100
             Yfd = Gx
-            Yfd = Yfd * Wcv
+            Yfd = Yfd * Ew6
             Yfd = Yfd / 100
             Vfd = Bx
-            Vfd = Vfd * Wcv
+            Vfd = Vfd * Ew6
             Vfd = Vfd / 100
             R = Xfd
             G = Yfd
             B = Vfd
 
-            Wcb = Wch + Wcp
-            Wca = Wcb + Wck
-            If Wca <= Led Then Rb_setcolor Wca , Color(1)
-            If Wcb >= Wck Then
-               Wca = Wcb - Wck
-               If Wca <= Led Then Rb_setcolor Wca , Color(1)
+            Ew5 = Ew3 + Ew0
+            Ew4 = Ew5 + Ew1
+            If Ew4 <= Led Then Rb_setcolor Ew4 , Color(1)
+            If Ew5 >= Ew1 Then
+               Ew4 = Ew5 - Ew1
+               If Ew4 <= Led Then Rb_setcolor Ew4 , Color(1)
             End If
 
             ' block B continues from the middle to the start
-            Xfd = Wcr
-            Xfd = Xfd * Wcv
+            Xfd = Eb1
+            Xfd = Xfd * Ew6
             Xfd = Xfd / 100
-            Yfd = Wcg
-            Yfd = Yfd * Wcv
+            Yfd = Eb2
+            Yfd = Yfd * Ew6
             Yfd = Yfd / 100
-            Vfd = Wcb2
-            Vfd = Vfd * Wcv
+            Vfd = Eb3
+            Vfd = Vfd * Ew6
             Vfd = Vfd / 100
             R = Xfd
             G = Yfd
             B = Vfd
 
-            If Wch >= Wcp Then
-               Wcb = Wch - Wcp
-               Wca = Wcb + Wck
-               If Wca <= Led Then Rb_setcolor Wca , Color(1)
-               If Wcb >= Wck Then
-                  Wca = Wcb - Wck
-                  if wca <900 then Rb_setcolor Wca , Color(1)
+            If Ew3 >= Ew0 Then
+               Ew5 = Ew3 - Ew0
+               Ew4 = Ew5 + Ew1
+               If Ew4 <= Led Then Rb_setcolor Ew4 , Color(1)
+               If Ew5 >= Ew1 Then
+                  Ew4 = Ew5 - Ew1
+                  if Ew4 <900 then Rb_setcolor Ew4 , Color(1)
                End If
             End If
          Next
 
-         call Strip_send
-         Call Time1
+         call Strip_send:if exitsub=1 then exit sub
+         Call Time1:if exitsub=1 then exit sub
 
       Next
 
-      Call Time2
+      Call Time2:if exitsub=1 then exit sub
    Next
 
    ' clear at end
    Rb_clearcolors
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 End Sub
 
 Sub Center_bloom
    ' middle of the strip
-   Bmmid = Led / 2
+   Ew2 = Led / 2
 
    ' growth step per frame: one fortieth of the half, at least 1
-   Bmstep = Bmmid / 40
-   If Bmstep < 1 Then Bmstep = 1
+   Ew3 = Ew2 / 40
+   If Ew3 < 1 Then Ew3 = 1
 
    ' second color: input channels rotated
-   Bmrot1 = Bx
-   Bmrot2 = Rx
-   Bmrot3 = Gx
+   Eb1 = Bx
+   Eb2 = Rx
+   Eb3 = Gx
 
-   For Bmcnt = 1 To 2
+   For Eb0 = 1 To 2
 
       ' ---- bloom grows from the middle, speed S ----
-      For Bmrad = 0 To Bmmid Step Bmstep
+      For Ew0 = 0 To Ew2 Step Ew3
 
          For Nd = 0 To Led
 
             ' distance from the middle
-            If Nd >= Bmmid Then
-               Bmdist = Nd - Bmmid
+            If Nd >= Ew2 Then
+               Ew1 = Nd - Ew2
             Else
-               Bmdist = Bmmid - Nd
+               Ew1 = Ew2 - Nd
             End If
 
-            If Bmdist > Bmrad Then
+            If Ew1 > Ew0 Then
                R = 0 : G = 0 : B = 0
             Else
                ' weight 0 to 100: 0 at the middle, 100 at the bloom edge
-               Bmwgt = Bmdist * 100
-               If Bmrad > 0 Then Bmwgt = Bmwgt / Bmrad
+               Ew4 = Ew1 * 100
+               If Ew0 > 0 Then Ew4 = Ew4 / Ew0
 
                ' brightness 100 at the middle down to 30 at the edge
-               Bmbri = Bmwgt * 7
-               Bmbri = Bmbri / 10
-               Bmbri = 100 - Bmbri
+               Ew5 = Ew4 * 7
+               Ew5 = Ew5 / 10
+               Ew5 = 100 - Ew5
 
                ' red: mix colors, then scale by brightness
                Xfd = Rx
                Xfd = Xfd * 100
                Yfd = Rx
-               Yfd = Yfd * Bmwgt
+               Yfd = Yfd * Ew4
                Xfd = Xfd - Yfd
-               Yfd = Bmrot1
-               Yfd = Yfd * Bmwgt
+               Yfd = Eb1
+               Yfd = Yfd * Ew4
                Xfd = Xfd + Yfd
                Xfd = Xfd / 100
-               Xfd = Xfd * Bmbri
+               Xfd = Xfd * Ew5
                Xfd = Xfd / 100
                R = Xfd
 
@@ -4624,13 +4564,13 @@ Sub Center_bloom
                Xfd = Gx
                Xfd = Xfd * 100
                Yfd = Gx
-               Yfd = Yfd * Bmwgt
+               Yfd = Yfd * Ew4
                Xfd = Xfd - Yfd
-               Yfd = Bmrot2
-               Yfd = Yfd * Bmwgt
+               Yfd = Eb2
+               Yfd = Yfd * Ew4
                Xfd = Xfd + Yfd
                Xfd = Xfd / 100
-               Xfd = Xfd * Bmbri
+               Xfd = Xfd * Ew5
                Xfd = Xfd / 100
                G = Xfd
 
@@ -4638,56 +4578,56 @@ Sub Center_bloom
                Xfd = Bx
                Xfd = Xfd * 100
                Yfd = Bx
-               Yfd = Yfd * Bmwgt
+               Yfd = Yfd * Ew4
                Xfd = Xfd - Yfd
-               Yfd = Bmrot3
-               Yfd = Yfd * Bmwgt
+               Yfd = Eb3
+               Yfd = Yfd * Ew4
                Xfd = Xfd + Yfd
                Xfd = Xfd / 100
-               Xfd = Xfd * Bmbri
+               Xfd = Xfd * Ew5
                Xfd = Xfd / 100
                B = Xfd
             End If
 
-            If Nd < 900 Then Rb_setcolor Nd , Color(1)
+            If Nd < led Then Rb_setcolor Nd , Color(1)
          Next
 
-         call Strip_send
-         Call Time1
+         call Strip_send:if exitsub=1 then exit sub
+         Call Time1:if exitsub=1 then exit sub
 
       Next
 
       ' ---- fade the whole strip out, speed E ----
-      For Bmfade = 100 To 0 Step -5
+      For Ew6 = 100 To 0 Step -5
          For Nd = 0 To Led
 
-            If Nd >= Bmmid Then
-               Bmdist = Nd - Bmmid
+            If Nd >= Ew2 Then
+               Ew1 = Nd - Ew2
             Else
-               Bmdist = Bmmid - Nd
+               Ew1 = Ew2 - Nd
             End If
 
-            Bmwgt = Bmdist * 100
-            If Bmmid > 0 Then Bmwgt = Bmwgt / Bmmid
-            If Bmwgt > 100 Then Bmwgt = 100
+            Ew4 = Ew1 * 100
+            If Ew2 > 0 Then Ew4 = Ew4 / Ew2
+            If Ew4 > 100 Then Ew4 = 100
 
-            Bmbri = Bmwgt * 7
-            Bmbri = Bmbri / 10
-            Bmbri = 100 - Bmbri
-            Bmbri = Bmbri * Bmfade
-            Bmbri = Bmbri / 100
+            Ew5 = Ew4 * 7
+            Ew5 = Ew5 / 10
+            Ew5 = 100 - Ew5
+            Ew5 = Ew5 * Ew6
+            Ew5 = Ew5 / 100
 
             ' red
             Xfd = Rx
             Xfd = Xfd * 100
             Yfd = Rx
-            Yfd = Yfd * Bmwgt
+            Yfd = Yfd * Ew4
             Xfd = Xfd - Yfd
-            Yfd = Bmrot1
-            Yfd = Yfd * Bmwgt
+            Yfd = Eb1
+            Yfd = Yfd * Ew4
             Xfd = Xfd + Yfd
             Xfd = Xfd / 100
-            Xfd = Xfd * Bmbri
+            Xfd = Xfd * Ew5
             Xfd = Xfd / 100
             R = Xfd
 
@@ -4695,13 +4635,13 @@ Sub Center_bloom
             Xfd = Gx
             Xfd = Xfd * 100
             Yfd = Gx
-            Yfd = Yfd * Bmwgt
+            Yfd = Yfd * Ew4
             Xfd = Xfd - Yfd
-            Yfd = Bmrot2
-            Yfd = Yfd * Bmwgt
+            Yfd = Eb2
+            Yfd = Yfd * Ew4
             Xfd = Xfd + Yfd
             Xfd = Xfd / 100
-            Xfd = Xfd * Bmbri
+            Xfd = Xfd * Ew5
             Xfd = Xfd / 100
             G = Xfd
 
@@ -4709,20 +4649,20 @@ Sub Center_bloom
             Xfd = Bx
             Xfd = Xfd * 100
             Yfd = Bx
-            Yfd = Yfd * Bmwgt
+            Yfd = Yfd * Ew4
             Xfd = Xfd - Yfd
-            Yfd = Bmrot3
-            Yfd = Yfd * Bmwgt
+            Yfd = Eb3
+            Yfd = Yfd * Ew4
             Xfd = Xfd + Yfd
             Xfd = Xfd / 100
-            Xfd = Xfd * Bmbri
+            Xfd = Xfd * Ew5
             Xfd = Xfd / 100
             B = Xfd
 
-            If Nd < 900 Then Rb_setcolor Nd , Color(1)
+            If Nd < led Then Rb_setcolor Nd , Color(1)
          Next
-         call Strip_send
-         Call Time2
+         call Strip_send:if exitsub=1 then exit sub
+         Call Time2:if exitsub=1 then exit sub
 
       Next
 
@@ -4730,130 +4670,141 @@ Sub Center_bloom
 
    ' clear at end
    Rb_clearcolors
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 End Sub
 
 Sub Wander_block
    ' block width is Led / 3, so half width is Led / 6
-   Wglhlf = Led / 6
-   If Wglhlf < 3 Then Wglhlf = 3
+   Ew3 = Led / 6
+   If Ew3 < 3 Then Ew3 = 3
 
    ' fast movement: pixels per frame, at least 1
-   Wglstp = Led / 100
-   If Wglstp < 1 Then Wglstp = 1
+   Ew4 = Led / 100
+   If Ew4 < 1 Then Ew4 = 1
 
    ' start in the middle, random mode, random count
    ' Wgldir: 0 = right, 1 = left, 2 = stop and breathe
-   Wglctr = Led / 2
-   Wgldir = Rnd(3)
-   Wglcnt = Rnd(80)
-   Wglcnt = Wglcnt + 20
-   Wglphs = 0
+   Ew1 = Led / 2
+   Eb0 = Rnd(3)
+   Ew2 = Rnd(80)
+   Ew2 = Ew2 + 20
+   Ew11 = 0
 
-   For Wglfrm = 1 To 800
+   For Ew0 = 1 To 800
 
       ' ---- count frames, then pick a new random mode ----
-      If Wglcnt > 0 Then
-         Decr Wglcnt
+      If Ew2 > 0 Then
+         Decr Ew2
       Else
-         Wgldir = Rnd(3)
-         Wglcnt = Rnd(80)
-         Wglcnt = Wglcnt + 20
+         Eb0 = Rnd(3)
+         Ew2 = Rnd(80)
+         Ew2 = Ew2 + 20
       End If
 
       ' ---- move the block, bounce at both ends ----
-      If Wgldir = 0 Then
-         Wglctr = Wglctr + Wglstp
-         If Wglctr >= Led Then
-            Wglctr = Led
-            Wgldir = 1
+      If Eb0 = 0 Then
+         Ew1 = Ew1 + Ew4
+         If Ew1 >= Led Then
+            Ew1 = Led
+            Eb0 = 1
          End If
-      ElseIf Wgldir = 1 Then
-         If Wglctr > Wglstp Then
-            Wglctr = Wglctr - Wglstp
+      ElseIf Eb0 = 1 Then
+         If Ew1 > Ew4 Then
+            Ew1 = Ew1 - Ew4
          Else
-            Wglctr = 0
-            Wgldir = 0
+            Ew1 = 0
+            Eb0 = 0
          End If
       End If
 
       ' ---- breathing brightness: triangle wave 0 to 100 ----
       ' while moving the block is at full brightness
-      Wglbrt = 100
-      If Wgldir = 2 Then
-         Incr Wglphs
-         If Wglphs > 59 Then Wglphs = 0
-         If Wglphs < 30 Then
-            Wglbrt = Wglphs
+      Ew10 = 100
+      If Eb0 = 2 Then
+         Incr Ew11
+         If Ew11 > 59 Then Ew11 = 0
+         If Ew11 < 30 Then
+            Ew10 = Ew11
          Else
-            Wglbrt = 59 - Wglphs
+            Ew10 = 59 - Ew11
          End If
          ' 0 to 29 scaled to 20 to 100 percent
-         Wglbrt = Wglbrt * 80
-         Wglbrt = Wglbrt / 29
-         Wglbrt = Wglbrt + 20
+         Ew10 = Ew10 * 80
+         Ew10 = Ew10 / 29
+         Ew10 = Ew10 + 20
       End If
 
       ' ---- first and last pixel of the block ----
-      If Wglctr >= Wglhlf Then
-         Wglbeg = Wglctr - Wglhlf
+      If Ew1 >= Ew3 Then
+         Ew5 = Ew1 - Ew3
       Else
-         Wglbeg = 0
+         Ew5 = 0
       End If
-      Wglend = Wglctr + Wglhlf
-      If Wglend > Led Then Wglend = Led
+      Ew6 = Ew1 + Ew3
+      If Ew6 > Led Then Ew6 = Led
 
       ' ---- draw: full color in the middle, dim at the sides ----
       Rb_clearcolors
-      For Wglidx = Wglbeg To Wglend
+      For Ew9 = Ew5 To Ew6
 
          ' distance from the block center
-         If Wglidx >= Wglctr Then
-            Wgldst = Wglidx - Wglctr
+         If Ew9 >= Ew1 Then
+            Ew7 = Ew9 - Ew1
          Else
-            Wgldst = Wglctr - Wglidx
+            Ew7 = Ew1 - Ew9
          End If
 
          ' shape: 100 at the center, 0 at the edge
-         Wglwgt = Wglhlf - Wgldst
-         Wglwgt = Wglwgt * 100
-         Wglwgt = Wglwgt / Wglhlf
+         Ew8 = Ew3 - Ew7
+         Ew8 = Ew8 * 100
+         Ew8 = Ew8 / Ew3
 
          ' apply breathing brightness
-         Wglwgt = Wglwgt * Wglbrt
-         Wglwgt = Wglwgt / 100
+         Ew8 = Ew8 * Ew10
+         Ew8 = Ew8 / 100
 
          Xfd = Rx
-         Xfd = Xfd * Wglwgt
+         Xfd = Xfd * Ew8
          Xfd = Xfd / 100
          Yfd = Gx
-         Yfd = Yfd * Wglwgt
+         Yfd = Yfd * Ew8
          Yfd = Yfd / 100
          Vfd = Bx
-         Vfd = Vfd * Wglwgt
+         Vfd = Vfd * Ew8
          Vfd = Vfd / 100
          R = Xfd
          G = Yfd
          B = Vfd
-         If Wglidx < 900 Then Rb_setcolor Wglidx , Color(1)
+         If Ew9 < 900 Then Rb_setcolor Ew9 , Color(1)
       Next
 
-      call Strip_send
-      Call Time1
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time1:if exitsub=1 then exit sub
 
    Next
 
-   Call Time2
+   Call Time2 : If Exitsub = 1 Then Exit Sub
 
    ' clear at end
    Rb_clearcolors
-   call Strip_send
+   call Strip_send:if exitsub=1 then exit sub
 End Sub
-
 
 ''''''''''''''''''''''''''''''''''sound effect
 Sub Read_adc
-   Noise = 20
+
+
+   If Tim1 > 2 Then Noise = Tim1
+   If Polin = 1 Then
+      Call Readin
+      Polin = 0
+      Exit Sub
+   End If
+
+   If Irflag = 1 Then
+      Call Ir_down()
+      Exit Sub
+   End If
    Adcmin = 1023
    Adcmax = 0
    For Adcidx = 1 To 8
@@ -4870,22 +4821,16 @@ Sub Sound_echo
 
    Call Read_adc
    If Adcamp > Noise Then
-      Adcidx = Adcamp / Led
+      Adcidx = Adcamp * Led
+      Adcidx = Adcidx / 512
       Head = Adcidx / Led
       ' ---- draw the bar ----
       Rb_clearcolors
       R = Rx : G = Gx : B = Bx
       For Nd = 0 To Adcidx
-         If Nd < 900 Then Rb_setcolor Nd , Color(1)
+         If Nd < led Then Rb_setcolor Nd , Color(1)
       Next
-      call Strip_send
-'       Waitms 1
-'      R = Rnd(rx) : G = Rnd(gx) : B = Rnd(bx)
-'      For Nd = Nd To Nd + head
-'         If Nd < 900 Then Rb_setcolor Nd , Color(1)
-'      Next
-'      call Strip_send
-
+      Call Strip_send : If Exitsub = 1 Then Exit Sub
    Else
       Rb_clearcolors
       Rb_clearstripe
@@ -4899,25 +4844,16 @@ Sub Sound_echo_rev
 
    Call Read_adc
    If Adcamp > Noise Then
-      Adcidx = Adcamp / Led
+      Adcidx = Adcamp * Led
+      Adcidx = Adcidx / 512
       Head = Adcidx / Led
       ' ---- draw the bar ----
       Rb_clearcolors
       R = Rx : G = Gx : B = Bx
       For Nd = Led -adcidx To Led
-         If Nd < 900 Then Rb_setcolor Nd , Color(1)
+         If Nd < led Then Rb_setcolor Nd , Color(1)
       Next
-      call Strip_send
-'      Waitms 1
-'      R = Rnd(rx) : G = Rnd(gx) : B = Rnd(bx)
-'      Dim Head2 As Word
-'        Head2 = Led - Adcidx
-'        Head2 = Head2 - Head
-'        If Head2 > 999 Then Head2 = 999
-'      For Nd = Head2 To Led -adcidx
-'        If Nd < 1000 Then If Nd < 900 Then Rb_setcolor Nd , Color(1)
-'      Next
-'      call Strip_send
+      Call Strip_send : If Exitsub = 1 Then Exit Sub
 
    Else
       Rb_clearcolors
@@ -4931,7 +4867,8 @@ Sub Sound_center_out
 
    Call Read_adc
    If Adcamp > Noise Then
-      Adcidx = Adcamp / Led
+      Adcidx = Adcamp * Led
+      Adcidx = Adcidx / 512
       Head = Adcidx / Led
       ' ---- draw the bar ----
       Rb_clearcolors
@@ -4940,9 +4877,9 @@ Sub Sound_center_out
       Half = Led / 2
       Half2 = Adcidx / 2
       For Nd = Half - Half2 To Half + Half2
-         If Nd < 900 Then Rb_setcolor Nd , Color(1)
+         If Nd < led Then Rb_setcolor Nd , Color(1)
       Next
-      call Strip_send
+      call Strip_send:if exitsub=1 then exit sub
 
 
    Else
@@ -4956,22 +4893,25 @@ Sub Sound_out_center
 
    Call Read_adc
    If Adcamp > Noise Then
-      Adcidx = Adcamp / Led
+      Adcidx = Adcamp * Led
+      Adcidx = Adcidx / 512
       Head = Adcidx / Led
       ' ---- draw the bar ----
       Rb_clearcolors
       R = Rx : G = Gx : B = Bx
      '  Led = 15
       For Nd = 0 To Adcidx
+         Call In : If Exitsub = 1 Then Exit Sub
          If nd< 900 Then Rb_setcolor nd , Color(1)
       Next
-      call Strip_send
-      Call Time1
+      call Strip_send:if exitsub=1 then exit sub
+      Call Time1:if exitsub=1 then exit sub
       If Adcidx > Led Then Adcidx = Led
       For Nd = Led - Adcidx To Led
+         Call In : If Exitsub = 1 Then Exit Sub
          If nd< 900 Then Rb_setcolor nd , Color(1)
       Next
-      call Strip_send
+      call Strip_send:if exitsub=1 then exit sub
 
 
 
