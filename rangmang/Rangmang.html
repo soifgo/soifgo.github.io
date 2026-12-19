@@ -90,7 +90,7 @@
             "name": "How do I fix swapped Green and Blue colors on WS2811 strips?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Send SETRBG over serial to swap Green and Blue inside the controller (or SETRGB to return to standard WS2812 order). On ATmega128, you can also press Yellow (SETRGB) or Violet (SETRBG) on the IR remote in Edit Mode."
+              "text": "Send SETRBG over serial to swap Green and Blue inside the controller (or SETRGB to return to standard WS2812 order). On ATmega128, you can also enter Edit Mode on the IR remote and press the RGB or RBG buttons."
             }
           },
           {
@@ -1163,154 +1163,153 @@ ser.write(b'A1D0R0G255B120S0E150M0\r')</pre>
       <div class="note-box">
         <h3>⚠️ Design Philosophy: Remote vs Serial</h3>
         <p>
-          The IR remote is designed specifically for the <strong>ATmega128</strong> version. Its main purpose is to allow users to set up the module in the worst-case scenario (no Bluetooth or serial cable). While the remote cannot match the precision of the SoifGo app or direct serial commands, it has been engineered to provide <strong>maximum possible functionality</strong>.
-          <br><br>
-          <strong>Important:</strong> The complex setup steps described below (Pixel Count and RGB/RBG) are only needed <strong>once during the initial installation</strong>. For daily use, the remote handles on/off, colors, and effect changes perfectly. For advanced precise timing (S and E) and memory slots, the Serial/Bluetooth interface remains the best choice.
+          The IR remote is designed specifically for the <strong>ATmega128</strong> version. Its main purpose is to allow users to set up and control the module in the worst-case scenario (no Bluetooth or serial cable). While the remote cannot match the full precision of the SoifGo app or direct serial commands, it has been engineered to provide <strong>maximum possible functionality</strong>, including pixel count, color order, module address, effect speed, and basic color/effect control.
         </p>
       </div>
 
       <p>
         The IR receiver input is connected to <strong>PD4 (pin 29)</strong> on the ATmega128 (TQFP64).
-        Every key is described below.
       </p>
 
-      <img src="remote.jpg" alt="24-key infrared remote used with RANGMANG" loading="lazy">
+      <img src="remote.jpg" alt="RANGMANG 24-key infrared remote (physical)" loading="lazy">
+      <p class="img-hint">Physical remote (tap to zoom)</p>
 
+      <img src="remote1.jpg" alt="RANGMANG 24-key infrared remote with labeled functions" loading="lazy">
+      <p class="img-hint">Labeled remote layout (tap to zoom)</p>
+
+      <h3>Main Keys</h3>
       <div class="table-container">
         <table>
           <thead>
             <tr><th>Key</th><th>Function</th></tr>
           </thead>
           <tbody>
-            <tr><td>ON</td><td>Turns the strip on. In dance mode, each press also switches the random-color option (R/G/B values 251&ndash;255).</td></tr>
-            <tr><td>OFF</td><td>Turns the strip off.</td></tr>
-            <tr><td>Sun icon, left (UP)</td><td>Solid color mode: increases the brightness of the selected R, G, B or W color by 10 per press (maximum 250). Dance mode: next effect.</td></tr>
-            <tr><td>Sun icon, right (DOWN)</td><td>Solid color mode: decreases the brightness of the selected R, G, B or W color by 10 per press (minimum 10). Dance mode: previous effect (in sound mode it stops at D93).</td></tr>
-            <tr><td>R, G, B, W</td><td>Red, green, blue and white at level 100.</td></tr>
-            <tr><td>12 color keys</td><td>Preset colors, listed in the table below.</td></tr>
-            <tr><td>FLASH</td><td>Switches to solid color mode and shows the last selected color.</td></tr>
-            <tr><td>STROBE</td><td>Switches to dance mode. Each press cycles through: dance effects, sound effects (D93), random dance (D99).</td></tr>
-            <tr><td>FADE</td><td>Selects address 1 as the target. The target strip gives <strong>two short yellow blinks</strong> to confirm it was reached.</td></tr>
-            <tr><td>SMOOTH</td><td>Selects address 2 as the target. The target strip gives <strong>two short yellow blinks</strong> to confirm it was reached.</td></tr>
+            <tr><td><strong>ON</strong></td><td>Turns the strip on. Also used to enter and exit Edit Mode.</td></tr>
+            <tr><td><strong>OFF</strong></td><td>Turns the strip off.</td></tr>
+            <tr><td><strong>UP</strong> (left sun)</td><td>
+              Outside Edit: Increases brightness of the selected R/G/B/W color by 10 (range 10–250).<br>
+              Inside Edit: Increases the number of dance pixels.
+            </td></tr>
+            <tr><td><strong>DOWN</strong> (right sun)</td><td>
+              Outside Edit: Decreases brightness of the selected R/G/B/W color by 10 (range 10–250).<br>
+              Inside Edit: Decreases the number of dance pixels.
+            </td></tr>
+            <tr><td><strong>R / G / B / W</strong></td><td>
+              Outside Edit: Sets Red / Green / Blue / White at level 100.<br>
+              Inside Edit: R = Step 1, G = Step 10, B = Step 50 (for pixel count adjustment). W is reserved.
+            </td></tr>
+            <tr><td><strong>FLASH</strong></td><td>Switches to solid color mode (D0) and shows the last selected color.</td></tr>
+            <tr><td><strong>STROBE</strong></td><td>Switches to dance mode (D+). Cycles through dance effects, sound effects, and random dance.</td></tr>
+            <tr><td><strong>FADE</strong></td><td>Selects address 1 as the target (A1). The target strip gives two short yellow blinks.</td></tr>
+            <tr><td><strong>SMOOTH</strong></td><td>Selects address 2 as the target (A2). The target strip gives two short yellow blinks.</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3>Color keys</h3>
-      <p>The 12 color keys sit between the R, G, B, W row and the bottom of the remote. In dance mode the same keys set the effect color.</p>
+      <h3>Effect Speed Presets (S and E together)</h3>
+      <p>
+        These six buttons set both timing parameters (S and E) to the same value. No need to enter Edit Mode. The setting is applied and saved immediately.
+      </p>
       <div class="table-container">
         <table>
           <thead>
-            <tr><th>Row</th><th>Left column</th><th>Middle column</th><th>Right column</th></tr>
+            <tr><th>Button</th><th>Time (ms)</th></tr>
           </thead>
           <tbody>
-            <tr><td>1</td><td>Peach</td><td>Light Green</td><td>Light Blue</td></tr>
-            <tr><td>2</td><td>Orange</td><td>—</td><td>Dark Purple</td></tr>
-            <tr><td>3</td><td>Coral</td><td>Dark Teal</td><td>Magenta</td></tr>
-            <tr><td>4</td><td>Yellow</td><td>Navy Blue</td><td>Violet</td></tr>
+            <tr><td>0 MS</td><td>0 (fastest)</td></tr>
+            <tr><td>100 MS</td><td>100</td></tr>
+            <tr><td>200 MS</td><td>200</td></tr>
+            <tr><td>400 MS</td><td>400</td></tr>
+            <tr><td>600 MS</td><td>600</td></tr>
+            <tr><td>800 MS</td><td>800 (slowest)</td></tr>
           </tbody>
         </table>
       </div>
+      <p>If an effect has a go-and-return motion, both the forward and return timings are set to the same selected value.</p>
 
-      <hr>
-
-      <h3>🛠️ Advanced Setup with Remote (Initial Configuration)</h3>
-      <p>These steps are used to configure the strip size and color order without needing Bluetooth. Follow the sequence carefully.</p>
+      <h3>🛠️ Edit Mode (Initial Configuration)</h3>
+      <p>
+        Edit Mode is used to configure the number of dance pixels, module address, and color order (RGB/RBG).
+        To enter Edit Mode: press <strong>FADE</strong> (for address 1) or <strong>SMOOTH</strong> (for address 2), then press <strong>ON</strong>.
+        The target strip shows an orange/white live preview of the current pixel count.
+      </p>
 
       <div class="note-box" style="border-left-color: var(--accent3);">
         <h3>1. Setting the Dance Pixel Count (M)</h3>
-        <p>To set how many pixels are active in dance mode, follow this exact sequence:</p>
         <ol>
-          <li>Press <strong>FADE</strong> (for address 1) or <strong>SMOOTH</strong> (for address 2).</li>
-          <li>Press <strong>ON</strong> to enter Edit Mode. The strip will show an orange/white preview of the currently set pixels.</li>
-          <li>Use the <strong>R</strong>, <strong>G</strong>, and <strong>B</strong> buttons to set the step size:
+          <li>Press <strong>FADE</strong> (address 1) or <strong>SMOOTH</strong> (address 2).</li>
+          <li>Press <strong>ON</strong> to enter Edit Mode. The strip shows a live orange/white preview of the current pixel count.</li>
+          <li>Optionally press <strong>R</strong>, <strong>G</strong>, or <strong>B</strong> to choose the step size:
             <ul>
-              <li><strong>R (Red) = Step 1</strong> (for precise, single-pixel adjustments)</li>
-              <li><strong>G (Green) = Step 10</strong></li>
-              <li><strong>B (Blue) = Step 50</strong> (for fast setup on long strips, e.g., 300 pixels)</li>
+              <li><strong>R</strong> = Step 1 (precise)</li>
+              <li><strong>G</strong> = Step 10</li>
+              <li><strong>B</strong> = Step 50 (fast adjustment for long strips)</li>
             </ul>
           </li>
-          <li>Use the <strong>UP / DOWN</strong> (Sun) buttons to increase or decrease the pixel count. The preview on the strip will expand or shrink to guide you.</li>
-          <li>Press <strong>ON</strong> again to save the setting to EEPROM and exit.</li>
+          <li>Use <strong>UP / DOWN</strong> to increase or decrease the pixel count (range: 10 – 900). The strip fills and shows the preview in real time.</li>
+          <li>Press <strong>ON</strong> again to save the setting to EEPROM and exit Edit Mode.</li>
         </ol>
       </div>
 
       <div class="note-box" style="border-left-color: var(--accent2);">
         <h3>2. Changing RGB / RBG Color Order</h3>
-        <p>While in the Edit Mode (after pressing ON), you can swap the Green and Blue channels for WS2811 strips:</p>
+        <p>While in Edit Mode:</p>
         <ul>
-          <li>Press the <strong>Yellow</strong> color key to set <code class="notranslate" translate="no">SETRGB</code> (Standard WS2812).</li>
-          <li>Press the <strong>Violet</strong> color key to set <code class="notranslate" translate="no">SETRBG</code> (WS2811 swapped).</li>
-          <li>The setting is saved instantly to EEPROM and the module resets to apply it.</li>
+          <li>Press the <strong>RGB</strong> button (yellow) to set standard RGB order (WS2812 style).</li>
+          <li>Press the <strong>RBG</strong> button (pink) to set RBG order (common on many WS2811 strips).</li>
         </ul>
+        <p>The setting is saved to EEPROM and the module restarts to apply it.</p>
       </div>
 
       <div class="note-box" style="border-left-color: #ff0000; background: color-mix(in srgb, #ff0000 8%, var(--card-bg));">
         <h3>🚨 WARNING: Changing Module Address with Remote</h3>
         <p>
-          <strong>High Risk:</strong> The IR remote sends commands as a <strong>Broadcast</strong> (it does not filter by address).
-          If you have two modules powered on and both are set to Address 1, sending a remote command to change the address will result in <strong>both modules changing to the new address simultaneously</strong>.
+          <strong>High Risk:</strong> The IR remote sends commands as a <strong>Broadcast</strong>.
+          If multiple modules are powered and share the same address, they will all change address at the same time.
         </p>
         <p>
-          <strong>Safe Procedure:</strong> Before using the remote to change an address, you <strong>MUST</strong> disconnect the power from the module you do not want to change.
-          Only keep the target module powered on.
+          <strong>Safe Procedure:</strong> Before changing an address with the remote, disconnect power from all other modules. Only the target module should remain powered.
         </p>
         <p>
-          <em>Note: This is why Serial/Bluetooth (<code class="notranslate" translate="no">CH1=2</code>) is always the safer method for addressing multiple modules. The remote should be used as a fallback.</em>
+          <em>Serial/Bluetooth addressing (<code class="notranslate" translate="no">CHold=new</code>) is always the safer method when multiple modules are present.</em>
         </p>
       </div>
 
-      <div class="note-box" style="border-left-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--card-bg));">
-        <h3>🔔 Target Strip Confirmation Blink</h3>
-        <p>
-          Because the IR remote sends commands as a broadcast, the module needs a way to tell you which strip it is talking to.
-        </p>
-        <p>
-          When you press <strong>FADE</strong> (target = address 1) or <strong>SMOOTH</strong> (target = address 2), <strong>the whole target strip gives two short yellow blinks</strong>. This is your visual confirmation that:
-        </p>
+      <div class="note-box" style="border-left-color: var(--accent);">
+        <h3>3. Changing Module Address (CH=1 / CH=2)</h3>
+        <p>While in Edit Mode:</p>
         <ul>
-          <li>The command reached the right module.</li>
-          <li>You are now in Setup/Edit mode for that address.</li>
+          <li>Press <strong>CH=1</strong> to set the module address to 1.</li>
+          <li>Press <strong>CH=2</strong> to set the module address to 2.</li>
         </ul>
-        <p>
-          Strips with other addresses stay silent, so you can immediately see which module is the selected target. If no blink is seen, the target module did not receive the command &mdash; check power and IR line of sight, then press FADE/SMOOTH again.
-        </p>
-      </div>
-
-<div class="note-box" style="border-left-color: var(--accent);">
-        <h3>3. Changing Module Address with Remote (No Bluetooth)</h3>
-        <p>You can change a module's address directly using the IR remote. The sequence is:</p>
-        <ol>
-          <li>Press <strong>FADE</strong> (to target address 1) or <strong>SMOOTH</strong> (to target address 2). The target strip blinks <strong>yellow</strong> to confirm.</li>
-          <li>Press <strong>ON</strong> to enter Edit Mode. The target strip blinks <strong>yellow</strong>, and the strip previews its pixels in orange.</li>
-          <li>Press either:
-            <ul>
-              <li><strong>Orange</strong> (left column, row 2) to set the new address to <strong>1</strong>.</li>
-              <li><strong>Dark Purple</strong> (right column, row 2) to set the new address to <strong>2</strong>.</li>
-            </ul>
-            The target strip blinks <strong>yellow</strong> to confirm the change.
-          </li>
-        </ol>
-        <p><strong>Examples:</strong></p>
-        <ul>
-          <li>Change module address 1 to 2: <strong>FADE</strong> &rarr; <strong>ON</strong> &rarr; <strong>Dark Purple</strong></li>
-          <li>Change module address 2 to 1: <strong>SMOOTH</strong> &rarr; <strong>ON</strong> &rarr; <strong>Orange</strong></li>
-        </ul>
-        <p><em>Note: If you press a command that does not change the current address (e.g., setting address 1 to 1), the module may stay silent because no change occurred. Always verify the blink to confirm the command was accepted.</em></p>
+        <p>The setting is saved to EEPROM and the module restarts.</p>
       </div>
 
       <div class="note-box" style="border-left-color: var(--accent3);">
-        <h3>🔔 Confirmation Blinks in Edit Mode</h3>
-        <p>While in Edit Mode, the target strip gives <strong>two short yellow blinks</strong> as a visual confirmation for the following button presses:</p>
+        <h3>🔔 Confirmation Blinks</h3>
+        <p>
+          When you press <strong>FADE</strong> or <strong>SMOOTH</strong>, the target strip gives <strong>two short yellow blinks</strong> to confirm it is the selected module.
+        </p>
+        <p>
+          In Edit Mode, the same two yellow blinks confirm actions such as saving pixel count, changing step size, setting color order, or changing address.
+        </p>
+        <p>
+          <strong>Note:</strong> UP / DOWN do not produce blinks because the live pixel preview on the strip already provides visual feedback.
+        </p>
+      </div>
+
+      <div class="note-box">
+        <h3>Reserved Buttons</h3>
+        <p>
+          The following buttons are intentionally left undefined in Edit Mode and are reserved for future use or user customization (the project is open-source):
+        </p>
         <ul>
-          <li><strong>ON</strong> (saves the pixel count and exits Edit Mode)</li>
-          <li><strong>R / G / B</strong> (sets the pixel step size to 1 / 10 / 50)</li>
-          <li><strong>Yellow / Violet</strong> (sets the color order to RGB / RBG)</li>
-          <li><strong>Orange / Dark Purple</strong> (sets the new address)</li>
+          <li>The two dark-blue color keys</li>
+          <li>The <strong>W</strong> button while in Edit Mode</li>
         </ul>
-        <p><strong>Note:</strong> The <strong>UP / DOWN</strong> buttons do not blink because the orange pixel preview on the strip provides live visual feedback as you change the pixel count.</p>
       </div>
     </div>
+
 
     <div data-micro="128" class="card" id="commands">
       <h2>Power and Memory Commands (ATmega128)</h2>
@@ -2423,7 +2422,7 @@ Therefore, each module will respond and act to its assigned address (between 1 a
         <li>
           <strong>By configuring the module:</strong> The module defaults to the standard <strong>WS2812</strong> mode. To swap colors and prepare the module for <strong>WS2811</strong>, send <code class="notranslate" translate="no">SETRBG</code> via the module's serial interface. To switch back to <strong>WS2812</strong>, send <code class="notranslate" translate="no">SETRGB</code>.
           <br><br>
-          <em>(Note: If you are using the ATmega128 version and have no serial/Bluetooth access, you can also swap this setting using the IR remote by entering Edit Mode and pressing the Yellow (SETRGB) or Violet (SETRBG) keys.)</em>
+          <em>(Note: If you are using the ATmega128 version and have no serial/Bluetooth access, you can also swap this setting using the IR remote by entering Edit Mode and pressing the RGB or RBG buttons.)</em>
         </li>
       </ul>
 
