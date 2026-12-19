@@ -1205,7 +1205,7 @@ ser.write(b'A1D0R0G255B120S0E150M0\r')</pre>
           </thead>
           <tbody>
             <tr><td>1</td><td>Peach</td><td>Light Green</td><td>Light Blue</td></tr>
-            <tr><td>2</td><td>Orange</td><td>Turquoise</td><td>Dark Purple</td></tr>
+            <tr><td>2</td><td>Orange</td><td>—</td><td>Dark Purple</td></tr>
             <tr><td>3</td><td>Coral</td><td>Dark Teal</td><td>Magenta</td></tr>
             <tr><td>4</td><td>Yellow</td><td>Navy Blue</td><td>Violet</td></tr>
           </tbody>
@@ -1277,13 +1277,12 @@ ser.write(b'A1D0R0G255B120S0E150M0\r')</pre>
         </p>
       </div>
 
-      <div class="note-box" style="border-left-color: var(--accent);">
+<div class="note-box" style="border-left-color: var(--accent);">
         <h3>3. Changing Module Address with Remote (No Bluetooth)</h3>
         <p>You can change a module's address directly using the IR remote. The sequence is:</p>
         <ol>
           <li>Press <strong>FADE</strong> (to target address 1) or <strong>SMOOTH</strong> (to target address 2). The target strip blinks <strong>yellow</strong> to confirm.</li>
           <li>Press <strong>ON</strong> to enter Edit Mode. The target strip blinks <strong>yellow</strong>, and the strip previews its pixels in orange.</li>
-          <li>Press <strong>Turquoise</strong> (middle column, row 2) to arm the address change. The target strip blinks <strong>yellow</strong>.</li>
           <li>Press either:
             <ul>
               <li><strong>Orange</strong> (left column, row 2) to set the new address to <strong>1</strong>.</li>
@@ -1294,8 +1293,8 @@ ser.write(b'A1D0R0G255B120S0E150M0\r')</pre>
         </ol>
         <p><strong>Examples:</strong></p>
         <ul>
-          <li>Change module address 1 to 2: <strong>FADE</strong> &rarr; <strong>ON</strong> &rarr; <strong>Turquoise</strong> &rarr; <strong>Dark Purple</strong></li>
-          <li>Change module address 2 to 1: <strong>SMOOTH</strong> &rarr; <strong>ON</strong> &rarr; <strong>Turquoise</strong> &rarr; <strong>Orange</strong></li>
+          <li>Change module address 1 to 2: <strong>FADE</strong> &rarr; <strong>ON</strong> &rarr; <strong>Dark Purple</strong></li>
+          <li>Change module address 2 to 1: <strong>SMOOTH</strong> &rarr; <strong>ON</strong> &rarr; <strong>Orange</strong></li>
         </ul>
         <p><em>Note: If you press a command that does not change the current address (e.g., setting address 1 to 1), the module may stay silent because no change occurred. Always verify the blink to confirm the command was accepted.</em></p>
       </div>
@@ -1307,7 +1306,7 @@ ser.write(b'A1D0R0G255B120S0E150M0\r')</pre>
           <li><strong>ON</strong> (saves the pixel count and exits Edit Mode)</li>
           <li><strong>R / G / B</strong> (sets the pixel step size to 1 / 10 / 50)</li>
           <li><strong>Yellow / Violet</strong> (sets the color order to RGB / RBG)</li>
-          <li><strong>Turquoise / Orange / Dark Purple</strong> (arms the address change and applies the new address)</li>
+          <li><strong>Orange / Dark Purple</strong> (sets the new address)</li>
         </ul>
         <p><strong>Note:</strong> The <strong>UP / DOWN</strong> buttons do not blink because the orange pixel preview on the strip provides live visual feedback as you change the pixel count.</p>
       </div>
