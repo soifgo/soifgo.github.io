@@ -642,17 +642,19 @@
         <p style="font-size:0.9em; color:var(--muted);">GIF splitting needs a browser with ImageDecoder support (Chrome or Edge). In other browsers the GIF is added as a still image.</p>
     </div>
 
-    <h3>Using the Web App inside SoifGo: two ways to send</h3>
+    <h3>Using the Web App inside SoifGo: three ways to send</h3>
     <div class="card">
-        <p>The same GIF209 web app can be used in SoifGo in <strong>two different ways</strong>. Both end with the same result: the hex commands reach the microcontroller over Bluetooth, one line at a time, and the microcontroller answers <code>next</code> after every line.</p>
+        <p>The same GIF209 web app can be used in SoifGo in <strong>three different ways</strong>. In every case the hex commands reach the microcontroller one line at a time, and the microcontroller answers <code>next</code> after every line (except while <code>LOOP</code> is running).</p>
+        <div style="overflow-x:auto;">
         <table>
-            <tr><th></th><th>Method 1: Note out</th><th>Method 2: Direct send</th></tr>
-            <tr><td><strong>Button behavior</strong></td><td><strong>Note</strong></td><td><strong>Browser or HTML File</strong> (HTML file / Offline)</td></tr>
-            <tr><td><strong>Web app opened from</strong></td><td>The Note menu (<strong>GIF209</strong>, at the end of the list)</td><td>The WebView itself (from the <strong>Samples</strong> list)</td></tr>
-            <tr><td><strong>Send button in the app</strong></td><td>📝 <strong>Send</strong> (puts the code into the Note)</td><td><strong>Direct</strong> with the Bluetooth icon (sends straight to Bluetooth)</td></tr>
-            <tr><td><strong>Who sends the lines</strong></td><td>The Note, with <strong>Export</strong> (Bluetooth Send)</td><td>The web app, with the SoifGo Bluetooth bridge</td></tr>
-            <tr><td><strong>Best for</strong></td><td>Saving, editing and archiving the code</td><td>Quick and simple sending</td></tr>
+            <tr><th></th><th>Method 1: Note out</th><th>Method 2: BT Direct</th><th>Method 3: USB Serial</th></tr>
+            <tr><td><strong>Button behavior</strong></td><td><strong>Note</strong></td><td><strong>Browser or HTML File</strong> (HTML file / Offline)</td><td>Same as Method 2</td></tr>
+            <tr><td><strong>Web app opened from</strong></td><td>The Note menu (<strong>GIF209</strong>)</td><td>The WebView (Samples → GIF209)</td><td>Same as Method 2</td></tr>
+            <tr><td><strong>Send button in the app</strong></td><td>📝 <strong>Send</strong> (into the Note)</td><td><strong>BT</strong> (Bluetooth)</td><td><strong>🔌 USB</strong></td></tr>
+            <tr><td><strong>Who sends the lines</strong></td><td>The Note → Export (Bluetooth Send)</td><td>The web app via SoifGo Bluetooth bridge</td><td>The web app via SoifGo USB Serial bridge</td></tr>
+            <tr><td><strong>Best for</strong></td><td>Saving, editing and archiving</td><td>Quick wireless send</td><td>Wired link (no pairing, often more stable)</td></tr>
         </table>
+        </div>
     </div>
 
     <h3>Method 1: Note out (through a Note)</h3>
@@ -682,32 +684,74 @@
         </ul>
     </div>
 
-    <h3>Method 2: Direct send (straight to Bluetooth)</h3>
+    <h3>Method 2: BT Direct (straight to Bluetooth)</h3>
     <div class="card">
-        <p>Here the web app runs <strong>inside a normal SoifGo WebView button</strong>, with no Note. Use the <strong>Direct</strong> button, which sends the code straight to Bluetooth.</p>
+        <p>Here the web app runs <strong>inside a normal SoifGo WebView button</strong>, with no Note. Use the <strong>BT</strong> button, which sends the code straight to Bluetooth, line by line, waiting for <code>next</code>.</p>
         <ol>
             <li>Select a button and set its behavior to <strong>Browser or HTML File</strong>, then choose <strong>HTML file</strong> (Offline).</li>
             <li>In the list of reload options choose <strong>Samples</strong>, then choose <strong>GIF209</strong>.</li>
             <li>Go to <strong>Play</strong> and make sure the Bluetooth module is connected.</li>
             <li>Tap the button. The GIF209 web app opens in the WebView.</li>
-            <li>Design your animation (Image Converter, Pixel Editor or Text &amp; FX). When it is ready, <strong>scroll to the end of the page</strong> and tap <strong>Direct</strong> (the button with the Bluetooth icon) instead of Send.</li>
+            <li>Design your animation (Image Converter, Pixel Editor or Text &amp; FX). When it is ready, <strong>scroll to the end of the page</strong> and tap <strong>BT</strong> instead of Send.</li>
             <li>The app sends the code to the microcontroller <strong>line by line</strong>. After every line it waits for the word <code>next</code> from the microcontroller, then sends the following line. A progress bar and the number of the current line are shown, and the button changes to <strong>Stop</strong>, so you can stop the transfer at any time.</li>
         </ol>
-        <p><strong>Why use it:</strong> it is the easiest way. There are no Note settings, no Export and no need to tap several times: one tap and the code is on its way.</p>
+        <p><strong>Why use it:</strong> it is the easiest wireless way. There are no Note settings, no Export and no need to tap several times: one tap and the code is on its way.</p>
         <p>The transfer stops with a message if <code>next</code> does not arrive within about 10 seconds (for example when Bluetooth is disconnected) or if the controller reports an error such as <code>write error</code> or <code>SD not ready</code>. When the code ends with <code>LOOP</code>, the app finishes right after sending it, because the controller then plays in a loop until it receives <code>STOP</code>.</p>
         <p>This method needs firmware that answers <code>next</code> after every line, including <code>STOP</code>, <code>REC</code> and <code>END</code>. This is already described in the Command Protocol table above.</p>
     </div>
 
-    <h3>Why two methods?</h3>
+    <h3>Method 3: USB Serial (straight over USB OTG)</h3>
     <div class="card">
-        <p><strong>Note out</strong> gives you more control and flexibility. You can set the waits by hand, edit the files, change them on a computer, and keep them: the Notes in the SoifGo / Note folder can be <strong>archived, saved and backed up</strong>. Archiving and backup are part of what Note out is made for.</p>
-        <p><strong>Direct send</strong> makes the work simpler. It sends to Bluetooth straight from the web app and avoids the extra steps and the complexity of Note out.</p>
-        <p>Choose Note out when you want to keep, edit or reuse the code. Choose Direct send when you just want to send the animation quickly.</p>
+        <p>Same WebView setup as Method 2, but the link is a <strong>USB OTG serial cable</strong> instead of Bluetooth. In the web app use the <strong>🔌 USB</strong> button.</p>
+        <ol>
+            <li>Open the web app the same way as Method 2 (Browser or HTML File → Samples → GIF209).</li>
+            <li>In SoifGo, connect USB Serial (OTG): plug the cable, open the Play menu → <strong>USB Serial (OTG)</strong>, choose the baud rate that matches the firmware (default <strong>115200</strong>).</li>
+            <li>Design the animation, scroll to the end, and tap <strong>🔌 USB</strong>.</li>
+            <li>The app sends <strong>line by line</strong> and waits for <code>next</code> after every line, exactly like BT Direct. Progress and Stop work the same way.</li>
+        </ol>
+        <p><strong>Why use it:</strong> no Bluetooth pairing, often more stable on long transfers, and useful when the phone is next to the board. The firmware still talks over the same UART pins (PA9/PA10); only the phone side uses USB instead of the Bluetooth module.</p>
+        <p><strong>Note:</strong> disconnect the Bluetooth module from PA9/PA10 while using a USB-to-serial adapter on those pins for flashing or direct UART. For normal USB OTG through SoifGo with the Bluetooth module still on the board, follow the SoifGo USB Serial path on the phone side only.</p>
+    </div>
+
+    <h3>Why three methods?</h3>
+    <div class="card">
+        <p><strong>Note out</strong> gives you more control and flexibility. You can set the waits by hand, edit the files, change them on a computer, and keep them: the Notes in the SoifGo / Note folder can be <strong>archived, saved and backed up</strong>.</p>
+        <p><strong>BT Direct</strong> is the quickest wireless path: one tap from the web app over Bluetooth.</p>
+        <p><strong>USB Serial</strong> is the quickest wired path: same line-by-line logic as BT, without pairing.</p>
+        <p>Choose Note out when you want to keep or reuse the code. Choose BT or USB when you just want to send the animation quickly.</p>
     </div>
 
     <h3>WS2811 strips</h3>
     <div class="card">
-        <p>With WS2811 strips, two colors (green and blue) can appear swapped compared to the design. This is normal for this type of strip and is <strong>not a fault</strong>, so there is nothing to worry about. In the web app inside SoifGo (with either method), simply tick the <strong>RBG (WS2811)</strong> option so the generated file matches your strip, then send it again.</p>
+        <p>With WS2811 strips, two colors (green and blue) can appear swapped compared to the design. This is normal for this type of strip and is <strong>not a fault</strong>, so there is nothing to worry about. In the web app inside SoifGo (with any send method), simply tick the <strong>RBG (WS2811)</strong> option so the generated file matches your strip, then send it again.</p>
+    </div>
+
+    <h2>Zigzag / Serpentine Layout (More Visual Rows)</h2>
+    <div class="card">
+        <p>The GIF209 hardware has <strong>19 physical channels</strong>. The web app adds a <strong>Zigzag (Serpentine)</strong> mode so you can fold each channel into several visual rows and build a taller matrix without changing the board.</p>
+
+        <p><strong>How it works:</strong> you keep the physical settings (Channels × Pixels/CH). When Zigzag is ON, you choose a Fold value (2–8). The app then shows the visual size:</p>
+        <ul>
+            <li>Visual rows = Channels × Fold</li>
+            <li>Visual columns = floor(Pixels ÷ Fold)</li>
+        </ul>
+        <p>Example: 19 channels × 255 pixels, Fold = 3 → <strong>57 visual rows × 85 columns</strong>.</p>
+
+        <p>Wiring follows a classic serpentine pattern on each channel:</p>
+        <ul>
+            <li>Odd visual rows (1, 3, 5…): Left → Right</li>
+            <li>Even visual rows (2, 4, 6…): Right → Left</li>
+        </ul>
+
+        <p><strong>One channel, Fold = 3:</strong></p>
+        <img src="ch1.jpg" alt="WS2812 strip zigzag wiring for one channel (Fold=3): three rows with U-turns at both ends" loading="lazy" style="max-width:min(100%,420px);margin-left:auto;margin-right:auto;">
+
+        <p><strong>Four channels, each Fold = 3:</strong></p>
+        <img src="ch4.jpg" alt="Four physical channels (CH1–CH4), each wired as three serpentine rows" loading="lazy" style="max-width:min(100%,520px);margin-left:auto;margin-right:auto;">
+
+        <p>The web app maps the visual matrix to this physical layout automatically when you convert an image or generate hex commands. When Zigzag is OFF (default), behaviour is unchanged: one channel = one visual row.</p>
+
+        <p><strong>Note:</strong> the web app itself is open and editable. You can raise the channel or pixel limits beyond the GIF209 hardware if you later move to a more powerful microcontroller. The send options in the app are <strong>Note</strong>, <strong>BT</strong> and <strong>USB Serial</strong>.</p>
     </div>
 
     <h2>Safety Warning</h2>

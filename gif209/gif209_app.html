@@ -103,9 +103,25 @@
             <div class="card">
                 <div class="row">
                     <label>Channels</label>
-                    <input type="number" id="channelsCount" value="19" min="1" max="55" oninput="validateInput(this, 1, 55, 'Channels')" onfocus="this.select()" />
+                    <input type="number" id="channelsCount" value="19" min="1" max="55" oninput="validateInput(this, 1, 55, 'Channels'); updateZigzagUI()" onfocus="this.select()" />
                     <label>Pixels/CH</label>
-                    <input type="number" id="pixelsPerChannel" value="100" min="1" max="256" oninput="validateInput(this, 1, 256, 'Pixels/CH')" onfocus="this.select()" />
+                    <input type="number" id="pixelsPerChannel" value="100" min="1" max="256" oninput="validateInput(this, 1, 256, 'Pixels/CH'); updateZigzagUI()" onfocus="this.select()" />
+                </div>
+                <!-- ===== ZIGZAG (Serpentine) ===== -->
+                <div class="row" style="margin-top:8px; gap:10px; flex-wrap:wrap; align-items:center;">
+                    <label class="rbg-toggle" style="background:#0a0e1a; border-color:#3a5a7a;">
+                        <input type="checkbox" id="zigzagEnable" onchange="onZigzagToggle()" />
+                        <span style="color:#8ab0d0;">🔀 Zigzag</span>
+                    </label>
+                    <label id="foldLabel" style="opacity:0.4; pointer-events:none;">Fold
+                        <input type="number" id="zigzagFold" value="2" min="2" max="8" style="width:52px;" oninput="updateZigzagUI()" onfocus="this.select()" disabled />
+                    </label>
+                    <span id="visualSizeInfo" style="font-size:13px; color:#8aba9a; background:#0a1a12; padding:4px 12px; border-radius:12px; border:1px solid #2a4a3a;">Visual: —</span>
+                </div>
+                <div id="zigzagHelp" style="display:none; font-size:12px; color:#7a9aba; background:#0a121a; border:1px solid #1a2a3a; border-radius:8px; padding:8px 12px; margin-top:6px; line-height:1.5;">
+                    <div id="zigzagSchematic" style="margin-bottom:4px;"></div>
+                    <div id="zigzagRemainder" style="color:#ccaa66; display:none;"></div>
+                    <div style="margin-top:4px; color:#5a7a9a;">Odd visual rows: Left → Right &nbsp;|&nbsp; Even visual rows: Right → Left</div>
                 </div>
                 <div class="row" style="justify-content:space-between;">
                     <label class="file-label" for="imageInput">📂 Choose Image <span class="badge" id="fileCountBadge">0</span></label>
@@ -312,7 +328,8 @@
                 <label class="rbg-toggle"><input type="checkbox" id="rbgToggle" /><span style="color:#8a9aba;">RBG (WS2811)</span></label>
                 <button class="small" onclick="copyLastOutput()" style="background:#2a4a6a;">📋 Copy</button>
                 <button class="small" onclick="sendLastOutput()" style="background:#2a6a4a;">📝 Send</button>
-                <button class="small" id="directBtn" onclick="toggleDirectSend()" style="background:#8a4a1a;" title="Send line by line straight to Bluetooth. Waits for 'next' from the microcontroller after every line."><svg width="14" height="18" viewBox="0 0 14 18" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px;"><path d="M1.5 5l11 8-5.5 4.5V.5L12.5 5l-11 8"/></svg>Direct</button>
+                <button class="small" id="directBtn" onclick="toggleDirectSend('bt')" style="background:#8a4a1a;" title="Send line by line over Bluetooth. Waits for 'next' after every line."><svg width="14" height="18" viewBox="0 0 14 18" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px;"><path d="M1.5 5l11 8-5.5 4.5V.5L12.5 5l-11 8"/></svg>BT</button>
+                <button class="small" id="usbBtn" onclick="toggleDirectSend('usb')" style="background:#1a5a6a;" title="Send line by line over USB Serial (OTG). Waits for 'next' after every line. Requires USB connected in SoifGo.">🔌 USB</button>
                 <span style="font-size:11px;color:#5a6a8a;margin-left:4px;">(swap G↔B for WS2811)</span>
             </div>
             <div id="directBox" style="display:none;margin-top:6px;">
@@ -334,7 +351,7 @@
         </div>
     </div>
 
-    <div class="footer">⚡ Built with the help of <strong>DeepSeek</strong>, <strong>Gemini</strong> &amp; <strong>Claude</strong> · GIF209 · Round Pixels · 2026</div>
+    <div class="footer">⚡ Built with the help of <strong>DeepSeek</strong>, <strong>Gemini</strong> &amp; <strong>Claude</strong> · Last edit by <strong>Grok</strong> (Zigzag + USB Serial) · GIF209 · Round Pixels · 2026</div>
 
     <script>
         // ============================================================
@@ -384,6 +401,8 @@
                 localStorage.setItem('gif209_brightness', document.getElementById('brightnessSlider').value);
                 localStorage.setItem('gif209_globaldelay', document.getElementById('globalDelayInput').value);
                 localStorage.setItem('gif209_wraprec', document.getElementById('wrapWithRec').checked ? '1' : '0');
+                localStorage.setItem('gif209_zigzag', isZigzagOn() ? '1' : '0');
+                localStorage.setItem('gif209_fold', document.getElementById('zigzagFold').value);
             } catch (e) {}
         }
 
@@ -394,6 +413,8 @@
                 const br = localStorage.getItem('gif209_brightness');
                 const gd = localStorage.getItem('gif209_globaldelay');
                 const wr = localStorage.getItem('gif209_wraprec');
+                const zz = localStorage.getItem('gif209_zigzag');
+                const fd = localStorage.getItem('gif209_fold');
                 if (ch !== null) document.getElementById('channelsCount').value = ch;
                 if (px !== null) document.getElementById('pixelsPerChannel').value = px;
                 if (br !== null) {
@@ -401,6 +422,11 @@
                     document.getElementById('brightnessVal').textContent = Math.round(parseInt(br)) + '%';
                 }
                 if (gd !== null) document.getElementById('globalDelayInput').value = gd;
+                if (fd !== null) document.getElementById('zigzagFold').value = fd;
+                if (zz === '1') {
+                    document.getElementById('zigzagEnable').checked = true;
+                    onZigzagToggle();
+                }
                 if (wr !== null) document.getElementById('wrapWithRec').checked = (wr === '1');
             } catch (e) {}
         }
@@ -409,6 +435,128 @@
             const channels = parseInt(document.getElementById('channelsCount').value) || 19;
             const pixels = parseInt(document.getElementById('pixelsPerChannel').value) || 100;
             return { channels, pixels };
+        }
+
+        // ===== ZIGZAG (Serpentine fold) =====
+        function isZigzagOn() {
+            return !!(document.getElementById('zigzagEnable') && document.getElementById('zigzagEnable').checked);
+        }
+        function getFold() {
+            if (!isZigzagOn()) return 1;
+            const f = parseInt(document.getElementById('zigzagFold').value) || 2;
+            return Math.max(2, Math.min(8, f));
+        }
+        function getVisualSettings() {
+            const { channels, pixels } = getSettings();
+            const fold = getFold();
+            const visRows = channels * fold;
+            const visCols = Math.floor(pixels / fold);
+            const remainder = pixels - (visCols * fold);
+            return { channels, pixels, fold, visRows, visCols, remainder };
+        }
+        function onZigzagToggle() {
+            const on = isZigzagOn();
+            const foldInput = document.getElementById('zigzagFold');
+            const foldLabel = document.getElementById('foldLabel');
+            const help = document.getElementById('zigzagHelp');
+            foldInput.disabled = !on;
+            foldLabel.style.opacity = on ? '1' : '0.4';
+            foldLabel.style.pointerEvents = on ? 'auto' : 'none';
+            help.style.display = on ? 'block' : 'none';
+            updateZigzagUI();
+            try { localStorage.setItem('gif209_zigzag', on ? '1' : '0'); } catch (e) {}
+            try { localStorage.setItem('gif209_fold', document.getElementById('zigzagFold').value); } catch (e) {}
+        }
+        function updateZigzagUI() {
+            const info = document.getElementById('visualSizeInfo');
+            const schematic = document.getElementById('zigzagSchematic');
+            const remEl = document.getElementById('zigzagRemainder');
+            if (!info) return;
+            if (!isZigzagOn()) {
+                const { channels, pixels } = getSettings();
+                info.textContent = `Visual: ${channels} × ${pixels} (no zigzag)`;
+                info.style.color = '#8a9aba';
+                if (schematic) schematic.textContent = '';
+                if (remEl) remEl.style.display = 'none';
+                return;
+            }
+            const s = getVisualSettings();
+            info.textContent = `Visual: ${s.visRows} rows × ${s.visCols} cols`;
+            info.style.color = '#8aba9a';
+            // Simple schematic text
+            if (schematic) {
+                const seg = s.visCols;
+                let lines = [];
+                for (let f = 0; f < Math.min(s.fold, 4); f++) {
+                    const start = f * seg;
+                    const end = start + seg - 1;
+                    if (f % 2 === 0) {
+                        lines.push(`Row ${f + 1}: px ${start}→${end} (L→R)`);
+                    } else {
+                        lines.push(`Row ${f + 1}: px ${end}→${start} (R→L)`);
+                    }
+                }
+                if (s.fold > 4) lines.push(`… (+${s.fold - 4} more folds per channel)`);
+                lines.push(`→ ${s.channels} physical channels × ${s.fold} folds = ${s.visRows} visual rows`);
+                schematic.innerHTML = lines.join('<br>');
+            }
+            if (remEl) {
+                if (s.remainder > 0) {
+                    remEl.style.display = 'block';
+                    remEl.textContent = `⚠️ ${s.remainder} pixel(s) at the end of each channel are unused (P not divisible by Fold).`;
+                } else {
+                    remEl.style.display = 'none';
+                }
+            }
+            try { localStorage.setItem('gif209_fold', document.getElementById('zigzagFold').value); } catch (e) {}
+        }
+        // Map visual (row, col) → physical (channel, pixelIndex)
+        function visualToPhysical(vRow, vCol, fold, visCols) {
+            const ch = Math.floor(vRow / fold);
+            const localRow = vRow % fold;
+            let px;
+            if (localRow % 2 === 0) {
+                px = localRow * visCols + vCol;           // L → R
+            } else {
+                px = localRow * visCols + (visCols - 1 - vCol); // R → L
+            }
+            return { channel: ch, pixel: px };
+        }
+        // Convert a visual matrix (visRows × visCols) into physical matrix (channels × pixels)
+        function visualMatrixToPhysical(visMatrix, channels, pixels, fold) {
+            const visRows = visMatrix.length;
+            const visCols = visMatrix[0] ? visMatrix[0].length : 0;
+            const phys = [];
+            for (let c = 0; c < channels; c++) {
+                const row = [];
+                for (let p = 0; p < pixels; p++) row.push({ r: 0, g: 0, b: 0 });
+                phys.push(row);
+            }
+            for (let vr = 0; vr < visRows; vr++) {
+                for (let vc = 0; vc < visCols; vc++) {
+                    const { channel, pixel } = visualToPhysical(vr, vc, fold, visCols);
+                    if (channel < channels && pixel < pixels) {
+                        phys[channel][pixel] = visMatrix[vr][vc] || { r: 0, g: 0, b: 0 };
+                    }
+                }
+            }
+            return phys;
+        }
+        // Expand physical matrix back to visual for preview
+        function physicalMatrixToVisual(physMatrix, fold, visCols) {
+            const channels = physMatrix.length;
+            const visRows = channels * fold;
+            const vis = [];
+            for (let vr = 0; vr < visRows; vr++) {
+                const row = [];
+                for (let vc = 0; vc < visCols; vc++) {
+                    const { channel, pixel } = visualToPhysical(vr, vc, fold, visCols);
+                    const c = (physMatrix[channel] && physMatrix[channel][pixel]) ? physMatrix[channel][pixel] : { r: 0, g: 0, b: 0 };
+                    row.push({ r: c.r, g: c.g, b: c.b });
+                }
+                vis.push(row);
+            }
+            return vis;
         }
 
         function isRbgMode() { return document.getElementById('rbgToggle').checked; }
@@ -459,6 +607,18 @@
                 matrix.push(row);
             }
             return matrix;
+        }
+
+        // Smart extract: if zigzag is on, sample the VISUAL grid then fold into physical channels
+        function extractPhysicalMatrixFromCanvas(canvas) {
+            const { channels, pixels, fold, visRows, visCols } = getVisualSettings();
+            if (!isZigzagOn() || fold <= 1) {
+                return extractMatrixFromCanvas(canvas, channels, pixels);
+            }
+            // Sample image into visual dimensions
+            const visMatrix = extractMatrixFromCanvas(canvas, visRows, visCols);
+            // Fold into physical layout with serpentine mapping
+            return visualMatrixToPhysical(visMatrix, channels, pixels, fold);
         }
 
         function generateHexLines(matrix, channels, pixels, rbgMode) {
@@ -706,17 +866,17 @@
         function applyBrightnessToCurrentImage() {
             if (!currentDisplayImage) return;
             const brightness = getBrightness();
-            document.getElementById('brightnessVal').textContent = Math.round(brightness * 50) + '%';
+            document.getElementById('brightnessVal').textContent = Math.round(brightness * 100) + '%';
             const adjustedCanvas = applyBrightnessToImage(currentDisplayImage, brightness);
             ctx.clearRect(0, 0, 800, 450);
             ctx.drawImage(adjustedCanvas, 0, 0);
             if (frameData.length > 0 && currentFrameIndex < frameData.length) {
                 const f = frameData[currentFrameIndex];
-                const settings = getSettings();
-                const { channels, pixels } = settings;
-                const newMatrix = extractMatrixFromCanvas(adjustedCanvas, channels, pixels);
+                const { channels, pixels } = getSettings();
+                const newMatrix = extractPhysicalMatrixFromCanvas(adjustedCanvas);
                 f.matrix = newMatrix;
-                pixelMatrix = newMatrix;
+                // For preview: show visual layout when zigzag is on
+                pixelMatrix = (isZigzagOn() ? physicalMatrixToVisual(newMatrix, getFold(), getVisualSettings().visCols) : newMatrix);
                 renderGridPreview();
                 const rbgMode = isRbgMode();
                 f.lines = generateHexLines(newMatrix, channels, pixels, rbgMode);
@@ -756,7 +916,7 @@
         function pushGifFrame(source, wait) {
             const { channels, pixels } = getSettings();
             const adj = applyBrightnessToImage(source, getBrightness());
-            const matrix = extractMatrixFromCanvas(adj, channels, pixels);
+            const matrix = extractPhysicalMatrixFromCanvas(adj);
             const lines = generateHexLines(matrix, channels, pixels, isRbgMode());
             const idx = frameData.length ? currentFrameIndex + 1 : 0;
             frameData.splice(idx, 0, { matrix, wait, lines, image: null, isManual: false });
@@ -833,11 +993,10 @@
 
         function addCurrentImageAsFrame() {
             if (!currentDisplayImage) { alert('⚠️ No image loaded.'); return; }
-            const settings = getSettings();
-            const { channels, pixels } = settings;
+            const { channels, pixels } = getSettings();
             const brightness = getBrightness();
             const adjustedCanvas = applyBrightnessToImage(currentDisplayImage, brightness);
-            const matrix = extractMatrixFromCanvas(adjustedCanvas, channels, pixels);
+            const matrix = extractPhysicalMatrixFromCanvas(adjustedCanvas);
             const rbgMode = isRbgMode();
             const lines = generateHexLines(matrix, channels, pixels, rbgMode);
             const wait = 0;
@@ -848,7 +1007,8 @@
             document.getElementById('frameSlider').value = currentFrameIndex;
             document.getElementById('frameLabel').textContent = `${currentFrameIndex+1} / ${frameData.length}`;
             document.getElementById('frameCount').textContent = `Frames: ${frameData.length}`;
-            pixelMatrix = matrix;
+            // Preview uses visual layout when zigzag is active
+            pixelMatrix = (isZigzagOn() ? physicalMatrixToVisual(matrix, getFold(), getVisualSettings().visCols) : matrix);
             showFrame(currentFrameIndex);
             rebuildAllFramesText();
             updateStats();
@@ -919,23 +1079,29 @@
         function showFrame(idx) {
             if (idx < 0 || idx >= frameData.length) return;
             const f = frameData[idx];
+            // Decide what matrix to show in the round-pixel preview
+            let previewMatrix = f.matrix;
+            if (isZigzagOn() && f.matrix && f.matrix.length) {
+                const { fold, visCols } = getVisualSettings();
+                previewMatrix = physicalMatrixToVisual(f.matrix, fold, visCols);
+            }
             if (f.isManual) {
-                const tempCanvas = matrixToCanvas(f.matrix);
+                const tempCanvas = matrixToCanvas(previewMatrix);
                 ctx.clearRect(0, 0, 800, 450);
                 ctx.drawImage(tempCanvas, 0, 0);
-                pixelMatrix = f.matrix;
+                pixelMatrix = previewMatrix;
             } else {
                 if (f.image) {
                     const brightness = getBrightness();
                     const brightCanvas = applyBrightnessToImage(f.image, brightness);
                     ctx.clearRect(0, 0, 800, 450);
                     ctx.drawImage(brightCanvas, 0, 0);
-                    pixelMatrix = f.matrix;
+                    pixelMatrix = previewMatrix;
                 } else {
-                    const tempCanvas = matrixToCanvas(f.matrix);
+                    const tempCanvas = matrixToCanvas(previewMatrix);
                     ctx.clearRect(0, 0, 800, 450);
                     ctx.drawImage(tempCanvas, 0, 0);
-                    pixelMatrix = f.matrix;
+                    pixelMatrix = previewMatrix;
                 }
             }
             renderGridPreview();
@@ -1361,6 +1527,7 @@
         window.addEventListener('resize', () => { initPixelCanvas(); });
 
         loadSettings();
+        updateZigzagUI();
 
         // Pixel editor takes Channels / Pixels-per-CH from the Image Converter (which is saved)
         function syncEditorSizeFromConverter() {
@@ -1648,12 +1815,13 @@ let edRz = null;
 window.addEventListener('resize', () => { clearTimeout(edRz); edRz = setTimeout(() => { if (document.getElementById('tab-matrix').classList.contains('active')) initPixelCanvas(); }, 200); });
 </script>
 <script>
-/* ===== Direct send: SoifGo Bluetooth sub, line by line, waits for "next" ===== */
+/* ===== Line-by-line send: Bluetooth or USB Serial, waits for "next" ===== */
 (function () {
     const BT_ICON = '<svg width="14" height="18" viewBox="0 0 14 18" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px;"><path d="M1.5 5l11 8-5.5 4.5V.5L12.5 5l-11 8"/></svg>';
-    const ACK = 'next';          // word the microcontroller answers after every line
-    const TIMEOUT_MS = 10000;    // stop if no "next" arrives within this time
+    const ACK = 'next';
+    const TIMEOUT_MS = 10000;
     let queue = [], idx = 0, running = false, waiting = false, rxBuf = '', timer = null;
+    let transport = 'bt';   // 'bt' or 'usb'
     const $ = id => document.getElementById(id);
 
     function status(t, color) { const s = $('sendStatus'); s.textContent = t; s.style.color = color || '#4aba6a'; }
@@ -1664,39 +1832,76 @@ window.addEventListener('resize', () => { clearTimeout(edRz); edRz = setTimeout(
         bridgeName = 'none'; return null;
     }
     let lastRx = '(nothing received yet)', rxCount = 0;
-    function dbg() { return ' | bridge: ' + bridgeName + ' | RX#' + rxCount + ': ' + lastRx; }
+    function dbg() { return ' | ' + transport.toUpperCase() + ' | bridge: ' + bridgeName + ' | RX#' + rxCount + ': ' + lastRx; }
     function paint() {
         const n = queue.length, done = Math.min(idx, n);
         $('directFill').style.width = (n ? done * 100 / n : 0) + '%';
-        const btn = $('directBtn');
-        btn.innerHTML = running ? `⏹ Stop ${done}/${n}` : BT_ICON + 'Direct';
-        btn.style.background = running ? '#8a2a2a' : '#8a4a1a';
+        const btBtn = $('directBtn');
+        const usbBtn = $('usbBtn');
+        if (running) {
+            if (transport === 'bt') {
+                btBtn.innerHTML = `⏹ Stop ${done}/${n}`;
+                btBtn.style.background = '#8a2a2a';
+                usbBtn.disabled = true;
+            } else {
+                usbBtn.innerHTML = `⏹ Stop ${done}/${n}`;
+                usbBtn.style.background = '#8a2a2a';
+                btBtn.disabled = true;
+            }
+        } else {
+            btBtn.innerHTML = BT_ICON + 'BT';
+            btBtn.style.background = '#8a4a1a';
+            btBtn.disabled = false;
+            usbBtn.innerHTML = '🔌 USB';
+            usbBtn.style.background = '#1a5a6a';
+            usbBtn.disabled = false;
+        }
     }
     function info(t) { $('directInfo').textContent = t || ''; }
     function end(msg, color) {
         running = false; waiting = false; clearTimeout(timer); timer = null;
         paint(); status(msg, color); info(msg);
     }
+    function sendLine(line) {
+        const b = bridge();
+        if (!b) throw new Error('no bridge');
+        if (transport === 'usb') {
+            // USB does NOT append CR+LF — we must add \n ourselves
+            b.CallSub('html_usb_rx', true, line + '\n');
+        } else {
+            // Bluetooth: SoifGo appends CR+LF itself
+            b.CallSub('html_bluetooth_rx', true, line);
+        }
+    }
     function sendCurrent() {
         if (!running) return;
-        if (idx >= queue.length) { end('✅ Direct send finished (' + queue.length + ' lines)'); return; }
+        if (idx >= queue.length) {
+            end('✅ ' + transport.toUpperCase() + ' send finished (' + queue.length + ' lines)');
+            return;
+        }
         const line = queue[idx];
         rxBuf = ''; waiting = true;
         try {
-            bridge().CallSub('html_bluetooth_rx', true, line);   // SoifGo appends CR+LF itself
-        } catch (e) { end('⚠️ Send failed at line ' + (idx + 1), '#aa6a4a'); return; }
-        if (/^LOOP$/i.test(line)) {                       // LOOP never returns until STOP: no "next" to wait for
-            idx++; end('✅ Direct send finished — LOOP started on the device'); return;
+            sendLine(line);
+        } catch (e) {
+            end('⚠️ Send failed at line ' + (idx + 1), '#aa6a4a');
+            return;
+        }
+        if (/^LOOP$/i.test(line)) {
+            idx++;
+            end('✅ ' + transport.toUpperCase() + ' send finished — LOOP started on the device');
+            return;
         }
         paint();
         info('Line ' + (idx + 1) + '/' + queue.length + ': ' + (line.length > 40 ? line.slice(0, 40) + '…' : line) + dbg());
-        status('📤 Sending ' + (idx + 1) + '/' + queue.length, '#e0a04a');
+        status('📤 ' + transport.toUpperCase() + ' ' + (idx + 1) + '/' + queue.length, '#e0a04a');
         clearTimeout(timer);
         timer = setTimeout(() => {
             if (!running || !waiting) return;
             const last = idx === queue.length - 1;
+            const linkName = transport === 'usb' ? 'USB Serial' : 'Bluetooth';
             end(last ? '⚠️ All lines sent, but the last "' + ACK + '" did not arrive'
-                     : '⚠️ No "' + ACK + '" after line ' + (idx + 1) + '/' + queue.length + ' — stopped. Check Bluetooth.', '#aa6a4a');
+                     : '⚠️ No "' + ACK + '" after line ' + (idx + 1) + '/' + queue.length + ' — stopped. Check ' + linkName + '.', '#aa6a4a');
             info(($('directInfo').textContent || '') + dbg());
         }, TIMEOUT_MS);
     }
@@ -1707,29 +1912,46 @@ window.addEventListener('resize', () => { clearTimeout(edRz); edRz = setTimeout(
         setTimeout(sendCurrent, 0);
     }
 
-    // Receive callback of SoifGo Bluetooth (name looks swapped; this is the RECEIVE one)
-    const prevRx = window.html_bluetooth_tx;
-    window.html_bluetooth_tx = function (data) {
-        try { if (typeof prevRx === 'function') prevRx(data); } catch (e) {}
+    function onRxData(data) {
         rxCount++; lastRx = String(data).replace(/\r/g,'\\r').replace(/\n/g,'\\n').slice(0, 60);
         if ($('directBox').style.display !== 'none' && running) info('Line ' + (idx + 1) + '/' + queue.length + dbg());
         if (!running || !waiting) return;
-        if (/error|FULL|SD not ready|SD init FAIL/i.test(String(data))) {   // device reported a problem
-            end('⚠️ Device error at line ' + (idx + 1) + ': ' + String(data).trim().slice(0, 60), '#aa6a4a'); return;
+        if (/error|FULL|SD not ready|SD init FAIL/i.test(String(data))) {
+            end('⚠️ Device error at line ' + (idx + 1) + ': ' + String(data).trim().slice(0, 60), '#aa6a4a');
+            return;
         }
-        rxBuf = (rxBuf + String(data)).toLowerCase().slice(-200);   // "next" may arrive in pieces
+        rxBuf = (rxBuf + String(data)).toLowerCase().slice(-200);
         const i = rxBuf.indexOf(ACK);
         if (i >= 0) { rxBuf = rxBuf.slice(i + ACK.length); gotAck(); }
+    }
+
+    // Bluetooth receive (name is swapped)
+    const prevBtRx = window.html_bluetooth_tx;
+    window.html_bluetooth_tx = function (data) {
+        try { if (typeof prevBtRx === 'function') prevBtRx(data); } catch (e) {}
+        onRxData(data);
     };
 
-    window.toggleDirectSend = function () {
-        if (running) { end('⏹ Stopped at line ' + (idx + 1) + '/' + queue.length, '#aa6a4a'); return; }
+    // USB Serial receive (name is swapped)
+    const prevUsbRx = window.html_usb_tx;
+    window.html_usb_tx = function (data) {
+        try { if (typeof prevUsbRx === 'function') prevUsbRx(data); } catch (e) {}
+        onRxData(data);
+    };
+
+    window.toggleDirectSend = function (mode) {
+        if (running) {
+            end('⏹ Stopped at line ' + (idx + 1) + '/' + queue.length, '#aa6a4a');
+            return;
+        }
         if (!lastOutput) { alert('No data to send.'); return; }
         if (!bridge()) { status('⚠️ SoifGo not available', '#8a9aba'); return; }
-        queue = lastOutput.split(/\r?\n/).map(l => l.trim()).filter(Boolean);   // snapshot
+        transport = (mode === 'usb') ? 'usb' : 'bt';
+        queue = lastOutput.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
         if (!queue.length) { alert('No data to send.'); return; }
         idx = 0; running = true;
         $('directBox').style.display = 'block';
+        $('directFill').style.background = transport === 'usb' ? '#2a8aaa' : '#e08a2a';
         sendCurrent();
     };
 })();
