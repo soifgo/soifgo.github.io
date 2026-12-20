@@ -726,32 +726,54 @@
         <p>With WS2811 strips, two colors (green and blue) can appear swapped compared to the design. This is normal for this type of strip and is <strong>not a fault</strong>, so there is nothing to worry about. In the web app inside SoifGo (with any send method), simply tick the <strong>RBG (WS2811)</strong> option so the generated file matches your strip, then send it again.</p>
     </div>
 
-    <h2>Zigzag / Serpentine Layout (More Visual Rows)</h2>
+    <h2>Zigzag Layout (More Visual Rows)</h2>
     <div class="card">
-        <p>The GIF209 hardware has <strong>19 physical channels</strong>. The web app adds a <strong>Zigzag (Serpentine)</strong> mode so you can fold each channel into several visual rows and build a taller matrix without changing the board.</p>
+        <p>The GIF209 hardware has <strong>19 physical channels</strong>. The web app can fold each channel into several visual rows so you can build a taller matrix without changing the board.</p>
 
-        <p><strong>How it works:</strong> you keep the physical settings (Channels × Pixels/CH). When Zigzag is ON, you choose a Fold value (2–8). The app then shows the visual size:</p>
+        <p><strong>How it works:</strong> keep the physical settings (Channels × Pixels/CH). Choose a Zigzag mode and a Fold value (2–8). The app shows the visual size:</p>
         <ul>
             <li>Visual rows = Channels × Fold</li>
             <li>Visual columns = floor(Pixels ÷ Fold)</li>
         </ul>
         <p>Example: 19 channels × 255 pixels, Fold = 3 → <strong>57 visual rows × 85 columns</strong>.</p>
 
-        <p>Wiring follows a classic serpentine pattern on each channel:</p>
+        <h3>Two wiring modes (must match the web app option)</h3>
+        <p>The data input of a WS2812 strip is always at one end of that segment. How you connect the rows decides which software mode you must select. In the web app the modes are labeled <strong>⇄ Serpentine</strong> and <strong>⟶⟶ Forward</strong> (tap the <strong>?</strong> next to Zigzag for a short reminder and a link back to this page).</p>
+
+        <p><strong>1) ⇄ Serpentine — short U wiring (recommended)</strong></p>
         <ul>
-            <li>Odd visual rows (1, 3, 5…): Left → Right</li>
-            <li>Even visual rows (2, 4, 6…): Right → Left</li>
+            <li>Odd visual rows: in → out (Left → Right)</li>
+            <li>Even visual rows: out ← in (Right → Left)</li>
+            <li>Because the strip input stays on the left of the physical part, <strong>even rows must be mounted reversed (head-to-tail)</strong>.</li>
+            <li>Connect with a short U-turn from the end of row N to the end of row N+1.</li>
+            <li>In the web app choose <strong>⇄ Serpentine</strong>.</li>
         </ul>
 
-        <p><strong>One channel, Fold = 3:</strong></p>
-        <img src="ch1.jpg" alt="WS2812 strip zigzag wiring for one channel (Fold=3): three rows with U-turns at both ends" loading="lazy" style="max-width:min(100%,420px);margin-left:auto;margin-right:auto;">
+        <p><strong>One channel, Fold = 3 (Serpentine):</strong></p>
+        <img src="ch1.jpg" alt="WS2812 strip zigzag, Fold=3, serpentine: even row reversed, short U-turns" loading="lazy" style="max-width:min(100%,420px);margin-left:auto;margin-right:auto;">
 
-        <p><strong>Four channels, each Fold = 3:</strong></p>
-        <img src="ch4.jpg" alt="Four physical channels (CH1–CH4), each wired as three serpentine rows" loading="lazy" style="max-width:min(100%,520px);margin-left:auto;margin-right:auto;">
+        <p><strong>Four channels, each Fold = 3 (Serpentine):</strong></p>
+        <img src="ch4.jpg" alt="Four physical channels CH1–CH4, each serpentine with three rows" loading="lazy" style="max-width:min(100%,520px);margin-left:auto;margin-right:auto;">
 
-        <p>The web app maps the visual matrix to this physical layout automatically when you convert an image or generate hex commands. When Zigzag is OFF (default), behaviour is unchanged: one channel = one visual row.</p>
+        <p><strong>2) ⟶⟶ Forward — all rows the same direction</strong></p>
+        <ul>
+            <li>Every visual row runs in → out (Left → Right). No reverse in software.</li>
+            <li>Mount every row the same way — do <strong>not</strong> reverse even rows.</li>
+            <li>Wire the <strong>end</strong> of row N to the <strong>start</strong> of row N+1.</li>
+            <li>In the web app choose <strong>⟶⟶ Forward</strong>.</li>
+        </ul>
+        <p><strong>Trade-off:</strong> the jump from the end of one row to the start of the next is a longer data wire. Longer signal runs pick up more noise and are more sensitive to ground quality, cable type and speed. Prefer short wires, a solid common ground, and if needed a level shifter close to the first LED. For most builds <strong>⇄ Serpentine</strong> stays simpler and more robust.</p>
 
-        <p><strong>Note:</strong> the web app itself is open and editable. You can raise the channel or pixel limits beyond the GIF209 hardware if you later move to a more powerful microcontroller. The send options in the app are <strong>Note</strong>, <strong>BT</strong> and <strong>USB Serial</strong>.</p>
+        <p><strong>One channel, Fold = 3 (Forward):</strong></p>
+        <img src="ch11.jpg" alt="WS2812 strip zigzag, Fold=3, forward: all rows same direction, end-to-start jump wires" loading="lazy" style="max-width:min(100%,420px);margin-left:auto;margin-right:auto;">
+
+        <p><strong>Four channels, each Fold = 3 (Forward):</strong></p>
+        <img src="ch44.jpg" alt="Four physical channels CH1–CH4, each forward-wired with three rows" loading="lazy" style="max-width:min(100%,520px);margin-left:auto;margin-right:auto;">
+
+        <p>If the physical wiring and the selected mode do not match, every other row of the image will look mirrored.</p>
+        <p>When Zigzag is <strong>Off</strong>, behaviour is unchanged: one channel = one visual row.</p>
+
+        <p><strong>Note:</strong> the web app is open and editable. You can raise channel or pixel limits beyond the GIF209 hardware if you later use a stronger microcontroller. Send options: <strong>Note</strong>, <strong>BT</strong>, <strong>USB Serial</strong>.</p>
     </div>
 
     <h2>Safety Warning</h2>

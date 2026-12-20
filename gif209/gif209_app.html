@@ -107,21 +107,34 @@
                     <label>Pixels/CH</label>
                     <input type="number" id="pixelsPerChannel" value="100" min="1" max="256" oninput="validateInput(this, 1, 256, 'Pixels/CH'); updateZigzagUI()" onfocus="this.select()" />
                 </div>
-                <!-- ===== ZIGZAG (Serpentine) ===== -->
+                <!-- ===== ZIGZAG ===== -->
                 <div class="row" style="margin-top:8px; gap:10px; flex-wrap:wrap; align-items:center;">
-                    <label class="rbg-toggle" style="background:#0a0e1a; border-color:#3a5a7a;">
-                        <input type="checkbox" id="zigzagEnable" onchange="onZigzagToggle()" />
-                        <span style="color:#8ab0d0;">🔀 Zigzag</span>
-                    </label>
+                    <label style="font-size:13px;color:#8ab0d0;min-width:auto;">Zigzag</label>
+                    <select id="zigzagMode" onchange="onZigzagToggle()" style="background:#0a0e1a;border:1px solid #3a5a7a;color:#c0d0e8;border-radius:8px;padding:6px 10px;font-size:13px;min-height:36px;">
+                        <option value="off">Off</option>
+                        <option value="serpentine">⇄ Serpentine</option>
+                        <option value="forward">⟶⟶ Forward</option>
+                    </select>
+                    <button type="button" id="zigzagHelpBtn" onclick="toggleZigzagHelpPopup()" title="Zigzag help" style="flex:0 0 auto;min-width:36px;min-height:36px;padding:0;border-radius:50%;background:#1a2a3a;border:1px solid #3a5a7a;color:#8ab0d0;font-size:16px;font-weight:700;cursor:pointer;">?</button>
                     <label id="foldLabel" style="opacity:0.4; pointer-events:none;">Fold
                         <input type="number" id="zigzagFold" value="2" min="2" max="8" style="width:52px;" oninput="updateZigzagUI()" onfocus="this.select()" disabled />
                     </label>
                     <span id="visualSizeInfo" style="font-size:13px; color:#8aba9a; background:#0a1a12; padding:4px 12px; border-radius:12px; border:1px solid #2a4a3a;">Visual: —</span>
                 </div>
+                <div id="zigzagHelpPopup" style="display:none; font-size:12px; color:#b0c0d8; background:#0a121a; border:1px solid #3a5a7a; border-radius:8px; padding:10px 12px; margin-top:6px; line-height:1.55;">
+                    <div style="margin-bottom:8px;"><strong style="color:#8ab0d0;">⇄ Serpentine</strong> — alternate row direction:<br>
+                    <code style="color:#9abada">in → out<br>out ← in<br>in → out</code><br>
+                    Mount even rows reversed (head-to-tail). Short U-turn wires. Matches the wiring photos in the docs.</div>
+                    <div style="margin-bottom:8px;"><strong style="color:#8ab0d0;">⟶⟶ Forward</strong> — every row same direction:<br>
+                    <code style="color:#9abada">in → out<br>in → out<br>in → out</code><br>
+                    Do not reverse strips. Wire the end of each row to the start of the next (longer data wires; more chance of noise on long runs).</div>
+                    <div>Pick the mode that matches how the strips are mounted. Wrong mode mirrors every other row.</div>
+                    <div style="margin-top:8px;"><a href="https://soifgo.github.io/gif209/gif209.html" target="_blank" rel="noopener" style="color:#4ab0e0;">GIF209 – Open Source STM32 WS2812 LED Controller (19 Channels)</a></div>
+                </div>
                 <div id="zigzagHelp" style="display:none; font-size:12px; color:#7a9aba; background:#0a121a; border:1px solid #1a2a3a; border-radius:8px; padding:8px 12px; margin-top:6px; line-height:1.5;">
                     <div id="zigzagSchematic" style="margin-bottom:4px;"></div>
                     <div id="zigzagRemainder" style="color:#ccaa66; display:none;"></div>
-                    <div style="margin-top:4px; color:#5a7a9a;">Odd visual rows: Left → Right &nbsp;|&nbsp; Even visual rows: Right → Left</div>
+                    <div id="zigzagModeHint" style="margin-top:4px; color:#5a7a9a;"></div>
                 </div>
                 <div class="row" style="justify-content:space-between;">
                     <label class="file-label" for="imageInput">📂 Choose Image <span class="badge" id="fileCountBadge">0</span></label>
@@ -351,7 +364,7 @@
         </div>
     </div>
 
-    <div class="footer">⚡ Built with the help of <strong>DeepSeek</strong>, <strong>Gemini</strong> &amp; <strong>Claude</strong> · Last edit by <strong>Grok</strong> (Zigzag + USB Serial) · GIF209 · Round Pixels · 2026</div>
+    <div class="footer">⚡ Built with the help of <strong>DeepSeek</strong>, <strong>Gemini</strong> &amp; <strong>Claude</strong> · Last edit by <strong>Grok</strong> (Zigzag Serpentine/Forward + USB) · GIF209 · Round Pixels · 2026</div>
 
     <script>
         // ============================================================
@@ -401,7 +414,7 @@
                 localStorage.setItem('gif209_brightness', document.getElementById('brightnessSlider').value);
                 localStorage.setItem('gif209_globaldelay', document.getElementById('globalDelayInput').value);
                 localStorage.setItem('gif209_wraprec', document.getElementById('wrapWithRec').checked ? '1' : '0');
-                localStorage.setItem('gif209_zigzag', isZigzagOn() ? '1' : '0');
+                localStorage.setItem('gif209_zigzag', getZigzagMode());
                 localStorage.setItem('gif209_fold', document.getElementById('zigzagFold').value);
             } catch (e) {}
         }
@@ -423,10 +436,10 @@
                 }
                 if (gd !== null) document.getElementById('globalDelayInput').value = gd;
                 if (fd !== null) document.getElementById('zigzagFold').value = fd;
-                if (zz === '1') {
-                    document.getElementById('zigzagEnable').checked = true;
-                    onZigzagToggle();
-                }
+                if (zz === '1' || zz === 'serpentine') document.getElementById('zigzagMode').value = 'serpentine';
+                else if (zz === 'forward') document.getElementById('zigzagMode').value = 'forward';
+                else document.getElementById('zigzagMode').value = 'off';
+                onZigzagToggle();
                 if (wr !== null) document.getElementById('wrapWithRec').checked = (wr === '1');
             } catch (e) {}
         }
@@ -437,10 +450,17 @@
             return { channels, pixels };
         }
 
-        // ===== ZIGZAG (Serpentine fold) =====
-        function isZigzagOn() {
-            return !!(document.getElementById('zigzagEnable') && document.getElementById('zigzagEnable').checked);
+        // ===== ZIGZAG =====
+        // mode: 'off' | 'serpentine' (L↔R) | 'forward' (all L→R)
+        function getZigzagMode() {
+            const el = document.getElementById('zigzagMode');
+            return el ? el.value : 'off';
         }
+        function isZigzagOn() {
+            const m = getZigzagMode();
+            return m === 'serpentine' || m === 'forward';
+        }
+        function isSerpentine() { return getZigzagMode() === 'serpentine'; }
         function getFold() {
             if (!isZigzagOn()) return 1;
             const f = parseInt(document.getElementById('zigzagFold').value) || 2;
@@ -452,7 +472,12 @@
             const visRows = channels * fold;
             const visCols = Math.floor(pixels / fold);
             const remainder = pixels - (visCols * fold);
-            return { channels, pixels, fold, visRows, visCols, remainder };
+            return { channels, pixels, fold, visRows, visCols, remainder, mode: getZigzagMode() };
+        }
+        function toggleZigzagHelpPopup() {
+            const p = document.getElementById('zigzagHelpPopup');
+            if (!p) return;
+            p.style.display = (p.style.display === 'none' || !p.style.display) ? 'block' : 'none';
         }
         function onZigzagToggle() {
             const on = isZigzagOn();
@@ -464,13 +489,14 @@
             foldLabel.style.pointerEvents = on ? 'auto' : 'none';
             help.style.display = on ? 'block' : 'none';
             updateZigzagUI();
-            try { localStorage.setItem('gif209_zigzag', on ? '1' : '0'); } catch (e) {}
+            try { localStorage.setItem('gif209_zigzag', getZigzagMode()); } catch (e) {}
             try { localStorage.setItem('gif209_fold', document.getElementById('zigzagFold').value); } catch (e) {}
         }
         function updateZigzagUI() {
             const info = document.getElementById('visualSizeInfo');
             const schematic = document.getElementById('zigzagSchematic');
             const remEl = document.getElementById('zigzagRemainder');
+            const hint = document.getElementById('zigzagModeHint');
             if (!info) return;
             if (!isZigzagOn()) {
                 const { channels, pixels } = getSettings();
@@ -478,27 +504,33 @@
                 info.style.color = '#8a9aba';
                 if (schematic) schematic.textContent = '';
                 if (remEl) remEl.style.display = 'none';
+                if (hint) hint.textContent = '';
                 return;
             }
             const s = getVisualSettings();
+            const serp = isSerpentine();
             info.textContent = `Visual: ${s.visRows} rows × ${s.visCols} cols`;
             info.style.color = '#8aba9a';
-            // Simple schematic text
             if (schematic) {
                 const seg = s.visCols;
                 let lines = [];
                 for (let f = 0; f < Math.min(s.fold, 4); f++) {
                     const start = f * seg;
                     const end = start + seg - 1;
-                    if (f % 2 === 0) {
-                        lines.push(`Row ${f + 1}: px ${start}→${end} (L→R)`);
+                    if (serp && (f % 2 === 1)) {
+                        lines.push(`Row ${f + 1}:  out←in   px ${end}→${start}  (mount reversed)`);
                     } else {
-                        lines.push(`Row ${f + 1}: px ${end}→${start} (R→L)`);
+                        lines.push(`Row ${f + 1}:  in→out   px ${start}→${end}`);
                     }
                 }
                 if (s.fold > 4) lines.push(`… (+${s.fold - 4} more folds per channel)`);
                 lines.push(`→ ${s.channels} physical channels × ${s.fold} folds = ${s.visRows} visual rows`);
                 schematic.innerHTML = lines.join('<br>');
+            }
+            if (hint) {
+                hint.innerHTML = serp
+                    ? '⇄ Serpentine: even rows reversed, short U turns.'
+                    : '⟶⟶ Forward: all rows same way; longer end→start wires (watch noise).';
             }
             if (remEl) {
                 if (s.remainder > 0) {
@@ -515,10 +547,10 @@
             const ch = Math.floor(vRow / fold);
             const localRow = vRow % fold;
             let px;
-            if (localRow % 2 === 0) {
-                px = localRow * visCols + vCol;           // L → R
-            } else {
+            if (isSerpentine() && (localRow % 2 === 1)) {
                 px = localRow * visCols + (visCols - 1 - vCol); // R → L
+            } else {
+                px = localRow * visCols + vCol;                 // L → R
             }
             return { channel: ch, pixel: px };
         }
