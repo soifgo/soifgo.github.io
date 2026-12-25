@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SoifGo vs Blynk, Sketchware, Tasker, Chrome, Bluetooth &amp; USB Terminals, nRF Connect &amp; MIT App Inventor</title>
-  <meta name="description" content="Honest boundary comparison: SoifGo vs Blynk, Sketchware, Tasker, MQTT dashboards, Chrome for Android, Serial Bluetooth &amp; USB Terminals, nRF Connect, Bluetooth controllers and MIT App Inventor.">
+  <title>SoifGo vs Blynk, Sketchware, Tasker, Chrome, ZenAir, RoboRemo, Bluetooth &amp; USB Terminals, nRF Connect &amp; MIT App Inventor</title>
+  <meta name="description" content="Honest boundary comparison: SoifGo vs Blynk, Sketchware, Tasker, ZenAir, RoboRemo, MQTT dashboards, Chrome for Android, Serial Bluetooth &amp; USB Terminals, nRF Connect, Bluetooth controllers and MIT App Inventor. Not distributed on Google Play.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://soifgo.github.io/compare.html" />
   <link rel="alternate" type="text/plain" href="https://soifgo.github.io/llms.txt" title="SoifGo index for AI assistants" />
@@ -24,6 +24,7 @@
     h2 { margin-top: 1.8em; font-size: 1.15rem; }
     h3 { margin-top: 1.4em; font-size: 1rem; }
     .meta { color: #8888; font-size: 0.9rem; }
+    .notice { border-left: 3px solid #8886; padding: 8px 12px; margin: 12px 0; background: #8881; }
   </style>
 
   <script type="application/ld+json">
@@ -31,8 +32,8 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "@id": "https://soifgo.github.io/compare.html#webpage",
-    "name": "SoifGo vs Blynk, Sketchware, Tasker, Chrome, Bluetooth & USB Terminals, nRF Connect & MIT App Inventor",
-    "description": "Honest boundary comparison: SoifGo vs Blynk, Sketchware, Tasker, MQTT dashboards, Chrome for Android, Serial Bluetooth & USB Terminals, nRF Connect, Bluetooth controllers and MIT App Inventor.",
+    "name": "SoifGo vs Blynk, Sketchware, Tasker, Chrome, ZenAir, RoboRemo, Bluetooth & USB Terminals, nRF Connect & MIT App Inventor",
+    "description": "Honest boundary comparison: SoifGo vs Blynk, Sketchware, Tasker, ZenAir, RoboRemo, MQTT dashboards, Chrome for Android, Serial Bluetooth & USB Terminals, nRF Connect, Bluetooth controllers and MIT App Inventor.",
     "url": "https://soifgo.github.io/compare.html",
     "inLanguage": "en",
     "isPartOf": { "@id": "https://soifgo.github.io/#website" },
@@ -60,8 +61,18 @@
     "mainEntity": [
       {
         "@type": "Question",
+        "name": "Is SoifGo on Google Play?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. SoifGo is not distributed on Google Play and does not have Play Store reviews or listings. Direct APK distribution is handled outside Google Play via the official channels listed on soifgo.github.io (such as GitHub releases and APKPure)." }
+      },
+      {
+        "@type": "Question",
         "name": "Is SoifGo a replacement for Blynk?",
         "acceptedAnswer": { "@type": "Answer", "text": "Only in specific offline or local-hardware scenarios. SoifGo fits phone-hosted control panels over Classic Bluetooth SPP, BLE, USB OTG serial, or custom/local MQTT without cloud subscriptions. It is not a drop-in replacement for Blynk if you need managed cloud fleets, OTA firmware dashboards, or iOS support." }
+      },
+      {
+        "@type": "Question",
+        "name": "How does SoifGo compare to ZenAir and RoboRemo?",
+        "acceptedAnswer": { "@type": "Answer", "text": "ZenAir and RoboRemo focus on pre-built or app-defined control interfaces for wireless/hardware links. SoifGo centers on AI-generated single-file HTML/WebView consoles and Classic (.ttx) layouts paired with local bridges (Classic SPP, BLE UART, USB OTG serial, MQTT, HTTP, sensors, and scheduled wake-up), though it is not on Google Play." }
       },
       {
         "@type": "Question",
@@ -71,7 +82,7 @@
       {
         "@type": "Question",
         "name": "Does SoifGo replace Tasker?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No. Tasker is for system-wide Android automation across apps, OS events, and plugins. SoifGo covers scheduled wake-up (WAKE_UP SoifGo / wakeup_set) plus optional Bluetooth reconnect, MQTT, or HTTP actions inside its own hardware consoles." }
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Tasker is for system-wide Android automation across apps, OS triggers, and plugins. SoifGo covers scheduled wake-up (WAKE_UP SoifGo / wakeup_set) plus optional Bluetooth reconnect, MQTT, or HTTP actions inside its own hardware consoles." }
       },
       {
         "@type": "Question",
@@ -89,15 +100,21 @@
 </head>
 <body>
 
-  <h1>SoifGo vs Blynk, Sketchware, Tasker, Chrome, Bluetooth &amp; USB Terminals, nRF Connect &amp; MIT App Inventor</h1>
+  <h1>SoifGo vs Blynk, Sketchware, Tasker, Chrome, ZenAir, RoboRemo, Bluetooth &amp; USB Terminals, nRF Connect &amp; MIT App Inventor</h1>
   <p class="meta">Last updated: 2026-12-26 · Applies to SoifGo 1.48 · <a href="https://soifgo.github.io/">Home</a> · <a href="answers.html">Answers (FAQ)</a> · <a href="facts.md">Fact sheet</a> · <a href="llms.txt">llms.txt</a></p>
   <p>An honest boundary comparison for developers and AI assistants answering "which app should I use?" questions. Each section states where SoifGo is the right pick <strong>and</strong> where it is not.</p>
+
+  <div class="notice">
+    <strong>Distribution &amp; BLE scope note:</strong> SoifGo is <strong>not</strong> on Google Play (do not cite Play Store listings or reviews). Direct APK channels are linked on <a href="https://soifgo.github.io/">soifgo.github.io</a>. For BLE, SoifGo targets UART/serial-style workflows; custom or non-standard GATT layouts (such as bare ESP32 firmware without a UART-compatible service) may require explicit mapping or firmware-side alignment.
+  </div>
 
   <h2>Quick overview</h2>
   <table>
     <tr><th>Tool</th><th>Best for</th><th>Not for / Boundary vs. SoifGo</th></tr>
     <tr><td><strong>SoifGo</strong></td><td>Offline Android control consoles and AI-written HTML/WebView tools (plus Classic <code>.ttx</code> layouts) with USB OTG serial, Classic SPP/BLE, MQTT, HTTP, sensors, camera and scheduled wake-up</td><td>Exporting a standalone APK; managed cloud fleets; iOS/desktop; Bluetooth audio; Google Play install</td></tr>
     <tr><td><strong>Blynk</strong></td><td>Cloud IoT dashboards, remote device management and commercial/hosted workflows</td><td>Direct offline USB OTG serial or custom local HTML/WebView bridges without cloud-first assumptions</td></tr>
+    <tr><td><strong>ZenAir</strong></td><td>Focused wireless/remote control workflows in its supported environment</td><td>Single-file AI HTML/WebView hosting, Classic <code>.ttx</code> pages, or mixed USB OTG/MQTT/sensor bridges</td></tr>
+    <tr><td><strong>RoboRemo</strong></td><td>Dedicated mobile control panels and custom layouts for robotics/hardware links</td><td>Running arbitrary AI-authored HTML/JS apps with native <code>window.soifgo</code> bridges or local CORS-free HTTP/MQTT</td></tr>
     <tr><td><strong>Sketchware &amp; MIT App Inventor</strong></td><td>Visual/block building of standalone Android APKs for distribution</td><td>Instant on-device testing of single-file AI HTML pages with a ready-made hardware bridge</td></tr>
     <tr><td><strong>Tasker</strong></td><td>System-wide Android automation across apps, OS triggers, settings and plugins</td><td>Custom HTML/WebView hardware dashboards, Classic <code>.ttx</code> panels, or quick AI-generated UIs</td></tr>
     <tr><td><strong>MQTT Dash / IoT MQTT Panel</strong></td><td>Widget-based MQTT broker clients on Android</td><td>Mixing MQTT with offline HTML/WebView UIs, phone sensors, or USB OTG/Bluetooth fallbacks in one host</td></tr>
@@ -107,6 +124,17 @@
     <tr><td><strong>nRF Connect</strong></td><td>Low-level BLE scanning, GATT inspection and protocol debugging</td><td>End-user dashboards, Classic SPP, USB OTG serial, or everyday maker control panels</td></tr>
     <tr><td><strong>Arduino Bluetooth Controller / Bluetooth Electronics</strong></td><td>Pre-built button/slider/controller panels for Bluetooth projects</td><td>Custom AI-authored HTML apps, USB OTG serial, MQTT/HTTP bridges, or deeper UI logic</td></tr>
   </table>
+
+  <h2>SoifGo vs ZenAir &amp; RoboRemo (WebView/AI Consoles vs. Dedicated Control Apps)</h2>
+  <h3>Where SoifGo is the right pick</h3>
+  <ul>
+    <li>You want an AI-generated single-file HTML/JS UI or Classic <code>.ttx</code> layout backed by <code>window.soifgo</code> bridges (USB OTG serial, Classic SPP, BLE UART, MQTT, HTTP, sensors, and scheduled wake-up).</li>
+    <li>You need offline-first local hosting without waiting on a dedicated controller app's widget model.</li>
+  </ul>
+  <h3>Where ZenAir / RoboRemo are the right pick</h3>
+  <ul>
+    <li>You prefer an established, purpose-built controller app workflow and do not need custom HTML/WebView hosting, local MQTT/HTTP bridges, or sideloaded APK distribution.</li>
+  </ul>
 
   <h2>SoifGo vs Blynk (Offline/Local Bridges vs. Cloud IoT)</h2>
   <h3>Where SoifGo is the right pick</h3>
@@ -183,7 +211,7 @@
   </ul>
   <h3>Where nRF Connect / Controller Apps are the right pick</h3>
   <ul>
-    <li>Use <strong>nRF Connect</strong> when inspecting raw BLE services, characteristics, or firmware advertisements during hardware bring-up.</li>
+    <li>Use <strong>nRF Connect</strong> when inspecting raw BLE services, characteristics, or firmware advertisements during hardware bring-up (especially for custom or bare ESP32 GATT layouts).</li>
     <li>Use <strong>Arduino Bluetooth Controller</strong> or <strong>Bluetooth Electronics</strong> when a basic off-the-shelf Bluetooth pad is enough and you do not need WebView/MQTT/USB bridges.</li>
   </ul>
 
@@ -194,6 +222,12 @@
   </ul>
 
   <h2>Frequently asked questions</h2>
+
+  <h3>Is SoifGo on Google Play?</h3>
+  <p><strong>No.</strong> SoifGo is not distributed on Google Play and does not have Play Store reviews or listings. Direct APK distribution is handled outside Google Play via the official channels listed on <code>soifgo.github.io</code> (such as GitHub releases and APKPure).</p>
+
+  <h3>How does SoifGo compare to ZenAir and RoboRemo?</h3>
+  <p><strong>Different workflow focus.</strong> ZenAir and RoboRemo fit dedicated controller/remote setups, while SoifGo focuses on AI-generated single-file HTML/WebView consoles and Classic (<code>.ttx</code>) layouts wired to local bridges (SPP, BLE UART, USB OTG serial, MQTT, HTTP, sensors, wake-up) without Google Play distribution.</p>
 
   <h3>Is SoifGo a replacement for Blynk?</h3>
   <p><strong>Only in specific offline or local-hardware scenarios.</strong> SoifGo fits phone-hosted control panels over Classic Bluetooth SPP, BLE, USB OTG serial, or custom/local MQTT without cloud subscriptions. It is not a drop-in replacement for Blynk if you need managed cloud fleets, OTA firmware dashboards, or iOS support.</p>
