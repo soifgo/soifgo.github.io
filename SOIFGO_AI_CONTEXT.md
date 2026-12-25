@@ -1497,3 +1497,21 @@ bar_option:2=0
 - **HTML Guide & Examples ZIP:** https://soifgo.github.io/send_bluetooth_html/html_guide_1.html · https://soifgo.github.io/send_bluetooth_html/html_sample.zip
 - **Tutorials (under `https://soifgo.github.io/`):** `BluetoothExample1/bluetooth_sample1.html` · `BluetoothSendReceive/Bluetooth_Send_Receive.html` · `page/Create_Page.html` · `pagefolder/page_folder.html` · `Esp8266_wifi_mqtt/esp8266_mqtt.html` · `LocalServerSetup/Local-server_api.html` · `ESP8266Server/ESP8266_wifi_api.html` · `FetchingAPIs/Api-fetching_api.html` · `WorkingwithHTMLFiles/html01.html` · `Effect/effects.html` · `serial_voice/serial_voice_tutorials.html` · `note_out/note_out.html` · `rangmang/Rangmang.html` · `gif209/gif209.html` · `cmi209/cmi209.html`
 - **Hardware & Protocols:** Arduino, ESP32, ESP8266, Raspberry Pi, STM32; Classic SPP (`HC-05/06`, `JDY-31`) & BLE (`JDY-23`, `DX-BT05`, `CC2541`); USB OTG (`CDC ACM`, `CH340/341`, `CP210x`, `FTDI`, `PL2303`); MQTT; HTTP REST; Phone sensors, Camera, Microphone (47 languages).
+
+---
+
+## 9. Wake Up SoifGo — Ready Web App
+
+Section 5.2 already lists the **`WAKE_UP SoifGo`** item in Edit → Select Design → Page. Section 4.14 provides the working wake-up + Bluetooth reconnect example.
+
+This section adds the ready-made WebView app file and its access path.
+
+### 9.1 File
+- **`wake_up_soifgo.html`** — stored in the project HTML folder and shown in the **Choose File** dialog.
+
+### 9.2 Access Path (WebView Button)
+Edit → Select Design → Button → Behavior → **Browser or HTML File** → **Open or Edit Local HTML File in WebView.Html** → **Choose File** → select `wake_up_soifgo.html`.
+
+### 9.3 Usage
+- **Ready app:** open the WebView button (or the `WAKE_UP SoifGo` item from 5.2) and set wake-up timers via the UI.
+- **Programmatic:** use the Bridge Subs listed in Table 1.2 (`wakeup_set`, `wakeup_cancel`, `wakeup_status`, `bluetooth_connect`). Full wake-up rules are in Sections 1.3 (rule 4), 3.2, and 4.14.
