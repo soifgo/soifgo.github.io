@@ -1278,6 +1278,22 @@ Sender only (`0..max`, max 10). Channels: **Bluetooth, API POST, MQTT publish, S
 - **Code Editor Menu:** **Rename HTML, Save As HTML, Find, Find & Replace, Pick a color** (copies hex), **HexVisualizer ON/OFF**, **Text Size, Line Numbers, WrapLine, Add Send Function** (40 ready-made snippets), **Select All and Paste**.
 - **Local Media & Assets:** Copy offline files into **`soifgo/<folder>/HTML/`** alongside the `.html` file using exact case and no spaces; reference relatively (`src="logo.png"`, `src="sound.mp3"`, `src="clip.mp4"`). Use WebView-supported formats (avoid `tiff`, `amr`, `mid`), start audio/unmuted video from `onclick`, and load local data via `<script src="data.js">` or `<input type="file">` (never `fetch()` on `file://`).
 
+### 5.5.1 AI Media & Design Handoff (Mandatory for Asset-Based Projects)
+
+When a user supplies or references project media, treat the assets and design references as part of the application specification—not optional inspiration.
+
+- **Inspect before coding:** Review the supplied file list/manifest, screenshots, and accessible media. Identify each asset's exact filename, extension, purpose, and relative path. Never invent filenames or assume an unavailable attachment is accessible.
+- **Use the real assets:** Reuse supplied images, audio, video, fonts, icons, and data files wherever requested. Do not replace them with placeholders, emoji, remote stock assets, or newly generated substitutes unless the user asks.
+- **Preserve filenames:** Keep exact spelling, extension, and letter case. Avoid renaming or adding spaces. Ask for the missing file or clarification when an essential asset is unavailable.
+- **Use the SoifGo project folder:** Place offline assets alongside the HTML file in `soifgo/<folder>/HTML/` and reference them with relative paths (for example, `src="images/logo.png"`). Follow the local-media rules in Section 5.5 and Section 1.3.
+- **Treat screenshots as UI specifications:** Match the supplied layout, hierarchy, colors, typography, spacing, and visual behavior as closely as practical. A screenshot describes appearance; it does not replace the actual media files.
+- **Prefer a manifest:** If there are multiple assets, ask for or create a concise inventory containing filename, type, intended use, and (if known) folder. The manifest identifies files; the actual files provide their content; screenshots guide the interface design.
+- **Validate references:** Before delivery, check that every referenced local asset exists in the supplied inventory and that paths/case match. Report any missing or unsupported asset instead of silently substituting it.
+
+**Recommended handoff:** `asset manifest + actual media files + UI reference screenshot (when available) + desired behavior`. Apply this workflow to HTML/WebView projects by default whenever assets are supplied.
+
+---
+
 ### 5.6 Note, Gcod & GIF209
 
 - **Note:** Button owns a `.ttx` file in `soifgo/<folder>/Note/`. Editor menu: Rename, Save as, Color, Text Size, Left/Mid/Right, **Note out** (*Reset, Bluetooth Send, Server Send Api/MQTT, Receive Bluetooth/Api/MQTT Text* — **no USB option**), Find, Find & Replace, Line Numbers, WrapLine, Font, **DateTime:Now**, **Gcod**, **GIF209**.
