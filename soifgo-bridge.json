@@ -1,5 +1,5 @@
 {
-  "$schema_note": "Machine-readable summary of the SoifGo WebView bridge. Source of truth: https://soifgo.github.io/SOIFGO_AI_CONTEXT.md (Sections 3-6, 8, 9). If this file and the Markdown disagree, the Markdown wins.",
+  "$schema_note": "Machine-readable summary of the SoifGo WebView bridge. Source of truth: https://soifgo.github.io/SOIFGO_AI_CONTEXT.md. If this file and the Markdown disagree, the Markdown wins.",
   "name": "SoifGo WebView bridge",
   "soifgo_version": "1.48",
   "spec_revision": 5,
@@ -272,11 +272,11 @@
     { "name": "html_sensor_light", "args": ["data"], "value_format": "integer as string" },
     { "name": "html_sensor_movex", "args": ["data"], "value_format": "3 decimals as string" },
     { "name": "html_sensor_movey", "args": ["data"], "value_format": "3 decimals as string" },
-    { "name": "html_sensor_movez", "args": ["data"], "value_format": "3 decimals as string", "notes": ["Axis perpendicular to the screen; reflects movement along it.", "Not for tilt (use X and Y). Gives no height or floor number."] },
-    { "name": "html_sensor_magnox", "args": ["data"], "value_format": "3 decimals as string" },
-    { "name": "html_sensor_magnoy", "args": ["data"], "value_format": "3 decimals as string" },
-    { "name": "html_sensor_magnoz", "args": ["data"], "value_format": "3 decimals as string" },
-    { "name": "html_sensor_barometer", "args": ["data"], "value_format": "3 decimals as string", "notes": ["Air pressure from the phone barometer in hPa; one receiver, one value."] },
+{ "name": "html_sensor_movez", "args": ["data"], "value_format": "3 decimals as string", "notes": ["Axis perpendicular to the screen; reflects movement along it.", "Not for tilt (use X and Y). Gives no height or floor number."] },
+    { "name": "html_sensor_magnox", "args": ["data"], "value_format": "2 decimals as string" },
+    { "name": "html_sensor_magnoy", "args": ["data"], "value_format": "2 decimals as string" },
+    { "name": "html_sensor_magnoz", "args": ["data"], "value_format": "2 decimals as string" },
+    { "name": "html_sensor_barometer", "args": ["data"], "value_format": "2 decimals as string", "notes": ["Air pressure from the phone barometer in hPa; one receiver, one value."] },
     { "name": "html_camera_status", "args": ["data"], "value_format": "string 'true' or 'false'", "notes": ["Result of camera_permission. Arrives as a STRING; compare with === 'true'."] },
     { "name": "mqtt_rx", "args": ["topic", "message"] },
     { "name": "html_mqtt_status", "args": ["connected"], "notes": ["Arrives as the STRING 'true' or 'false'. 'false' is truthy; compare with === 'true'."] },
@@ -321,8 +321,9 @@
     ],
     "hour_format": "24-hour (0-23)",
     "days": "1=Sun, 2=Mon, 3=Tue, 4=Wed, 5=Thu, 6=Fri, 7=Sat; [] = next single occurrence only",
-    "status_callback": "none (wakeup_status is internal state/log only)",
-    "bluetooth_after_wakeup": "Use bluetooth_connect (0 args) to reconnect the previously saved module; phone Bluetooth must already be ON and the module paired and selected once."
+"status_callback": "none (wakeup_status is internal state/log only)",
+    "ready_web_app": "Built-in WAKE_UP SoifGo UI under Edit -> Select Design -> WAKE_UP SoifGo (wake_up_soifgo.html).",
+    "bluetooth_after_wakeup": "Use bluetooth_connect (0 args) in WebView pages, or tick Classic buttons under Edit -> Select Design -> btnstartup; phone Bluetooth must already be ON and the module paired and selected once."
   },
   "bluetooth_reconnect": {
     "subs": [
@@ -335,15 +336,15 @@
       "pair devices",
       "read or pick from the Bluetooth device list"
     ],
-    "classic_btnstartup": "A Classic btnstartup button whose Behavior is Send Bluetooth triggers bluetooth_connect automatically on the first countdown tick when Bluetooth is disconnected."
+    "classic_btnstartup": "Ticked Classic buttons run sequentially (1 -> 2 -> 3 ..., default 1s each) when Play starts or after Wake-up. For ticked Bluetooth Send/Receive buttons (send_bluetooth, recive_bluetooth_text, recive_bluetooth_val, or note with Bluetooth_Send/Bluetooth_recive), SoifGo automatically calls bluetooth_connect and holds the countdown up to ~6 seconds until connected (and UART-ready in BLE) before continuing; use Open Page on the last ticked button (e.g. button 40) to chain >39 tasks onto another page."
   },
   "api_polling_safe_intervals_seconds": { "DIA": 5, "CoinGecko": 10, "Binance": 1, "Coinbase": 5, "Blockchain.info": 10 },
   "classic_page_by_ai": {
     "where": "Edit -> Select Design -> Page. Menu items: Cancel, New Page, Open Page, Save Page, Save As, Rename, Copy AI Context, New Page Past Ai.",
-    "copy_ai_context": "Copies the Classic Context (Section 16 of SOIFGO_AI_CONTEXT.md: AI context for pages of native buttons and sliders, no HTML) to the clipboard.",
+    "copy_ai_context": "Copies the Classic Context (Section 7 of SOIFGO_AI_CONTEXT.md: AI context for pages of native buttons and sliders, no HTML) to the clipboard.",
     "new_page_past_ai": "Creates a new page from the design code the AI assistant returned.",
     "flow": "Copy AI Context -> give it to the AI with the idea -> copy the design code the AI returns -> New Page Past Ai. On an app error, paste the error to the AI.",
-    "rule": "Do not write Classic page design code without Section 16 of SOIFGO_AI_CONTEXT.md. Not for HTML or WebView pages. See also Section 0.2-C."
+    "rule": "Do not write Classic page design code without Section 7 of SOIFGO_AI_CONTEXT.md. Not for HTML or WebView pages."
   },
   "ui_chain": "folder -> Page -> New Page -> Button. A blank project has no button until this chain is done.",
   "docs": {

@@ -1265,7 +1265,10 @@ Use the exact English menu names below when telling users where to tap.
   - **Color:** Presets `None, Battery, Cooling, Light W, Light R, Light G, Light B, Light Y`.
   - **Graph:** Time-based line graph (100 ms–60 s; external-trigger mode was removed). Settings: R/G/B/A line color, line thickness, drawing interval, **Save Page** (writes text files in `SoifGo/graph` named by button+date; rename button for fresh graph) vs **None : Save Page**. Tap graph in Play → **Run / Stop / View / Graph Select**.
   - **Alarm:** Tap **Alarm Set** bar (`Alarm > 23`) to toggle `<` or `>`, set threshold & **Alarm Text**, bottom **Delay** bar, plays button **Audio**.
-- **btnstartup:** Older sequential queue (`1–3600`s per ticked button) executed once when Play starts (leave and re-enter Play to repeat). For ticked `send_bluetooth` buttons while BT is disconnected, SoifGo automatically triggers `bluetooth_connect` on tick 1 (requires phone BT ON + paired + selected once).
+- **btnstartup (Startup Queue & Wake-up Tasks):** Sequential queue (`1–3600`s per ticked button; default `1`s if not edited) executed once when Play starts (leave and re-enter Play to repeat). Configure in **Edit → Select Design → btnstartup** by ticking the button(s) that should run automatically after Wake-up.
+  - **Order & timing:** Ticked buttons run strictly in ascending button-number order (`1 → 2 → 3 ...`); e.g., if buttons `1`, `2`, and `3` are ticked at the default `1`s delay, button `1` clicks at ~1s, button `2` at ~2s, and button `3` at ~3s.
+  - **Auto Bluetooth connect & hold:** For ticked Classic Bluetooth Send/Receive buttons (`send_bluetooth`, `recive_bluetooth_text`, `recive_bluetooth_val`, or `note` with `Bluetooth_Send` / `Bluetooth_recive`) when disconnected, SoifGo automatically triggers `bluetooth_connect` before execution and holds the countdown for a few seconds (~6s max) while checking the connection (requires phone BT ON, module paired in Android Settings, and selected in SoifGo once beforehand). Reconnecting may delay that button by a few seconds, after which the remaining buttons run on their own timers; if Bluetooth fails or times out, startup continues so subsequent buttons are not blocked.
+  - **More than 39 tasks (Multi-page chaining):** Each page supports up to 40 buttons. If 39 tasks are not enough, set the last button (e.g. button 40, ticked in `btnstartup`) to **Behavior → Open Page** pointing to a second page; when clicked, the new page loads and starts its own `btnstartup` queue automatically.
 - **Audio / Vibra / PDF / Image / Open Page / Open_folder:** **Audio** (*File Explorer* copies into `soifgo/<folder>/Audio`, *Sample*: `alarm1, ban, calc, error, key, meno, page, tik, wood`, *Saved*, *Just beeper*, *Reset*); **Vibra** (strength slider `11–100`); **Open Page / Open_folder** build menu networks.
 
 ### 5.4 SeekBar (Slider)
@@ -1531,3 +1534,10 @@ Edit → Select Design → Button → Behavior → **Browser or HTML File** → 
 ### 9.3 Usage
 - **Ready app:** open the WebView button (or the `WAKE_UP SoifGo` item from 5.2) and set wake-up timers via the UI.
 - **Programmatic:** use the Bridge Subs listed in Table 1.2 (`wakeup_set`, `wakeup_cancel`, `wakeup_status`, `bluetooth_connect`). Full wake-up rules are in Sections 1.3 (rule 4), 3.2, and 4.14.
+
+### 9.4 Guiding Users to Run Classic Buttons After Wake-up (`btnstartup`)
+When a user schedules a wake-up and wants Classic buttons to run automatically afterward (since wake-up opens SoifGo in **Play** mode):
+1. Tell the user to open **Edit → Select Design → btnstartup** and tick the button(s) that must run after wake-up.
+2. Explain that ticked buttons execute **sequentially by button number** (e.g. `1 → 2 → 3`) and each defaults to **1 second** if left unedited (so button `3` runs after ~3s).
+3. If a ticked button is configured for Bluetooth Send/Receive, SoifGo connects Bluetooth first (holding the countdown briefly for a few seconds until connected or timed out) before continuing with the remaining buttons on schedule.
+4. For more than 39 tasks, instruct the user to create another page, tick its startup buttons in `btnstartup`, and set the last ticked button on the first page (e.g. button 40) to **Behavior → Open Page** pointing to the next page.

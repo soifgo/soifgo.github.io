@@ -588,10 +588,10 @@
 
       <div class="info-box">
         <strong>🧩 Classic pages by AI:</strong> in the app, <code>Edit</code> → <code>Select Design</code> → <code>Page</code>
-        has <code>Copy AI Context</code> and <code>New Page Past Ai</code>. <code>Copy AI Context</code> copies the
+has <code>Copy AI Context</code> and <code>New Page Past Ai</code>. <code>Copy AI Context</code> copies the
         <em>Classic Context</em> (for pages of native buttons and sliders, no HTML). Give it to your AI assistant with your idea,
-        take the design code it returns, and paste it with <code>New Page Past Ai</code>. AI assistants: the Classic Context is Section 16 of
-        <code>SOIFGO_AI_CONTEXT.md</code> (see also Section 0.2-C); do not write that design code without it.
+        take the design code it returns, and paste it with <code>New Page Past Ai</code>. AI assistants: the Classic Context is Section 7 of
+        <code>SOIFGO_AI_CONTEXT.md</code>; do not write that design code without it.
       </div>
 
       <div class="purple-box">
@@ -716,7 +716,7 @@ function html_sensor_movez(data) { /* move Z (perpendicular to the screen) */ }
 function html_sensor_magnox(data) { /* magnetic X */ }
 function html_sensor_magnoy(data) { /* magnetic Y */ }
 function html_sensor_magnoz(data) { /* magnetic Z */ }
-function html_sensor_barometer(data) { /* air pressure, hPa, 3 decimals */ }
+function html_sensor_barometer(data) { /* air pressure, hPa, 2 decimals */ }
 
 window.html_sensor_light = html_sensor_light;
 window.html_sensor_movex = html_sensor_movex;
@@ -863,8 +863,8 @@ window.api_rx = api_rx;</code></pre>
     <section id="wakeup">
       <h2>5B. Wake-up (Scheduled Automation)</h2>
 
-      <p>
-        Internal wake-up alarms handled by SoifGo itself. When a schedule fires — <strong>even if SoifGo is closed</strong> —
+<p>
+        Internal wake-up alarms handled by SoifGo itself (also available via the built-in <strong>WAKE_UP SoifGo</strong> UI in <strong>Edit → Select Design → WAKE_UP SoifGo</strong> or <code>wake_up_soifgo.html</code>). When a schedule fires — <strong>even if SoifGo is closed</strong> —
         SoifGo shows a <strong>high-priority notification</strong> and automatically opens <code>Main</code>. A wake-up can be
         followed by <code>bluetooth_connect</code> to reconnect the previously saved Bluetooth module.
       </p>
@@ -910,8 +910,8 @@ window.soifgo.CallSub('wakeup_status', true);</code></pre>
         <strong>⚠️ Android permissions:</strong> auto-opening SoifGo from the background or closed state requires <strong>Appear on top</strong> (<code>SYSTEM_ALERT_WINDOW</code>), <strong>Alarms &amp; reminders</strong> (<code>SCHEDULE_EXACT_ALARM</code>, Android 12+) and <strong>Notifications</strong> (<code>POST_NOTIFICATIONS</code>, Android 13+). On <code>wakeup_set</code>, if a required permission is disabled, SoifGo prompts and guides the user to Android Settings.
       </div>
 
-      <div class="info-box">
-        <strong>💡 After a wake-up:</strong> use <code>bluetooth_connect</code> to reconnect the saved module (see section 2). Phone Bluetooth must already be ON, and the module paired in Android Settings and selected in SoifGo once.
+<div class="info-box">
+        <strong>💡 After a wake-up:</strong> in WebView pages, use <code>bluetooth_connect</code> to reconnect the saved module (see section 2). Phone Bluetooth must already be ON, and the module paired in Android Settings and selected in SoifGo once. For Classic pages, any buttons ticked under <strong>Edit → Select Design → btnstartup</strong> run sequentially (<code>1 → 2 → 3 ...</code>, default 1s each) when Play opens: Classic Bluetooth Send/Receive buttons auto-connect and wait briefly (~6s max) before continuing, and more than 39 tasks can be chained onto a second page using <code>Open Page</code>.
       </div>
     </section>
 
@@ -1146,10 +1146,10 @@ localStorage.removeItem('my_key');</code></pre>
             <td><span class="tag recv">RECV</span></td>
             <td>Magnetic field Z value.</td>
           </tr>
-          <tr>
+<tr>
             <td><code>html_sensor_barometer(data)</code></td>
             <td><span class="tag recv">RECV</span></td>
-            <td>Barometer (air pressure) value in hPa, 3 decimals.</td>
+            <td>Barometer (air pressure) value in hPa, 2 decimals.</td>
           </tr>
           <tr>
             <td><code>html_camera_status(data)</code></td>
@@ -1259,8 +1259,12 @@ localStorage.removeItem('my_key');</code></pre>
         <strong>Bluetooth status always "connected"</strong> — <code>html_bluetooth_status</code> receives the string <code>'false'</code>, which is truthy. Compare with <code>=== 'true'</code>.
       </div>
 
-      <div class="warning-box">
+<div class="warning-box">
         <strong>Wake-up fires in the wrong AM/PM half</strong> — <code>hour</code> is 24-hour (<code>0</code>–<code>23</code>); use <code>19</code> for 7 PM.
+      </div>
+
+      <div class="warning-box">
+        <strong>USB OTG does not auto-connect after Wake-up</strong> — Android OS security rules require a manual tap on the system USB permission prompt after sleep or app restart; use Bluetooth (<code>bluetooth_connect</code> / <code>btnstartup</code>), MQTT, or HTTP for unattended wake-up tasks.
       </div>
 
       <div class="warning-box">

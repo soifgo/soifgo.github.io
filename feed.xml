@@ -32,12 +32,12 @@
       <description>Web Bluetooth in mobile browsers only supports BLE GATT and cannot connect to Classic Bluetooth SPP modules like HC-05 or HC-06. SoifGo supports both Classic SPP and BLE UART using the same html_bluetooth_rx / html_bluetooth_tx bridge and configurable line endings (bluetooth_eol).</description>
     </item>
 
-    <item>
-      <title>Scheduled Wake-ups, Bluetooth Reconnect, TCP MQTT &amp; Local HTTP Automation</title>
+<item>
+      <title>Scheduled Wake-ups, btnstartup Queue, Bluetooth Reconnect, TCP MQTT &amp; Local HTTP Automation</title>
       <link>https://soifgo.github.io/SOIFGO_AI_CONTEXT.md</link>
       <guid isPermaLink="false">soifgo-wakeup-mqtt-http</guid>
       <pubDate>Tue, 06 Oct 2026 08:30:00 +0000</pubDate>
-      <description>Schedule persistent Android wake-ups with wakeup_set even when SoifGo is closed, automatically reconnect saved Bluetooth modules via bluetooth_connect, and communicate with TCP MQTT brokers or local ESP8266/ESP32 HTTP servers without browser CORS limits.</description>
+      <description>Schedule persistent Android wake-ups via the built-in WAKE_UP SoifGo UI or wakeup_set even when SoifGo is closed, run sequential Classic buttons automatically after wake-up with btnstartup (including auto Bluetooth reconnect and multi-page chaining via Open Page), reconnect saved Bluetooth modules from HTML via bluetooth_connect, and communicate with TCP MQTT brokers or local ESP8266/ESP32 HTTP servers without browser CORS limits.</description>
     </item>
 
     <item>

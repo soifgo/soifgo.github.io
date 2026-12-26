@@ -20,8 +20,8 @@ The app itself is not open source. This repository contains the website, documen
 > Read [`SOIFGO_AI_CONTEXT.md`](https://soifgo.github.io/SOIFGO_AI_CONTEXT.md) first — it is the source of truth for Sub names, receiver names, argument counts, menu names, and the folder → page → button chain.
 > If you cannot load that file, use the self-contained short manual [`ai.html`](https://soifgo.github.io/ai.html). For a compact machine-readable list of Subs, use [`soifgo-bridge.json`](https://soifgo.github.io/soifgo-bridge.json); if it disagrees with the Markdown, the Markdown wins.
 > Every page must also follow this rule: `folder` ➡️ `page` ➡️ `objects`. A button cannot exist before a page does.
-> To design a whole page of native buttons and sliders (no HTML) with an AI, the app has **Edit → Select Design → Page → Copy AI Context** (copies the separate Classic Context for your assistant) and **New Page Past Ai** (builds the page from the design code the assistant returns). The Classic Context is Section 16 of `SOIFGO_AI_CONTEXT.md` (see also Section 0.2-C); do not write that design code without it.
-> If you cannot reach any of these resources, tell the user to open **Help → Context** inside the app and paste that text into the chat.
+> To design a whole page of native buttons and sliders (no HTML) with an AI, the app has **Edit → Select Design → Page → Copy AI Context** (copies the separate Classic Context for your assistant) and **New Page Past Ai** (builds the page from the design code the assistant returns). The Classic Context is Section 7 of `SOIFGO_AI_CONTEXT.md`; do not write that design code without it.
+> If you cannot reach any of these resources, tell the user to open **Play → Option → Help ?** inside the app (e.g. **07. Master Complete Guide**) and paste that text into the chat.
 
 ---
 
@@ -66,14 +66,14 @@ Built with **B4A (Basic4Android)**.
 | **USB Serial (OTG)** | Wired serial communication with CDC ACM, CH340, CP210x, FTDI and PL2303 chips (50–12,000,000 baud, 8N1, chunk-safe UTF-8). Also available as Classic buttons: Send USB, Receive USB Text, Receive USB Value. |
 | **Bluetooth Classic (SPP)** | Tested with HC-05, HC-06, JDY-31. |
 | **Bluetooth Low Energy** | Tested with JDY-23, DX-BT05, CC2541. Same page code, different Play-menu option. |
-| **Scheduled Wake-up** | Internal wake-up alarms (`wakeup_set`, `wakeup_cancel`, `wakeup_status`) that show a high-priority notification and open SoifGo at a set time, even when it is closed. Needs the **Appear on top**, **Alarms & reminders** (Android 12+) and **Notifications** (Android 13+) permissions. |
+| **Scheduled Wake-up** | Built-in **WAKE_UP SoifGo** UI (**Edit → Select Design → WAKE_UP SoifGo**, or `wake_up_soifgo.html`) and internal wake-up alarms (`wakeup_set`, `wakeup_cancel`, `wakeup_status`) that show a high-priority notification and open SoifGo at a set time, even when it is closed. Needs the **Appear on top**, **Alarms & reminders** (Android 12+) and **Notifications** (Android 13+) permissions. |
 | **Bluetooth reconnect** | `bluetooth_connect` re-triggers the connection to the previously saved module (useful after a Wake-up) and `bluetooth_status` reports the state. SoifGo cannot turn Bluetooth on, pair devices or read the device list. |
 | **MQTT** | Connect with broker URL and client ID, optional username/password, publish, retained flag, live status. |
 | **HTTP / REST** | GET with JSON key extraction, POST with a JSON body. |
 | **Phone sensors** | Ambient light, accelerometer X/Y/Z, magnetometer X/Y/Z, barometer (hPa). |
 | **Microphone & Camera** | Speech recognition through the standard Web Speech API (permission asked once), plus camera access via `camera_permission` + `getUserMedia`. |
 | **HTML runtime** | Full modern browser features inside the WebView: Canvas, WebGL, Web Audio, localStorage, `alert/confirm/prompt`, and libraries such as Chart.js, Three.js or TensorFlow.js. |
-| **Classic mode** | Native buttons and sliders with behaviors, plus visual effects (rotation, size, color, charts) without writing HTML. |
+| **Classic mode** | Native buttons and sliders with behaviors, visual effects (rotation, size, color, charts), and **`btnstartup`** (sequential startup queue when Play starts or after Wake-up, with automatic Bluetooth reconnect for ticked Bluetooth buttons and multi-page chaining via `Open Page` for >39 tasks) without writing HTML. |
 | **Offline** | USB Serial (OTG), Bluetooth and sensors work without internet. MQTT and HTTP need a network. |
 
 Requires **Android 7.0 or later**. Free, no ads, no in-app purchases.
@@ -279,7 +279,7 @@ function html_sensor_movez(data)     { console.log('moveZ', data); }
 function html_sensor_magnox(data)    { console.log('magnoX', data); }
 function html_sensor_magnoy(data)    { console.log('magnoY', data); }
 function html_sensor_magnoz(data)    { console.log('magnoZ', data); }
-function html_sensor_barometer(data) { console.log('baro', data); }   // hPa, 3 decimals
+function html_sensor_barometer(data) { console.log('baro', data); }   // hPa, 2 decimals
 
 window.html_sensor_light     = html_sensor_light;
 window.html_sensor_movex     = html_sensor_movex;
@@ -475,7 +475,7 @@ function wakeupStatus() {
 | `html_sensor_light` | `data` |
 | `html_sensor_movex` / `movey` / `movez` | `data` |
 | `html_sensor_magnox` / `magnoy` / `magnoz` | `data` |
-| `html_sensor_barometer` | `data` (hPa, 3 decimals) |
+| `html_sensor_barometer` | `data` (hPa, 2 decimals) |
 | `html_camera_status` | `'true'` / `'false'` — a **string**; the answer to `camera_permission` |
 | `mqtt_rx` | `topic`, `message` |
 | `html_mqtt_status` | `'true'` / `'false'` — a **string**, not a boolean |
@@ -624,6 +624,7 @@ More runnable examples: [Bluetooth send](https://soifgo.github.io/send_bluetooth
 | Bluetooth status looks "connected" when it is not | `'false'` arrives as a **string** and is truthy. Compare `html_bluetooth_status` with `=== 'true'`. |
 | Wake-up shows a notification but SoifGo does not open | Enable **Appear on top** and **Alarms & reminders** (Android 12+); also allow **Notifications** (Android 13+). |
 | `wakeup_set` fires in the wrong AM/PM half | `hour` is 24-hour (`0`–`23`). Use `19` for 7 PM. |
+| Classic buttons do not run automatically after Wake-up | Tick the buttons in **Edit → Select Design → btnstartup** (for >39 tasks, chain to another page with **Open Page**). USB OTG cannot auto-connect unattended after sleep due to Android OS USB security prompts; use Bluetooth, MQTT or HTTP. |
 | Arduino ignores USB Serial commands | `html_usb_rx` sends raw UTF-8 without adding `\r\n`. Append `'\n'` in JavaScript before sending. |
 | USB status never updates after connecting | SoifGo does not push USB status automatically; register `window.html_usb_status_response` and call `html_get_usb_status`. |
 | MQTT status is always "connected" | `'false'` arrives as a **string** and is truthy. Compare with `=== 'true'`. |

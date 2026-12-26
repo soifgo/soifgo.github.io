@@ -79,10 +79,10 @@
         "name": "Does SoifGo replace Sketchware or MIT App Inventor?",
         "acceptedAnswer": { "@type": "Answer", "text": "No. Sketchware and MIT App Inventor build standalone Android APKs. SoifGo runs Classic (.ttx) button/slider pages and single-file HTML/WebView tools directly on Android without a build step, but it cannot export an independent APK or publish to Google Play." }
       },
-      {
+{
         "@type": "Question",
         "name": "Does SoifGo replace Tasker?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No. Tasker is for system-wide Android automation across apps, OS triggers, and plugins. SoifGo covers scheduled wake-up (WAKE_UP SoifGo / wakeup_set) plus optional Bluetooth reconnect, MQTT, or HTTP actions inside its own hardware consoles." }
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Tasker is for system-wide Android automation across apps, OS triggers, and plugins. SoifGo covers scheduled wake-up (WAKE_UP SoifGo / wakeup_set) plus automatic btnstartup Classic button queues (with auto Bluetooth reconnect), MQTT, or HTTP actions inside its own hardware consoles." }
       },
       {
         "@type": "Question",
@@ -158,10 +158,10 @@
     <li>You must export a standalone APK or publish an independent app to Google Play. SoifGo is a host/runner, not an APK compiler.</li>
   </ul>
 
-  <h2>SoifGo vs Tasker (Scheduled Hardware Consoles vs. OS Automation)</h2>
+<h2>SoifGo vs Tasker (Scheduled Hardware Consoles vs. OS Automation)</h2>
   <h3>Where SoifGo is the right pick</h3>
   <ul>
-    <li>Your goal is a scheduled wake-up (<code>WAKE_UP SoifGo</code> / <code>wakeup_set</code>) that opens a control console and optionally triggers Bluetooth reconnect, MQTT, or HTTP actions without complex profiles.</li>
+    <li>Your goal is a scheduled wake-up (<code>WAKE_UP SoifGo</code> / <code>wakeup_set</code>) that opens a control console and runs ticked Classic buttons automatically via <code>btnstartup</code> (with automatic Bluetooth reconnect and multi-page <code>Open Page</code> chaining) or WebView Bluetooth reconnect, MQTT, and HTTP actions without complex profiles.</li>
     <li>You want visual HTML/WebView gauges, charts, or Classic <code>.ttx</code> buttons tied directly to serial/MQTT hardware.</li>
   </ul>
   <h3>Where Tasker is the right pick</h3>
@@ -235,8 +235,8 @@
   <h3>Does SoifGo replace Sketchware or MIT App Inventor?</h3>
   <p><strong>No.</strong> Sketchware and MIT App Inventor build standalone Android APKs. SoifGo runs Classic (<code>.ttx</code>) button/slider pages and single-file HTML/WebView tools directly on Android without a build step, but it cannot export an independent APK or publish to Google Play.</p>
 
-  <h3>Does SoifGo replace Tasker?</h3>
-  <p><strong>No.</strong> Tasker is for system-wide Android automation across apps, OS triggers, and plugins. SoifGo covers scheduled wake-up (<code>WAKE_UP SoifGo</code> / <code>wakeup_set</code>) plus optional Bluetooth reconnect, MQTT, or HTTP actions inside its own hardware consoles.</p>
+<h3>Does SoifGo replace Tasker?</h3>
+  <p><strong>No.</strong> Tasker is for system-wide Android automation across apps, OS triggers, and plugins. SoifGo covers scheduled wake-up (<code>WAKE_UP SoifGo</code> / <code>wakeup_set</code>) plus automatic <code>btnstartup</code> Classic button queues (with auto Bluetooth reconnect), MQTT, or HTTP actions inside its own hardware consoles.</p>
 
   <h3>Can SoifGo replace Chrome for Android?</h3>
   <p><strong>No.</strong> SoifGo is not a general web browser. It is a WebView runtime that runs saved single-file HTML tools offline and adds native hardware bridges (USB OTG serial, Classic Bluetooth SPP, BLE, MQTT, HTTP, sensors) that Chrome for Android does not provide. Use Chrome for normal browsing and SoifGo for custom tools that need those bridges.</p>

@@ -1957,11 +1957,11 @@
         <span class="feature-cta">Learn about voice integration →</span>
       </a>
 
-      <a href="#faq" class="feature-card">
+<a href="#faq" class="feature-card">
         <span class="feature-icon">⏰</span>
         <h3>Scheduled Wake-up &amp; Task Automation</h3>
         <p>
-          Use the built-in <strong>Wake-up SoifGo</strong> sample app (<code class="notranslate" translate="no">wake_up_soifgo.html</code>) to schedule wake-ups even when the app is closed, and configure <strong>button startup timers</strong> so buttons automatically send commands or run tasks over Bluetooth, MQTT, or HTTP APIs.
+          Use the built-in <strong>WAKE_UP SoifGo</strong> app (<b>Edit → Select Design → WAKE_UP SoifGo</b> or <code class="notranslate" translate="no">wake_up_soifgo.html</code>) to schedule wake-ups even when SoifGo is closed, and tick Classic buttons in <b>Edit → Select Design → btnstartup</b> to run sequential startup tasks (with automatic Bluetooth reconnect and <code class="notranslate" translate="no">Open Page</code> chaining for &gt;39 tasks) over Bluetooth, MQTT, or HTTP APIs.
         </p>
         <span class="feature-cta">See Wake-up &amp; automation details →</span>
       </a>
@@ -2288,12 +2288,12 @@
         </div>
       </details>
 
-      <details class="faq-item">
+<details class="faq-item">
         <summary>Can SoifGo schedule wake-ups or automate tasks?</summary>
         <div class="faq-body">
-          <p>Yes! A built-in sample web app called <strong>Wake-up SoifGo</strong> (<code class="notranslate" translate="no">wake_up_soifgo.html</code>) is included in the Samples list for scheduling wake-ups even when SoifGo is closed, alongside <strong>button startup timers</strong> when the app opens.</p>
+          <p>Yes! SoifGo includes the built-in <strong>WAKE_UP SoifGo</strong> app (<b>Edit → Select Design → WAKE_UP SoifGo</b> or <code class="notranslate" translate="no">wake_up_soifgo.html</code> in WebView Samples) for scheduling wake-ups even when SoifGo is closed, alongside <b>Edit → Select Design → btnstartup</b> to run ticked Classic buttons sequentially by button number when Play opens (with <code class="notranslate" translate="no">Open Page</code> chaining when you need more than 39 tasks).</p>
           <ul>
-            <li><strong>What automates after wake-up:</strong> <strong>MQTT</strong>, <strong>HTTP APIs</strong>, phone sensors, local timers/audio, and <strong>Bluetooth</strong> (<code class="notranslate" translate="no">bluetooth_connect</code>) can all run automatically after wake-up—just make sure Bluetooth <strong>stays turned ON in the phone's top bar</strong>, and that your module was <strong>paired in Android Settings and selected in SoifGo once beforehand</strong>.</li>
+            <li><strong>What automates after wake-up:</strong> <strong>MQTT</strong>, <strong>HTTP APIs</strong>, phone sensors, local timers/audio, and <strong>Bluetooth</strong> (<code class="notranslate" translate="no">bluetooth_connect</code> or ticked Bluetooth buttons in <code class="notranslate" translate="no">btnstartup</code>) can all run automatically after wake-up—just make sure Bluetooth <strong>stays turned ON in the phone's top bar</strong>, and that your module was <strong>paired in Android Settings and selected in SoifGo once beforehand</strong>.</li>
             <li><strong>Important note about USB OTG:</strong> Because of <strong>core Android OS security rules</strong>, SoifGo does not have permission to silently connect USB OTG without a manual tap on Android's system <em>Allow</em> prompt after the app has been closed or the phone has slept.</li>
           </ul>
         </div>
@@ -2649,14 +2649,14 @@ window.html_bluetooth_status = html_bluetooth_status;</code></pre>
             <li style="margin-bottom: 12px;">
               <strong>Menu icon:</strong> Top-left is a menu icon. <b>Play icon = run mode</b>, <b>Pause icon = edit mode</b>. On first launch everything is empty: create a folder, a page, and a button.
             </li>
-            <li style="margin-bottom: 12px;">
+<li style="margin-bottom: 12px;">
               <strong>Create the structure (once):</strong>
               <ol type="a" style="padding-left: 22px;">
                 <li>Tap the menu icon (Play) and choose <b>Edit</b> (icon changes to Pause).</li>
                 <li>Tap the menu icon and choose <b>Select Design</b>.</li>
                 <li>Choose <b>folder</b>, create it, name it, confirm.</li>
-                <li>Choose <b>Page</b>, create it, name it, confirm.</li>
-                <li>Choose a <b>Button</b> (up to 40 buttons per page) and drag it onto the screen.</li>
+                <li>Choose <b>Page → New Page</b>, name it, confirm.</li>
+                <li>Choose <b>Button</b> (up to 40 buttons per page); to move it, drag an empty area of the screen and tap the button (or red &#10006;) to lock it in place.</li>
               </ol>
             </li>
             <li style="margin-bottom: 12px;">
