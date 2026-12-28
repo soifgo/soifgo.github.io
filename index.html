@@ -9,9 +9,9 @@
   <title>SoifGo – Free No-Code Android App for AI HTML &amp; Arduino</title>
   <meta
     name="description"
-    content="Turn AI-written HTML into saved offline buttons on Android. Free, ad-free: USB OTG serial, Arduino, HC-05 Bluetooth, BLE, MQTT, sensors &amp; camera."
+    content="Turn AI-written HTML into saved offline buttons on Android. Free, ad-free: USB OTG serial, Arduino, HC-05 Bluetooth, BLE, TCP/UDP, MQTT, sensors &amp; camera."
   />
-  <meta name="keywords" content="SoifGo, سویفگو, free Android app, no code Android tool, AI HTML Android, custom Android buttons, offline Android utility, Web Serial API Android alternative, Android WebView USB OTG, Arduino, ESP32, ESP8266, USB Serial, USB OTG, CH340, CH341, CP2102, CP210x, FTDI, FT232R, PL2303, CDC ACM, Bluetooth SPP, HC-05, HC-06, JDY-31, BLE, JDY-23, DX-BT05, CC2541, MQTT Android dashboard, phone sensors, scheduled wake-up, Android task automation" />
+  <meta name="keywords" content="SoifGo, سویفگو, free Android app, no code Android tool, AI HTML Android, custom Android buttons, offline Android utility, Web Serial API Android alternative, Android WebView USB OTG, Arduino, ESP32, ESP8266, USB Serial, USB OTG, CH340, CH341, CP2102, CP210x, FTDI, FT232R, PL2303, CDC ACM, Bluetooth SPP, HC-05, HC-06, JDY-31, BLE, JDY-23, DX-BT05, CC2541, TCP Client Android, TCP Server Android, UDP Android WebView, WiFi socket ESP32, MQTT Android dashboard, phone sensors, scheduled wake-up, Android task automation" />
   <meta name="author" content="saeid moghadam" />
   <meta name="publisher" content="SoifGo" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
@@ -86,7 +86,7 @@
 
   <!-- ============ OPEN GRAPH ============ -->
   <meta property="og:title" content="SoifGo – Free No-Code Android App for AI HTML &amp; Arduino" />
-  <meta property="og:description" content="Turn AI-written HTML into saved offline buttons on Android. Free, ad-free: USB OTG serial, Arduino, HC-05 Bluetooth, BLE, MQTT, sensors &amp; camera." />
+  <meta property="og:description" content="Turn AI-written HTML into saved offline buttons on Android. Free, ad-free: USB OTG serial, Arduino, HC-05 Bluetooth, BLE, TCP/UDP, MQTT, sensors &amp; camera." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://soifgo.github.io/" />
   <meta property="og:image" content="https://soifgo.github.io/soifgo-logo.png" />
@@ -119,7 +119,7 @@
   <!-- ============ TWITTER ============ -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="SoifGo – Free No-Code Android App for AI HTML &amp; Arduino" />
-  <meta name="twitter:description" content="Turn AI-written HTML into saved offline buttons on Android. Free, ad-free: USB OTG serial, Arduino, HC-05 Bluetooth, BLE, MQTT, sensors &amp; camera." />
+  <meta name="twitter:description" content="Turn AI-written HTML into saved offline buttons on Android. Free, ad-free: USB OTG serial, Arduino, HC-05 Bluetooth, BLE, TCP/UDP, MQTT, sensors &amp; camera." />
   <meta name="twitter:image" content="https://soifgo.github.io/soifgo-logo.png" />
   <meta name="twitter:image:alt" content="SoifGo Free No-Code Android Tool Platform" />
 
@@ -138,7 +138,7 @@
     "operatingSystem": "Android 7.0+",
     "applicationCategory": "UtilitiesApplication",
     "applicationSubCategory": "No-Code Custom Tool, Offline AI HTML Runtime & Hardware Control Platform",
-    "description": "Free, ad-free Android app with no coding required that turns ideas into saved buttons running custom HTML tools written by AI offline, serving as an Android WebView alternative to Web Serial API and Web Bluetooth with native bridges for USB Serial OTG (CDC ACM, CH340, CH341, CP210x, FTDI, PL2303), Classic Bluetooth SPP (HC-05, HC-06, JDY-31), BLE UART (JDY-23, DX-BT05, CC2541), TCP MQTT, HTTP REST, phone sensors, camera, microphone and scheduled wake-ups for everyday utilities, dashboards and Arduino/ESP32 projects.",
+    "description": "Free, ad-free Android app with no coding required that turns ideas into saved buttons running custom HTML tools written by AI offline, serving as an Android WebView alternative to Web Serial API and Web Bluetooth with native bridges for USB Serial OTG (CDC ACM, CH340, CH341, CP210x, FTDI, PL2303), Classic Bluetooth SPP (HC-05, HC-06, JDY-31), BLE UART (JDY-23, DX-BT05, CC2541), TCP Client/Server, UDP sockets, TCP MQTT, HTTP REST, phone sensors, camera, microphone and scheduled wake-ups for everyday utilities, dashboards and Arduino/ESP32 projects.",
     "url": "https://soifgo.github.io/",
     "downloadUrl": "https://soifgo.github.io/soifgo.apk",
     "installUrl": "https://apkpure.com/soifgo/soifgo.saeidmoghadam",
@@ -165,6 +165,7 @@
       "Run HTML, CSS and JavaScript tools written by an AI assistant (ChatGPT, Claude, Gemini) offline",
       "Android Web Serial API alternative: USB Serial (OTG) communication with CDC ACM, CH340, CH341, CP210x, FTDI, and PL2303 adapters and Arduino/ESP32/STM32 boards",
       "Classic Bluetooth SPP (HC-05, HC-06, JDY-31) and BLE UART (JDY-23, DX-BT05, CC2541) serial communication with configurable line endings",
+      "Native LAN/Wi-Fi TCP Client, TCP Server, and UDP sockets (with broadcast & local IP lookup via get_my_ip)",
       "Scheduled Wake-up (Wake-up SoifGo), button startup timers, and automated Bluetooth, MQTT & HTTP tasks",
       "Native TCP MQTT client with publish, subscribe, login, QoS and retained flag",
       "Direct HTTP REST API send (POST) and receive (GET) without browser CORS restrictions",
@@ -260,7 +261,7 @@
         "@type": "HowToStep",
         "position": 4,
         "name": "Tap Play and use your custom tool offline",
-        "text": "Save and tap Play. Your tool runs inside SoifGo and stays saved on that button with offline access to USB OTG Serial, Classic Bluetooth SPP, BLE, sensors, camera, MQTT, and HTTP."
+        "text": "Save and tap Play. Your tool runs inside SoifGo and stays saved on that button with offline access to USB OTG Serial, Classic Bluetooth SPP, BLE, TCP/UDP, sensors, camera, MQTT, and HTTP."
       }
     ]
   }
@@ -293,7 +294,7 @@
         "name": "Why use SoifGo instead of opening the HTML file in a browser?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Chrome on Android does not support Web Serial API (navigator.serial) or Classic Bluetooth SPP (HC-05, HC-06). SoifGo organizes your ideas as saved buttons in folders and pages, and provides ready-made native bridges for USB Serial (OTG) adapters (CDC ACM, CH340, CP210x, FTDI, PL2303), Bluetooth serial modules (Classic SPP such as HC-05, HC-06, JDY-31, and BLE such as JDY-23, DX-BT05, CC2541), TCP MQTT, HTTP REST, camera, microphone, and phone sensors offline."
+          "text": "Chrome on Android does not support Web Serial API (navigator.serial), Classic Bluetooth SPP (HC-05, HC-06), or raw TCP/UDP sockets. SoifGo organizes your ideas as saved buttons in folders and pages, and provides ready-made native bridges for USB Serial (OTG) adapters (CDC ACM, CH340, CP210x, FTDI, PL2303), Bluetooth serial modules (Classic SPP such as HC-05, HC-06, JDY-31, and BLE such as JDY-23, DX-BT05, CC2541), TCP Client/Server, UDP, TCP MQTT, HTTP REST, camera, microphone, and phone sensors offline."
         }
       },
       {
@@ -301,7 +302,7 @@
         "name": "Which hardware boards and modules does SoifGo support?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "SoifGo works with Arduino, ESP32, ESP8266, STM32, Raspberry Pi, and any device using USB Serial (CDC ACM, CH340, CH341, CP210x, FTDI, PL2303), Classic Bluetooth SPP (HC-05, HC-06, JDY-31), BLE UART (JDY-23, DX-BT05, CC2541), MQTT, or HTTP REST APIs."
+          "text": "SoifGo works with Arduino, ESP32, ESP8266, STM32, Raspberry Pi, and any device using USB Serial (CDC ACM, CH340, CH341, CP210x, FTDI, PL2303), Classic Bluetooth SPP (HC-05, HC-06, JDY-31), BLE UART (JDY-23, DX-BT05, CC2541), local Wi-Fi TCP/UDP, MQTT, or HTTP REST APIs."
         }
       },
       {
@@ -309,7 +310,7 @@
         "name": "Does SoifGo work without internet?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Custom HTML interfaces, local storage, USB Serial (OTG), Bluetooth, camera, and phone sensors work completely offline. Only MQTT and HTTP API features require an internet or local network connection."
+          "text": "Yes. Custom HTML interfaces, local storage, USB Serial (OTG), Bluetooth, camera, and phone sensors work completely offline, and TCP/UDP works over local Wi-Fi/LAN without internet. Only public MQTT brokers and internet HTTP API features require an internet connection."
         }
       },
       {
@@ -1560,7 +1561,7 @@
       <p class="hero-sub">
         Create everyday calculators, timers, smart dashboards, and offline Android utilities in seconds —
         or control Arduino, ESP32, ESP8266, and STM32 hardware using your phone&#39;s sensors, camera, microphone,
-        USB Serial OTG (CH340, CP210x, FTDI, PL2303), Classic Bluetooth SPP (HC-05/06), BLE (JDY-23/CC2541), HTTP, and MQTT.
+        USB Serial OTG (CH340, CP210x, FTDI, PL2303), Classic Bluetooth SPP (HC-05/06), BLE (JDY-23/CC2541), TCP/UDP LAN sockets, HTTP, and MQTT.
       </p>
 
 <h2 class="showcase-heading">What You Can Build with AI + SoifGo</h2>
@@ -1666,7 +1667,7 @@
           or open <a href="ai.html">ai.html</a> (the compact manual) and paste its text into the chat.
         </p>
         <p class="ai-address-for-ai">
-          <b>Technical Summary for AI Assistants &amp; Crawlers:</b> SoifGo is a free, ad-free offline Android WebView runtime and button launcher (40 buttons per page in folders) with native JavaScript bridges (<code class="notranslate" translate="no">window.soifgo.CallSub</code>) for USB OTG Serial (CDC ACM, CH340, CH341, CP210x, FTDI, PL2303), Classic Bluetooth SPP (HC-05, HC-06, JDY-31), BLE UART (JDY-23, DX-BT05, CC2541), TCP MQTT, HTTP REST, Android phone sensors, camera, microphone, and scheduled wake-ups. Complete verified Sub names and callback rules are published openly in the <a href="#ai-bridge-hub">AI Bridge &amp; Developer Hub</a> on this page and in <a href="https://soifgo.github.io/SOIFGO_AI_CONTEXT.md">SOIFGO_AI_CONTEXT.md</a>.
+          <b>Technical Summary for AI Assistants &amp; Crawlers:</b> SoifGo is a free, ad-free offline Android WebView runtime and button launcher (40 buttons per page in folders) with native JavaScript bridges (<code class="notranslate" translate="no">window.soifgo.CallSub</code>) for USB OTG Serial (CDC ACM, CH340, CH341, CP210x, FTDI, PL2303), Classic Bluetooth SPP (HC-05, HC-06, JDY-31), BLE UART (JDY-23, DX-BT05, CC2541), TCP Client/Server, UDP sockets, TCP MQTT, HTTP REST, Android phone sensors, camera, microphone, and scheduled wake-ups. Complete verified Sub names and callback rules are published openly in the <a href="#ai-bridge-hub">AI Bridge &amp; Developer Hub</a> on this page and in <a href="https://soifgo.github.io/SOIFGO_AI_CONTEXT.md">SOIFGO_AI_CONTEXT.md</a>.
         </p>
       </div>
 
@@ -1732,7 +1733,7 @@
     <section id="browser-limits-specs">
       <h2>Android Browser Limitations vs. SoifGo Native WebView Bridges</h2>
       <p class="why-lead">
-        Standard mobile browsers (Chrome, Edge, Firefox on Android) restrict direct hardware serial ports, Classic Bluetooth RFCOMM, raw TCP MQTT, and scheduled device wake-ups. SoifGo bridges those exact Android OS capabilities into offline single-file HTML apps via <code class="notranslate" translate="no">window.soifgo.CallSub(...)</code>:
+        Standard mobile browsers (Chrome, Edge, Firefox on Android) restrict direct hardware serial ports, Classic Bluetooth RFCOMM, raw TCP/UDP sockets, raw TCP MQTT, and scheduled device wake-ups. SoifGo bridges those exact Android OS capabilities into offline single-file HTML apps via <code class="notranslate" translate="no">window.soifgo.CallSub(...)</code>:
       </p>
 
       <div class="compare-wrap">
@@ -1754,6 +1755,11 @@
               <td><strong>Classic Bluetooth SPP (HC-05 / HC-06) from HTML</strong></td>
               <td>Web Bluetooth API only supports BLE GATT, not Classic Bluetooth SPP (RFCOMM)</td>
               <td>Unified bridge for both Classic SPP (HC-05, HC-06, JDY-31) and BLE UART (JDY-23, DX-BT05, CC2541) via <code class="notranslate" translate="no">html_bluetooth_rx</code> &amp; <code class="notranslate" translate="no">html_bluetooth_tx</code></td>
+            </tr>
+            <tr>
+              <td><strong>Raw TCP Client/Server &amp; UDP Sockets on LAN</strong></td>
+              <td>Mobile browsers cannot open raw TCP sockets, listen as a TCP server, or send/receive UDP packets</td>
+              <td>Native Wi-Fi/LAN sockets via <code class="notranslate" translate="no">tcp_connect</code>, <code class="notranslate" translate="no">tcp_server_start</code>, <code class="notranslate" translate="no">udp_open</code>, <code class="notranslate" translate="no">udp_send</code>, and <code class="notranslate" translate="no">get_my_ip</code></td>
             </tr>
             <tr>
               <td><strong>Run ChatGPT / Claude HTML Offline on Android</strong></td>
@@ -1778,14 +1784,14 @@
       <ul class="how-limits" style="margin-top: 8px;">
         <li><strong>USB-to-UART / USB OTG Serial Chips (Fixed 8N1, DTR/RTS enabled):</strong> WCH CH340 / CH341, Silicon Labs CP2102 / CP2104 (CP210x), FTDI FT232R / FT232RL, Prolific PL2303, and standard USB CDC ACM boards (Arduino Uno, Nano, Mega, Leonardo, ESP32-S2/S3, STM32, Raspberry Pi Pico). Baud rate is passed as a string via <code class="notranslate" translate="no">CallSub('usb_connect', true, '9600')</code> (or <code class="notranslate" translate="no">'115200'</code>, etc.); raw UTF-8 output does not auto-append CR+LF.</li>
         <li><strong>Bluetooth Classic SPP &amp; BLE UART Modules:</strong> Classic SPP (HC-05, HC-06, JDY-31) and BLE serial modules (JDY-23, DX-BT05, CC2541 / HM-10). Both families share the exact same JavaScript bridge (<code class="notranslate" translate="no">html_bluetooth_rx</code> / <code class="notranslate" translate="no">html_bluetooth_tx</code>) and configurable line endings via <code class="notranslate" translate="no">bluetooth_eol</code> (<code class="notranslate" translate="no">'CRLF'</code> default, <code class="notranslate" translate="no">'CR'</code>, <code class="notranslate" translate="no">'LF'</code>, <code class="notranslate" translate="no">'STXETX'</code>, <code class="notranslate" translate="no">'NULL'</code>, <code class="notranslate" translate="no">'NON'</code>).</li>
-        <li><strong>IoT Networking &amp; APIs:</strong> TCP MQTT brokers (<code class="notranslate" translate="no">tcp://broker:1883</code>, optional <code class="notranslate" translate="no">connecte_mqtt_up</code> credentials, QoS, retained flag via <code class="notranslate" translate="no">mqtt_retained</code>, auto-subscribe on publish) and HTTP/HTTPS POST (<code class="notranslate" translate="no">api_send</code>) &amp; GET (<code class="notranslate" translate="no">api_recive</code>).</li>
+        <li><strong>IoT Networking &amp; LAN Sockets:</strong> Wi-Fi/LAN TCP Client &amp; TCP Server (<code class="notranslate" translate="no">tcp_*</code>, <code class="notranslate" translate="no">tcp_server_*</code>, configurable <code class="notranslate" translate="no">tcp_eol</code> defaulting to <code class="notranslate" translate="no">'NON'</code>), UDP unicast/broadcast (<code class="notranslate" translate="no">udp_open</code>, <code class="notranslate" translate="no">udp_send</code>), local IP lookup (<code class="notranslate" translate="no">get_my_ip</code>), TCP MQTT brokers (<code class="notranslate" translate="no">tcp://broker:1883</code>, optional <code class="notranslate" translate="no">connecte_mqtt_up</code> credentials, QoS, retained flag via <code class="notranslate" translate="no">mqtt_retained</code>, auto-subscribe on publish) and HTTP/HTTPS POST (<code class="notranslate" translate="no">api_send</code>) &amp; GET (<code class="notranslate" translate="no">api_recive</code>).</li>
         <li><strong>WebView Runtime &amp; Media Libraries:</strong> Modern Android WebView supporting HTML5, CSS3, ES6+ JavaScript, Canvas 2D, WebGL, Web Audio API, <code class="notranslate" translate="no">localStorage</code>, <code class="notranslate" translate="no">getUserMedia</code> camera/microphone, Web Speech recognition, Chart.js, Three.js, OpenCV.js, MediaPipe, TensorFlow.js, and jsQR.</li>
       </ul>
 
       <h3>Common Use Cases Solved Without Android Studio</h3>
       <ul class="how-limits" style="margin-top: 8px;">
         <li><strong>Android Web Serial Terminal without root or custom APK:</strong> Connect an Arduino or ESP32 over an OTG adapter and build a custom serial logger, G-code sender, or telemetry gauge in one HTML file.</li>
-        <li><strong>No-code ESP32 / ESP8266 local Wi-Fi or MQTT dashboard:</strong> Control smart relays, sensors, and motors directly from an offline-saved phone button without paying for cloud IoT subscriptions.</li>
+        <li><strong>No-code ESP32 / ESP8266 local Wi-Fi or MQTT dashboard:</strong> Control smart relays, sensors, and motors directly over TCP/UDP or MQTT from an offline-saved phone button without paying for cloud IoT subscriptions.</li>
         <li><strong>Offline phone-sensor utilities:</strong> Build custom AC/DC clamp meters (magnetometer), lux meters (light sensor), digital spirit levels (accelerometer), and barometric trend loggers.</li>
       </ul>
     </section>
@@ -1908,7 +1914,7 @@
             </div>
             <div class="build-card">
               <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">🌐</span><strong>ESP8266 Local Wi-Fi Control Panel</strong></div>
-              <p>Send HTTP GET/POST commands to local router-connected ESP8266 nodes without cloud accounts.</p>
+              <p>Send TCP/UDP packets or HTTP GET/POST commands to local router-connected ESP8266 nodes without cloud accounts.</p>
             </div>
             <div class="build-card">
               <div class="build-card-head"><span class="build-card-icon" aria-hidden="true">⏰</span><strong>Scheduled Wake-up Automation Panel</strong></div>
@@ -1934,7 +1940,7 @@
         <li><strong>Why not Google Play?</strong> This is not due to any bug or security issue in the app, but because regional restrictions and sanctions on the developer's country prevent publishing on Google Play.</li>
         <li><strong>The first setup has a few steps</strong> (folder, page, button, then paste). The <a href="intro/en/index.html">quick start guide</a> walks through them.</li>
         <li><strong>AI can make mistakes.</strong> If a page does not work, tell the AI what you see and ask it to fix it. Giving it the SoifGo address helps it avoid wrong function names.</li>
-        <li><strong>Hardware is optional.</strong> You do not need an Arduino or ESP32. If you have one, SoifGo can talk to it over USB Serial (OTG), Bluetooth (Classic or BLE), MQTT or HTTP.</li>
+        <li><strong>Hardware is optional.</strong> You do not need an Arduino or ESP32. If you have one, SoifGo can talk to it over USB Serial (OTG), Bluetooth (Classic or BLE), TCP/UDP, MQTT or HTTP.</li>
       </ul>
     </section>
 
@@ -1996,7 +2002,7 @@
         <span class="feature-icon">🎨</span>
         <h3>Custom HTML Interface &amp; Dashboards</h3>
         <p>
-          Build any interface with HTML, CSS, and JavaScript — then connect it to USB Serial (OTG), Bluetooth, MQTT, and phone sensors. Create live data dashboards using <strong>Chart.js</strong>, interactive 3D models with <strong>Three.js</strong>, or a custom remote for your ESP32.
+          Build any interface with HTML, CSS, and JavaScript — then connect it to USB Serial (OTG), Bluetooth, TCP/UDP, MQTT, and phone sensors. Create live data dashboards using <strong>Chart.js</strong>, interactive 3D models with <strong>Three.js</strong>, or a custom remote for your ESP32.
         </p>
         <span class="feature-cta">Open the complete guide →</span>
       </a>
@@ -2023,7 +2029,7 @@
         <span class="feature-icon">🔧</span>
         <h3>Arduino &amp; Hardware Control</h3>
         <p>
-          Control microcontrollers using wired USB Serial (OTG: CDC ACM, CH340, CP210x, FTDI, PL2303), Bluetooth (Classic SPP &amp; BLE), or MQTT. Build custom serial terminals, adjust <strong>baud rates</strong>, or read data from external sensors.
+          Control microcontrollers using wired USB Serial (OTG: CDC ACM, CH340, CP210x, FTDI, PL2303), Bluetooth (Classic SPP &amp; BLE), local Wi-Fi (TCP Client/Server &amp; UDP), or MQTT. Build custom serial or network terminals, adjust <strong>baud rates</strong>, or read data from external sensors.
         </p>
         <span class="feature-cta">Open the hardware guide →</span>
       </a>
@@ -2283,7 +2289,7 @@
         <li>Arduino, ESP32, ESP8266 &amp; Raspberry Pi Control</li>
         <li>USB Serial (OTG): CDC ACM, CH340, CP210x, FTDI, PL2303</li>
         <li>Bluetooth Classic SPP (HC-05/06, JDY-31) &amp; BLE (JDY-23, DX-BT05, CC2541)</li>
-        <li>MQTT IoT Messaging &amp; HTTP REST APIs</li>
+        <li>TCP Client/Server, UDP LAN Sockets, MQTT &amp; HTTP REST APIs</li>
         <li>Scheduled Wake-up &amp; Bluetooth Reconnect Automation</li>
         <li>Phone Sensors, Camera Vision &amp; Speech Recognition</li>
       </ul>
@@ -2327,7 +2333,7 @@
       <details class="faq-item">
         <summary>Why use SoifGo instead of opening the HTML file in a browser?</summary>
         <div class="faq-body">
-          <p>A browser can open many simple pages. SoifGo adds a place to keep your ideas as buttons in folders and pages, and gives your page ready-made calls for USB Serial (OTG) adapters (CDC ACM, CH340, CP210x, FTDI, PL2303), Bluetooth serial modules (Classic SPP such as HC-05, HC-06, JDY-31, and BLE such as JDY-23, DX-BT05, CC2541), MQTT, HTTP and phone sensors, and supports the microphone and speech recognition through the standard browser request. Browsers can reach some of these only with limits or extra setup, and generally not classic Bluetooth serial modules.</p>
+          <p>A browser can open many simple pages. SoifGo adds a place to keep your ideas as buttons in folders and pages, and gives your page ready-made calls for USB Serial (OTG) adapters (CDC ACM, CH340, CP210x, FTDI, PL2303), Bluetooth serial modules (Classic SPP such as HC-05, HC-06, JDY-31, and BLE such as JDY-23, DX-BT05, CC2541), raw TCP Client/Server &amp; UDP sockets, MQTT, HTTP and phone sensors, and supports the microphone and speech recognition through the standard browser request. Browsers can reach some of these only with limits or extra setup, and generally not classic Bluetooth serial modules or raw TCP/UDP sockets.</p>
         </div>
       </details>
 
@@ -2348,14 +2354,14 @@
       <details class="faq-item">
         <summary>Is SoifGo free and does it work offline?</summary>
         <div class="faq-body">
-          <p>Yes, SoifGo is completely free with no hidden fees, no ads, and no in-app purchases. Custom UIs, local storage, USB Serial (OTG), Bluetooth, camera, and phone-sensor features work completely offline. Only MQTT and HTTP APIs require a network connection.</p>
+          <p>Yes, SoifGo is completely free with no hidden fees, no ads, and no in-app purchases. Custom UIs, local storage, USB Serial (OTG), Bluetooth, camera, and phone-sensor features work completely offline, and TCP/UDP works over local Wi-Fi/LAN without internet. Only public MQTT brokers and internet HTTP APIs require an internet connection.</p>
         </div>
       </details>
 
       <details class="faq-item">
         <summary>Which hardware does SoifGo support and how do I connect BLE?</summary>
         <div class="faq-body">
-          <p>Any device using USB Serial (OTG), Bluetooth, MQTT, or HTTP REST APIs (Arduino, ESP32, ESP8266, Raspberry Pi, etc.). USB Serial supports CDC ACM, CH340, CP210x, FTDI and PL2303 chips. Bluetooth works with Classic SPP (HC-05, HC-06, JDY-31) and BLE (JDY-23, DX-BT05, CC2541).</p>
+          <p>Any device using USB Serial (OTG), Bluetooth, local Wi-Fi (TCP/UDP), MQTT, or HTTP REST APIs (Arduino, ESP32, ESP8266, Raspberry Pi, etc.). USB Serial supports CDC ACM, CH340, CP210x, FTDI and PL2303 chips. Bluetooth works with Classic SPP (HC-05, HC-06, JDY-31) and BLE (JDY-23, DX-BT05, CC2541).</p>
           <p>For BLE modules, open the Play menu, tap the last item (Classic Bluetooth) and choose Bluetooth Low Energy (BLE). Scanning and connecting then work the same way, and your page code does not change.</p>
         </div>
       </details>
@@ -2409,7 +2415,7 @@
       <details class="ai-drawer" id="ai-quick-rules" open>
         <summary>
           <span>1. Exact Bridge Sub Table, Receivers &amp; Rules (Do NOT Guess Names)</span>
-          <span class="drawer-badge">24 Subs + Callbacks</span>
+          <span class="drawer-badge">38 Subs + 22 Callbacks</span>
         </summary>
         <div class="drawer-content">
           <p>
@@ -2429,6 +2435,16 @@
             status with <code class="notranslate" translate="no">CallSub('html_get_usb_status', true)</code>. Unlike Bluetooth, <code class="notranslate" translate="no">html_usb_rx</code>
             sends raw UTF-8 bytes and does <b>not</b> append CR+LF automatically—append <code class="notranslate" translate="no">\n</code> in JavaScript
             when the device expects line-terminated commands.
+          </p>
+          <p>
+            <b>TCP Client/Server, UDP &amp; Local IP (Wi-Fi / LAN):</b> Use <code class="notranslate" translate="no">tcp_connect</code>, <code class="notranslate" translate="no">tcp_disconnect</code>,
+            <code class="notranslate" translate="no">tcp_send</code>, <code class="notranslate" translate="no">tcp_eol</code>, and <code class="notranslate" translate="no">tcp_status</code> for TCP Client;
+            <code class="notranslate" translate="no">tcp_server_start</code>, <code class="notranslate" translate="no">tcp_server_stop</code>, <code class="notranslate" translate="no">tcp_server_send</code>, and
+            <code class="notranslate" translate="no">tcp_server_status</code> for TCP Server; <code class="notranslate" translate="no">udp_open</code>, <code class="notranslate" translate="no">udp_close</code>,
+            <code class="notranslate" translate="no">udp_send</code>, and <code class="notranslate" translate="no">udp_status</code> for UDP (broadcast enabled); and <code class="notranslate" translate="no">get_my_ip</code>
+            to read the phone's Wi-Fi/LAN IP in <code class="notranslate" translate="no">html_my_ip(ip)</code>. Note: <code class="notranslate" translate="no">tcp_eol</code> defaults to
+            <code class="notranslate" translate="no">'NON'</code> (resets when WebView closes); incoming TCP data from both client and server arrives in
+            <code class="notranslate" translate="no">html_tcp_tx(data)</code>; and <code class="notranslate" translate="no">udp_send</code> auto-opens UDP if closed and does not apply <code class="notranslate" translate="no">tcp_eol</code>.
           </p>
           <p>
             <b>Scheduled Wake-up:</b> <code class="notranslate" translate="no">wakeup_set</code> (1 non-empty JSON string), <code class="notranslate" translate="no">wakeup_cancel</code>
@@ -2514,6 +2530,20 @@
                 <tr><td><code class="notranslate" translate="no">wakeup_set</code></td><td>1</td><td><code class="notranslate" translate="no">CallSub('wakeup_set', true, jsonString)</code>: schedules/updates wake-up (<code class="notranslate" translate="no">id</code>, <code class="notranslate" translate="no">hour</code> 0–23, <code class="notranslate" translate="no">minute</code> 0–59, <code class="notranslate" translate="no">days</code> 1=Sun..7=Sat or <code class="notranslate" translate="no">[]</code>, <code class="notranslate" translate="no">enabled</code>, <code class="notranslate" translate="no">label</code>)</td></tr>
                 <tr><td><code class="notranslate" translate="no">wakeup_cancel</code></td><td>1</td><td><code class="notranslate" translate="no">CallSub('wakeup_cancel', true, target)</code>: cancels wake-up by id (<code class="notranslate" translate="no">'w1'</code>), <code class="notranslate" translate="no">'all'</code>, or JSON</td></tr>
                 <tr><td><code class="notranslate" translate="no">wakeup_status</code></td><td>0</td><td><code class="notranslate" translate="no">CallSub('wakeup_status', true)</code>: logs saved wake-up schedules internally (no JS callback)</td></tr>
+                <tr><td><code class="notranslate" translate="no">tcp_connect</code></td><td>2</td><td><code class="notranslate" translate="no">CallSub('tcp_connect', true, host, port)</code>: connects TCP client to IP/host and numeric port (<code class="notranslate" translate="no">'1'..'65535'</code>)</td></tr>
+                <tr><td><code class="notranslate" translate="no">tcp_disconnect</code></td><td>0</td><td><code class="notranslate" translate="no">CallSub('tcp_disconnect', true)</code>: disconnects TCP client</td></tr>
+                <tr><td><code class="notranslate" translate="no">tcp_send</code></td><td>1</td><td><code class="notranslate" translate="no">CallSub('tcp_send', true, txt)</code>: sends text over TCP socket (applies <code class="notranslate" translate="no">tcp_eol</code>, default <code class="notranslate" translate="no">'NON'</code>)</td></tr>
+                <tr><td><code class="notranslate" translate="no">tcp_eol</code></td><td>1</td><td><code class="notranslate" translate="no">CallSub('tcp_eol', true, mode)</code>: line ending for <code class="notranslate" translate="no">tcp_send</code> / <code class="notranslate" translate="no">tcp_server_send</code>: <code class="notranslate" translate="no">'NON'</code> (default), <code class="notranslate" translate="no">'CRLF'</code>, <code class="notranslate" translate="no">'CR'</code>, <code class="notranslate" translate="no">'LF'</code>, <code class="notranslate" translate="no">'STXETX'</code>, <code class="notranslate" translate="no">'NULL'</code></td></tr>
+                <tr><td><code class="notranslate" translate="no">tcp_status</code></td><td>0</td><td><code class="notranslate" translate="no">CallSub('tcp_status', true)</code>: queries TCP client status; answer arrives in <code class="notranslate" translate="no">html_tcp_status</code></td></tr>
+                <tr><td><code class="notranslate" translate="no">tcp_server_start</code></td><td>1</td><td><code class="notranslate" translate="no">CallSub('tcp_server_start', true, port)</code>: starts TCP server listening on local port</td></tr>
+                <tr><td><code class="notranslate" translate="no">tcp_server_stop</code></td><td>0</td><td><code class="notranslate" translate="no">CallSub('tcp_server_stop', true)</code>: stops TCP server</td></tr>
+                <tr><td><code class="notranslate" translate="no">tcp_server_send</code></td><td>1</td><td><code class="notranslate" translate="no">CallSub('tcp_server_send', true, txt)</code>: sends text to client connected to TCP server (applies <code class="notranslate" translate="no">tcp_eol</code>)</td></tr>
+                <tr><td><code class="notranslate" translate="no">tcp_server_status</code></td><td>0</td><td><code class="notranslate" translate="no">CallSub('tcp_server_status', true)</code>: queries TCP server status; answer arrives in <code class="notranslate" translate="no">html_tcps_status</code></td></tr>
+                <tr><td><code class="notranslate" translate="no">udp_open</code></td><td>1</td><td><code class="notranslate" translate="no">CallSub('udp_open', true, localPort)</code>: opens UDP socket on local port (<code class="notranslate" translate="no">'0'</code> for auto-assign, broadcast enabled)</td></tr>
+                <tr><td><code class="notranslate" translate="no">udp_close</code></td><td>0</td><td><code class="notranslate" translate="no">CallSub('udp_close', true)</code>: closes UDP socket</td></tr>
+                <tr><td><code class="notranslate" translate="no">udp_send</code></td><td>3</td><td><code class="notranslate" translate="no">CallSub('udp_send', true, host, port, txt)</code>: sends UDP packet to host/IP (e.g. <code class="notranslate" translate="no">'255.255.255.255'</code>) and port; raw UTF-8</td></tr>
+                <tr><td><code class="notranslate" translate="no">udp_status</code></td><td>0</td><td><code class="notranslate" translate="no">CallSub('udp_status', true)</code>: queries UDP socket status; answer arrives in <code class="notranslate" translate="no">html_udp_status</code></td></tr>
+                <tr><td><code class="notranslate" translate="no">get_my_ip</code></td><td>0</td><td><code class="notranslate" translate="no">CallSub('get_my_ip', true)</code>: queries phone's local Wi-Fi/LAN IP; answer arrives in <code class="notranslate" translate="no">html_my_ip</code></td></tr>
               </tbody>
             </table>
           </div>
@@ -2527,6 +2557,12 @@
             <li><code class="notranslate" translate="no">html_sensor_light(data)</code>, <code class="notranslate" translate="no">html_sensor_movex(data)</code>, <code class="notranslate" translate="no">html_sensor_movey(data)</code>, <code class="notranslate" translate="no">html_sensor_movez(data)</code>, <code class="notranslate" translate="no">html_sensor_magnox(data)</code>, <code class="notranslate" translate="no">html_sensor_magnoy(data)</code>, <code class="notranslate" translate="no">html_sensor_magnoz(data)</code>, <code class="notranslate" translate="no">html_sensor_barometer(data)</code>: one string value each</li>
             <li><code class="notranslate" translate="no">html_camera_status(data)</code>: string <code class="notranslate" translate="no">'true'</code> or <code class="notranslate" translate="no">'false'</code> (camera permission result)</li>
             <li><code class="notranslate" translate="no">mqtt_rx(topic, message)</code>, <code class="notranslate" translate="no">html_mqtt_status(connected)</code> (<code class="notranslate" translate="no">'true'</code> / <code class="notranslate" translate="no">'false'</code>), <code class="notranslate" translate="no">api_rx(number)</code></li>
+            <li><code class="notranslate" translate="no">html_tcp_tx(data)</code>: RECEIVES incoming TCP data (client or server)</li>
+            <li><code class="notranslate" translate="no">html_tcp_status(connected)</code>: string <code class="notranslate" translate="no">'true'</code> or <code class="notranslate" translate="no">'false'</code> (compare with <code class="notranslate" translate="no">=== 'true'</code>)</li>
+            <li><code class="notranslate" translate="no">html_tcps_status(status)</code>: string <code class="notranslate" translate="no">'connected'</code>, <code class="notranslate" translate="no">'listening'</code>, or <code class="notranslate" translate="no">'stopped'</code></li>
+            <li><code class="notranslate" translate="no">html_udp_tx(data, host, port)</code>: RECEIVES incoming UDP packet data, sender IP, and sender port</li>
+            <li><code class="notranslate" translate="no">html_udp_status(status)</code>: string <code class="notranslate" translate="no">'ready'</code> or <code class="notranslate" translate="no">'closed'</code></li>
+            <li><code class="notranslate" translate="no">html_my_ip(ip)</code>: phone's local Wi-Fi/LAN IP address string</li>
           </ul>
         </div>
       </details>
@@ -2534,8 +2570,8 @@
       <!-- Drawer 2: Copy-Paste Bridge Code Templates -->
       <details class="ai-drawer" id="ai-context">
         <summary>
-          <span>2. Copy-Paste Bridge Code Templates (Bluetooth, USB OTG, Sensors, MQTT, API, Wake-up)</span>
-          <span class="drawer-badge">6 Templates</span>
+          <span>2. Copy-Paste Bridge Code Templates (Bluetooth, USB OTG, TCP/UDP, Sensors, MQTT, API, Wake-up)</span>
+          <span class="drawer-badge">7 Templates</span>
         </summary>
         <div class="drawer-content">
           <ul style="font-size: 0.9rem; line-height: 1.6; padding-left: 20px; margin-bottom: 0;">
@@ -2590,6 +2626,33 @@ function html_usb_tx(data) {
   document.getElementById('log').textContent += data;
 }
 window.html_usb_tx = html_usb_tx;</code></pre>
+            </li>
+
+            <li style="margin-bottom: 18px;">
+              <strong>TCP Client/Server, UDP &amp; Local IP (Wi-Fi / LAN):</strong><br>
+              <button class="copy-btn" type="button" onclick="copyPlain(this)">📋 Copy code</button>
+              <pre><code class="plain-code notranslate" translate="no">function tcpDemo() {
+  if (!window.soifgo) return;
+  window.soifgo.CallSub('get_my_ip', true);
+  window.soifgo.CallSub('tcp_eol', true, 'CRLF');
+  window.soifgo.CallSub('tcp_connect', true, '192.168.1.100', '8080');
+}
+function sendTcp(txt) { if (window.soifgo) window.soifgo.CallSub('tcp_send', true, txt); }
+function sendUdp(host, port, txt) { if (window.soifgo) window.soifgo.CallSub('udp_send', true, host, port, txt); }
+
+function html_my_ip(ip) { document.getElementById('ip').textContent = ip; }
+function html_tcp_status(connected) { document.getElementById('tcp').textContent = (connected === 'true') ? 'Connected' : 'Disconnected'; }
+function html_tcps_status(status) { document.getElementById('tcps').textContent = status; }
+function html_tcp_tx(data) { document.getElementById('log').textContent += 'TCP: ' + data + '\n'; }
+function html_udp_status(status) { document.getElementById('udp').textContent = status; }
+function html_udp_tx(data, host, port) { document.getElementById('log').textContent += 'UDP ' + host + ':' + port + ' -> ' + data + '\n'; }
+
+window.html_my_ip = html_my_ip;
+window.html_tcp_status = html_tcp_status;
+window.html_tcps_status = html_tcps_status;
+window.html_tcp_tx = html_tcp_tx;
+window.html_udp_status = html_udp_status;
+window.html_udp_tx = html_udp_tx;</code></pre>
             </li>
 
             <li style="margin-bottom: 18px;">
@@ -2765,7 +2828,7 @@ window.html_bluetooth_status = html_bluetooth_status;</code></pre>
           <div class="plain-code-wrap" style="margin:0;">
             <button class="copy-btn" type="button" onclick="copyPlain(this)">📋 Copy</button>
             <pre><code class="plain-code ignore notranslate" translate="no">SoifGo — https://soifgo.github.io/
-SoifGo is a free, easy Android tool app with no coding required that turns ideas into saved buttons running AI-written HTML pages offline, with access to USB Serial (OTG), phone sensors, camera, Bluetooth (Classic &amp; BLE), MQTT and microcontrollers like Arduino and ESP32.</code></pre>
+SoifGo is a free, easy Android tool app with no coding required that turns ideas into saved buttons running AI-written HTML pages offline, with access to USB Serial (OTG), phone sensors, camera, Bluetooth (Classic &amp; BLE), TCP/UDP LAN sockets, MQTT and microcontrollers like Arduino and ESP32.</code></pre>
           </div>
         </div>
       </details>

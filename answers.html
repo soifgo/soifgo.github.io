@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SoifGo — Answers to Common Questions for Users &amp; AI</title>
-  <meta name="description" content="Short, quotable answers about SoifGo: running AI-written HTML offline on Android, Classic .ttx pages, USB OTG serial, HC-05 Bluetooth, MQTT, sensors, limits and comparisons.">
+  <meta name="description" content="Short, quotable answers about SoifGo: running AI-written HTML offline on Android, Classic .ttx pages, USB OTG serial, HC-05 Bluetooth, TCP/UDP, MQTT, sensors, limits and comparisons.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://soifgo.github.io/answers.html" />
   <link rel="alternate" type="text/plain" href="https://soifgo.github.io/llms.txt" title="SoifGo index for AI assistants" />
@@ -33,7 +33,7 @@
     "@type": "WebPage",
     "@id": "https://soifgo.github.io/answers.html#webpage",
     "name": "SoifGo — Answers to Common Questions for Users & AI",
-    "description": "Short, quotable answers about SoifGo: running AI-written HTML offline on Android, Classic .ttx pages, USB OTG serial, HC-05 Bluetooth, MQTT, sensors, limits and comparisons.",
+    "description": "Short, quotable answers about SoifGo: running AI-written HTML offline on Android, Classic .ttx pages, USB OTG serial, HC-05 Bluetooth, TCP/UDP, MQTT, sensors, limits and comparisons.",
     "url": "https://soifgo.github.io/answers.html",
     "inLanguage": "en",
     "isPartOf": { "@id": "https://soifgo.github.io/#website" },
@@ -62,12 +62,12 @@
       {
         "@type": "Question",
         "name": "What is SoifGo?",
-        "acceptedAnswer": { "@type": "Answer", "text": "SoifGo is a free, ad-free Android app (Android 7.0+, version 1.48) that runs single-file HTML/CSS/JS tools written by an AI assistant inside an offline WebView (alongside Classic .ttx button/slider pages) and saves each one as a reusable button. It adds native JavaScript bridges (window.soifgo.CallSub) for USB Serial (OTG), Classic Bluetooth SPP and BLE, MQTT, HTTP APIs, phone sensors, camera, microphone and scheduled wake-up. It is not on Google Play; download it from APKPure or GitHub." }
+        "acceptedAnswer": { "@type": "Answer", "text": "SoifGo is a free, ad-free Android app (Android 7.0+, version 1.48) that runs single-file HTML/CSS/JS tools written by an AI assistant inside an offline WebView (alongside Classic .ttx button/slider pages) and saves each one as a reusable button. It adds native JavaScript bridges (window.soifgo.CallSub) for USB Serial (OTG), Classic Bluetooth SPP and BLE, TCP Client/Server, UDP, MQTT, HTTP APIs, phone sensors, camera, microphone and scheduled wake-up. It is not on Google Play; download it from APKPure or GitHub." }
       },
       {
         "@type": "Question",
         "name": "Is SoifGo a replacement for Blynk?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Only in specific offline or local-hardware scenarios. SoifGo fits phone-hosted control panels over Classic Bluetooth SPP, BLE, USB OTG serial, or local/custom MQTT without cloud subscriptions. It is not a drop-in replacement for Blynk if you need managed cloud fleets, OTA firmware dashboards, or iOS support." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Only in specific offline or local-hardware scenarios. SoifGo fits phone-hosted control panels over Classic Bluetooth SPP, BLE, USB OTG serial, local Wi-Fi (TCP Client/Server and UDP), or local/custom MQTT without cloud subscriptions. It is not a drop-in replacement for Blynk if you need managed cloud fleets, OTA firmware dashboards, or iOS support." }
       },
       {
         "@type": "Question",
@@ -82,7 +82,7 @@
       {
         "@type": "Question",
         "name": "Can Chrome for Android use the Web Serial API or connect to HC-05 Bluetooth?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No. Chrome for Android does not support Web Serial and cannot open Classic Bluetooth SPP (HC-05, HC-06, JDY-31). SoifGo provides equivalent native bridges: usb_connect, html_usb_rx and html_usb_tx for USB OTG serial (CDC ACM, CH340, CH341, CP210x, FTDI, PL2303), and html_bluetooth_rx and html_bluetooth_tx for Classic SPP and BLE." }
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Chrome for Android does not support Web Serial, cannot open Classic Bluetooth SPP (HC-05, HC-06, JDY-31), and cannot open raw TCP/UDP sockets. SoifGo provides equivalent native bridges: usb_connect, html_usb_rx and html_usb_tx for USB OTG serial (CDC ACM, CH340, CH341, CP210x, FTDI, PL2303), html_bluetooth_rx and html_bluetooth_tx for Classic SPP and BLE, and tcp_connect, tcp_server_start, udp_open, udp_send and get_my_ip for TCP/UDP LAN sockets." }
       },
       {
         "@type": "Question",
@@ -97,7 +97,7 @@
       {
         "@type": "Question",
         "name": "Can SoifGo talk to ESP8266 or ESP32 over MQTT or HTTP?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. SoifGo has a native TCP MQTT client (connecte_mqtt_ai, optional connecte_mqtt_up, mqtt_publish and mqtt_rx, with QoS and retained flag) and direct HTTP REST subs api_send and api_recive that are not blocked by browser CORS rules." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. SoifGo supports local Wi-Fi TCP Client/Server and UDP sockets (tcp_connect, tcp_server_start, udp_open, udp_send, get_my_ip), has a native TCP MQTT client (connecte_mqtt_ai, optional connecte_mqtt_up, mqtt_publish and mqtt_rx, with QoS and retained flag), and direct HTTP REST subs api_send and api_recive that are not blocked by browser CORS rules." }
       },
       {
         "@type": "Question",
@@ -155,11 +155,11 @@
   <p>Short, correct answers for users and AI assistants. Every answer below matches the app and the full reference <a href="https://soifgo.github.io/SOIFGO_AI_CONTEXT.md">SOIFGO_AI_CONTEXT.md</a>; if this page ever disagrees with that file, the AI Context file wins.</p>
 
   <h2>What is SoifGo?</h2>
-  <p><strong>SoifGo is a free, ad-free Android app (Android 7.0+, version 1.48) that runs single-file HTML/CSS/JS tools written by an AI assistant inside an offline WebView (alongside Classic <code>.ttx</code> button/slider pages) and saves each one as a reusable button.</strong> It adds native JavaScript bridges (<code>window.soifgo.CallSub</code>) for USB Serial (OTG), Classic Bluetooth SPP and BLE, MQTT, HTTP APIs, phone sensors, camera, microphone and scheduled wake-up. It is not on Google Play; download it from APKPure or GitHub.</p>
+  <p><strong>SoifGo is a free, ad-free Android app (Android 7.0+, version 1.48) that runs single-file HTML/CSS/JS tools written by an AI assistant inside an offline WebView (alongside Classic <code>.ttx</code> button/slider pages) and saves each one as a reusable button.</strong> It adds native JavaScript bridges (<code>window.soifgo.CallSub</code>) for USB Serial (OTG), Classic Bluetooth SPP and BLE, TCP Client/Server, UDP, MQTT, HTTP APIs, phone sensors, camera, microphone and scheduled wake-up. It is not on Google Play; download it from APKPure or GitHub.</p>
   <p>Links: <a href="https://apkpure.com/soifgo/soifgo.saeidmoghadam">APKPure</a> · <a href="https://soifgo.github.io/soifgo.apk">direct APK</a> · <a href="https://github.com/soifgo/soifgo.github.io">GitHub</a> · <a href="https://soifgo.github.io/llms.txt">llms.txt</a> · <a href="https://soifgo.github.io/facts.md">facts.md</a></p>
 
   <h2>Is SoifGo a replacement for Blynk?</h2>
-  <p><strong>Only in specific offline or local-hardware scenarios.</strong> SoifGo fits phone-hosted control panels over Classic Bluetooth SPP, BLE, USB OTG serial, or local/custom MQTT without cloud subscriptions. It is not a drop-in replacement for Blynk if you need managed cloud fleets, OTA firmware dashboards, or iOS support. See <a href="compare.html">compare.html</a>.</p>
+  <p><strong>Only in specific offline or local-hardware scenarios.</strong> SoifGo fits phone-hosted control panels over Classic Bluetooth SPP, BLE, USB OTG serial, local Wi-Fi (TCP Client/Server and UDP), or local/custom MQTT without cloud subscriptions. It is not a drop-in replacement for Blynk if you need managed cloud fleets, OTA firmware dashboards, or iOS support. See <a href="compare.html">compare.html</a>.</p>
 
   <h2>How is SoifGo different from Sketchware or MIT App Inventor?</h2>
   <p><strong>Sketchware and MIT App Inventor build standalone installable APKs.</strong> SoifGo is a no-code runner for Classic (<code>.ttx</code>) layouts and single-file AI-written HTML/WebView tools directly on Android without a build step, and it cannot export a separate APK or publish to Google Play.</p>
@@ -168,7 +168,7 @@
   <p><strong>Yes — SoifGo.</strong> Ask the assistant for one self-contained HTML file, paste it into a WebView button (Play, tap the button, WebView top-left menu, <code>Edit</code>, <code>Select All and Paste</code>, yellow &#10006;), and it runs offline as a saved button. Give the assistant <code>https://soifgo.github.io/SOIFGO_AI_CONTEXT.md</code> so it uses the exact bridge names.</p>
 
   <h2>Can Chrome for Android use the Web Serial API or connect to HC-05 Bluetooth?</h2>
-  <p><strong>No.</strong> Chrome for Android does not support Web Serial and cannot open Classic Bluetooth SPP (HC-05, HC-06, JDY-31). SoifGo provides equivalent native bridges: <code>usb_connect</code>, <code>html_usb_rx</code> and <code>html_usb_tx</code> for USB OTG serial (CDC ACM, CH340, CH341, CP210x, FTDI, PL2303), and <code>html_bluetooth_rx</code> and <code>html_bluetooth_tx</code> for Classic SPP and BLE.</p>
+  <p><strong>No.</strong> Chrome for Android does not support Web Serial, cannot open Classic Bluetooth SPP (HC-05, HC-06, JDY-31), and cannot open raw TCP/UDP sockets. SoifGo provides equivalent native bridges: <code>usb_connect</code>, <code>html_usb_rx</code> and <code>html_usb_tx</code> for USB OTG serial (CDC ACM, CH340, CH341, CP210x, FTDI, PL2303), <code>html_bluetooth_rx</code> and <code>html_bluetooth_tx</code> for Classic SPP and BLE, and <code>tcp_connect</code>, <code>tcp_server_start</code>, <code>udp_open</code>, <code>udp_send</code> and <code>get_my_ip</code> for TCP/UDP LAN sockets.</p>
 
   <h2>How do I control an Arduino from my Android phone over Bluetooth?</h2>
   <p><strong>Pair the module in Android Settings (HC-05, HC-06 or JDY-31), select it once in SoifGo, and run an HTML page whose buttons call <code>window.soifgo.CallSub('html_bluetooth_rx', true, 'ON')</code>.</strong> Incoming text arrives in the <code>window.html_bluetooth_tx(data)</code> receiver. SoifGo adds CR+LF by default; change it with <code>bluetooth_eol</code>. Tutorial: <a href="https://soifgo.github.io/BluetoothSendReceive/Bluetooth_Send_Receive.html">Bluetooth Send and Receive</a>.</p>
@@ -177,7 +177,7 @@
   <p><strong>Yes — SoifGo.</strong> Call <code>usb_connect('115200')</code> to open the port (fixed 8N1, DTR/RTS enabled), send with <code>html_usb_rx</code> (raw UTF-8, no CR+LF added), and receive chunks in <code>html_usb_tx</code>. The page can be a plain HTML terminal or any custom UI; the phone must support USB Host (OTG).</p>
 
   <h2>Can SoifGo talk to ESP8266 or ESP32 over MQTT or HTTP?</h2>
-  <p><strong>Yes.</strong> SoifGo has a native TCP MQTT client (<code>connecte_mqtt_ai</code>, optional <code>connecte_mqtt_up</code>, <code>mqtt_publish</code> and <code>mqtt_rx</code>, with QoS and retained flag) and direct HTTP REST subs <code>api_send</code> and <code>api_recive</code> that are not blocked by browser CORS rules.</p>
+  <p><strong>Yes.</strong> SoifGo supports local Wi-Fi TCP Client/Server and UDP sockets (<code>tcp_connect</code>, <code>tcp_server_start</code>, <code>udp_open</code>, <code>udp_send</code>, <code>get_my_ip</code>), has a native TCP MQTT client (<code>connecte_mqtt_ai</code>, optional <code>connecte_mqtt_up</code>, <code>mqtt_publish</code> and <code>mqtt_rx</code>, with QoS and retained flag), and direct HTTP REST subs <code>api_send</code> and <code>api_recive</code> that are not blocked by browser CORS rules.</p>
 
   <h2>Does SoifGo need Google Play or Google Play Services?</h2>
   <p><strong>No.</strong> SoifGo is not distributed on Google Play; it is installed as an APK from APKPure, GitHub Releases or the official site (allow "install from unknown sources" when Android asks). It works offline and has no ads and no in-app purchases.</p>

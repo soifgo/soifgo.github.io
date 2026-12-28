@@ -6,11 +6,11 @@
 
   <title>SoifGo Developer Docs — HTML/JS Bridge API Reference</title>
 
-  <meta name="description" content="API reference for SoifGo developers: window.soifgo.CallSub() for USB Serial (OTG), Bluetooth, MQTT, phone sensors, REST APIs, and localStorage. Copy-ready." />
-  <meta name="keywords" content="SoifGo docs, SoifGo API, window.soifgo.CallSub, HTML USB Serial Android, USB OTG CH340 CP210x FTDI, HTML Bluetooth Android, WebView Bluetooth sensors, MQTT Android, api_send api_recive, SoifGo developer guide, localStorage WebView" />
+  <meta name="description" content="API reference for SoifGo developers: window.soifgo.CallSub() for USB Serial (OTG), Bluetooth, TCP Client/Server, UDP, MQTT, phone sensors, REST APIs, and localStorage. Copy-ready." />
+  <meta name="keywords" content="SoifGo docs, SoifGo API, window.soifgo.CallSub, HTML USB Serial Android, USB OTG CH340 CP210x FTDI, HTML Bluetooth Android, HTML TCP UDP Android, WebView TCP server UDP, WebView Bluetooth sensors, MQTT Android, api_send api_recive, SoifGo developer guide, localStorage WebView" />
 
   <meta property="og:title" content="SoifGo Developer Docs — Full API Reference" />
-  <meta property="og:description" content="USB Serial (OTG), Bluetooth, MQTT, sensors, REST APIs, and localStorage — all in one page. Copy-ready code for building custom HTML/JS controllers." />
+  <meta property="og:description" content="USB Serial (OTG), Bluetooth, TCP/UDP, MQTT, sensors, REST APIs, and localStorage — all in one page. Copy-ready code for building custom HTML/JS controllers." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://soifgo.github.io/docs.html" />
   <meta property="og:image" content="https://soifgo.github.io/soifgo-logo.png" />
@@ -20,7 +20,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="SoifGo Developer Docs — Full API Reference" />
-  <meta name="twitter:description" content="USB Serial (OTG), Bluetooth, MQTT, sensors, REST APIs, and localStorage — all in one page." />
+  <meta name="twitter:description" content="USB Serial (OTG), Bluetooth, TCP/UDP, MQTT, sensors, REST APIs, and localStorage — all in one page." />
   <meta name="twitter:image" content="https://soifgo.github.io/soifgo-logo.png" />
 
   <link rel="canonical" href="https://soifgo.github.io/docs.html" />
@@ -37,7 +37,7 @@
       "@context": "https://schema.org",
       "@type": "TechArticle",
       "headline": "SoifGo Developer Docs — HTML/JS API Reference",
-      "description": "Complete technical documentation for SoifGo developers: USB Serial (OTG), Bluetooth, MQTT, sensors, REST API, and localStorage.",
+      "description": "Complete technical documentation for SoifGo developers: USB Serial (OTG), Bluetooth, TCP Client/Server, UDP, MQTT, sensors, REST API, and localStorage.",
       "url": "https://soifgo.github.io/docs.html",
       "inLanguage": "en",
       "author": { "@type": "Person", "name": "Saeid Moghadam" },
@@ -499,7 +499,7 @@
         <span class="ignore">SoifGo</span>
       </div>
       <h1>Developer Documentation</h1>
-      <p>One-page API reference: USB Serial (OTG), Bluetooth, MQTT, sensors, REST APIs, and storage — all in <code>window.soifgo.CallSub()</code>.</p>
+      <p>One-page API reference: USB Serial (OTG), Bluetooth, TCP/UDP, MQTT, sensors, REST APIs, and storage — all in <code>window.soifgo.CallSub()</code>.</p>
       <a href="index.html" class="back-link">← Back to main page</a>
     </div>
   </header>
@@ -509,6 +509,7 @@
     <a href="#ai-context" class="ai-nav-link">🤖 AI</a>
     <a href="#bluetooth">Bluetooth</a>
     <a href="#usb">USB Serial</a>
+    <a href="#tcp-udp">TCP / UDP</a>
     <a href="#sensors">Sensors</a>
     <a href="#mqtt">MQTT</a>
     <a href="#api">API</a>
@@ -525,8 +526,9 @@
 
       <p>
         SoifGo's WebView layer gives your HTML page direct access to
-        <strong>USB Serial (OTG)</strong>, <strong>Bluetooth</strong>, <strong>MQTT</strong>,
-        <strong>phone sensors</strong>, <strong>REST APIs</strong>, and <strong>local storage</strong>.
+        <strong>USB Serial (OTG)</strong>, <strong>Bluetooth</strong>, <strong>TCP Client/Server</strong>,
+        <strong>UDP</strong>, <strong>MQTT</strong>, <strong>phone sensors</strong>,
+        <strong>REST APIs</strong>, and <strong>local storage</strong>.
       </p>
 
       <p>Everything goes through one function:</p>
@@ -549,6 +551,7 @@
           <li><a href="#ai-context">AI Context — machine-readable reference for AI assistants</a></li>
           <li><a href="#bluetooth">Bluetooth — Send / Receive</a></li>
           <li><a href="#usb">USB Serial (OTG) — Connect / Send / Receive / Status</a></li>
+          <li><a href="#tcp-udp">TCP / UDP &amp; Local IP — Client / Server / UDP / get_my_ip</a></li>
           <li><a href="#sensors">Phone sensors — Light / Move X,Y,Z / Magneto / Barometer</a></li>
           <li><a href="#mqtt">MQTT — Connect / Publish / Subscribe / Status</a></li>
           <li><a href="#api">REST API — Send / Receive / Response Formats</a></li>
@@ -577,6 +580,7 @@
           <li>The <code>window.soifgo.CallSub()</code> bridge and its golden rules</li>
           <li>Bluetooth send, receive, and line ending control</li>
           <li>USB Serial (OTG) connect, send, receive, and status (CDC ACM, CH340, CP210x, FTDI, PL2303)</li>
+          <li>Wi-Fi / LAN TCP Client, TCP Server, UDP (unicast/broadcast), and <code>get_my_ip</code></li>
           <li>Phone sensors (light, accelerometer X/Y/Z, magnetometer X/Y/Z, barometer)</li>
           <li>Camera permission and microphone voice integration</li>
           <li>MQTT connect, publish, retained, subscribe, status</li>
@@ -694,6 +698,82 @@ window.html_usb_tx = html_usb_tx;</code></pre>
 
       <div class="info-box">
         <strong>💡 Tip:</strong> After calling <code>usb_connect</code>, poll <code>html_get_usb_status</code> briefly (e.g. every 500 ms) so your UI updates once the user grants Android's USB permission dialog.
+      </div>
+    </section>
+
+    <section id="tcp-udp">
+      <h2>2C. TCP Client / Server, UDP &amp; Local IP (Wi-Fi / LAN)</h2>
+
+      <p>
+        Communicate directly over local Wi-Fi / LAN without internet or an external broker using
+        <strong>TCP Client</strong>, <strong>TCP Server (Host)</strong>, <strong>UDP</strong> (including broadcast),
+        and <strong><code>get_my_ip</code></strong>.
+      </p>
+
+      <h3>Local IP (<code>get_my_ip</code>)</h3>
+      <pre><code>window.soifgo.CallSub('get_my_ip', true);
+
+function html_my_ip(ip) {
+    document.getElementById('myip').textContent = ip; // e.g. '192.168.1.50' or '0.0.0.0'
+}
+window.html_my_ip = html_my_ip;</code></pre>
+
+      <h3>TCP Client</h3>
+      <pre><code>// Optional: line ending for tcp_send &amp; tcp_server_send
+// 'NON' (default), 'CRLF', 'CR', 'LF', 'STXETX', 'NULL' (resets to 'NON' when WebView closes)
+window.soifgo.CallSub('tcp_eol', true, 'CRLF');
+
+// Connect (port as string '1'..'65535', 5 s timeout)
+window.soifgo.CallSub('tcp_connect', true, '192.168.1.100', '8080');
+window.soifgo.CallSub('tcp_send', true, 'HELLO');
+window.soifgo.CallSub('tcp_status', true);
+window.soifgo.CallSub('tcp_disconnect', true);</code></pre>
+
+      <h3>TCP Server (Host)</h3>
+      <pre><code>window.soifgo.CallSub('tcp_server_start', true, '8080');
+window.soifgo.CallSub('tcp_server_send', true, 'ACK'); // applies tcp_eol
+window.soifgo.CallSub('tcp_server_status', true);
+window.soifgo.CallSub('tcp_server_stop', true);</code></pre>
+
+      <h3>TCP Callbacks (Client &amp; Server)</h3>
+      <pre><code>function html_tcp_tx(data) {
+    // Incoming UTF-8 text from BOTH TCP Client and TCP Server
+    console.log('TCP RX:', data);
+}
+window.html_tcp_tx = html_tcp_tx;
+
+function html_tcp_status(connected) {
+    const ok = (connected === 'true'); // string 'true' or 'false'
+}
+window.html_tcp_status = html_tcp_status;
+
+function html_tcps_status(status) {
+    // 'connected', 'listening', or 'stopped'
+}
+window.html_tcps_status = html_tcps_status;</code></pre>
+
+      <h3>UDP (Unicast &amp; Broadcast)</h3>
+      <pre><code>// Open local UDP port ('0' for auto-assign, broadcast enabled)
+window.soifgo.CallSub('udp_open', true, '8080');
+
+// Send UDP packet (auto-opens UDP if closed; raw UTF-8, no tcp_eol applied)
+window.soifgo.CallSub('udp_send', true, '255.255.255.255', '8080', 'PING');
+
+window.soifgo.CallSub('udp_status', true);
+window.soifgo.CallSub('udp_close', true);
+
+function html_udp_tx(data, host, port) {
+    console.log('UDP RX from', host + ':' + port, '->', data);
+}
+window.html_udp_tx = html_udp_tx;
+
+function html_udp_status(status) {
+    // 'ready' or 'closed'
+}
+window.html_udp_status = html_udp_status;</code></pre>
+
+      <div class="warning-box">
+        <strong>⚠️ Line endings:</strong> Unlike <code>bluetooth_eol</code> (default <code>'CRLF'</code>), <code>tcp_eol</code> defaults to <code>'NON'</code> and resets to <code>'NON'</code> whenever the WebView closes. Call <code>CallSub('tcp_eol', true, 'CRLF')</code> in <code>window.onload</code> if your TCP peer expects line breaks. <code>udp_send</code> always sends raw UTF-8 without <code>tcp_eol</code>.
       </div>
     </section>
 
@@ -948,7 +1028,7 @@ localStorage.removeItem('my_key');</code></pre>
 
       <p>Every Sub call and callback available in SoifGo's WebView layer.</p>
 
-      <h3>Subs — send / activate</h3>
+      <h3>Subs — send / activate (38 Subs)</h3>
       <table class="api-table">
         <thead>
           <tr>
@@ -997,6 +1077,76 @@ localStorage.removeItem('my_key');</code></pre>
             <td><code>html_get_usb_status</code></td>
             <td><span class="tag send">SEND</span></td>
             <td>Query USB serial status → replies via <code>html_usb_status_response</code>.</td>
+          </tr>
+          <tr>
+            <td><code>tcp_connect(host, port)</code></td>
+            <td><span class="tag send">SEND</span></td>
+            <td>Connect TCP client to IP/host and numeric port (<code>'1'..'65535'</code>).</td>
+          </tr>
+          <tr>
+            <td><code>tcp_disconnect</code></td>
+            <td><span class="tag send">SEND</span></td>
+            <td>Close active TCP client connection.</td>
+          </tr>
+          <tr>
+            <td><code>tcp_send(txt)</code></td>
+            <td><span class="tag send">SEND</span></td>
+            <td>Send text over connected TCP socket (applies <code>tcp_eol</code>, default <code>'NON'</code>).</td>
+          </tr>
+          <tr>
+            <td><code>tcp_eol(mode)</code></td>
+            <td><span class="tag send">SEND</span></td>
+            <td>Set TCP line ending for <code>tcp_send</code> / <code>tcp_server_send</code>: <code>'NON'</code> (default), <code>'CRLF'</code>, <code>'CR'</code>, <code>'LF'</code>, <code>'STXETX'</code>, <code>'NULL'</code>.</td>
+          </tr>
+          <tr>
+            <td><code>tcp_status</code></td>
+            <td><span class="tag send">SEND</span></td>
+            <td>Query TCP client connection state → replies via <code>html_tcp_status</code>.</td>
+          </tr>
+          <tr>
+            <td><code>tcp_server_start(port)</code></td>
+            <td><span class="tag send">SEND</span></td>
+            <td>Start local TCP server listening on numeric port (<code>'1'..'65535'</code>).</td>
+          </tr>
+          <tr>
+            <td><code>tcp_server_stop</code></td>
+            <td><span class="tag send">SEND</span></td>
+            <td>Stop local TCP server and drop any connected client.</td>
+          </tr>
+          <tr>
+            <td><code>tcp_server_send(txt)</code></td>
+            <td><span class="tag send">SEND</span></td>
+            <td>Send text to client connected to TCP server (applies <code>tcp_eol</code>).</td>
+          </tr>
+          <tr>
+            <td><code>tcp_server_status</code></td>
+            <td><span class="tag send">SEND</span></td>
+            <td>Query TCP server state → replies via <code>html_tcps_status</code>.</td>
+          </tr>
+          <tr>
+            <td><code>udp_open(localPort)</code></td>
+            <td><span class="tag send">SEND</span></td>
+            <td>Open UDP socket on local port (<code>'0'</code> for auto-assign, broadcast enabled).</td>
+          </tr>
+          <tr>
+            <td><code>udp_close</code></td>
+            <td><span class="tag send">SEND</span></td>
+            <td>Close UDP socket.</td>
+          </tr>
+          <tr>
+            <td><code>udp_send(host, port, txt)</code></td>
+            <td><span class="tag send">SEND</span></td>
+            <td>Send raw UTF-8 UDP packet to host/IP (e.g. <code>'255.255.255.255'</code>) and port; auto-opens UDP if closed.</td>
+          </tr>
+          <tr>
+            <td><code>udp_status</code></td>
+            <td><span class="tag send">SEND</span></td>
+            <td>Query UDP socket state → replies via <code>html_udp_status</code>.</td>
+          </tr>
+          <tr>
+            <td><code>get_my_ip</code></td>
+            <td><span class="tag act">ACT</span></td>
+            <td>Query phone's local Wi-Fi/LAN IP → replies via <code>html_my_ip</code>.</td>
           </tr>
           <tr>
             <td><code>sensor_light</code></td>
@@ -1081,7 +1231,7 @@ localStorage.removeItem('my_key');</code></pre>
         </tbody>
       </table>
 
-      <h3>Callbacks — SoifGo calls your page</h3>
+      <h3>Callbacks — SoifGo calls your page (22 Receivers)</h3>
       <table class="api-table">
         <thead>
           <tr>
@@ -1110,6 +1260,36 @@ localStorage.removeItem('my_key');</code></pre>
             <td><code>html_usb_status_response(status)</code></td>
             <td><span class="tag recv">RECV</span></td>
             <td>USB serial status string (<code>'ready'</code>, <code>'disconnected'</code>, <code>'denied'</code>, <code>'nodevice'</code>, etc.).</td>
+          </tr>
+          <tr>
+            <td><code>html_tcp_tx(data)</code></td>
+            <td><span class="tag recv">RECV</span></td>
+            <td>Incoming TCP UTF-8 text (both TCP Client and TCP Server).</td>
+          </tr>
+          <tr>
+            <td><code>html_tcp_status(connected)</code></td>
+            <td><span class="tag recv">RECV</span></td>
+            <td>TCP Client state as a <strong>string</strong> (<code>'true'</code> / <code>'false'</code>); compare with <code>=== 'true'</code>.</td>
+          </tr>
+          <tr>
+            <td><code>html_tcps_status(status)</code></td>
+            <td><span class="tag recv">RECV</span></td>
+            <td>TCP Server state string: <code>'connected'</code>, <code>'listening'</code>, or <code>'stopped'</code>.</td>
+          </tr>
+          <tr>
+            <td><code>html_udp_tx(data, host, port)</code></td>
+            <td><span class="tag recv">RECV</span></td>
+            <td>Incoming UDP packet text, sender IP, and sender port.</td>
+          </tr>
+          <tr>
+            <td><code>html_udp_status(status)</code></td>
+            <td><span class="tag recv">RECV</span></td>
+            <td>UDP socket state string: <code>'ready'</code> or <code>'closed'</code>.</td>
+          </tr>
+          <tr>
+            <td><code>html_my_ip(ip)</code></td>
+            <td><span class="tag recv">RECV</span></td>
+            <td>Local Wi-Fi/LAN IP string (e.g. <code>'192.168.1.50'</code> or <code>'0.0.0.0'</code>).</td>
           </tr>
           <tr>
             <td><code>html_sensor_light(data)</code></td>
@@ -1237,6 +1417,18 @@ localStorage.removeItem('my_key');</code></pre>
 
       <div class="warning-box">
         <strong>USB status never updates in HTML</strong> — SoifGo does not push USB status automatically. Register <code>window.html_usb_status_response</code> and call <code>html_get_usb_status</code> (poll briefly after <code>usb_connect</code>).
+      </div>
+
+      <div class="warning-box">
+        <strong>TCP device ignores <code>tcp_send</code> / <code>tcp_server_send</code></strong> — <code>tcp_eol</code> defaults to <code>'NON'</code> and resets when the WebView closes. Call <code>CallSub('tcp_eol', true, 'CRLF')</code> in <code>window.onload</code> or append <code>'\n'</code> in JavaScript.
+      </div>
+
+      <div class="warning-box">
+        <strong>TCP status always "connected"</strong> — <code>html_tcp_status</code> receives the string <code>'false'</code>, which is truthy. Compare with <code>=== 'true'</code>.
+      </div>
+
+      <div class="warning-box">
+        <strong>TCP / UDP LAN connection fails</strong> — call <code>get_my_ip</code> to check your Wi-Fi IP, verify phone and hardware share the same Wi-Fi/hotspot subnet, and check port/firewall rules.
       </div>
 
       <div class="warning-box">

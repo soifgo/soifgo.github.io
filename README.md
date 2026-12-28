@@ -2,7 +2,7 @@
 
 **Describe an idea to an AI. Run it on your Android phone.**
 
-SoifGo is a free Android app that runs the HTML page an AI assistant writes from your idea. No coding needed. Every idea is saved as a button you can open again. It also connects your pages to Arduino, ESP32, ESP8266, Raspberry Pi and serial hardware over USB Serial (OTG), Bluetooth, MQTT and HTTP, and gives them access to the phone's sensors, microphone and camera.
+SoifGo is a free Android app that runs the HTML page an AI assistant writes from your idea. No coding needed. Every idea is saved as a button you can open again. It also connects your pages to Arduino, ESP32, ESP8266, Raspberry Pi and serial hardware over USB Serial (OTG), Bluetooth, TCP/UDP, MQTT and HTTP, and gives them access to the phone's sensors, microphone and camera.
 
 The app itself is not open source. This repository contains the website, documentation and examples: documentation is shared under CC BY 4.0 (credit required), code examples under the MIT License.
 
@@ -42,7 +42,7 @@ The app itself is not open source. This repository contains the website, documen
 
 ## What SoifGo is
 
-SoifGo turns a phone into a programmable controller. Each button can host its own WebView running one HTML page that you — or an AI assistant — wrote in HTML, CSS and JavaScript. That page talks to the native Android layer through a small JavaScript bridge, `window.soifgo.CallSub()`, so it can send and receive USB Serial (OTG) and Bluetooth data, publish and subscribe over MQTT, call REST APIs, and read the phone's sensors.
+SoifGo turns a phone into a programmable controller. Each button can host its own WebView running one HTML page that you — or an AI assistant — wrote in HTML, CSS and JavaScript. That page talks to the native Android layer through a small JavaScript bridge, `window.soifgo.CallSub()`, so it can send and receive USB Serial (OTG), Bluetooth, and TCP/UDP data, publish and subscribe over MQTT, call REST APIs, and read the phone's sensors.
 
 It is **a runner and a bridge, not an app builder**. Your idea runs inside SoifGo; it does not become a separate APK and cannot be published to Google Play that way.
 
@@ -54,6 +54,7 @@ Built with **B4A (Basic4Android)**.
 |---|---|---|
 | **Web Serial API / USB OTG** | `navigator.serial` is not supported on Chrome for Android | Built-in USB OTG Serial (`CH340`, `CH341`, `CP210x`, `FTDI`, `PL2303`, `CDC ACM`) |
 | **Classic Bluetooth (HC-05 / HC-06)** | Web Bluetooth only supports BLE GATT, not Classic SPP (RFCOMM) | Supports both Classic SPP (`HC-05`, `HC-06`, `JDY-31`) and BLE (`JDY-23`, `DX-BT05`, `CC2541`) |
+| **Raw TCP Client/Server & UDP Sockets** | Mobile browsers cannot open raw TCP sockets, TCP servers, or UDP packets | Native Wi-Fi/LAN TCP Client (`tcp_connect`), TCP Server (`tcp_server_start`), UDP (`udp_open`, `udp_send`), and `get_my_ip` |
 | **Local HTML + Offline Storage** | `file://` friction & no saved button launcher | 40 saved buttons per page in folders with code editor & local assets |
 | **TCP MQTT & Local ESP8266 HTTP** | Requires WebSockets (`ws://`) & hits mixed-content/CORS limits | Native TCP MQTT v3.1.1 + direct HTTP GET/POST |
 | **Scheduled Alarms & Wake-up** | Browser tabs cannot wake Android from sleep | `wakeup_set` schedules wake-ups & opens `Main` automatically |
@@ -63,9 +64,10 @@ Built with **B4A (Basic4Android)**.
 | Area | What you get |
 |---|---|
 | **WebView bridge** | One HTML page per button, with two-way communication between JavaScript and native Android (`window.soifgo`). |
-| **USB Serial (OTG)** | Wired serial communication with CDC ACM, CH340, CP210x, FTDI and PL2303 chips (50–12,000,000 baud, 8N1, chunk-safe UTF-8). Also available as Classic buttons: Send USB, Receive USB Text, Receive USB Value. |
+| **USB Serial (OTG)** | Wired serial communication with CDC ACM, CH340, CP210x, FTDI and PL2303 chips (50–12,000,000 baud, 8N1, chunk-safe UTF-8). Also available as Classic buttons and SeekBar channel. |
 | **Bluetooth Classic (SPP)** | Tested with HC-05, HC-06, JDY-31. |
 | **Bluetooth Low Energy** | Tested with JDY-23, DX-BT05, CC2541. Same page code, different Play-menu option. |
+| **TCP / UDP (Wi-Fi / LAN)** | Native TCP Client, TCP Server (Host), UDP (unicast & broadcast), configurable `tcp_eol`, and local IP lookup (`get_my_ip`) — both in WebView and as Classic Send/Receive TCP/UDP buttons, SeekBar channels, and Note out jobs. |
 | **Scheduled Wake-up** | Built-in **WAKE_UP SoifGo** UI (**Edit → Select Design → WAKE_UP SoifGo**, or `wake_up_soifgo.html`) and internal wake-up alarms (`wakeup_set`, `wakeup_cancel`, `wakeup_status`) that show a high-priority notification and open SoifGo at a set time, even when it is closed. Needs the **Appear on top**, **Alarms & reminders** (Android 12+) and **Notifications** (Android 13+) permissions. |
 | **Bluetooth reconnect** | `bluetooth_connect` re-triggers the connection to the previously saved module (useful after a Wake-up) and `bluetooth_status` reports the state. SoifGo cannot turn Bluetooth on, pair devices or read the device list. |
 | **MQTT** | Connect with broker URL and client ID, optional username/password, publish, retained flag, live status. |
@@ -74,7 +76,7 @@ Built with **B4A (Basic4Android)**.
 | **Microphone & Camera** | Speech recognition through the standard Web Speech API (permission asked once), plus camera access via `camera_permission` + `getUserMedia`. |
 | **HTML runtime** | Full modern browser features inside the WebView: Canvas, WebGL, Web Audio, localStorage, `alert/confirm/prompt`, and libraries such as Chart.js, Three.js or TensorFlow.js. |
 | **Classic mode** | Native buttons and sliders with behaviors, visual effects (rotation, size, color, charts), and **`btnstartup`** (sequential startup queue when Play starts or after Wake-up, with automatic Bluetooth reconnect for ticked Bluetooth buttons and multi-page chaining via `Open Page` for >39 tasks) without writing HTML. |
-| **Offline** | USB Serial (OTG), Bluetooth and sensors work without internet. MQTT and HTTP need a network. |
+| **Offline** | USB Serial (OTG), Bluetooth and sensors work without internet; TCP/UDP works over local Wi-Fi/LAN without internet. Public MQTT and online HTTP need an internet connection. |
 
 Requires **Android 7.0 or later**. Free, no ads, no in-app purchases.
 
@@ -123,6 +125,7 @@ window.soifgo.CallSub('SubName', true, arg1, arg2, arg3);
 - Always guard with `if (window.soifgo)`. Outside SoifGo the bridge is `undefined`.
 - By default SoifGo appends CR+LF to Bluetooth text, so send `'ON'`, not `'ON\n'`. To change the ending call `bluetooth_eol` (below).
 - For **USB Serial (OTG)**, `html_usb_rx` sends **raw UTF-8 bytes without CR+LF** (append `'\n'` in JavaScript if needed), `usb_connect` takes the baud rate as a **string** (`'9600'`), and status is queried with `html_get_usb_status`.
+- For **TCP Client / TCP Server / UDP**, `tcp_eol` defaults to `'NON'` (resets to `'NON'` when the WebView closes), incoming TCP text from both client and server arrives in `html_tcp_tx(data)`, and `udp_send` auto-opens UDP on the configured local port if closed without applying `tcp_eol`.
 - **Bluetooth reconnect:** `bluetooth_connect` (0 args) only triggers one reconnect click to the previously saved module, and `bluetooth_status` (0 args) answers through `html_bluetooth_status('true' | 'false')`. ⚠️ SoifGo and JavaScript **cannot** turn phone Bluetooth ON/OFF, **cannot** pair devices and **cannot** read or pick from the Bluetooth device list: keep Bluetooth enabled in the phone's top bar, pair the module in Android Settings and select it in SoifGo manually at least once.
 - **Wake-up:** `wakeup_set` takes **1 non-empty JSON string**, `wakeup_cancel` takes **1 non-empty string**, `wakeup_status` takes 0 arguments and has **no** JavaScript callback. `hour` is 24-hour (`0`–`23`).
 - ⚠️ `html_bluetooth_rx` / `html_usb_rx` **send** and `html_bluetooth_tx` / `html_usb_tx` **receive**. The names look swapped; they are correct.
@@ -139,6 +142,20 @@ window.soifgo.CallSub('SubName', true, arg1, arg2, arg3);
 | `usb_disconnect` | 0 | Close the active USB OTG serial port |
 | `html_usb_rx` | 1 · `data` | Send raw UTF-8 text over USB Serial (no auto CR+LF) |
 | `html_get_usb_status` | 0 | Query current USB serial status (`html_usb_status_response`) |
+| `tcp_connect` | 2 · `host`, `port` | Connect TCP client to IP/host and numeric port (`'1'..'65535'`) |
+| `tcp_disconnect` | 0 | Close active TCP client socket |
+| `tcp_send` | 1 · `txt` | Send text over TCP socket (applies `tcp_eol`, default `'NON'`) |
+| `tcp_eol` | 1 · `mode` | Line ending for `tcp_send` and `tcp_server_send`: `'NON'` (default), `'CRLF'`, `'CR'`, `'LF'`, `'STXETX'`, `'NULL'`; resets to `'NON'` when the WebView closes |
+| `tcp_status` | 0 | Query TCP client connection state (`html_tcp_status`) |
+| `tcp_server_start` | 1 · `port` | Start local TCP server listening on numeric port (`'1'..'65535'`) |
+| `tcp_server_stop` | 0 | Stop TCP server and drop any connected client |
+| `tcp_server_send` | 1 · `txt` | Send text to client connected to TCP server (applies `tcp_eol`) |
+| `tcp_server_status` | 0 | Query TCP server state (`html_tcps_status`) |
+| `udp_open` | 1 · `localPort` | Open UDP socket on local port (`'0'` for auto-assign, broadcast enabled) |
+| `udp_close` | 0 | Close UDP socket |
+| `udp_send` | 3 · `host`, `port`, `txt` | Send raw UTF-8 UDP packet to host/IP (e.g. `'255.255.255.255'`) and port; auto-opens UDP if closed |
+| `udp_status` | 0 | Query UDP socket state (`html_udp_status`) |
+| `get_my_ip` | 0 | Query phone's local Wi-Fi/LAN IP (`html_my_ip`) |
 | `sensor_light` | 0 | Start the light sensor |
 | `sensor_move` | 0 | Start the accelerometer |
 | `sensor_magno` | 0 | Start the magnetometer |
@@ -255,6 +272,48 @@ function html_bluetooth_status(connected) {
   console.log('Bluetooth connected:', ok);
 }
 window.html_bluetooth_status = html_bluetooth_status;
+
+/* ===================== 1D) TCP CLIENT/SERVER, UDP & IP ====================
+   TCP EOL : tcp_eol defaults to 'NON' (resets on WebView close)
+   TCP RX  : html_tcp_tx(data) receives incoming text for BOTH client & server
+   UDP     : udp_send auto-opens UDP if closed; raw UTF-8 (no tcp_eol)
+   ------------------------------------------------------------------------- */
+
+function getMyIp() {
+  if (window.soifgo) window.soifgo.CallSub('get_my_ip', true);
+}
+function tcpConnect(host, port) {
+  if (window.soifgo) window.soifgo.CallSub('tcp_connect', true, String(host), String(port));
+}
+function tcpSend(text) {
+  if (window.soifgo) window.soifgo.CallSub('tcp_send', true, String(text));
+}
+function tcpServerStart(port) {
+  if (window.soifgo) window.soifgo.CallSub('tcp_server_start', true, String(port));
+}
+function tcpServerSend(text) {
+  if (window.soifgo) window.soifgo.CallSub('tcp_server_send', true, String(text));
+}
+function udpOpen(localPort) {
+  if (window.soifgo) window.soifgo.CallSub('udp_open', true, String(localPort));
+}
+function udpSend(host, port, text) {
+  if (window.soifgo) window.soifgo.CallSub('udp_send', true, String(host), String(port), String(text));
+}
+
+function html_my_ip(ip)                 { console.log('My IP:', ip); }
+function html_tcp_tx(data)              { console.log('TCP >>', data); }
+function html_tcp_status(connected)     { console.log('TCP connected:', connected === 'true'); }
+function html_tcps_status(status)       { console.log('TCP Server:', status); }
+function html_udp_tx(data, host, port)  { console.log('UDP >>', host + ':' + port, data); }
+function html_udp_status(status)        { console.log('UDP status:', status); }
+
+window.html_my_ip      = html_my_ip;
+window.html_tcp_tx     = html_tcp_tx;
+window.html_tcp_status = html_tcp_status;
+window.html_tcps_status = html_tcps_status;
+window.html_udp_tx     = html_udp_tx;
+window.html_udp_status = html_udp_status;
 
 /* ================================ 2) SENSORS ==============================
    Each sensor has its own activation Sub — they are independent.
@@ -433,6 +492,20 @@ function wakeupStatus() {
    usb_disconnect                0                      close USB OTG serial port
    html_usb_rx                   1  data                send raw UTF-8 over USB
    html_get_usb_status           0                      query USB status
+   tcp_connect                   2  host, port          connect TCP client
+   tcp_disconnect                0                      disconnect TCP client
+   tcp_send                      1  txt                 send text over TCP
+   tcp_eol                       1  mode                TCP line ending (default NON)
+   tcp_status                    0                      query TCP client state
+   tcp_server_start              1  port                start local TCP server
+   tcp_server_stop               0                      stop local TCP server
+   tcp_server_send               1  txt                 send to TCP server client
+   tcp_server_status             0                      query TCP server state
+   udp_open                      1  localPort           open UDP socket
+   udp_close                     0                      close UDP socket
+   udp_send                      3  host, port, txt     send raw UTF-8 UDP packet
+   udp_status                    0                      query UDP socket state
+   get_my_ip                     0                      query phone Wi-Fi/LAN IP
    sensor_light                  0                      start light sensor
    sensor_move                   0                      start motion sensor
    sensor_magno                  0                      start magnetic sensor
@@ -455,6 +528,12 @@ function wakeupStatus() {
    html_bluetooth_status         'true' | 'false'
    html_usb_tx                   data
    html_usb_status_response      status
+   html_tcp_tx                   data
+   html_tcp_status               'true' | 'false'
+   html_tcps_status              'connected' | 'listening' | 'stopped'
+   html_udp_tx                   data, host, port
+   html_udp_status               'ready' | 'closed'
+   html_my_ip                    ip
    html_sensor_light             data
    html_sensor_movex/y/z         data
    html_sensor_magnox/y/z        data
@@ -472,6 +551,12 @@ function wakeupStatus() {
 | `html_bluetooth_status` | `'true'` / `'false'` — a **string**; the answer to `bluetooth_status` |
 | `html_usb_tx` | `data` |
 | `html_usb_status_response` | `status` (`'ready'`, `'disconnected'`, `'denied'`, `'nodevice'`, etc.) |
+| `html_tcp_tx` | `data` (incoming TCP text for both client and server) |
+| `html_tcp_status` | `'true'` / `'false'` — a **string**; result of `tcp_status` |
+| `html_tcps_status` | `'connected'` / `'listening'` / `'stopped'` — result of `tcp_server_status` |
+| `html_udp_tx` | `data`, `host`, `port` |
+| `html_udp_status` | `'ready'` / `'closed'` — result of `udp_status` |
+| `html_my_ip` | `ip` (local Wi-Fi/LAN IP string) |
 | `html_sensor_light` | `data` |
 | `html_sensor_movex` / `movey` / `movez` | `data` |
 | `html_sensor_magnox` / `magnoy` / `magnoz` | `data` |
@@ -484,7 +569,7 @@ function wakeupStatus() {
 ### Working snippet
 
 <details>
-<summary><b>Show a minimal page that covers Bluetooth, USB Serial, sensors, MQTT, API and voice</b></summary>
+<summary><b>Show a minimal page that covers Bluetooth, USB Serial, TCP/UDP, sensors, MQTT, API and voice</b></summary>
 
 ```html
 <!DOCTYPE html>
@@ -528,6 +613,33 @@ function html_usb_tx(data) { log('USB << ' + data); }
 window.html_usb_tx = html_usb_tx;
 function html_usb_status_response(s) { log('USB status: ' + s); }
 window.html_usb_status_response = html_usb_status_response;
+
+/* ---------- TCP / UDP / Local IP ---------- */
+function tcpConnect(host, port) {
+  if (!hasBridge()) return log('Not running inside SoifGo');
+  window.soifgo.CallSub('tcp_eol', true, 'CRLF');
+  window.soifgo.CallSub('tcp_connect', true, String(host), String(port));
+}
+function tcpSend(text) {
+  if (!hasBridge()) return log('Not running inside SoifGo');
+  window.soifgo.CallSub('tcp_send', true, String(text));
+}
+function udpSend(host, port, text) {
+  if (!hasBridge()) return log('Not running inside SoifGo');
+  window.soifgo.CallSub('udp_send', true, String(host), String(port), String(text));
+}
+function html_my_ip(ip)                { log('IP: ' + ip); }
+function html_tcp_tx(d)                { log('TCP << ' + d); }
+function html_tcp_status(c)            { log('TCP connected: ' + c); }
+function html_tcps_status(s)           { log('TCP Server: ' + s); }
+function html_udp_tx(d, host, port)    { log('UDP << ' + host + ':' + port + ' ' + d); }
+function html_udp_status(s)            { log('UDP: ' + s); }
+window.html_my_ip       = html_my_ip;
+window.html_tcp_tx      = html_tcp_tx;
+window.html_tcp_status  = html_tcp_status;
+window.html_tcps_status = html_tcps_status;
+window.html_udp_tx      = html_udp_tx;
+window.html_udp_status  = html_udp_status;
 
 /* ---------- Sensors ---------- */
 function html_sensor_light(d)     { log('light ' + d); }
@@ -622,6 +734,8 @@ More runnable examples: [Bluetooth send](https://soifgo.github.io/send_bluetooth
 | Nothing is sent over Bluetooth | The module is not connected or not paired. SoifGo shows a "disconnected" message instead of sending. |
 | `bluetooth_connect` does nothing | Phone Bluetooth is OFF, or the module was not paired / selected in SoifGo beforehand. SoifGo and JavaScript cannot turn Bluetooth on, pair devices or read the device list. |
 | Bluetooth status looks "connected" when it is not | `'false'` arrives as a **string** and is truthy. Compare `html_bluetooth_status` with `=== 'true'`. |
+| TCP device ignores `tcp_send` / `tcp_server_send` | `tcp_eol` defaults to `'NON'` and resets on WebView close. Call `CallSub('tcp_eol', true, 'CRLF')` in `window.onload` or append `'\n'` in JS. |
+| TCP status looks "connected" when it is not | `'false'` arrives as a **string** and is truthy. Compare `html_tcp_status` with `=== 'true'`. |
 | Wake-up shows a notification but SoifGo does not open | Enable **Appear on top** and **Alarms & reminders** (Android 12+); also allow **Notifications** (Android 13+). |
 | `wakeup_set` fires in the wrong AM/PM half | `hour` is 24-hour (`0`–`23`). Use `19` for 7 PM. |
 | Classic buttons do not run automatically after Wake-up | Tick the buttons in **Edit → Select Design → btnstartup** (for >39 tasks, chain to another page with **Open Page**). USB OTG cannot auto-connect unattended after sleep due to Android OS USB security prompts; use Bluetooth, MQTT or HTTP. |

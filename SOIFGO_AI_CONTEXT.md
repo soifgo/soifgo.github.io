@@ -44,7 +44,7 @@ Until the user clearly asks for help, code, or explanation, reply only with:
   - Always guard: `if (window.soifgo) { ... }` (undefined in a normal browser).
   - **Wrong Sub = automatic warning:** If a page calls an unknown Sub or wrong argument count, SoifGo plays a warning sound and copies the correct Sub list to the clipboard. Ask the user to paste it if needed.
 
-### 1.2 Complete Sub & Receiver Table (All 24 Subs + 16 Receivers)
+### 1.2 Complete Sub & Receiver Table (All 38 Subs + 22 Receivers)
 
 #### Send / Control Subs (called from JavaScript)
 
@@ -74,6 +74,20 @@ Until the user clearly asks for help, code, or explanation, reply only with:
 | `wakeup_set` | 1: `cmdJson` | Schedules/updates internal wake-up alarm (non-empty JSON string: `id`, `hour` `0–23`, `minute` `0–59`, `days` `[1=Sun..7=Sat]` or `[]`, `enabled`, `label`) |
 | `wakeup_cancel` | 1: `target` | Cancels wake-up (non-empty string: id `'w1'`, `'all'`, or JSON `'{"id":"w1"}'` / `'{"all":true}'`) |
 | `wakeup_status` | 0 | Checks/logs saved wake-up schedules internally (**no JS callback** — never invent a receiver) |
+| `tcp_connect` | 2: `host, port` | Connects TCP client to IP/hostname and numeric port (`'1'`–`'65535'`, 5 s timeout); answer arrives in `html_tcp_status` |
+| `tcp_disconnect` | 0 | Closes active TCP client socket and updates `html_tcp_status('false')` |
+| `tcp_send` | 1: `txt` | Sends text over active TCP client socket (or TCP server client if client is disconnected); applies `tcp_eol` (default `'NON'`) |
+| `tcp_eol` | 1: `mode` | Line ending for `tcp_send` & `tcp_server_send`: `'NON'` (default), `'CRLF'`, `'CR'`, `'LF'`, `'STXETX'`, `'NULL'`. Resets to `'NON'` when WebView closes |
+| `tcp_status` | 0 | Queries TCP client connection state; answer arrives in `html_tcp_status` (`'true'` / `'false'`) |
+| `tcp_server_start` | 1: `port` | Starts local TCP server listening on numeric port (`'1'`–`'65535'`); updates `html_tcps_status` |
+| `tcp_server_stop` | 0 | Stops TCP server and disconnects any connected client; updates `html_tcps_status('stopped')` |
+| `tcp_server_send` | 1: `txt` | Sends text to the client connected to TCP server; applies `tcp_eol` |
+| `tcp_server_status` | 0 | Queries TCP server state; answer arrives in `html_tcps_status` (`'connected'` / `'listening'` / `'stopped'`) |
+| `udp_open` | 1: `localPort` | Opens UDP socket on local numeric port (`'0'`–`'65535'`, `'0'` for auto-assign) with broadcast enabled; updates `html_udp_status` |
+| `udp_close` | 0 | Closes UDP socket and updates `html_udp_status('closed')` |
+| `udp_send` | 3: `host, port, txt` | Sends UDP packet to `host` (supports broadcast e.g. `'255.255.255.255'`) and numeric `port` (`'1'`–`'65535'`); auto-opens UDP if closed; raw UTF-8 (no `tcp_eol`) |
+| `udp_status` | 0 | Queries UDP socket state; answer arrives in `html_udp_status` (`'ready'` / `'closed'`) |
+| `get_my_ip` | 0 | Queries phone's local Wi-Fi/LAN IP address; answer arrives in `html_my_ip` |
 
 > **Microphone:** There is **no Sub** for the microphone. Make the standard browser request (e.g., `SpeechRecognition` or `getUserMedia({ audio: true })`); SoifGo shows one allow prompt once, then grants silently on later runs.
 
@@ -93,6 +107,12 @@ Until the user clearly asks for help, code, or explanation, reply only with:
 | `mqtt_rx` | `topic, message` | Message on subscribed topic (avoid `'` and `\` in payload) |
 | `html_mqtt_status` | `connected` | String `'true'` or `'false'` (**compare with `=== 'true'`**) |
 | `api_rx` | `number` | Extracted value: plain number (`86846.51`) or B4A Map (`{usd=86750}`). Use `extractValue()` in Section 3.3 |
+| `html_tcp_tx` | `data` | **RECEIVES** incoming TCP UTF-8 text (delivered for **both** TCP client and TCP server connections) |
+| `html_tcp_status` | `connected` | String `'true'` or `'false'` (**compare with `=== 'true'`**; result of `tcp_status` or state change) |
+| `html_tcps_status` | `status` | String `'connected'`, `'listening'`, or `'stopped'` (result of `tcp_server_status` or state change) |
+| `html_udp_tx` | `data, host, port` | **RECEIVES** incoming UDP packet `data`, sender IP `host`, and sender port `port` |
+| `html_udp_status` | `status` | String `'ready'` or `'closed'` (result of `udp_status` or state change) |
+| `html_my_ip` | `ip` | Phone's local Wi-Fi/LAN IP address string (e.g. `'192.168.1.50'` or `'0.0.0.0'`) |
 
 ### 1.3 Non-Negotiable Code Rules & Minimal Starter
 
@@ -179,8 +199,8 @@ window.onload = function () {
 | Behavior | What it does | Effects? | Typical use |
 |---|---|---|---|
 | **Reset** | Clears last behavior | No | Start over |
-| **Send** | Fixed text (or sensor stream) on tap: *Send Bluetooth, Send USB, Send SMS, Send Server Api, Send Server MQTT* | No | ON / OFF commands |
-| **Receive** | Shows/reacts to data: *Receive Bluetooth Text/Value, Receive USB Text/Value, Receive Server Text/Value Api, Receive Server Text/Value MQTT, Connect Phone Sensor* | Only *Value* & *Connect Phone Sensor* | Sensor readout, dial, needle |
+| **Send** | Fixed text (or sensor stream) on tap: *Send Bluetooth, Send USB, Send TCP, Send UDP, Send SMS, Send Server Api, Send Server MQTT* | No | ON / OFF commands |
+| **Receive** | Shows/reacts to data: *Receive Bluetooth Text/Value, Receive USB Text/Value, Receive TCP Text/Value, Receive UDP Text/Value, Receive Server Text/Value Api, Receive Server Text/Value MQTT, Connect Phone Sensor* | Only *Value* & *Connect Phone Sensor* | Sensor readout, dial, needle |
 | **Browser or HTML File** | Hosts independent **WebView** (Online URL or Offline HTML file; `window.soifgo` works in both) | No | Dashboards, charts, custom tools |
 | **Image / PDF** | Internal gallery image viewer / opens project PDF in external app | No | Schematics, manuals |
 | **Note** | Sends lines one by one (optional delay/loop/`next` wait) + **Gcod** + **GIF209** | No | Command lists, CNC, LED signs |
@@ -219,6 +239,7 @@ Any JavaScript/WASM/WebGL/Canvas/Web Audio code that works in a modern Android W
   - **Delivery limits:** `html_bluetooth_tx` delivers 1–2000 chars while WebView is visible and loaded; avoid `'` and `\` in hardware lines.
 - **USB Serial (OTG):** `usb-serial-for-android` supports CDC ACM, CH340/CH341, CP210x, FTDI, PL2303. Fixed **8N1**, DTR/RTS asserted on open (resets Uno/Mega). `html_usb_rx` sends raw UTF-8 (no auto CR+LF); `html_usb_tx` joins split multi-byte UTF-8 chars across chunks (buffer on `\n` in JS). Classic *Send/Receive USB* buttons share this link.
 - **MQTT:** Step 1 `connecte_mqtt_ai(address, id)` initializes + connects; Step 2 `connecte_mqtt_up(user, pass)` calls `Connect2` (optional; both non-empty). `mqtt_retained(1|0)` before `mqtt_publish` (auto-subscribes). Compare `html_mqtt_status` with `=== 'true'`.
+- **TCP / UDP (Wi-Fi / LAN):** TCP Client connects with a 5 s timeout (`tcp_ip:tcp_port`). TCP Server handles one active client at a time (a new connection replaces the previous client). Both `tcp_send` and `tcp_server_send` apply `tcp_eol` (`'NON'` by default; resets to `'NON'` on WebView close), and incoming data for both arrives in `html_tcp_tx(data)` as UTF-8 chunks. `udp_open(localPort)` binds with broadcast enabled (`'0'` = auto-assign); `udp_send(host, port, txt)` auto-opens UDP on the configured local port if closed and sends raw UTF-8 without `tcp_eol`. `get_my_ip()` delivers the local Wi-Fi/LAN IP via `html_my_ip(ip)`. Classic TCP/UDP buttons, SeekBars, and Note Jobs share these connections. **Default ports for assistants: use 8080 for TCP client, TCP server, UDP local, and UDP target ports** (not 8888).
 - **Wake-up:** Requires **Appear on top** (`SYSTEM_ALERT_WINDOW`), **Alarms & reminders** (12+), and **Notifications** (13+). `Wakeup_CheckPermissions` checks the first two and guides to Android Settings.
 - **Storage & `.jgp`:** Every HTML page is saved in `soifgo/<folder>/HTML/`. Gallery images copied by SoifGo use `.jgp` extension to stay hidden from the phone gallery (rename first two letters back to view in gallery). External libraries persist best in **IndexedDB** (`navigator.storage.persist()`).
 
@@ -259,6 +280,7 @@ function extractValue(raw, fieldName) {
 | Camera motion → Bluetooth | 4.12 |
 | USB Serial (OTG) terminal & Arduino | 4.13 |
 | Wake-up scheduler + Bluetooth reconnect | 4.14 |
+| TCP Client, TCP Server, UDP & Local IP (Wi-Fi / LAN) | 4.15 |
 
 ### 4.1 Bluetooth — Send
 
@@ -1221,6 +1243,127 @@ window.onload = function () { loadForm(); if (window.soifgo) setTimeout(btStatus
 </html>
 ```
 
+### 4.15 TCP Client, TCP Server, UDP & Local IP (Wi-Fi / LAN)
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCP / UDP LAN</title>
+<style>
+  body { font-family: sans-serif; background: #111; color: #eee; padding: 12px; }
+  .card { background: #1c242d; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+  input, button { padding: 9px; font-size: 14px; border-radius: 6px; border: 1px solid #3a4654; background: #0d131a; color: #fff; margin: 3px 0; }
+  button { border: 0; background: #2196f3; padding: 9px 12px; }
+  button.off { background: #c0392b; } button.ok { background: #27ae60; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  #log { background: #000; padding: 8px; border-radius: 6px; height: 150px; overflow-y: auto; font-family: monospace; font-size: 12px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div>My IP: <b id="myip">--</b> <button onclick="askIp()">Get IP</button></div>
+</div>
+<div class="card">
+  <b>TCP Client</b> (<span id="tcpSt">false</span>)
+  <div class="row">
+    <input id="tcpHost" value="192.168.1.100" style="flex:2">
+    <input id="tcpPort" value="8080" style="flex:1">
+  </div>
+  <div class="row">
+    <button class="ok" onclick="tcpConn()">Connect</button>
+    <button class="off" onclick="tcpDisc()">Disconnect</button>
+    <button onclick="tcpStat()">Status</button>
+  </div>
+  <div class="row">
+    <input id="tcpMsg" value="HELLO" style="flex:2">
+    <button onclick="tcpSend()">Send TCP</button>
+  </div>
+</div>
+<div class="card">
+  <b>TCP Server</b> (<span id="tcpsSt">stopped</span>)
+  <div class="row">
+    <input id="srvPort" value="8080" style="flex:1">
+    <button class="ok" onclick="srvStart()">Start</button>
+    <button class="off" onclick="srvStop()">Stop</button>
+    <button onclick="srvStat()">Status</button>
+  </div>
+  <div class="row">
+    <input id="srvMsg" value="ACK" style="flex:2">
+    <button onclick="srvSend()">Server Send</button>
+  </div>
+</div>
+<div class="card">
+  <b>UDP</b> (<span id="udpSt">closed</span>)
+  <div class="row">
+    <input id="udpLPort" value="8080" style="flex:1" placeholder="Local port">
+    <button class="ok" onclick="udpOpen()">Open</button>
+    <button class="off" onclick="udpClose()">Close</button>
+    <button onclick="udpStat()">Status</button>
+  </div>
+  <div class="row">
+    <input id="udpHost" value="255.255.255.255" style="flex:2">
+    <input id="udpPort" value="8080" style="flex:1">
+  </div>
+  <div class="row">
+    <input id="udpMsg" value="PING" style="flex:2">
+    <button onclick="udpSend()">Send UDP</button>
+  </div>
+</div>
+<div id="log"></div>
+
+<script>
+function log(t) { var el = document.getElementById('log'); el.textContent += t + '\n'; el.scrollTop = el.scrollHeight; }
+function call(s) {
+  if (!window.soifgo) { log('Not running inside SoifGo'); return false; }
+  var args = Array.prototype.slice.call(arguments, 1);
+  window.soifgo.CallSub.apply(window.soifgo, [s, true].concat(args));
+  return true;
+}
+
+function askIp() { call('get_my_ip'); }
+function tcpConn() { call('tcp_connect', document.getElementById('tcpHost').value.trim(), document.getElementById('tcpPort').value.trim()); }
+function tcpDisc() { call('tcp_disconnect'); }
+function tcpStat() { call('tcp_status'); }
+function tcpSend() { call('tcp_send', document.getElementById('tcpMsg').value); }
+
+function srvStart() { call('tcp_server_start', document.getElementById('srvPort').value.trim()); }
+function srvStop() { call('tcp_server_stop'); }
+function srvStat() { call('tcp_server_status'); }
+function srvSend() { call('tcp_server_send', document.getElementById('srvMsg').value); }
+
+function udpOpen() { call('udp_open', document.getElementById('udpLPort').value.trim()); }
+function udpClose() { call('udp_close'); }
+function udpStat() { call('udp_status'); }
+function udpSend() { call('udp_send', document.getElementById('udpHost').value.trim(), document.getElementById('udpPort').value.trim(), document.getElementById('udpMsg').value); }
+
+function html_my_ip(ip) { document.getElementById('myip').textContent = ip; }
+function html_tcp_status(connected) { document.getElementById('tcpSt').textContent = (connected === 'true') ? 'connected' : 'disconnected'; }
+function html_tcps_status(status) { document.getElementById('tcpsSt').textContent = status; }
+function html_udp_status(status) { document.getElementById('udpSt').textContent = status; }
+function html_tcp_tx(data) { log('TCP RX: ' + data); }
+function html_udp_tx(data, host, port) { log('UDP RX [' + host + ':' + port + ']: ' + data); }
+
+window.html_my_ip = html_my_ip;
+window.html_tcp_status = html_tcp_status;
+window.html_tcps_status = html_tcps_status;
+window.html_udp_status = html_udp_status;
+window.html_tcp_tx = html_tcp_tx;
+window.html_udp_tx = html_udp_tx;
+
+window.onload = function () {
+  if (window.soifgo) {
+    call('tcp_eol', 'CRLF');
+    askIp(); tcpStat(); srvStat(); udpStat();
+  }
+};
+</script>
+</body>
+</html>
+```
+
 ---
 
 ## 5. SoifGo App Interface Guide (Screens, Menus, Effects, Note)
@@ -1231,7 +1374,7 @@ Use the exact English menu names below when telling users where to tap.
 
 | Screen | Top-left icon | Menu items |
 |---|---|---|
-| **Play** | Play symbol | **Edit**, **Option**, **Simulation Input Value ON/OFF**, **Serial Send Format**, **USB Serial (OTG)** (plus **Send Serial Value** & **Show Receive Value ON/OFF** while USB connected), **Serial Baud Rate** (`50`–`12000000`, default `9600`), **Classic Bluetooth** / **Bluetooth Low Energy**, **Line Buffering** (BLE only, after BLE connection) |
+| **Play** | Play symbol | **Edit**, **Option**, **Simulation Input Value ON/OFF**, **Serial Send Format**, **USB Serial (OTG)** (plus **Send Serial Value** & **Show Receive Value ON/OFF** while USB connected), **Serial Baud Rate** (`50`–`12000000`, default `9600`), **My IP: `<ip>`** (tap to copy), **TCP Client -> `<ip>:<port>`**, **TCP Client IP / Port**, **TCP Client Send Value** (when connected), **TCP Host (`<ip>:<port>`) OK/Wait.../OFF**, **TCP Host Listen Port**, **TCP Host Send Value** (when client connected), **UDP Listen (`<ip>:<port>`)**, **UDP Target -> `<ip>:<port>`**, **UDP Send Value** (when open), **TCP/UDP Show Receive Value ON/OFF** (when any TCP/UDP link is active), **Classic Bluetooth** / **Bluetooth Low Energy**, **Line Buffering** (BLE only, after BLE connection) |
 | **Edit** | Pause symbol | **Play**, **Select Design**, **Undo** (icon only), **Redo** (icon only) |
 
 - **Simulation Input Value ON/OFF** (Play): 4 modes (`0 to 1024 /` linear, `-1024 to 1024 /` linear, `0 to 1024 ~` sine, `-1024 to 1024 ~` sine; ~6s per cycle), **Stop**, **Input Value Show Off/On**, **Start Word for Value**, **End Word for Value** (feeds `prefix + number + suffix` to practice filters without hardware).
@@ -1273,12 +1416,12 @@ Use the exact English menu names below when telling users where to tap.
 
 ### 5.4 SeekBar (Slider)
 
-Sender only (`0..max`, max 10). Channels: **Bluetooth, API POST, MQTT publish, SMS** (no USB). Supports fixed word before/after, divide output by `10/100/1000`, **RGB/White** for single-strip LEDs (RANGMANG v1). Pair with buttons set to **Bar+1**, **Bar-1**, and **Bar Value** for ±1 precision on large ranges (e.g. `0..10000`).
+Sender only (`0..max`, max 10). Channels: **Bluetooth, API POST, MQTT publish, SMS, USB Serial, TCP Send, UDP Send**. Supports fixed word before/after, divide output by `10/100/1000`, **RGB/White** for single-strip LEDs (RANGMANG v1). Pair with buttons set to **Bar+1**, **Bar-1**, and **Bar Value** for ±1 precision on large ranges (e.g. `0..10000`).
 
 ### 5.5 WebView Toolbar, Editor & Local Media (`soifgo/<folder>/HTML/`)
 
 - **Toolbar (Play):** Top-left menu, green Back, blue Forward, pink minimize (`_`), red `X` close, top-right Bluetooth.
-- **Code Editor Menu:** **Rename HTML, Save As HTML, Find, Find & Replace, Pick a color** (copies hex), **HexVisualizer ON/OFF**, **Text Size, Line Numbers, WrapLine, Add Send Function** (40 ready-made snippets), **Select All and Paste**.
+- **Code Editor Menu:** **Rename HTML, Save As HTML, Find, Find & Replace, Pick a color** (copies hex), **HexVisualizer ON/OFF**, **Text Size, Line Numbers, WrapLine, Add Send Function** (56 ready-made snippets including Bluetooth, USB, MQTT, API, Sensors, Wake-up, TCP, UDP), **Select All and Paste**.
 - **Local Media & Assets:** Copy offline files into **`soifgo/<folder>/HTML/`** alongside the `.html` file using exact case and no spaces; reference relatively (`src="logo.png"`, `src="sound.mp3"`, `src="clip.mp4"`). Use WebView-supported formats (avoid `tiff`, `amr`, `mid`), start audio/unmuted video from `onclick`, and load local data via `<script src="data.js">` or `<input type="file">` (never `fetch()` on `file://`).
 
 ### 5.5.1 AI Media & Design Handoff (Mandatory for Asset-Based Projects)
@@ -1299,7 +1442,7 @@ When a user supplies or references project media, treat the assets and design re
 
 ### 5.6 Note, Gcod & GIF209
 
-- **Note:** Button owns a `.ttx` file in `soifgo/<folder>/Note/`. Editor menu: Rename, Save as, Color, Text Size, Left/Mid/Right, **Note out** (*Reset, Bluetooth Send, Server Send Api/MQTT, Receive Bluetooth/Api/MQTT Text* — **no USB option**), Find, Find & Replace, Line Numbers, WrapLine, Font, **DateTime:Now**, **Gcod**, **GIF209**.
+- **Note:** Button owns a `.ttx` file in `soifgo/<folder>/Note/`. Editor menu: Rename, Save as, Color, Text Size, Left/Mid/Right, **Note out** (*Reset, Bluetooth Send, Server Send Api/MQTT, Bluetooth/Api/MQTT Receive, TCP Send, UDP Send, TCP Receive, UDP Receive* — **no USB option**), Find, Find & Replace, Line Numbers, WrapLine, Font, **DateTime:Now**, **Gcod**, **GIF209**.
 - **Sending & Record/Replay:** Receiving appends CRLF lines into the note; switch **Note out** to Send to replay (e.g. 5-encoder robot arm or CNC). Long-press the green upload arrow for **Send Lines is Auto**, **Option: Bluetooth** (line ending, Echo check, `next` wait), **Delay: Option** (`wait=N`), **Loop ON/OFF**.
 - **Gcod (CNC):** Draws shapes, text, or converts loaded images to outline G-code → pastes into Note → send via **Note out** (see CMI209).
 - **GIF209 (19-ch WS2812 STM32F030K6T6 LED controller):** **Image Converter** (Channels, Pixels/CH, brightness, Wait ms) & **Pixel Editor** → *Generate* outputs 12-char hex commands (`STOP` before `REC`, `AUTO=0/1`) → send via **Note out**. (Full guides on website; do not explain modules from memory.)
@@ -1330,6 +1473,8 @@ When a user supplies or references project media, treat the assets and design re
 | Wake-up notification shows, app stays closed | Missing Android permissions | Enable **Appear on top**, **Alarms & reminders** (12+), **Notifications** (13+) |
 | USB doesn't auto-connect after wake-up | Android OS requires manual USB permission tap | Expected Android security rule; use BT/MQTT/HTTP for wake-up |
 | `bluetooth_connect` does nothing | Phone BT OFF, unpaired, or never selected once | Keep phone BT ON, pair in Settings, select once in SoifGo |
+| TCP device ignores `tcp_send` / `tcp_server_send` | `tcp_eol` defaults to `'NON'` | Call `CallSub('tcp_eol', true, 'CRLF')` (or `'LF'`) or append `\n` in JS |
+| TCP/UDP LAN connection fails | Different Wi-Fi subnet, AP isolation, or firewall | Check `get_my_ip` (`html_my_ip`), same Wi-Fi/hotspot, and open port |
 | Local image / `fetch()` fails in HTML | Wrong folder/case, unsupported format, or `file://` CORS | Copy to `soifgo/<folder>/HTML/`, trigger audio on tap, use `<script src="data.js">` |
 
 ---
@@ -1352,7 +1497,7 @@ Prerequisite: a **folder** must exist (Play → Edit → Select Design → folde
 1. Copy the whole code block.
 2. **Edit** → top-left icon → **Select Design** → **Page** → **New Page Past Ai**.
 3. Confirm or edit page name (empty = automatic `p1`, `p2`...). Location: `soifgo/<folder>/Page/<name>.ttx`.
-4. Top-left icon → **Play**. Pair Bluetooth in Android Settings first, then tap top-right Bluetooth icon (or plug USB OTG and open Play menu → **USB Serial (OTG)**).
+4. Top-left icon → **Play**. Pair Bluetooth in Android Settings first, then tap top-right Bluetooth icon (or plug USB OTG and open Play menu → **USB Serial (OTG)**, or connect TCP/UDP in Play menu).
 
 **Error repair table (if user pastes an error, fix and send WHOLE block again):**
 
@@ -1387,7 +1532,7 @@ Prerequisite: a **folder** must exist (Play → Edit → Select Design → folde
 
 ### 7.4 Global Page Keys
 
-`btnumber`, `barnumber`, `pagename` (optional suggestion for New Page Past Ai), `colorpanel=<ARGB>`, `panelsetpic=<true|false>`, `panel1pik=<filename>`, `draw_gride=<true|false>`, `grids=<6..20>`, `gridcolor=<ARGB>`, `gridlinewidth=<1..6>`, `beeper=<true|false>` (**INVERTED:** `true`=muted), `keepalive`, `blemode` (`false`=Classic, `true`=BLE), `lineBuffering`, `TXsendformat=<0..5>` (`0` CR+LF, `1` CR, `2` LF, `3` STX/ETX, `4` NULL, `5` NONE), `mqtt_address`, `mqtt_id`, `mqtt_user`, `mqtt_Pass` (capital `P`), `mqtt_qos=<0|1|2>`, `mqtt_retainedb`. **Never generate** `bluname`, `blumac`, `baudrate`, `usb*`, `htmlFitText`, `htmlNumbering`, `notehtmlsize`, `pre`, `suf`.
+`btnumber`, `barnumber`, `pagename` (optional suggestion for New Page Past Ai), `colorpanel=<ARGB>`, `panelsetpic=<true|false>`, `panel1pik=<filename>`, `draw_gride=<true|false>`, `grids=<6..20>`, `gridcolor=<ARGB>`, `gridlinewidth=<1..6>`, `beeper=<true|false>` (**INVERTED:** `true`=muted), `keepalive`, `blemode` (`false`=Classic, `true`=BLE), `lineBuffering`, `TXsendformat=<0..5>` (`0` CR+LF, `1` CR, `2` LF, `3` STX/ETX, `4` NULL, `5` NONE), `mqtt_address`, `mqtt_id`, `mqtt_user`, `mqtt_Pass` (capital `P`), `mqtt_qos=<0|1|2>`, `mqtt_retainedb`, `tcp_ip` (default `192.168.1.100`), `tcp_port=<1..65535>` (default `8080`), `tcps_port=<1..65535>` (default `8080`), `udp_ip` (default `255.255.255.255`), `udp_port=<1..65535>` (default `8080`), `udp_lport=<0..65535>` (default `8080`). **Never generate** `bluname`, `blumac`, `baudrate`, `usb*`, `htmlFitText`, `htmlNumbering`, `notehtmlsize`, `pre`, `suf`.
 
 ### 7.5 Button Keys (`:N`, `N = 1..btnumber`)
 
@@ -1396,8 +1541,7 @@ Prerequisite: a **folder** must exist (Play → Edit → Select Design → folde
 - Font `btnfont:N=font (28).ttf` is the **Digital / LCD** style (Latin digits `0–9` only; Persian/Arabic text uses the phone's default font). On `recive_*_val` / `read_phone_sensor` buttons with label visible, prefix `btnname` with a space as a unit suffix (e.g. `btnname:N= LUX`, ` °C`, ` %`).
 
 #### 7.5.2 Behaviors (`btnbehave:N`)
-Allowed in `New Page Past Ai` (`parse_clip` v1.48): `non`, `send_bluetooth`, `sms`, `server_send_api`, `server_send_mqtt`, `recive_bluetooth_text`, `recive_bluetooth_val`, `recive_api_text`, `recive_api_val`, `recive_mqtt_text`, `recive_mqtt_val`, `read_phone_sensor`, `web`, `note`, `image`, `pdf`, `Open_Page`, `Open_Folder`, `+bar`, `-bar`, `bar`.
-*(⚠️ **v1.48 `parse_clip` note:** `send_usb`, `recive_usb_text`, and `recive_usb_val` are supported in `.ttx` files and the app UI, but `New Page Past Ai` currently rejects them with `Unknown btnbehave`. For wired USB Classic pages, generate Bluetooth behaviors and instruct the user to switch Behavior to USB manually in Edit — or use a WebView button.)*
+Allowed in `New Page Past Ai` (`parse_clip` v1.48): `non`, `send_bluetooth`, `send_usb`, `send_tcp`, `send_udp`, `sms`, `server_send_api`, `server_send_mqtt`, `recive_bluetooth_text`, `recive_bluetooth_val`, `recive_usb_text`, `recive_usb_val`, `recive_tcp_text`, `recive_tcp_val`, `recive_udp_text`, `recive_udp_val`, `recive_api_text`, `recive_api_val`, `recive_mqtt_text`, `recive_mqtt_val`, `read_phone_sensor`, `web`, `note`, `image`, `pdf`, `Open_Page`, `Open_Folder`, `+bar`, `-bar`, `bar`.
 
 - **Extras:** `btnsender`, `btnTXFormat=<0..5>`, `btnphonenum`, `btnapiaddress`, `btnapikey` (top-level JSON key or MQTT topic), `btnstartwordfilter`, `btnendwordfilter`, `btnvibra=<0|11..100>`, `btnaudio` (built-in samples: `alarm1.mp3, ban.mp3, calc.mp3, error.mp3, key.mp3, meno.mp3, page.mp3, tik.mp3, wood.mp3` with `btnaudiobol=true`; `false`=Audio folder), `btnbeeper`, `btnstartup`, `btnstartuptimer=<60..216000>` (**internal ticks = seconds × 60**; values `< 60` clamp to `60`).
 - **Files (not inside `.ttx`):** `web` (`btnhtmlfilebol` `false`=URL / `true`=local name without `.html`, `btnhtmlfile`), `note` (`btnnote`, do NOT generate `btnnote*` internal keys), `image` (`btnimage`), `pdf` (`btnpdf`), `Open_Page` (`btnpageloader`), `Open_Folder` (`btnfolderloader`), `+bar`/`-bar`/`bar` (`btnaddbar=<1..barnumber>`).
@@ -1408,7 +1552,7 @@ Allowed in `New Page Past Ai` (`parse_clip` v1.48): `non`, `send_bluetooth`, `sm
 - **Phone sensors:** `btnbehave=read_phone_sensor` + `btnrxaddress=<light|movex|movey|movez|magnox|magnoy|magnoz|magno|barometer>` + `btnmagnoxyz=<0..3>` (`0`=X, `1`=Y, `2`=Z, `3`=sum), `lightdivider=<1..100>`, `accmulti=<1..100>`, `accadd`, `magmulti=<1..100>`, `magadd`. Sensor stream on `send_*`/`server_send_api`: `btntxsendmod=<0..6>`.
 
 ### 7.6 SeekBar Keys (`:N`, `N = 1..barnumber`)
-`barleft:N`, `bartop:N` (`>=45`), `barwidth:N=<50..1000>`, `barheight:N=<30..1000>`, `barcolor:N`, `bardegree:N=<0|1|2|3>`, `barsend:N=<0=BT|1=API|2=MQTT|3=SMS>` (no USB), `baraddress`, `barkey`, `barphonenum`, `barbacktx`, `barfronttx`, `barformat2=<0..5>`, `barmax=<1..32767>`, `barbackground`, `barrgbmod=<true|false>` (`false`=RGB 5V WS2812/2813, `true`=RBG 12V WS2811), `bar_option`: `0` standard (`0..barmax`), `1` White (`0..255` → `R<v>G<v>B<v>`), `2` Color Picker (3-pos, sends stored `barcolor` as `R<r>G<g>B<b>` capped at `250`), `3` Color Picker + free RGB, `4`/`5`/`6` divide by `10`/`100`/`1000`.
+`barleft:N`, `bartop:N` (`>=45`), `barwidth:N=<50..1000>`, `barheight:N=<30..1000>`, `barcolor:N`, `bardegree:N=<0|1|2|3>`, `barsend:N=<0=BT|1=API|2=MQTT|3=SMS|4=USB|5=TCP|6=UDP>`, `baraddress`, `barkey`, `barphonenum`, `barbacktx`, `barfronttx`, `barformat2=<0..5>`, `barmax=<1..32767>`, `barbackground`, `barrgbmod=<true|false>` (`false`=RGB 5V WS2812/2813, `true`=RBG 12V WS2811), `bar_option`: `0` standard (`0..barmax`), `1` White (`0..255` → `R<v>G<v>B<v>`), `2` Color Picker (3-pos, sends stored `barcolor` as `R<r>G<g>B<b>` capped at `250`), `3` Color Picker + free RGB, `4`/`5`/`6` divide by `10`/`100`/`1000`.
 
 ### 7.7 Files, Module Docs & Recipes
 - **Files:** Never invent picture/sound/file names; use colors, `grad_color1..9`, corners, and emoji unless the user gave exact filenames (`soifgo/<folder>/icon/`, `Background/`, `Audio/`).
@@ -1422,7 +1566,7 @@ Allowed in `New Page Past Ai` (`parse_clip` v1.48): `non`, `send_bluetooth`, `sm
 | First folder/page | **Select Design → folder** (create) → **Page → New Page** (or **New Page Past Ai**) |
 | Button look / picture / sound | Tap button → **Background** (**Button Color, Corner, Text Color, Text Size, font, Image File Explorer/Sample**) / **Audio** / **Vibra** |
 | Page background / Move / Copy | **Select Design → Background** / **Move** (**Touch, Fine, Match**) / **Copy Properties → Paste Properties** |
-| Bluetooth / BLE / USB | Pair BT in Settings → tap top-right BT icon (Play menu → last item for **BLE** & **Line Buffering**). USB: plug OTG → Play menu → **USB Serial (OTG)** + **Serial Baud Rate**; Edit → button → **Behavior → Send/Receive USB** |
+| Bluetooth / BLE / USB / TCP / UDP | Pair BT in Settings → tap top-right BT icon (Play menu → last item for **BLE** & **Line Buffering**). USB: plug OTG → Play menu → **USB Serial (OTG)** + **Serial Baud Rate**. TCP/UDP: Play menu → **TCP Client / TCP Host / UDP Listen** & IP/Port settings; Edit → button → **Behavior → Send/Receive USB/TCP/UDP** |
 | Effects / WebView / Note / PDF / Image | **Effects** (after *Receive Value* or *Phone Sensor*) / **WebView:** Define in Edit → Behavior, paste in Play → WebView → Edit → **Select All and Paste → yellow X** / **Note / PDF / Image** |
 | Lost button / Undo / Help | **Select Design → Search Button** (or **Search SeekBar**) / **Undo** / Play → **Option → Help ?** |
 
@@ -1515,7 +1659,7 @@ bar_option:2=0
 - **Website & Docs:** https://soifgo.github.io/ · https://soifgo.github.io/docs.html · https://soifgo.github.io/soifgo_info/soifgo_info.html
 - **HTML Guide & Examples ZIP:** https://soifgo.github.io/send_bluetooth_html/html_guide_1.html · https://soifgo.github.io/send_bluetooth_html/html_sample.zip
 - **Tutorials (under `https://soifgo.github.io/`):** `BluetoothExample1/bluetooth_sample1.html` · `BluetoothSendReceive/Bluetooth_Send_Receive.html` · `page/Create_Page.html` · `pagefolder/page_folder.html` · `Esp8266_wifi_mqtt/esp8266_mqtt.html` · `LocalServerSetup/Local-server_api.html` · `ESP8266Server/ESP8266_wifi_api.html` · `FetchingAPIs/Api-fetching_api.html` · `WorkingwithHTMLFiles/html01.html` · `Effect/effects.html` · `serial_voice/serial_voice_tutorials.html` · `note_out/note_out.html` · `rangmang/Rangmang.html` · `gif209/gif209.html` · `cmi209/cmi209.html`
-- **Hardware & Protocols:** Arduino, ESP32, ESP8266, Raspberry Pi, STM32; Classic SPP (`HC-05/06`, `JDY-31`) & BLE (`JDY-23`, `DX-BT05`, `CC2541`); USB OTG (`CDC ACM`, `CH340/341`, `CP210x`, `FTDI`, `PL2303`); MQTT; HTTP REST; Phone sensors, Camera, Microphone (47 languages).
+- **Hardware & Protocols:** Arduino, ESP32, ESP8266, Raspberry Pi, STM32; Classic SPP (`HC-05/06`, `JDY-31`) & BLE (`JDY-23`, `DX-BT05`, `CC2541`); USB OTG (`CDC ACM`, `CH340/341`, `CP210x`, `FTDI`, `PL2303`); TCP Client/Server & UDP (Wi-Fi / LAN); MQTT; HTTP REST; Phone sensors, Camera, Microphone (47 languages).
 
 ---
 

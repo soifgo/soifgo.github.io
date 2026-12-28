@@ -2,7 +2,7 @@
   "$schema_note": "Machine-readable summary of the SoifGo WebView bridge. Source of truth: https://soifgo.github.io/SOIFGO_AI_CONTEXT.md. If this file and the Markdown disagree, the Markdown wins.",
   "name": "SoifGo WebView bridge",
   "soifgo_version": "1.48",
-  "spec_revision": 5,
+  "spec_revision": 6,
   "namespace": "window.soifgo",
   "call_syntax": "window.soifgo.CallSub(subName, true, arg1?, arg2?, arg3?)",
   "rules": {
@@ -106,6 +106,134 @@
       "notes": [
         "SoifGo does not push USB status changes automatically; call this Sub to read the current status."
       ]
+    },
+    {
+      "name": "tcp_connect",
+      "group": "tcp_udp",
+      "arg_count": 2,
+      "args": [
+        { "name": "host", "type": "string", "note": "Non-empty IP address or hostname" },
+        { "name": "port", "type": "string", "note": "Numeric port string '1'..'65535'" }
+      ],
+      "purpose": "Connect TCP client socket to host:port (5 s timeout).",
+      "delivers_to": ["html_tcp_status", "html_tcp_tx"]
+    },
+    {
+      "name": "tcp_disconnect",
+      "group": "tcp_udp",
+      "arg_count": 0,
+      "args": [],
+      "purpose": "Close the active TCP client connection.",
+      "delivers_to": ["html_tcp_status"]
+    },
+    {
+      "name": "tcp_send",
+      "group": "tcp_udp",
+      "arg_count": 1,
+      "args": [ { "name": "txt", "type": "string" } ],
+      "purpose": "Send text over the active TCP client socket (or TCP server client if TCP client is disconnected).",
+      "notes": [
+        "Applies tcp_eol (default 'NON')."
+      ]
+    },
+    {
+      "name": "tcp_eol",
+      "group": "tcp_udp",
+      "arg_count": 1,
+      "args": [ { "name": "mode", "type": "string", "note": "NON (default), CRLF, CR, LF, STXETX, or NULL" } ],
+      "purpose": "Set line ending added by tcp_send and tcp_server_send.",
+      "notes": [
+        "Defaults to 'NON' and resets to 'NON' whenever the WebView closes."
+      ]
+    },
+    {
+      "name": "tcp_status",
+      "group": "tcp_udp",
+      "arg_count": 0,
+      "args": [],
+      "purpose": "Query TCP client connection state.",
+      "delivers_to": ["html_tcp_status"]
+    },
+    {
+      "name": "tcp_server_start",
+      "group": "tcp_udp",
+      "arg_count": 1,
+      "args": [ { "name": "port", "type": "string", "note": "Numeric local port string '1'..'65535'" } ],
+      "purpose": "Start local TCP server listening on port.",
+      "delivers_to": ["html_tcps_status", "html_tcp_tx"]
+    },
+    {
+      "name": "tcp_server_stop",
+      "group": "tcp_udp",
+      "arg_count": 0,
+      "args": [],
+      "purpose": "Stop local TCP server and drop any connected client.",
+      "delivers_to": ["html_tcps_status"]
+    },
+    {
+      "name": "tcp_server_send",
+      "group": "tcp_udp",
+      "arg_count": 1,
+      "args": [ { "name": "txt", "type": "string" } ],
+      "purpose": "Send text to the client currently connected to the TCP server.",
+      "notes": [
+        "Applies tcp_eol (default 'NON')."
+      ]
+    },
+    {
+      "name": "tcp_server_status",
+      "group": "tcp_udp",
+      "arg_count": 0,
+      "args": [],
+      "purpose": "Query TCP server state.",
+      "delivers_to": ["html_tcps_status"]
+    },
+    {
+      "name": "udp_open",
+      "group": "tcp_udp",
+      "arg_count": 1,
+      "args": [ { "name": "localPort", "type": "string", "note": "Numeric local port string '0'..'65535' ('0' = auto-assign)" } ],
+      "purpose": "Open UDP socket bound to localPort with broadcast enabled.",
+      "delivers_to": ["html_udp_status", "html_udp_tx"]
+    },
+    {
+      "name": "udp_close",
+      "group": "tcp_udp",
+      "arg_count": 0,
+      "args": [],
+      "purpose": "Close UDP socket.",
+      "delivers_to": ["html_udp_status"]
+    },
+    {
+      "name": "udp_send",
+      "group": "tcp_udp",
+      "arg_count": 3,
+      "args": [
+        { "name": "host", "type": "string", "note": "Target IP/host (supports broadcast e.g. '255.255.255.255')" },
+        { "name": "port", "type": "string", "note": "Target numeric port '1'..'65535'" },
+        { "name": "txt", "type": "string" }
+      ],
+      "purpose": "Send raw UTF-8 UDP packet to host:port.",
+      "notes": [
+        "Auto-opens UDP on the configured local port if not already open.",
+        "Does NOT apply tcp_eol."
+      ]
+    },
+    {
+      "name": "udp_status",
+      "group": "tcp_udp",
+      "arg_count": 0,
+      "args": [],
+      "purpose": "Query UDP socket state.",
+      "delivers_to": ["html_udp_status"]
+    },
+    {
+      "name": "get_my_ip",
+      "group": "tcp_udp",
+      "arg_count": 0,
+      "args": [],
+      "purpose": "Query this phone's local Wi-Fi/LAN IP address.",
+      "delivers_to": ["html_my_ip"]
     },
     { "name": "sensor_light", "group": "sensors", "arg_count": 0, "args": [], "purpose": "Activate light sensor.", "delivers_to": ["html_sensor_light"], "notes": ["Independent of the other sensor Subs.", "Call inside window.onload."] },
     { "name": "sensor_move", "group": "sensors", "arg_count": 0, "args": [], "purpose": "Activate accelerometer (X, Y and Z).", "delivers_to": ["html_sensor_movex", "html_sensor_movey", "html_sensor_movez"], "notes": ["Z is the axis perpendicular to the screen and reflects movement along it; not for tilt (use X and Y) and gives no height or floor."] },
@@ -269,10 +397,49 @@
         "Triggered only when html_get_usb_status is called (not pushed automatically)."
       ]
     },
+    {
+      "name": "html_tcp_tx",
+      "args": ["data"],
+      "value_format": "UTF-8 string chunk",
+      "purpose": "RECEIVE incoming TCP text (delivered for both TCP client and TCP server connections)."
+    },
+    {
+      "name": "html_tcp_status",
+      "args": ["connected"],
+      "value_format": "string 'true' or 'false'",
+      "purpose": "Receive TCP client connection state in response to tcp_status or state change.",
+      "notes": [
+        "Arrives as a STRING. Compare with === 'true'."
+      ]
+    },
+    {
+      "name": "html_tcps_status",
+      "args": ["status"],
+      "value_format": "string 'connected', 'listening', or 'stopped'",
+      "purpose": "Receive TCP server state in response to tcp_server_status or state change."
+    },
+    {
+      "name": "html_udp_tx",
+      "args": ["data", "host", "port"],
+      "value_format": "UTF-8 string, sender IP string, sender port number",
+      "purpose": "RECEIVE incoming UDP packet data, sender IP, and sender port."
+    },
+    {
+      "name": "html_udp_status",
+      "args": ["status"],
+      "value_format": "string 'ready' or 'closed'",
+      "purpose": "Receive UDP socket state in response to udp_status or state change."
+    },
+    {
+      "name": "html_my_ip",
+      "args": ["ip"],
+      "value_format": "local Wi-Fi/LAN IP string",
+      "purpose": "Receive this phone's local IP address in response to get_my_ip."
+    },
     { "name": "html_sensor_light", "args": ["data"], "value_format": "integer as string" },
     { "name": "html_sensor_movex", "args": ["data"], "value_format": "3 decimals as string" },
     { "name": "html_sensor_movey", "args": ["data"], "value_format": "3 decimals as string" },
-{ "name": "html_sensor_movez", "args": ["data"], "value_format": "3 decimals as string", "notes": ["Axis perpendicular to the screen; reflects movement along it.", "Not for tilt (use X and Y). Gives no height or floor number."] },
+    { "name": "html_sensor_movez", "args": ["data"], "value_format": "3 decimals as string", "notes": ["Axis perpendicular to the screen; reflects movement along it.", "Not for tilt (use X and Y). Gives no height or floor number."] },
     { "name": "html_sensor_magnox", "args": ["data"], "value_format": "2 decimals as string" },
     { "name": "html_sensor_magnoy", "args": ["data"], "value_format": "2 decimals as string" },
     { "name": "html_sensor_magnoz", "args": ["data"], "value_format": "2 decimals as string" },
@@ -291,6 +458,7 @@
     "Barometer is delivered as one receiver (html_sensor_barometer), one string value.",
     "Camera: call camera_permission first and open the camera with getUserMedia only after html_camera_status is 'true'. Camera and microphone are separate prompts.",
     "USB Serial (OTG) requires Android USB Host (OTG) support; usb_connect takes baud rate as a string, html_usb_rx sends raw UTF-8 without CR+LF (append \\n in JS if needed), and status is pulled via html_get_usb_status.",
+    "TCP/UDP: tcp_eol defaults to 'NON' and resets on WebView close; html_tcp_tx receives incoming text for both TCP client and TCP server; udp_send auto-opens UDP if closed and sends raw UTF-8 without tcp_eol; html_tcp_status arrives as the string 'true' or 'false' (compare with === 'true').",
     "bluetooth_connect only triggers one reconnect click to the previously saved module. SoifGo and JavaScript cannot turn phone Bluetooth ON/OFF, cannot pair devices and cannot read or pick from the Bluetooth device list: Bluetooth must be ON, the module paired in Android Settings and selected in SoifGo at least once beforehand.",
     "html_bluetooth_status arrives as the string 'true' or 'false'; compare with === 'true'.",
     "Wake-up: wakeup_set takes 1 non-empty JSON string (hour 0-23 in 24-hour format, minute 0-59, days 1=Sun..7=Sat or []), wakeup_cancel takes 1 non-empty string, wakeup_status takes 0 arguments and has no WebView callback. Auto-opening SoifGo from the background/closed state needs Appear on top, Alarms & reminders (Android 12+) and Notifications (Android 13+).",
@@ -305,7 +473,35 @@
     "supported_chips": ["CDC ACM", "CH340/CH341", "CP210x", "FTDI", "PL2303"],
     "framing": "8N1 (DTR and RTS asserted on open)",
     "baud_range": "50..12000000 (default 9600)",
-    "note": "Requires Android USB OTG support and user permission grant. html_usb_rx sends raw UTF-8 without CR+LF.", "classic_buttons": "Classic (no-HTML) buttons use the same link with the behaviors Send USB, Receive USB Text and Receive USB Value (design codes send_usb, recive_usb_text, recive_usb_val). Connect from the Play menu (USB Serial (OTG)) and set Serial Baud Rate. SeekBars and Note out cannot send over USB."
+    "note": "Requires Android USB OTG support and user permission grant. html_usb_rx sends raw UTF-8 without CR+LF.",
+    "classic_buttons": "Classic (no-HTML) buttons use the same link with the behaviors Send USB, Receive USB Text and Receive USB Value (design codes send_usb, recive_usb_text, recive_usb_val), and SeekBars can also send over USB (barsend=4). Connect from the Play menu (USB Serial (OTG)) and set Serial Baud Rate. Note out does not have a USB option."
+  },
+  "tcp_udp": {
+    "subs": [
+      "tcp_connect",
+      "tcp_disconnect",
+      "tcp_send",
+      "tcp_eol",
+      "tcp_status",
+      "tcp_server_start",
+      "tcp_server_stop",
+      "tcp_server_send",
+      "tcp_server_status",
+      "udp_open",
+      "udp_close",
+      "udp_send",
+      "udp_status",
+      "get_my_ip"
+    ],
+    "receivers": [
+      "html_tcp_tx",
+      "html_tcp_status",
+      "html_tcps_status",
+      "html_udp_tx",
+      "html_udp_status",
+      "html_my_ip"
+    ],
+    "classic_support": "Classic buttons (send_tcp, send_udp, recive_tcp_text, recive_tcp_val, recive_udp_text, recive_udp_val), SeekBars (barsend=5 TCP, 6 UDP), and Note out (TCP_Send, UDP_Send, TCP_recive, UDP_recive) share the Play menu TCP Client / TCP Host / UDP Listen connections."
   },
   "wakeup": {
     "subs": [
@@ -321,7 +517,7 @@
     ],
     "hour_format": "24-hour (0-23)",
     "days": "1=Sun, 2=Mon, 3=Tue, 4=Wed, 5=Thu, 6=Fri, 7=Sat; [] = next single occurrence only",
-"status_callback": "none (wakeup_status is internal state/log only)",
+    "status_callback": "none (wakeup_status is internal state/log only)",
     "ready_web_app": "Built-in WAKE_UP SoifGo UI under Edit -> Select Design -> WAKE_UP SoifGo (wake_up_soifgo.html).",
     "bluetooth_after_wakeup": "Use bluetooth_connect (0 args) in WebView pages, or tick Classic buttons under Edit -> Select Design -> btnstartup; phone Bluetooth must already be ON and the module paired and selected once."
   },

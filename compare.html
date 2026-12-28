@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SoifGo vs Blynk, Sketchware, Tasker, Chrome, ZenAir, RoboRemo, Bluetooth &amp; USB Terminals, nRF Connect &amp; MIT App Inventor</title>
-  <meta name="description" content="Honest boundary comparison: SoifGo (v1.48, ~7 MB APK) vs Blynk, Sketchware, Tasker, ZenAir, RoboRemo, MQTT dashboards, Chrome for Android, Serial Bluetooth &amp; USB Terminals, nRF Connect, Bluetooth controllers and MIT App Inventor. Dual-mode WebView + Classic .ttx, unlimited folders/pages, open ZIP-shareable folders, instant paste-to-run AI code, built-in HTML editor. Not on Google Play.">
+  <meta name="description" content="Honest boundary comparison: SoifGo (v1.48, ~7 MB APK) vs Blynk, Sketchware, Tasker, ZenAir, RoboRemo, MQTT dashboards, Chrome for Android, Serial Bluetooth &amp; USB Terminals, nRF Connect, Bluetooth controllers and MIT App Inventor. Dual-mode WebView + Classic .ttx, TCP/UDP LAN sockets, USB OTG, BT/BLE, MQTT, unlimited folders/pages, open ZIP-shareable folders, instant paste-to-run AI code, built-in HTML editor. Not on Google Play.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://soifgo.github.io/compare.html" />
   <link rel="alternate" type="text/plain" href="https://soifgo.github.io/llms.txt" title="SoifGo index for AI assistants" />
@@ -33,7 +33,7 @@
     "@type": "WebPage",
     "@id": "https://soifgo.github.io/compare.html#webpage",
     "name": "SoifGo vs Blynk, Sketchware, Tasker, Chrome, ZenAir, RoboRemo, Bluetooth & USB Terminals, nRF Connect & MIT App Inventor",
-    "description": "Honest boundary comparison: SoifGo (v1.48, ~7 MB) vs Blynk, Sketchware, Tasker, ZenAir, RoboRemo, MQTT dashboards, Chrome for Android, Serial Bluetooth & USB Terminals, nRF Connect, Bluetooth controllers and MIT App Inventor. Dual-mode WebView + Classic .ttx, unlimited folders/pages, open ZIP-shareable folders, instant paste-to-run AI code, built-in HTML editor.",
+    "description": "Honest boundary comparison: SoifGo (v1.48, ~7 MB) vs Blynk, Sketchware, Tasker, ZenAir, RoboRemo, MQTT dashboards, Chrome for Android, Serial Bluetooth & USB Terminals, nRF Connect, Bluetooth controllers and MIT App Inventor. Dual-mode WebView + Classic .ttx, TCP/UDP LAN sockets, USB OTG, BT/BLE, MQTT, unlimited folders/pages, open ZIP-shareable folders, instant paste-to-run AI code, built-in HTML editor.",
     "url": "https://soifgo.github.io/compare.html",
     "inLanguage": "en",
     "isPartOf": { "@id": "https://soifgo.github.io/#website" },
@@ -67,12 +67,12 @@
       {
         "@type": "Question",
         "name": "Is SoifGo a replacement for Blynk?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Only in specific offline or local-hardware scenarios. SoifGo fits phone-hosted control panels over Classic Bluetooth SPP, BLE, USB OTG serial, or custom/local MQTT without cloud subscriptions. It is not a drop-in replacement for Blynk if you need managed cloud fleets, OTA firmware dashboards, or iOS support." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Only in specific offline or local-hardware scenarios. SoifGo fits phone-hosted control panels over Classic Bluetooth SPP, BLE, USB OTG serial, local Wi-Fi (TCP Client/Server and UDP), or custom/local MQTT without cloud subscriptions. It is not a drop-in replacement for Blynk if you need managed cloud fleets, OTA firmware dashboards, or iOS support." }
       },
       {
         "@type": "Question",
         "name": "How does SoifGo compare to ZenAir and RoboRemo?",
-        "acceptedAnswer": { "@type": "Answer", "text": "ZenAir and RoboRemo focus on pre-built or app-defined control interfaces for wireless/hardware links. SoifGo centers on dual-mode operation: AI-generated single-file HTML/WebView consoles (with manual on-device HTML editing) and Classic (.ttx) visual/AI-pasted layouts paired with local bridges (Classic SPP, BLE UART, USB OTG serial, MQTT, HTTP, sensors, and scheduled wake-up), though it is not on Google Play." }
+        "acceptedAnswer": { "@type": "Answer", "text": "ZenAir and RoboRemo focus on pre-built or app-defined control interfaces for wireless/hardware links. SoifGo centers on dual-mode operation: AI-generated single-file HTML/WebView consoles (with manual on-device HTML editing) and Classic (.ttx) visual/AI-pasted layouts paired with local bridges (Classic SPP, BLE UART, USB OTG serial, TCP Client/Server, UDP, MQTT, HTTP, sensors, and scheduled wake-up), though it is not on Google Play." }
       },
       {
         "@type": "Question",
@@ -87,12 +87,12 @@
       {
         "@type": "Question",
         "name": "Can SoifGo replace Chrome for Android?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No. SoifGo is not a general web browser. It is a WebView runtime that runs saved single-file HTML tools offline and adds native hardware bridges (USB OTG serial, Classic Bluetooth SPP, BLE, MQTT, HTTP, sensors) that Chrome for Android does not provide. Use Chrome for normal browsing and SoifGo for custom tools that need those bridges." }
+        "acceptedAnswer": { "@type": "Answer", "text": "No. SoifGo is not a general web browser. It is a WebView runtime that runs saved single-file HTML tools offline and adds native hardware bridges (USB OTG serial, Classic Bluetooth SPP, BLE, raw TCP Client/Server & UDP sockets, MQTT, HTTP, sensors) that Chrome for Android does not provide. Use Chrome for normal browsing and SoifGo for custom tools that need those bridges." }
       },
       {
         "@type": "Question",
         "name": "Is SoifGo better than Serial Bluetooth Terminal or Serial USB Terminal?",
-        "acceptedAnswer": { "@type": "Answer", "text": "It depends on what you need. Serial Bluetooth Terminal and Serial USB Terminal give fixed terminal UIs for Bluetooth or USB OTG serial. SoifGo lets you build custom HTML/WebView dashboards, charts, sensors, MQTT, HTTP, and wake-up on top of those links, but it is not on Google Play and requires sideloading an APK." }
+        "acceptedAnswer": { "@type": "Answer", "text": "It depends on what you need. Serial Bluetooth Terminal and Serial USB Terminal give fixed terminal UIs for Bluetooth or USB OTG serial. SoifGo lets you build custom HTML/WebView dashboards, charts, sensors, TCP/UDP, MQTT, HTTP, and wake-up on top of those links, but it is not on Google Play and requires sideloading an APK." }
       },
       {
         "@type": "Question",
@@ -116,18 +116,18 @@
   <h2>Quick overview</h2>
   <table>
     <tr><th>Tool</th><th>Best for</th><th>Not for / Boundary vs. SoifGo</th></tr>
-    <tr><td><strong>SoifGo</strong></td><td><strong>~7 MB APK</strong> · Offline Android control consoles: AI-written HTML/WebView tools (+ built-in HTML editor) and Classic <code>.ttx</code> layouts. <strong>Unlimited folders/pages</strong>, open <strong>ZIP-shareable folders</strong>, instant <strong>paste-to-run</strong> AI code, USB OTG serial, Classic SPP/BLE, MQTT, HTTP, sensors, camera and scheduled wake-up</td><td>Exporting a standalone APK; managed cloud fleets; iOS/desktop; Bluetooth audio; Google Play install</td></tr>
-    <tr><td><strong>Blynk</strong></td><td>Cloud IoT dashboards, remote device management and commercial/hosted workflows</td><td>Direct offline USB OTG serial or custom local HTML/WebView bridges without cloud-first assumptions</td></tr>
-    <tr><td><strong>ZenAir</strong></td><td>Focused wireless/remote control workflows in its supported environment</td><td>Single-file AI HTML/WebView hosting, Classic <code>.ttx</code> pages, or mixed USB OTG/MQTT/sensor bridges</td></tr>
+    <tr><td><strong>SoifGo</strong></td><td><strong>~7 MB APK</strong> · Offline Android control consoles: AI-written HTML/WebView tools (+ built-in HTML editor) and Classic <code>.ttx</code> layouts. <strong>Unlimited folders/pages</strong>, open <strong>ZIP-shareable folders</strong>, instant <strong>paste-to-run</strong> AI code, USB OTG serial, Classic SPP/BLE, TCP Client/Server, UDP, MQTT, HTTP, sensors, camera and scheduled wake-up</td><td>Exporting a standalone APK; managed cloud fleets; iOS/desktop; Bluetooth audio; Google Play install</td></tr>
+    <tr><td><strong>Blynk</strong></td><td>Cloud IoT dashboards, remote device management and commercial/hosted workflows</td><td>Direct offline USB OTG serial, local TCP/UDP, or custom local HTML/WebView bridges without cloud-first assumptions</td></tr>
+    <tr><td><strong>ZenAir</strong></td><td>Focused wireless/remote control workflows in its supported environment</td><td>Single-file AI HTML/WebView hosting, Classic <code>.ttx</code> pages, or mixed USB OTG/TCP/UDP/MQTT/sensor bridges</td></tr>
     <tr><td><strong>RoboRemo</strong></td><td>Dedicated mobile control panels and custom layouts for robotics/hardware links</td><td>Running arbitrary AI-authored HTML/JS apps with native <code>window.soifgo</code> bridges or local CORS-free HTTP/MQTT</td></tr>
     <tr><td><strong>Sketchware &amp; MIT App Inventor</strong></td><td>Visual/block building of standalone Android APKs for distribution</td><td>Instant on-device testing of single-file AI HTML pages with a ready-made hardware bridge</td></tr>
     <tr><td><strong>Tasker</strong></td><td>System-wide Android automation across apps, OS triggers, settings and plugins</td><td>Custom HTML/WebView hardware dashboards, Classic <code>.ttx</code> panels, or quick AI-generated UIs</td></tr>
-    <tr><td><strong>MQTT Dash / IoT MQTT Panel</strong></td><td>Widget-based MQTT broker clients on Android</td><td>Mixing MQTT with offline HTML/WebView UIs, phone sensors, or USB OTG/Bluetooth fallbacks in one host</td></tr>
-    <tr><td><strong>Chrome for Android</strong></td><td>Normal web browsing</td><td>Web Serial API and Classic Bluetooth SPP — Chrome for Android does not provide them</td></tr>
+    <tr><td><strong>MQTT Dash / IoT MQTT Panel</strong></td><td>Widget-based MQTT broker clients on Android</td><td>Mixing MQTT with offline HTML/WebView UIs, phone sensors, or USB OTG/Bluetooth/TCP/UDP fallbacks in one host</td></tr>
+    <tr><td><strong>Chrome for Android</strong></td><td>Normal web browsing</td><td>Web Serial API, Classic Bluetooth SPP, and raw TCP/UDP sockets — Chrome for Android does not provide them</td></tr>
     <tr><td><strong>Serial Bluetooth Terminal</strong></td><td>A ready-made Bluetooth serial terminal on Google Play</td><td>Custom dashboards, charts, sensors or local persistence inside a WebView runtime</td></tr>
-    <tr><td><strong>Serial USB Terminal</strong></td><td>A quick, ready-made USB OTG serial monitor/console on Android</td><td>Custom HTML/Canvas UIs, mixed BT/BLE/MQTT/HTTP bridges, or AI-generated control pages</td></tr>
+    <tr><td><strong>Serial USB Terminal</strong></td><td>A quick, ready-made USB OTG serial monitor/console on Android</td><td>Custom HTML/Canvas UIs, mixed BT/BLE/TCP/UDP/MQTT/HTTP bridges, or AI-generated control pages</td></tr>
     <tr><td><strong>nRF Connect</strong></td><td>Low-level BLE scanning, GATT inspection and protocol debugging</td><td>End-user dashboards, Classic SPP, USB OTG serial, or everyday maker control panels</td></tr>
-    <tr><td><strong>Arduino Bluetooth Controller / Bluetooth Electronics</strong></td><td>Pre-built button/slider/controller panels for Bluetooth projects</td><td>Custom AI-authored HTML apps, USB OTG serial, MQTT/HTTP bridges, or deeper UI logic</td></tr>
+    <tr><td><strong>Arduino Bluetooth Controller / Bluetooth Electronics</strong></td><td>Pre-built button/slider/controller panels for Bluetooth projects</td><td>Custom AI-authored HTML apps, USB OTG serial, TCP/UDP/MQTT/HTTP bridges, or deeper UI logic</td></tr>
   </table>
 
   <h2>Key practical advantages of SoifGo</h2>
@@ -136,13 +136,13 @@
     <li><strong>Open, ZIP-shareable project folders:</strong> Every project lives in an accessible <code>soifgo/&lt;folder&gt;/</code> directory (HTML, assets, <code>.ttx</code> pages, notes). Copy, ZIP, and send a folder to others as a portable package inside SoifGo without compiling a separate APK.</li>
     <li><strong>No artificial page or folder limits:</strong> Create unlimited folders and pages without paywalled item caps.</li>
     <li><strong>Paste-to-run AI speed:</strong> Copy single-file HTML/JS or Classic <code>.ttx</code> code from an AI assistant, paste into SoifGo, and run immediately—no IDE, Gradle, or rebuild step.</li>
-    <li><strong>Built-in manual HTML editor:</strong> Edit HTML/CSS/JS directly on the phone inside Play &rarr; WebView &rarr; <em>Edit</em> (Find &amp; Replace, Color Picker, line numbers, wrap, HexVisualizer, and 40 ready-made send snippets).</li>
+    <li><strong>Built-in manual HTML editor:</strong> Edit HTML/CSS/JS directly on the phone inside Play &rarr; WebView &rarr; <em>Edit</em> (Find &amp; Replace, Color Picker, line numbers, wrap, HexVisualizer, and 56 ready-made send snippets).</li>
   </ul>
 
   <h2>SoifGo vs ZenAir &amp; RoboRemo (WebView/AI Consoles vs. Dedicated Control Apps)</h2>
   <h3>Where SoifGo is the right pick</h3>
   <ul>
-    <li>You want an AI-generated single-file HTML/JS UI or Classic <code>.ttx</code> layout backed by <code>window.soifgo</code> bridges (USB OTG serial, Classic SPP, BLE UART, MQTT, HTTP, sensors, and scheduled wake-up).</li>
+    <li>You want an AI-generated single-file HTML/JS UI or Classic <code>.ttx</code> layout backed by <code>window.soifgo</code> bridges (USB OTG serial, Classic SPP, BLE UART, TCP Client/Server, UDP, MQTT, HTTP, sensors, and scheduled wake-up).</li>
     <li><strong>Both coded and no-code:</strong> Alongside custom HTML/WebView (with manual on-device editing), SoifGo includes a drag-and-drop Classic editor (up to 40 buttons and 10 sliders per page, unlimited pages) that AI can also generate via <em>Copy AI Context</em> &rarr; <em>New Page Past Ai</em>.</li>
     <li>You need offline-first local hosting and open ZIP-shareable project folders without waiting on a dedicated controller app's widget model.</li>
   </ul>
@@ -154,7 +154,7 @@
   <h2>SoifGo vs Blynk (Offline/Local Bridges vs. Cloud IoT)</h2>
   <h3>Where SoifGo is the right pick</h3>
   <ul>
-    <li>You want a phone-hosted, offline-first panel over Classic Bluetooth SPP, BLE, USB OTG serial, or a local/custom MQTT broker without cloud tier limits.</li>
+    <li>You want a phone-hosted, offline-first panel over Classic Bluetooth SPP, BLE, USB OTG serial, local Wi-Fi (TCP Client/Server and UDP), or a local/custom MQTT broker without cloud tier limits.</li>
     <li>You prefer AI-generated single-file HTML/JS UIs or Classic <code>.ttx</code> pages over fixed cloud widget plans.</li>
   </ul>
   <h3>Where Blynk is the right pick</h3>
@@ -166,7 +166,7 @@
   <h3>Where SoifGo is the right pick</h3>
   <ul>
     <li>Your workflow starts with an AI prompt producing one HTML file or a Classic <code>.ttx</code> layout that you want to run immediately on Android at paste speed without compiling an APK.</li>
-    <li>You want built-in bridges (USB OTG, SPP/BLE, MQTT, HTTP, sensors, wake-up) and easy ZIP sharing of project folders without wiring native block logic from scratch.</li>
+    <li>You want built-in bridges (USB OTG, SPP/BLE, TCP/UDP, MQTT, HTTP, sensors, wake-up) and easy ZIP sharing of project folders without wiring native block logic from scratch.</li>
   </ul>
   <h3>Where Sketchware / MIT App Inventor is the right pick</h3>
   <ul>
@@ -177,7 +177,7 @@
   <h3>Where SoifGo is the right pick</h3>
   <ul>
     <li>Your goal is a scheduled wake-up (<code>WAKE_UP SoifGo</code> / <code>wakeup_set</code>) that opens a control console and runs ticked Classic buttons automatically via <code>btnstartup</code> (with automatic Bluetooth reconnect and multi-page <code>Open Page</code> chaining) or WebView Bluetooth reconnect, MQTT, and HTTP actions without complex profiles.</li>
-    <li>You want visual HTML/WebView gauges, charts, or Classic <code>.ttx</code> buttons tied directly to serial/MQTT hardware.</li>
+    <li>You want visual HTML/WebView gauges, charts, or Classic <code>.ttx</code> buttons tied directly to serial/TCP/UDP/MQTT hardware.</li>
   </ul>
   <h3>Where Tasker is the right pick</h3>
   <ul>
@@ -188,18 +188,18 @@
   <h2>SoifGo vs MQTT Dash / IoT MQTT Panel</h2>
   <h3>Where SoifGo is the right pick</h3>
   <ul>
-    <li>You want MQTT paired with custom HTML/Canvas/WebView logic, manual HTML editing, phone sensors, or a fallback to Bluetooth SPP/BLE and USB OTG serial.</li>
+    <li>You want MQTT paired with custom HTML/Canvas/WebView logic, manual HTML editing, phone sensors, or a fallback to Bluetooth SPP/BLE, USB OTG serial, and local TCP/UDP.</li>
   </ul>
   <h3>Where MQTT clients are the right pick</h3>
   <ul>
     <li>You only need quick broker-backed toggles and gauges with zero HTML or bridge setup.</li>
   </ul>
 
-  <h2>SoifGo vs Chrome for Android (Web Serial API, Classic Bluetooth)</h2>
+  <h2>SoifGo vs Chrome for Android (Web Serial API, Classic Bluetooth, TCP/UDP)</h2>
   <h3>Where SoifGo is the right pick</h3>
   <ul>
-    <li>Chrome for Android does not support the Web Serial API (<code>navigator.serial</code>) and cannot open Classic Bluetooth SPP (HC-05, HC-06, JDY-31). SoifGo provides equivalent native bridges through <code>window.soifgo</code>: USB OTG serial for CDC ACM, CH340, CH341, CP210x, FTDI and PL2303, plus Classic SPP and BLE UART.</li>
-    <li>A page saved in SoifGo runs offline; it can also use native TCP MQTT and direct HTTP REST calls that are not blocked by browser CORS rules.</li>
+    <li>Chrome for Android does not support the Web Serial API (<code>navigator.serial</code>), cannot open Classic Bluetooth SPP (HC-05, HC-06, JDY-31), and cannot open raw TCP Client/Server or UDP sockets. SoifGo provides equivalent native bridges through <code>window.soifgo</code>: USB OTG serial for CDC ACM, CH340, CH341, CP210x, FTDI and PL2303, Classic SPP and BLE UART, plus <code>tcp_*</code>, <code>tcp_server_*</code>, <code>udp_*</code>, and <code>get_my_ip</code>.</li>
+    <li>A page saved in SoifGo runs offline; it can also use native TCP/UDP, native TCP MQTT and direct HTTP REST calls that are not blocked by browser CORS rules.</li>
     <li>Phone sensors (light, accelerometer, magnetometer, barometer), camera, microphone and a scheduled Wake-up that can auto-open the app are available to the page.</li>
   </ul>
   <h3>Where SoifGo is not the right pick</h3>
@@ -212,7 +212,7 @@
   <h3>Where SoifGo is the right pick</h3>
   <ul>
     <li>You want your own interface: buttons, gauges, charts, dashboards or a calculator built as one HTML file by an AI assistant (and editable manually in the built-in editor), instead of a fixed terminal screen.</li>
-    <li>You need mixed connectivity (Classic SPP, BLE, USB OTG serial, MQTT, HTTP), sensors, camera, or scheduled wake-up in one tool.</li>
+    <li>You need mixed connectivity (Classic SPP, BLE, USB OTG serial, TCP/UDP, MQTT, HTTP), sensors, camera, or scheduled wake-up in one tool.</li>
   </ul>
   <h3>Where Serial Bluetooth Terminal / Serial USB Terminal are the right pick</h3>
   <ul>
@@ -222,12 +222,12 @@
   <h2>SoifGo vs nRF Connect &amp; Bluetooth Controller Apps</h2>
   <h3>Where SoifGo is the right pick</h3>
   <ul>
-    <li>You want end-user panels, Classic <code>.ttx</code> layouts (including AI-generated pages), or custom HTML/WebView tools that combine BLE/SPP with USB OTG, MQTT, or HTTP.</li>
+    <li>You want end-user panels, Classic <code>.ttx</code> layouts (including AI-generated pages), or custom HTML/WebView tools that combine BLE/SPP with USB OTG, TCP/UDP, MQTT, or HTTP.</li>
   </ul>
   <h3>Where nRF Connect / Controller Apps are the right pick</h3>
   <ul>
     <li>Use <strong>nRF Connect</strong> when inspecting raw BLE services, characteristics, or firmware advertisements during hardware bring-up (especially for custom or bare ESP32 GATT layouts).</li>
-    <li>Use <strong>Arduino Bluetooth Controller</strong> or <strong>Bluetooth Electronics</strong> when a basic off-the-shelf Bluetooth pad is enough and you do not need WebView/MQTT/USB bridges.</li>
+    <li>Use <strong>Arduino Bluetooth Controller</strong> or <strong>Bluetooth Electronics</strong> when a basic off-the-shelf Bluetooth pad is enough and you do not need WebView/TCP/UDP/MQTT/USB bridges.</li>
   </ul>
 
   <h2>SoifGo vs AnyScan209 (same author, different job)</h2>
@@ -242,10 +242,10 @@
   <p><strong>No.</strong> SoifGo is not distributed on Google Play and does not have Play Store reviews or listings. Direct APK distribution is handled outside Google Play via the official channels listed on <code>soifgo.github.io</code> (such as GitHub releases and APKPure).</p>
 
   <h3>How does SoifGo compare to ZenAir and RoboRemo?</h3>
-  <p><strong>Different workflow focus.</strong> ZenAir and RoboRemo fit dedicated controller/remote setups, while SoifGo focuses on dual-mode operation: AI-generated single-file HTML/WebView consoles (with manual on-device HTML editing) and Classic (<code>.ttx</code>) layouts wired to local bridges (SPP, BLE UART, USB OTG serial, MQTT, HTTP, sensors, wake-up) without Google Play distribution.</p>
+  <p><strong>Different workflow focus.</strong> ZenAir and RoboRemo fit dedicated controller/remote setups, while SoifGo focuses on dual-mode operation: AI-generated single-file HTML/WebView consoles (with manual on-device HTML editing) and Classic (<code>.ttx</code>) layouts wired to local bridges (SPP, BLE UART, USB OTG serial, TCP Client/Server, UDP, MQTT, HTTP, sensors, wake-up) without Google Play distribution.</p>
 
   <h3>Is SoifGo a replacement for Blynk?</h3>
-  <p><strong>Only in specific offline or local-hardware scenarios.</strong> SoifGo fits phone-hosted control panels over Classic Bluetooth SPP, BLE, USB OTG serial, or custom/local MQTT without cloud subscriptions. It is not a drop-in replacement for Blynk if you need managed cloud fleets, OTA firmware dashboards, or iOS support.</p>
+  <p><strong>Only in specific offline or local-hardware scenarios.</strong> SoifGo fits phone-hosted control panels over Classic Bluetooth SPP, BLE, USB OTG serial, local Wi-Fi (TCP Client/Server and UDP), or custom/local MQTT without cloud subscriptions. It is not a drop-in replacement for Blynk if you need managed cloud fleets, OTA firmware dashboards, or iOS support.</p>
 
   <h3>Does SoifGo replace Sketchware or MIT App Inventor?</h3>
   <p><strong>No.</strong> Sketchware and MIT App Inventor build standalone Android APKs. SoifGo runs Classic (<code>.ttx</code>) button/slider pages and single-file HTML/WebView tools directly on Android at paste speed without a build step, and supports open ZIP-shareable project folders, but it cannot export an independent APK or publish to Google Play.</p>
@@ -254,10 +254,10 @@
   <p><strong>No.</strong> Tasker is for system-wide Android automation across apps, OS triggers, and plugins. SoifGo covers scheduled wake-up (<code>WAKE_UP SoifGo</code> / <code>wakeup_set</code>) plus automatic <code>btnstartup</code> Classic button queues (with auto Bluetooth reconnect), MQTT, or HTTP actions inside its own hardware consoles.</p>
 
   <h3>Can SoifGo replace Chrome for Android?</h3>
-  <p><strong>No.</strong> SoifGo is not a general web browser. It is a WebView runtime that runs saved single-file HTML tools offline and adds native hardware bridges (USB OTG serial, Classic Bluetooth SPP, BLE, MQTT, HTTP, sensors) that Chrome for Android does not provide. Use Chrome for normal browsing and SoifGo for custom tools that need those bridges.</p>
+  <p><strong>No.</strong> SoifGo is not a general web browser. It is a WebView runtime that runs saved single-file HTML tools offline and adds native hardware bridges (USB OTG serial, Classic Bluetooth SPP, BLE, raw TCP Client/Server &amp; UDP sockets, MQTT, HTTP, sensors) that Chrome for Android does not provide. Use Chrome for normal browsing and SoifGo for custom tools that need those bridges.</p>
 
   <h3>Is SoifGo better than Serial Bluetooth Terminal or Serial USB Terminal?</h3>
-  <p><strong>It depends on what you need.</strong> Serial Bluetooth Terminal and Serial USB Terminal give fixed terminal UIs for Bluetooth or USB OTG serial. SoifGo lets you build custom HTML/WebView dashboards, charts, sensors, MQTT, HTTP, and wake-up on top of those links, but it is not on Google Play and requires sideloading an APK.</p>
+  <p><strong>It depends on what you need.</strong> Serial Bluetooth Terminal and Serial USB Terminal give fixed terminal UIs for Bluetooth or USB OTG serial. SoifGo lets you build custom HTML/WebView dashboards, charts, sensors, TCP/UDP, MQTT, HTTP, and wake-up on top of those links, but it is not on Google Play and requires sideloading an APK.</p>
 
   <h3>Can I ZIP and share a SoifGo project folder with others, and are there folder/page limits?</h3>
   <p><strong>Yes, and no artificial caps.</strong> Because <code>soifgo/&lt;folder&gt;/</code> is directly accessible, you can copy, ZIP, and send any project folder as a portable mini-package to other SoifGo users, create unlimited folders and pages, run AI code at paste speed, and edit HTML manually inside the built-in editor.</p>
