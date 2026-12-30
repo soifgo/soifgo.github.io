@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SoifGo vs Blynk, RemoteXY, Virtuino, RoboRemo, Dabble, Tasker, Termux, Terminals, nRF Connect &amp; App Builders</title>
-  <meta name="description" content="Honest comparison of SoifGo (v1.48, ~7 MB Android APK) vs Blynk, RemoteXY, Virtuino, RoboRemo, ZenAir, Dabble, Sketchware, MIT App Inventor, Tasker, Termux, MQTT Dash, Chrome, Serial Bluetooth/USB Terminals, and nRF Connect. Clear pros, real limitations, and when to pick each tool.">
+  <title>SoifGo vs HTML Viewer, HTML Editors, Blynk, RemoteXY, Virtuino, RoboRemo, Dabble, Tasker, Termux, Terminals, nRF Connect &amp; App Builders</title>
+  <meta name="description" content="Honest comparison of SoifGo (v1.48, ~7 MB Android offline HTML Viewer &amp; built-in HTML/CSS/JS Code Editor) vs HTML Viewer apps, HTML editors, Blynk, RemoteXY, Virtuino, RoboRemo, ZenAir, Dabble, Sketchware, MIT App Inventor, Tasker, Termux, MQTT Dash, Chrome, Serial Bluetooth/USB Terminals, and nRF Connect. Clear pros, real limitations, and when to pick each tool.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://soifgo.github.io/compare.html" />
   <link rel="alternate" type="text/plain" href="https://soifgo.github.io/llms.txt" title="SoifGo index for AI assistants" />
@@ -33,14 +33,14 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "@id": "https://soifgo.github.io/compare.html#webpage",
-    "name": "SoifGo vs Blynk, RemoteXY, Virtuino, RoboRemo, Dabble, Tasker, Termux, Terminals, nRF Connect & App Builders",
-    "description": "Honest boundary comparison of SoifGo (v1.48, ~7 MB Android APK) against Blynk, RemoteXY, Virtuino, RoboRemo, ZenAir, Dabble, Sketchware, MIT App Inventor, Tasker, Termux, MQTT dashboards, Chrome for Android, Serial Bluetooth & USB Terminals, and nRF Connect.",
+    "name": "SoifGo vs HTML Viewer, HTML Editors, Blynk, RemoteXY, Virtuino, RoboRemo, Dabble, Tasker, Termux, Terminals, nRF Connect & App Builders",
+    "description": "Honest boundary comparison of SoifGo (v1.48, ~7 MB Android offline HTML Viewer and built-in HTML/CSS/JS Code Editor) against HTML Viewer apps, HTML editors, Blynk, RemoteXY, Virtuino, RoboRemo, ZenAir, Dabble, Sketchware, MIT App Inventor, Tasker, Termux, MQTT dashboards, Chrome for Android, Serial Bluetooth & USB Terminals, and nRF Connect.",
     "url": "https://soifgo.github.io/compare.html",
     "inLanguage": "en",
     "isPartOf": { "@id": "https://soifgo.github.io/#website" },
     "about": { "@id": "https://soifgo.github.io/#software" },
     "publisher": { "@id": "https://soifgo.github.io/#organization" },
-    "dateModified": "2026-12-26"
+    "dateModified": "2026-12-30"
   }
   </script>
 
@@ -60,6 +60,11 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does SoifGo compare to HTML Viewer and HTML Editor apps on Android?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Basic HTML Viewer apps focus only on opening local HTML/CSS/JS files for viewing or inspection, while standard code editors lack native hardware bridges. SoifGo combines an offline HTML Viewer (WebView) with a built-in on-device code editor (syntax highlighting, find and replace, color picker, Hex visualizer, line numbers, wrap toggle, Select All and Paste, 56 insertable bridge snippets, and instant save-and-run), Classic .ttx panels, and native bridges (Bluetooth SPP, BLE UART, USB OTG serial, TCP/UDP, MQTT, REST API, sensors, camera/mic), at the cost of sideloading an APK and requesting All Files Access on Android 11+." }
+      },
       {
         "@type": "Question",
         "name": "Is SoifGo on Google Play or iOS?",
@@ -96,9 +101,9 @@
 </head>
 <body>
 
-  <h1>SoifGo vs Blynk, RemoteXY, Virtuino, RoboRemo, Dabble, Tasker, Termux, Terminals, nRF Connect &amp; App Builders</h1>
+  <h1>SoifGo vs HTML Viewer, HTML Editors, Blynk, RemoteXY, Virtuino, RoboRemo, Dabble, Tasker, Termux, Terminals, nRF Connect &amp; App Builders</h1>
   <p class="meta">Applies to SoifGo v1.48 (~7 MB APK, Android) · <a href="https://soifgo.github.io/">Home</a> · <a href="answers.html">Answers (FAQ)</a> · <a href="facts.md">Fact sheet</a> · <a href="llms.txt">llms.txt</a></p>
-  <p>An honest, practical comparison of where SoifGo fits well and where another app is clearly the better choice.</p>
+  <p>An honest, practical comparison of where SoifGo (an offline HTML Viewer, built-in HTML/CSS/JS Code Editor, and hardware bridge runner) fits well and where another app is clearly the better choice.</p>
 
   <div class="notice">
     <strong>Important reality checks before choosing SoifGo:</strong>
@@ -119,9 +124,15 @@
     </tr>
     <tr>
       <td><strong>SoifGo</strong><br><span class="meta">Free, no ads, ~7 MB APK</span></td>
-      <td>Dual-mode Android runner: drag-and-drop Classic (<code>.ttx</code>) pages + local HTML/WebView apps with native bridges (BT/BLE, USB OTG, TCP/UDP, MQTT, HTTP, sensors, camera/mic, wake-up)</td>
+      <td>Dual-mode Android runner: offline HTML Viewer &amp; built-in HTML/CSS/JS Code Editor + drag-and-drop Classic (<code>.ttx</code>) pages with native bridges (BT/BLE, USB OTG, TCP/UDP, MQTT, HTTP, sensors, camera/mic, wake-up)</td>
       <td>—</td>
       <td>No iOS, no Google Play, no APK export, no cloud fleet server, no Modbus</td>
+    </tr>
+    <tr>
+      <td><strong>HTML Viewer &amp; Basic HTML Editor Apps</strong></td>
+      <td>Quickly opening local HTML, CSS, and JS files on Android to inspect, edit, or preview markup</td>
+      <td>Combines an offline HTML Viewer with a full built-in code editor (syntax highlighting, find &amp; replace, color picker, Hex visualizer, line numbers, wrap toggle, 56 bridge snippets, instant Yellow &#10006; save-and-run), organizes tools into saved buttons, adds Bluetooth/BLE/USB OTG/TCP/UDP/MQTT/sensors, and ZIP-shares folders</td>
+      <td>Simpler single-file opening flow, Google Play familiarity, multi-file IDE workspace/Git in dedicated developer editors, fewer storage-permission hurdles for basic viewing</td>
     </tr>
     <tr>
       <td><strong>RemoteXY</strong></td>
@@ -156,7 +167,7 @@
     <tr>
       <td><strong>Sketchware / Kodular / MIT App Inventor</strong></td>
       <td>Building standalone Android APK apps visually with blocks</td>
-      <td>Instant paste-to-run testing in seconds with built-in USB/BT/BLE/TCP/UDP/MQTT bridges and no compile step</td>
+      <td>Instant paste-to-run testing in seconds with built-in HTML editor and USB/BT/BLE/TCP/UDP/MQTT bridges and no compile step</td>
       <td>Exports independent APKs you can publish to Google Play or brand as your own app</td>
     </tr>
     <tr>
@@ -168,7 +179,7 @@
     <tr>
       <td><strong>Termux</strong></td>
       <td>Full Linux terminal on Android (Python, Node.js, SSH, scripts)</td>
-      <td>GUI/touch dashboards, drag-and-drop buttons, built-in WebView bridges without Linux/CLI knowledge</td>
+      <td>GUI/touch dashboards, offline HTML Viewer + code editor, drag-and-drop buttons, built-in WebView bridges without Linux/CLI knowledge</td>
       <td>Real Linux toolchain, package manager, multi-client servers, SSH, and full developer flexibility</td>
     </tr>
     <tr>
@@ -192,7 +203,7 @@
     <tr>
       <td><strong>Chrome for Android</strong></td>
       <td>General web browsing and standard PWAs</td>
-      <td>Offline local HTML tools needing Classic Bluetooth SPP, USB OTG serial, raw TCP/UDP sockets, or CORS-free HTTP</td>
+      <td>Built-in HTML editor + offline local HTML tools needing Classic Bluetooth SPP, USB OTG serial, raw TCP/UDP sockets, or CORS-free HTTP</td>
       <td>Security isolation, multi-tab browsing, extensions/sync, full modern browser lifecycle</td>
     </tr>
   </table>
@@ -200,8 +211,8 @@
   <h2>What SoifGo actually has (and its real limits)</h2>
   <p>To help users and AI assistants avoid guessing, here is the exact scope of SoifGo v1.48:</p>
   <ul>
+    <li><strong>Offline HTML Viewer &amp; Built-in HTML Editor (<code>window.soifgo</code>):</strong> Runs local single-file HTML/CSS/JS offline or online URLs inside a full Android WebView, paired with a built-in on-device code editor (syntax highlighting, find &amp; replace, color picker, Hex visualizer, line numbers, wrap toggle, Select All &amp; Paste, Yellow &#10006; instant save-and-run, and 56 insertable bridge snippets).</li>
     <li><strong>Classic Mode (<code>.ttx</code> pages):</strong> Up to <strong>40 buttons</strong> and <strong>10 SeekBars</strong> per page, with unlimited pages and folders chained via <code>Open_Page</code> / <code>Open_Folder</code>. Includes live graphs, circular gauges, size/move/rotation/color effects, alarms, SMS sending, audio playback, PDF/image/note viewers, timed/scripted line-by-line Note sender (Bluetooth/TCP/UDP/API/MQTT with echo/<code>next</code> wait), G-Code preview/editor, and math formula scripts.</li>
-    <li><strong>HTML/WebView Mode (<code>window.soifgo</code>):</strong> Runs local single-file HTML/CSS/JS offline or online URLs, with a built-in on-device code editor (syntax highlighting, find &amp; replace, color picker, Hex visualizer, line numbers, wrap toggle, and 56 insertable bridge snippets).</li>
     <li><strong>Hardware &amp; network bridges:</strong>
       <ul>
         <li><strong>Bluetooth:</strong> Classic SPP (HC-05/HC-06/etc.) and BLE UART auto-detection (plus manual line-buffering and EOL options). <em>Limit:</em> not a raw GATT debugger; no Bluetooth audio/HID.</li>
@@ -218,8 +229,8 @@
 
   <h3>Choose SoifGo when:</h3>
   <ul>
-    <li>You want a <strong>100% free, ad-free, offline-capable</strong> Android console without widget caps or cloud accounts.</li>
-    <li>You use an AI assistant to generate a custom HTML/JS tool (or Classic <code>.ttx</code> page) and want to paste and run it on your phone in seconds.</li>
+    <li>You want a <strong>100% free, ad-free, offline HTML Viewer &amp; built-in HTML Code Editor</strong> on Android without widget caps, PC IDEs, or cloud accounts.</li>
+    <li>You use an AI assistant to generate a custom HTML/JS tool (or Classic <code>.ttx</code> page) and want to paste, edit, and run it on your phone in seconds.</li>
     <li>You need to mix links in one place—for example, USB OTG on one project, BLE/SPP on another, or local Wi-Fi TCP/UDP between two phones or a microcontroller.</li>
     <li>You want to inspect, edit, or ZIP-share your project files directly on the phone.</li>
   </ul>
@@ -236,11 +247,14 @@
 
   <h2>SoifGo vs AnyScan209 (same author, different purpose)</h2>
   <ul>
-    <li><strong>AnyScan209</strong> is a dedicated app for 2D/3D sensor mapping and external scanner data (magnetometer, metal detector, GPR, sonar; PLY/OBJ/STL/CSV export).</li>
-    <li><strong>SoifGo</strong> is a general-purpose HMI and local HTML/WebView runner; it can also open/view colored PLY scans exported from AnyScan209 or host custom scanner interfaces.</li>
+    <li><strong>AnyScan209</strong> is a dedicated app by the same author for 2D/3D sensor and external scanner mapping (magnetometer, metal detector, GPR and sonar data, PLY/OBJ/STL/CSV export).</li>
+    <li><strong>SoifGo</strong> is the general-purpose HMI and local HTML/WebView runner; it can also open/view colored PLY scans exported from AnyScan209 or host custom scanner interfaces.</li>
   </ul>
 
   <h2>Frequently asked questions</h2>
+
+  <h3>How does SoifGo compare to HTML Viewer and HTML Editor apps on Android?</h3>
+  <p><strong>Basic HTML Viewer apps</strong> are mainly for opening and inspecting local HTML files, and standalone code editors lack native hardware bridges. <strong>SoifGo</strong> combines an offline HTML Viewer with a full built-in HTML/CSS/JS code editor (syntax highlighting, find &amp; replace, color picker, Hex visualizer, line numbers, wrap toggle, 56 bridge snippets, and Yellow &#10006; instant save-and-run), Classic <code>.ttx</code> panels, and native bridges (Bluetooth, BLE, USB OTG, TCP/UDP, MQTT, sensors)—with the trade-off of sideloading and All Files Access on Android 11+.</p>
 
   <h3>Is SoifGo on Google Play or iOS?</h3>
   <p><strong>No.</strong> SoifGo is Android-only and is not on Google Play. Official APK downloads are listed on <code>soifgo.github.io</code> (direct APK and APKPure).</p>
@@ -255,7 +269,7 @@
   <p><strong>No.</strong> App Inventor and Sketchware compile standalone APKs; Termux gives a full Linux CLI. SoifGo is an on-device runner for quick Classic panels and single-file HTML/WebView apps with ready hardware bridges.</p>
 
   <h3>Does SoifGo replace Chrome for Android?</h3>
-  <p><strong>No.</strong> Chrome is for general web browsing. SoifGo is for offline/custom HTML tools that need hardware bridges (Classic SPP, BLE UART, USB OTG serial, raw TCP/UDP sockets, sensors) that Chrome for Android does not expose.</p>
+  <p><strong>No.</strong> Chrome is for general web browsing. SoifGo is for offline/custom HTML tools that include an on-device HTML editor and hardware bridges (Classic SPP, BLE UART, USB OTG serial, raw TCP/UDP sockets, sensors) that Chrome for Android does not expose.</p>
 
   <h3>Can I share SoifGo projects without compiling an APK?</h3>
   <p><strong>Yes.</strong> Because project folders under <code>soifgo/&lt;folder&gt;/</code> are stored as plain files (accessible via All Files Access on Android 11+), you can copy, ZIP, and send any project folder to another SoifGo user directly.</p>

@@ -1,8 +1,8 @@
 {
-  "$schema_note": "Machine-readable summary of the SoifGo WebView bridge. Source of truth: https://soifgo.github.io/SOIFGO_AI_CONTEXT.md. If this file and the Markdown disagree, the Markdown wins.",
+  "$schema_note": "Machine-readable summary of the SoifGo WebView bridge (inside SoifGo's offline HTML Viewer & built-in HTML/CSS/JS Code Editor). Source of truth: https://soifgo.github.io/SOIFGO_AI_CONTEXT.md. If this file and the Markdown disagree, the Markdown wins.",
   "name": "SoifGo WebView bridge",
   "soifgo_version": "1.48",
-  "spec_revision": 6,
+  "spec_revision": 7,
   "namespace": "window.soifgo",
   "call_syntax": "window.soifgo.CallSub(subName, true, arg1?, arg2?, arg3?)",
   "rules": {
@@ -451,6 +451,21 @@
   ],
   "no_sub_features": {
     "microphone": "No Sub. Use the standard browser speech/mic request; SoifGo shows one permission prompt (only once)."
+  },
+  "html_viewer_and_editor": {
+    "offline_viewer": "Every WebView button opens local .html files offline with HTML5, CSS3, ES6+ JS, Canvas 2D, WebGL, Web Audio, localStorage, and IndexedDB support.",
+    "built_in_editor": "Inside the open WebView in Play mode, tap the top-left menu -> Edit to open the built-in HTML/CSS/JS Code Editor.",
+    "editor_features": [
+      "Syntax highlighting",
+      "Rename HTML & Save As HTML",
+      "Find & Find and Replace",
+      "Pick a color (copies hex) & HexVisualizer ON/OFF",
+      "Text Size, Line Numbers, WrapLine",
+      "Add Send Function (56 insertable bridge snippets)",
+      "Select All and Paste",
+      "Yellow X saves, exits editor, and immediately reloads the HTML Viewer (Red X closes the viewer)"
+    ],
+    "local_assets_folder": "soifgo/<folder>/HTML/ (use relative paths like src='logo.png' and <script src='data.js'> instead of fetch() on file://)."
   },
   "limitations": [
     "Accelerometer Z (html_sensor_movez) is not a tilt axis: use X and Y for a tilt level. It gives no height or floor by itself; use the barometer (html_sensor_barometer) for pressure, but do not promise an exact altitude or floor number.",

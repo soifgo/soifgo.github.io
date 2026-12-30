@@ -1,15 +1,15 @@
 # SoifGo
 
-**Describe an idea to an AI. Run it on your Android phone.**
+**Offline HTML Viewer, Built-in HTML Editor & No-Code Android Bridge. Describe an idea to an AI—or open your own HTML—and run it on your Android phone.**
 
-SoifGo is a free Android app that runs the HTML page an AI assistant writes from your idea. No coding needed. Every idea is saved as a button you can open again. It also connects your pages to Arduino, ESP32, ESP8266, Raspberry Pi and serial hardware over USB Serial (OTG), Bluetooth, TCP/UDP, MQTT and HTTP, and gives them access to the phone's sensors, microphone and camera.
+SoifGo is a free Android app featuring an **offline HTML Viewer** and a **built-in HTML/CSS/JS Code Editor** that runs local files or AI-written HTML pages without coding. Every idea is saved as a button you can open and edit anytime on your phone. It also connects your pages to Arduino, ESP32, ESP8266, Raspberry Pi and serial hardware over USB Serial (OTG), Bluetooth, TCP/UDP, MQTT and HTTP, and gives them access to the phone's sensors, microphone and camera.
 
 The app itself is not open source. This repository contains the website, documentation and examples: documentation is shared under CC BY 4.0 (credit required), code examples under the MIT License.
 
 ![Platform](https://img.shields.io/badge/platform-Android%207.0%2B-3ddc84?style=flat-square)
 ![Version](https://img.shields.io/badge/version-1.48-blue?style=flat-square)
 ![Price](https://img.shields.io/badge/price-free%20%C2%B7%20no%20ads-brightgreen?style=flat-square)
-![Offline](https://img.shields.io/badge/USB%2C%20Bluetooth%20%26%20sensors-offline-orange?style=flat-square)
+![Offline](https://img.shields.io/badge/HTML%20Viewer%2C%20Editor%2C%20BT%20%26%20OTG-offline-orange?style=flat-square)
 ![GitHub stars](https://img.shields.io/github/stars/soifgo/soifgo.github.io?style=flat-square)
 
 [Website](https://soifgo.github.io/) · [Quick start](https://soifgo.github.io/intro/en/) · [User guide](https://soifgo.github.io/soifgo_info/soifgo_info.html) · [Developer docs](https://soifgo.github.io/docs.html) · [Tutorials](https://www.youtube.com/@soifgo) · [Discussions](https://github.com/soifgo/soifgo.github.io/discussions)
@@ -42,9 +42,9 @@ The app itself is not open source. This repository contains the website, documen
 
 ## What SoifGo is
 
-SoifGo turns a phone into a programmable controller. Each button can host its own WebView running one HTML page that you — or an AI assistant — wrote in HTML, CSS and JavaScript. That page talks to the native Android layer through a small JavaScript bridge, `window.soifgo.CallSub()`, so it can send and receive USB Serial (OTG), Bluetooth, and TCP/UDP data, publish and subscribe over MQTT, call REST APIs, and read the phone's sensors.
+SoifGo is an offline Android **HTML Viewer**, **built-in HTML/CSS/JS Code Editor**, and programmable controller. Each button can host its own WebView running one HTML page that you — or an AI assistant — wrote in HTML, CSS and JavaScript, and you can inspect or edit the source code right on your phone without a PC. That page talks to the native Android layer through a small JavaScript bridge, `window.soifgo.CallSub()`, so it can send and receive USB Serial (OTG), Bluetooth, and TCP/UDP data, publish and subscribe over MQTT, call REST APIs, and read the phone's sensors.
 
-It is **a runner and a bridge, not an app builder**. Your idea runs inside SoifGo; it does not become a separate APK and cannot be published to Google Play that way.
+It is **a runner, HTML editor, and bridge, not an app builder**. Your idea runs inside SoifGo; it does not become a separate APK and cannot be published to Google Play that way.
 
 Built with **B4A (Basic4Android)**.
 
@@ -52,10 +52,10 @@ Built with **B4A (Basic4Android)**.
 
 | Problem on Android | Standard Android Browser (Chrome) | SoifGo Native Bridge |
 |---|---|---|
+| **Offline HTML Viewer & Code Editor** | `file://` friction, no built-in HTML editor, and no saved button launcher | Offline HTML Viewer + built-in code editor (syntax highlighting, find & replace, color picker, Hex visualizer, line numbers, wrap toggle, 56 bridge snippets, Yellow ✖ instant save-and-run) + 40 saved buttons per page in folders |
 | **Web Serial API / USB OTG** | `navigator.serial` is not supported on Chrome for Android | Built-in USB OTG Serial (`CH340`, `CH341`, `CP210x`, `FTDI`, `PL2303`, `CDC ACM`) |
 | **Classic Bluetooth (HC-05 / HC-06)** | Web Bluetooth only supports BLE GATT, not Classic SPP (RFCOMM) | Supports both Classic SPP (`HC-05`, `HC-06`, `JDY-31`) and BLE (`JDY-23`, `DX-BT05`, `CC2541`) |
 | **Raw TCP Client/Server & UDP Sockets** | Mobile browsers cannot open raw TCP sockets, TCP servers, or UDP packets | Native Wi-Fi/LAN TCP Client (`tcp_connect`), TCP Server (`tcp_server_start`), UDP (`udp_open`, `udp_send`), and `get_my_ip` |
-| **Local HTML + Offline Storage** | `file://` friction & no saved button launcher | 40 saved buttons per page in folders with code editor & local assets |
 | **TCP MQTT & Local ESP8266 HTTP** | Requires WebSockets (`ws://`) & hits mixed-content/CORS limits | Native TCP MQTT v3.1.1 + direct HTTP GET/POST |
 | **Scheduled Alarms & Wake-up** | Browser tabs cannot wake Android from sleep | `wakeup_set` schedules wake-ups & opens `Main` automatically |
 
@@ -63,6 +63,7 @@ Built with **B4A (Basic4Android)**.
 
 | Area | What you get |
 |---|---|
+| **Offline HTML Viewer & Built-in Editor** | Open, preview, edit, and run local HTML/CSS/JS pages offline directly on Android. Includes syntax highlighting, find & replace, color picker, Hex visualizer, line numbers, wrap toggle, `Select All and Paste`, 56 insertable bridge snippets, Yellow ✖ instant save-and-run, and local assets in `soifgo/<folder>/HTML/`. |
 | **WebView bridge** | One HTML page per button, with two-way communication between JavaScript and native Android (`window.soifgo`). |
 | **USB Serial (OTG)** | Wired serial communication with CDC ACM, CH340, CP210x, FTDI and PL2303 chips (50–12,000,000 baud, 8N1, chunk-safe UTF-8). Also available as Classic buttons and SeekBar channel. |
 | **Bluetooth Classic (SPP)** | Tested with HC-05, HC-06, JDY-31. |
@@ -76,19 +77,19 @@ Built with **B4A (Basic4Android)**.
 | **Microphone & Camera** | Speech recognition through the standard Web Speech API (permission asked once), plus camera access via `camera_permission` + `getUserMedia`. |
 | **HTML runtime** | Full modern browser features inside the WebView: Canvas, WebGL, Web Audio, localStorage, `alert/confirm/prompt`, and libraries such as Chart.js, Three.js or TensorFlow.js. |
 | **Classic mode** | Native buttons and sliders with behaviors, visual effects (rotation, size, color, charts), and **`btnstartup`** (sequential startup queue when Play starts or after Wake-up, with automatic Bluetooth reconnect for ticked Bluetooth buttons and multi-page chaining via `Open Page` for >39 tasks) without writing HTML. |
-| **Offline** | USB Serial (OTG), Bluetooth and sensors work without internet; TCP/UDP works over local Wi-Fi/LAN without internet. Public MQTT and online HTTP need an internet connection. |
+| **Offline** | The HTML Viewer, built-in HTML editor, USB Serial (OTG), Bluetooth and sensors work without internet; TCP/UDP works over local Wi-Fi/LAN without internet. Public MQTT and online HTTP need an internet connection. |
 
 Requires **Android 7.0 or later**. Free, no ads, no in-app purchases.
 
 ## How it works
 
 ```
-your idea  →  AI assistant writes one HTML file  →  paste into a SoifGo button  →  tap Play
+your idea (or local HTML)  →  AI assistant writes / you edit in built-in HTML Editor  →  tap Yellow ✖ / Play  →  runs offline in HTML Viewer
 ```
 
-1. **Describe your idea** to an AI assistant (ChatGPT, Claude, Gemini, or any other) and give it the SoifGo context so it uses real function names.
-2. **Paste the generated HTML** into a button whose behavior is a WebView with a local HTML file.
-3. **Tap Play.** The page runs on your phone and stays saved as a button.
+1. **Describe your idea** to an AI assistant (ChatGPT, Claude, Gemini, or any other) and give it the SoifGo context so it uses real function names—or bring your own local HTML file.
+2. **Paste or edit the HTML** in the built-in code editor on a button whose behavior is a WebView with a local HTML file.
+3. **Tap Yellow ✖ / Play.** The page runs offline in SoifGo's HTML Viewer and stays saved as a button.
 
 Prompt to start with:
 
@@ -774,7 +775,7 @@ Everything below is hosted on the official site and is written so that both peop
 |---|---|
 | Create a design page (folder, page, button) | [Tutorial](https://soifgo.github.io/page/Create_Page.html) |
 | Page and folder navigation | [Tutorial](https://soifgo.github.io/pagefolder/page_folder.html) |
-| Working with HTML files in SoifGo | [Tutorial](https://soifgo.github.io/WorkingwithHTMLFiles/html01.html) |
+| Working with HTML files in SoifGo (HTML Viewer & Built-in Editor) | [Tutorial](https://soifgo.github.io/WorkingwithHTMLFiles/html01.html) |
 | Note SEND and RECEIVE | [Tutorial](https://soifgo.github.io/note_out/note_out.html) |
 | Button effects (size, circle, move, rotate, color, graph, formula, alarm) | [Tutorial](https://soifgo.github.io/Effect/effects.html) |
 | Bluetooth example (serial monitor and data transfer) | [Example](https://soifgo.github.io/BluetoothExample1/bluetooth_sample1.html) |

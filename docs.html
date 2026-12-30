@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
 
-  <title>SoifGo Developer Docs — HTML/JS Bridge API Reference</title>
+  <title>SoifGo Developer Docs — Offline HTML Viewer, Editor &amp; JS Bridge API Reference</title>
 
-  <meta name="description" content="API reference for SoifGo developers: window.soifgo.CallSub() for USB Serial (OTG), Bluetooth, TCP Client/Server, UDP, MQTT, phone sensors, REST APIs, and localStorage. Copy-ready." />
-  <meta name="keywords" content="SoifGo docs, SoifGo API, window.soifgo.CallSub, HTML USB Serial Android, USB OTG CH340 CP210x FTDI, HTML Bluetooth Android, HTML TCP UDP Android, WebView TCP server UDP, WebView Bluetooth sensors, MQTT Android, api_send api_recive, SoifGo developer guide, localStorage WebView" />
+  <meta name="description" content="Developer reference for SoifGo: offline HTML Viewer, built-in HTML/CSS/JS Code Editor, and window.soifgo.CallSub() bridges for USB Serial (OTG), Bluetooth, TCP Client/Server, UDP, MQTT, phone sensors, REST APIs, and localStorage. Copy-ready." />
+  <meta name="keywords" content="SoifGo docs, SoifGo API, offline HTML viewer Android, built-in HTML editor Android, window.soifgo.CallSub, HTML USB Serial Android, USB OTG CH340 CP210x FTDI, HTML Bluetooth Android, HTML TCP UDP Android, WebView TCP server UDP, WebView Bluetooth sensors, MQTT Android, api_send api_recive, SoifGo developer guide, localStorage WebView" />
 
-  <meta property="og:title" content="SoifGo Developer Docs — Full API Reference" />
-  <meta property="og:description" content="USB Serial (OTG), Bluetooth, TCP/UDP, MQTT, sensors, REST APIs, and localStorage — all in one page. Copy-ready code for building custom HTML/JS controllers." />
+  <meta property="og:title" content="SoifGo Developer Docs — HTML Viewer, Editor &amp; Full API Reference" />
+  <meta property="og:description" content="Offline HTML Viewer, built-in code editor, USB Serial (OTG), Bluetooth, TCP/UDP, MQTT, sensors, REST APIs, and localStorage — all in one page. Copy-ready code for building custom HTML/JS controllers." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://soifgo.github.io/docs.html" />
   <meta property="og:image" content="https://soifgo.github.io/soifgo-logo.png" />
@@ -19,8 +19,8 @@
   <meta property="og:locale" content="en_US" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="SoifGo Developer Docs — Full API Reference" />
-  <meta name="twitter:description" content="USB Serial (OTG), Bluetooth, TCP/UDP, MQTT, sensors, REST APIs, and localStorage — all in one page." />
+  <meta name="twitter:title" content="SoifGo Developer Docs — HTML Viewer, Editor &amp; Full API Reference" />
+  <meta name="twitter:description" content="Offline HTML Viewer, built-in code editor, USB Serial (OTG), Bluetooth, TCP/UDP, MQTT, sensors, REST APIs, and localStorage — all in one page." />
   <meta name="twitter:image" content="https://soifgo.github.io/soifgo-logo.png" />
 
   <link rel="canonical" href="https://soifgo.github.io/docs.html" />
@@ -36,8 +36,8 @@
     {
       "@context": "https://schema.org",
       "@type": "TechArticle",
-      "headline": "SoifGo Developer Docs — HTML/JS API Reference",
-      "description": "Complete technical documentation for SoifGo developers: USB Serial (OTG), Bluetooth, TCP Client/Server, UDP, MQTT, sensors, REST API, and localStorage.",
+      "headline": "SoifGo Developer Docs — Offline HTML Viewer, Editor & HTML/JS API Reference",
+      "description": "Complete technical documentation for SoifGo developers: offline HTML Viewer, built-in HTML/CSS/JS code editor, USB Serial (OTG), Bluetooth, TCP Client/Server, UDP, MQTT, sensors, REST API, and localStorage.",
       "url": "https://soifgo.github.io/docs.html",
       "inLanguage": "en",
       "author": { "@type": "Person", "name": "Saeid Moghadam" },
@@ -499,13 +499,13 @@
         <span class="ignore">SoifGo</span>
       </div>
       <h1>Developer Documentation</h1>
-      <p>One-page API reference: USB Serial (OTG), Bluetooth, TCP/UDP, MQTT, sensors, REST APIs, and storage — all in <code>window.soifgo.CallSub()</code>.</p>
+      <p>Offline HTML Viewer, built-in HTML/CSS/JS Code Editor, and full API reference: USB Serial (OTG), Bluetooth, TCP/UDP, MQTT, sensors, REST APIs, and storage — all in <code>window.soifgo.CallSub()</code>.</p>
       <a href="index.html" class="back-link">← Back to main page</a>
     </div>
   </header>
 
   <nav>
-    <a href="#overview">Overview</a>
+    <a href="#overview">Viewer &amp; Overview</a>
     <a href="#ai-context" class="ai-nav-link">🤖 AI</a>
     <a href="#bluetooth">Bluetooth</a>
     <a href="#usb">USB Serial</a>
@@ -514,7 +514,7 @@
     <a href="#mqtt">MQTT</a>
     <a href="#api">API</a>
     <a href="#wakeup">Wake-up</a>
-    <a href="#storage">Storage</a>
+    <a href="#storage">Storage &amp; Files</a>
     <a href="#reference">Reference</a>
     <a href="#examples">Examples</a>
   </nav>
@@ -522,16 +522,27 @@
   <main>
 
     <section id="overview">
-      <h2>1. Overview</h2>
+      <h2>1. Offline HTML Viewer, Editor &amp; Bridge Overview</h2>
 
       <p>
-        SoifGo's WebView layer gives your HTML page direct access to
+        SoifGo includes a full <strong>offline Android HTML Viewer (WebView)</strong> and a
+        <strong>built-in on-device HTML/CSS/JS Code Editor</strong>, paired with native Android bridges for
         <strong>USB Serial (OTG)</strong>, <strong>Bluetooth</strong>, <strong>TCP Client/Server</strong>,
         <strong>UDP</strong>, <strong>MQTT</strong>, <strong>phone sensors</strong>,
         <strong>REST APIs</strong>, and <strong>local storage</strong>.
       </p>
 
-      <p>Everything goes through one function:</p>
+      <div class="purple-box">
+        <strong>📝 Built-in HTML Viewer &amp; Code Editor workflow:</strong>
+        <ul style="margin-top:6px;">
+          <li>Assign a button to <code>Behavior → Browser or HTML File → Open or Edit Local HTML File in WebView.Html</code> (via <code>Create (+)</code>, <code>File Explorer</code>, <code>Sample</code>, or <code>Saved</code>).</li>
+          <li>In <strong>Play</strong> mode, tap the button to open the offline <strong>HTML Viewer</strong>.</li>
+          <li>Tap the WebView top-left menu → <code>Edit</code> to open the <strong>built-in HTML code editor</strong> (includes syntax highlighting, find &amp; replace, color picker, Hex visualizer, line numbers, wrap toggle, <code>Select All and Paste</code>, and 56 insertable bridge snippets).</li>
+          <li>Tap the <strong>Yellow &#10006;</strong> button to save your edits, exit the editor, and immediately preview the updated page (<strong>Red &#10006;</strong> closes the HTML Viewer). See the <a href="WorkingwithHTMLFiles/html01.html">Working with HTML Files guide</a>.</li>
+        </ul>
+      </div>
+
+      <p>Everything in the native bridge goes through one function:</p>
 
       <pre><code>window.soifgo.CallSub('sub_name', true, arg1, arg2, arg3)</code></pre>
 
@@ -548,6 +559,7 @@
       <div class="toc">
         <h3>Quick navigation</h3>
         <ol>
+          <li><a href="#overview">Offline HTML Viewer, Built-in Editor &amp; Bridge Overview</a></li>
           <li><a href="#ai-context">AI Context — machine-readable reference for AI assistants</a></li>
           <li><a href="#bluetooth">Bluetooth — Send / Receive</a></li>
           <li><a href="#usb">USB Serial (OTG) — Connect / Send / Receive / Status</a></li>
@@ -556,7 +568,7 @@
           <li><a href="#mqtt">MQTT — Connect / Publish / Subscribe / Status</a></li>
           <li><a href="#api">REST API — Send / Receive / Response Formats</a></li>
           <li><a href="#wakeup">Wake-up — Scheduled automation (set / cancel / status) + Bluetooth reconnect</a></li>
-          <li><a href="#storage">Storage — localStorage</a></li>
+          <li><a href="#storage">Storage &amp; Local Files — localStorage &amp; soifgo/&lt;folder&gt;/HTML/</a></li>
           <li><a href="#reference">Full API reference table</a></li>
           <li><a href="#examples">Working examples</a></li>
         </ol>
@@ -578,6 +590,7 @@
         <strong>💡 What it covers:</strong>
         <ul style="margin-top:6px;">
           <li>The <code>window.soifgo.CallSub()</code> bridge and its golden rules</li>
+          <li>Offline HTML Viewer, built-in HTML code editor, and local asset folder rules</li>
           <li>Bluetooth send, receive, and line ending control</li>
           <li>USB Serial (OTG) connect, send, receive, and status (CDC ACM, CH340, CP210x, FTDI, PL2303)</li>
           <li>Wi-Fi / LAN TCP Client, TCP Server, UDP (unicast/broadcast), and <code>get_my_ip</code></li>
@@ -996,9 +1009,9 @@ window.soifgo.CallSub('wakeup_status', true);</code></pre>
     </section>
 
     <section id="storage">
-      <h2>6. Storage (localStorage)</h2>
+      <h2>6. Storage (localStorage) &amp; Local Assets</h2>
 
-      <p>Standard <code>localStorage</code> works inside SoifGo's WebView. Data persists across page reloads and WebView restarts.</p>
+      <p>Standard <code>localStorage</code> works inside SoifGo's HTML Viewer (WebView). Data persists across page reloads and WebView restarts.</p>
 
       <pre><code>// save
 localStorage.setItem('my_key', JSON.stringify(data));
@@ -1010,7 +1023,16 @@ const data = JSON.parse(localStorage.getItem('my_key')) || [];
 localStorage.removeItem('my_key');</code></pre>
 
       <div class="success-box">
-        <strong>✅</strong> <code>alert()</code>, <code>confirm()</code>, and <code>prompt()</code> all work natively in SoifGo's WebView — no custom modal needed.
+        <strong>✅</strong> <code>alert()</code>, <code>confirm()</code>, and <code>prompt()</code> all work natively in SoifGo's HTML Viewer — no custom modal needed.
+      </div>
+
+      <h3>Local Media &amp; Offline Assets (<code>soifgo/&lt;folder&gt;/HTML/</code>)</h3>
+      <p>
+        Every HTML file in a project lives inside <code>soifgo/&lt;folder&gt;/HTML/</code>. You can place local images, audio, video, fonts, CSS, or JavaScript files alongside your <code>.html</code> file and reference them with relative paths (<code>&lt;img src="logo.png"&gt;</code>, <code>&lt;script src="data.js"&gt;&lt;/script&gt;</code>).
+      </p>
+
+      <div class="warning-box">
+        <strong>⚠️ <code>file://</code> &amp; <code>fetch()</code> note:</strong> Local HTML pages load from <code>file://</code>, so <code>fetch()</code> on local <code>.txt</code>/<code>.json</code> files is blocked by Android WebView security rules. Store offline data as JavaScript variables inside a local <code>data.js</code> file loaded via <code>&lt;script src="data.js"&gt;</code> or use <code>&lt;input type="file"&gt;</code>.
       </div>
 
       <div class="info-box">
@@ -1326,7 +1348,7 @@ localStorage.removeItem('my_key');</code></pre>
             <td><span class="tag recv">RECV</span></td>
             <td>Magnetic field Z value.</td>
           </tr>
-<tr>
+          <tr>
             <td><code>html_sensor_barometer(data)</code></td>
             <td><span class="tag recv">RECV</span></td>
             <td>Barometer (air pressure) value in hPa, 2 decimals.</td>
@@ -1394,7 +1416,7 @@ localStorage.removeItem('my_key');</code></pre>
         <strong>📘 More tutorials</strong>
         <ul style="margin-top:6px;">
           <li><a href="send_bluetooth_html/html_guide_1.html">Full HTML Guide — Bluetooth, MQTT, API, Storage (with live examples)</a></li>
-          <li><a href="WorkingwithHTMLFiles/html01.html">Working with HTML Files</a></li>
+          <li><a href="WorkingwithHTMLFiles/html01.html">Working with HTML Files (Offline HTML Viewer &amp; Built-in Editor)</a></li>
           <li><a href="soifgo_info/soifgo_info.html">Complete User Guide</a></li>
         </ul>
       </div>

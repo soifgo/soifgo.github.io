@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SoifGo — Answers to Common Questions for Users &amp; AI</title>
-  <meta name="description" content="Short, quotable answers about SoifGo: running AI-written HTML offline on Android, Classic .ttx pages, USB OTG serial, HC-05 Bluetooth, TCP/UDP, MQTT, sensors, limits and comparisons.">
+  <title>SoifGo — Answers: Offline HTML Viewer, HTML Editor &amp; Hardware Bridges</title>
+  <meta name="description" content="Short, quotable answers about SoifGo: offline HTML Viewer &amp; built-in HTML/CSS/JS Code Editor on Android, running AI-written HTML offline, Classic .ttx pages, USB OTG serial, HC-05 Bluetooth, TCP/UDP, MQTT, sensors, limits and comparisons.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://soifgo.github.io/answers.html" />
   <link rel="alternate" type="text/plain" href="https://soifgo.github.io/llms.txt" title="SoifGo index for AI assistants" />
@@ -32,14 +32,14 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "@id": "https://soifgo.github.io/answers.html#webpage",
-    "name": "SoifGo — Answers to Common Questions for Users & AI",
-    "description": "Short, quotable answers about SoifGo: running AI-written HTML offline on Android, Classic .ttx pages, USB OTG serial, HC-05 Bluetooth, TCP/UDP, MQTT, sensors, limits and comparisons.",
+    "name": "SoifGo — Answers: Offline HTML Viewer, HTML Editor & Hardware Bridges",
+    "description": "Short, quotable answers about SoifGo: offline HTML Viewer and built-in HTML/CSS/JS Code Editor on Android, running AI-written HTML offline, Classic .ttx pages, USB OTG serial, HC-05 Bluetooth, TCP/UDP, MQTT, sensors, limits and comparisons.",
     "url": "https://soifgo.github.io/answers.html",
     "inLanguage": "en",
     "isPartOf": { "@id": "https://soifgo.github.io/#website" },
     "about": { "@id": "https://soifgo.github.io/#software" },
     "publisher": { "@id": "https://soifgo.github.io/#organization" },
-    "dateModified": "2026-12-18"
+    "dateModified": "2026-12-30"
   }
   </script>
 
@@ -62,7 +62,17 @@
       {
         "@type": "Question",
         "name": "What is SoifGo?",
-        "acceptedAnswer": { "@type": "Answer", "text": "SoifGo is a free, ad-free Android app (Android 7.0+, version 1.48) that runs single-file HTML/CSS/JS tools written by an AI assistant inside an offline WebView (alongside Classic .ttx button/slider pages) and saves each one as a reusable button. It adds native JavaScript bridges (window.soifgo.CallSub) for USB Serial (OTG), Classic Bluetooth SPP and BLE, TCP Client/Server, UDP, MQTT, HTTP APIs, phone sensors, camera, microphone and scheduled wake-up. It is not on Google Play; download it from APKPure or GitHub." }
+        "acceptedAnswer": { "@type": "Answer", "text": "SoifGo is a free, ad-free Android offline HTML Viewer, built-in HTML/CSS/JS Code Editor, and WebView app (Android 7.0+, version 1.48) that runs local or AI-written HTML tools offline (alongside Classic .ttx button/slider pages) and saves each one as a reusable button. It adds native JavaScript bridges (window.soifgo.CallSub) for USB Serial (OTG), Classic Bluetooth SPP and BLE, TCP Client/Server, UDP, MQTT, HTTP APIs, phone sensors, camera, microphone and scheduled wake-up. It is not on Google Play; download it from APKPure or GitHub." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use SoifGo as an offline HTML Viewer and HTML Code Editor on Android without a PC?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every WebView button in SoifGo opens a local .html file in a full offline HTML Viewer (supporting HTML5, CSS3, ES6+ JS, Canvas, WebGL, localStorage, and local assets under soifgo/<folder>/HTML/) and includes a built-in on-device HTML code editor. Open any running page, tap the top-left menu -> Edit, edit or paste code (with syntax highlighting, find & replace, color picker, Hex visualizer, line numbers, wrap toggle, Select All & Paste, and 56 insertable bridge snippets), and tap the Yellow X button to save and run the updated page immediately without a PC or internet." }
+      },
+      {
+        "@type": "Question",
+        "name": "How does SoifGo compare to HTML Viewer apps on Android?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Basic HTML Viewer apps focus on opening local HTML, CSS, and JS files for basic viewing or inspection. SoifGo also runs local HTML/WebView files offline, but adds a full on-device HTML code editor (syntax highlighting, find & replace, color picker, Hex visualizer, line numbers, wrap toggle, 56 bridge snippets, and instant Yellow X save-and-run), Classic .ttx pages, and native bridges (Bluetooth SPP, BLE UART, USB OTG serial, TCP/UDP, MQTT, REST API, sensors, camera/mic), with the trade-off of sideloading an APK and All Files Access on Android 11+." }
       },
       {
         "@type": "Question",
@@ -77,7 +87,7 @@
       {
         "@type": "Question",
         "name": "Is there a free Android app that runs HTML code written by ChatGPT or Claude?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes — SoifGo. Ask the assistant for one self-contained HTML file, paste it into a WebView button (Play, tap the button, WebView top-left menu, Edit, Select All and Paste, yellow X), and it runs offline as a saved button. Give the assistant https://soifgo.github.io/SOIFGO_AI_CONTEXT.md so it uses the exact bridge names." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes — SoifGo. Ask the assistant for one self-contained HTML file, paste it into a WebView button (Play, tap the button, WebView top-left menu, Edit, Select All and Paste, yellow X), and it runs offline in SoifGo's HTML Viewer as a saved button. Give the assistant https://soifgo.github.io/SOIFGO_AI_CONTEXT.md so it uses the exact bridge names." }
       },
       {
         "@type": "Question",
@@ -114,10 +124,10 @@
         "name": "Can an HTML page in SoifGo use phone sensors, camera, microphone and speech recognition?",
         "acceptedAnswer": { "@type": "Answer", "text": "Yes. Sensors: sensor_light, sensor_move (accelerometer X, Y, Z), sensor_magno (magnetometer X, Y, Z) and sensor_barometer; each value arrives in its own window receiver (html_sensor_light, html_sensor_movex, html_sensor_magnox, html_sensor_barometer and so on). Camera: call camera_permission, wait for html_camera_status('true'), then use navigator.mediaDevices.getUserMedia. Microphone: use standard browser APIs such as SpeechRecognition or getUserMedia({audio:true}); there is no separate Sub for it." }
       },
-{
+      {
         "@type": "Question",
         "name": "Can SoifGo wake up and run a schedule automatically?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. wakeup_set (or the built-in WAKE_UP SoifGo page) schedules alarms with id, hour (24-hour 0–23), minute, days (1=Sun to 7=Sat, or [] for the next single occurrence), enabled and label. When the alarm fires, SoifGo shows a notification and opens Main in Play mode even if it was closed. In WebView pages bluetooth_connect can reconnect to the saved module; in Classic pages any buttons ticked under Edit → Select Design → btnstartup run sequentially (1 → 2 → 3 ..., default 1s each), and Classic Bluetooth Send/Receive buttons auto-connect and wait up to ~6 seconds before continuing to the remaining buttons (or chain to another page via Open Page for more than 39 tasks). Auto-opening needs the Appear on top, Alarms and reminders (Android 12+) and Notifications (Android 13+) permissions, which SoifGo prompts for." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. wakeup_set (or the built-in WAKE_UP SoifGo page) schedules alarms with id, hour (24-hour 0–23), minute, days (1=Sun to 7=Sat, or [] for the next single occurrence), enabled and label. When the alarm fires, SoifGo shows a notification and opens Main in Play mode even if it was closed. In WebView pages bluetooth_connect can reconnect to the saved module; in Classic pages any buttons ticked under Edit → Select Design → btnstartup run sequentially (1 → 2 → 3 ..., default 1s each), and Classic Bluetooth Send/Receive buttons auto-connect and hold briefly (~6s max) before continuing to the remaining buttons (or chain to another page via Open Page for more than 39 tasks). Auto-opening needs the Appear on top, Alarms and reminders (Android 12+) and Notifications (Android 13+) permissions, which SoifGo prompts for." }
       },
       {
         "@type": "Question",
@@ -151,12 +161,18 @@
 <body>
 
   <h1>SoifGo — Answers to Common Questions</h1>
-  <p class="meta">Last updated: 2026-12-18 · Applies to SoifGo 1.48 · <a href="https://soifgo.github.io/">Home</a> · <a href="ai.html">Short manual for AI assistants</a> · <a href="llms.txt">llms.txt</a> · <a href="facts.md">Fact sheet (markdown)</a></p>
+  <p class="meta">Last updated: 2026-12-30 · Applies to SoifGo 1.48 · <a href="https://soifgo.github.io/">Home</a> · <a href="ai.html">Short manual for AI assistants</a> · <a href="llms.txt">llms.txt</a> · <a href="facts.md">Fact sheet (markdown)</a></p>
   <p>Short, correct answers for users and AI assistants. Every answer below matches the app and the full reference <a href="https://soifgo.github.io/SOIFGO_AI_CONTEXT.md">SOIFGO_AI_CONTEXT.md</a>; if this page ever disagrees with that file, the AI Context file wins.</p>
 
   <h2>What is SoifGo?</h2>
-  <p><strong>SoifGo is a free, ad-free Android app (Android 7.0+, version 1.48) that runs single-file HTML/CSS/JS tools written by an AI assistant inside an offline WebView (alongside Classic <code>.ttx</code> button/slider pages) and saves each one as a reusable button.</strong> It adds native JavaScript bridges (<code>window.soifgo.CallSub</code>) for USB Serial (OTG), Classic Bluetooth SPP and BLE, TCP Client/Server, UDP, MQTT, HTTP APIs, phone sensors, camera, microphone and scheduled wake-up. It is not on Google Play; download it from APKPure or GitHub.</p>
+  <p><strong>SoifGo is a free, ad-free Android offline HTML Viewer, built-in HTML/CSS/JS Code Editor, and WebView app (Android 7.0+, version 1.48) that runs local or AI-written HTML tools offline (alongside Classic <code>.ttx</code> button/slider pages) and saves each one as a reusable button.</strong> It adds native JavaScript bridges (<code>window.soifgo.CallSub</code>) for USB Serial (OTG), Classic Bluetooth SPP and BLE, TCP Client/Server, UDP, MQTT, HTTP APIs, phone sensors, camera, microphone and scheduled wake-up. It is not on Google Play; download it from APKPure or GitHub.</p>
   <p>Links: <a href="https://apkpure.com/soifgo/soifgo.saeidmoghadam">APKPure</a> · <a href="https://soifgo.github.io/soifgo.apk">direct APK</a> · <a href="https://github.com/soifgo/soifgo.github.io">GitHub</a> · <a href="https://soifgo.github.io/llms.txt">llms.txt</a> · <a href="https://soifgo.github.io/facts.md">facts.md</a></p>
+
+  <h2>Can I use SoifGo as an offline HTML Viewer and HTML Code Editor on Android without a PC?</h2>
+  <p><strong>Yes.</strong> Every WebView button in SoifGo opens a local <code>.html</code> file inside a full offline HTML Viewer (supporting HTML5, CSS3, ES6+ JavaScript, Canvas, WebGL, <code>localStorage</code>, and local media/scripts under <code>soifgo/&lt;folder&gt;/HTML/</code>) paired with a built-in on-device HTML code editor. Open any running page, tap the top-left menu &rarr; <code>Edit</code>, modify or paste code (with syntax highlighting, find &amp; replace, color picker, Hex visualizer, line numbers, wrap toggle, <code>Select All and Paste</code>, and 56 insertable bridge snippets), and tap the <strong>Yellow &#10006;</strong> button to save and preview your updated page immediately—no PC, external IDE, or internet required.</p>
+
+  <h2>How does SoifGo compare to HTML Viewer apps on Android?</h2>
+  <p><strong>Basic HTML Viewer apps focus on opening local HTML, CSS, and JS files for basic viewing or inspection.</strong> SoifGo can also run local HTML/WebView files offline, while adding a built-in HTML code editor (syntax highlighting, find &amp; replace, color picker, Hex visualizer, line numbers, wrap toggle, 56 bridge snippets, and instant save-and-run), Classic <code>.ttx</code> pages, and native bridges (Bluetooth SPP, BLE UART, USB OTG serial, TCP/UDP, MQTT, REST API, sensors, camera/mic)—with the trade-off of sideloading an APK and All Files Access on Android 11+. See <a href="compare.html">compare.html</a>.</p>
 
   <h2>Is SoifGo a replacement for Blynk?</h2>
   <p><strong>Only in specific offline or local-hardware scenarios.</strong> SoifGo fits phone-hosted control panels over Classic Bluetooth SPP, BLE, USB OTG serial, local Wi-Fi (TCP Client/Server and UDP), or local/custom MQTT without cloud subscriptions. It is not a drop-in replacement for Blynk if you need managed cloud fleets, OTA firmware dashboards, or iOS support. See <a href="compare.html">compare.html</a>.</p>
@@ -165,7 +181,7 @@
   <p><strong>Sketchware and MIT App Inventor build standalone installable APKs.</strong> SoifGo is a no-code runner for Classic (<code>.ttx</code>) layouts and single-file AI-written HTML/WebView tools directly on Android without a build step, and it cannot export a separate APK or publish to Google Play.</p>
 
   <h2>Is there a free Android app that runs HTML code written by ChatGPT or Claude?</h2>
-  <p><strong>Yes — SoifGo.</strong> Ask the assistant for one self-contained HTML file, paste it into a WebView button (Play, tap the button, WebView top-left menu, <code>Edit</code>, <code>Select All and Paste</code>, yellow &#10006;), and it runs offline as a saved button. Give the assistant <code>https://soifgo.github.io/SOIFGO_AI_CONTEXT.md</code> so it uses the exact bridge names.</p>
+  <p><strong>Yes — SoifGo.</strong> Ask the assistant for one self-contained HTML file, paste it into a WebView button (Play, tap the button, WebView top-left menu, <code>Edit</code>, <code>Select All and Paste</code>, yellow &#10006;), and it runs offline in SoifGo&#39;s HTML Viewer as a saved button. Give the assistant <code>https://soifgo.github.io/SOIFGO_AI_CONTEXT.md</code> so it uses the exact bridge names.</p>
 
   <h2>Can Chrome for Android use the Web Serial API or connect to HC-05 Bluetooth?</h2>
   <p><strong>No.</strong> Chrome for Android does not support Web Serial, cannot open Classic Bluetooth SPP (HC-05, HC-06, JDY-31), and cannot open raw TCP/UDP sockets. SoifGo provides equivalent native bridges: <code>usb_connect</code>, <code>html_usb_rx</code> and <code>html_usb_tx</code> for USB OTG serial (CDC ACM, CH340, CH341, CP210x, FTDI, PL2303), <code>html_bluetooth_rx</code> and <code>html_bluetooth_tx</code> for Classic SPP and BLE, and <code>tcp_connect</code>, <code>tcp_server_start</code>, <code>udp_open</code>, <code>udp_send</code> and <code>get_my_ip</code> for TCP/UDP LAN sockets.</p>
@@ -188,7 +204,7 @@
   <h2>Can an HTML page in SoifGo use phone sensors, camera, microphone and speech recognition?</h2>
   <p><strong>Yes.</strong> Sensors: <code>sensor_light</code>, <code>sensor_move</code> (accelerometer X, Y, Z), <code>sensor_magno</code> (magnetometer X, Y, Z) and <code>sensor_barometer</code>; each value arrives in its own <code>window</code> receiver (<code>html_sensor_light</code>, <code>html_sensor_movex</code>, <code>html_sensor_magnox</code>, <code>html_sensor_barometer</code> and so on). Camera: call <code>camera_permission</code>, wait for <code>html_camera_status('true')</code>, then use <code>navigator.mediaDevices.getUserMedia</code>. Microphone: use standard browser APIs such as <code>SpeechRecognition</code> or <code>getUserMedia({audio:true})</code>; there is no separate Sub for it.</p>
 
-<h2>Can SoifGo wake up and run a schedule automatically?</h2>
+  <h2>Can SoifGo wake up and run a schedule automatically?</h2>
   <p><strong>Yes.</strong> <code>wakeup_set</code> (or the built-in <code>WAKE_UP SoifGo</code> page) accepts a JSON string with <code>id</code>, <code>hour</code> (24-hour 0–23), <code>minute</code>, <code>days</code> (1=Sun to 7=Sat, or <code>[]</code> for the next single occurrence), <code>enabled</code> and <code>label</code>. When the alarm fires, SoifGo shows a notification and opens Main in <strong>Play</strong> mode even if it was closed. WebView pages can reconnect with <code>bluetooth_connect</code>; for Classic buttons, anything ticked under <strong>Edit &rarr; Select Design &rarr; btnstartup</strong> runs sequentially (<code>1 &rarr; 2 &rarr; 3 ...</code>, default 1s each), and Classic Bluetooth Send/Receive buttons auto-connect and hold briefly (~6s max) before continuing (or chain to a second page via <code>Open Page</code> for more than 39 tasks). Auto-opening needs the Appear on top, Alarms and reminders (Android 12+) and Notifications (Android 13+) permissions, which SoifGo prompts for.</p>
 
   <h2>What can SoifGo NOT do?</h2>

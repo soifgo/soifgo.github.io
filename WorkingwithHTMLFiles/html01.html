@@ -6,24 +6,24 @@
   <meta name="theme-color" content="#0f172a" />
   <meta name="color-scheme" content="light dark" />
 
-  <title>How to Create a Design HTML in SoifGo — Web Browser &amp; Offline HTML Tutorial</title>
-  <meta name="description" content="Learn how to create a design HTML in SoifGo. Tutorial on web browser behavior, offline HTML files, and creating custom applications in HTML language within SoifGo." />
-  <meta name="keywords" content="SoifGo HTML, design HTML, web browser behavior, offline HTML, custom application, HTML tutorial, SoifGo tutorial, HTML viewer" />
+  <title>Offline HTML Viewer &amp; Built-in HTML Editor in SoifGo — Working with HTML Files</title>
+  <meta name="description" content="Learn how to use SoifGo as an offline HTML Viewer and built-in HTML/CSS/JS Code Editor on Android. Open local HTML files, paste or edit code on your phone, save-and-run instantly, and build custom WebView apps." />
+  <meta name="keywords" content="SoifGo HTML viewer, offline HTML viewer Android, built-in HTML editor Android, SoifGo HTML, design HTML, web browser behavior, offline HTML, HTML code editor app, custom application, HTML tutorial, SoifGo tutorial" />
 
-  <meta property="og:title" content="How to Create a Design HTML in SoifGo — Web Browser &amp; Offline HTML Tutorial" />
-  <meta property="og:description" content="Learn how to create a design HTML in SoifGo. Tutorial on web browser behavior, offline HTML files, and creating custom applications in HTML." />
-  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Offline HTML Viewer &amp; Built-in HTML Editor in SoifGo" />
+  <meta property="og:description" content="Open, edit, and run local HTML/CSS/JS files offline on Android using SoifGo's HTML Viewer and built-in HTML code editor." />
+  <meta property="og:type" content="article" />
   <meta property="og:url" content="https://soifgo.github.io/WorkingwithHTMLFiles/html01.html" />
-  <meta property="og:image" content="https://soifgo.github.io/html-tutorial-og.jpg" />
+  <meta property="og:image" content="https://soifgo.github.io/soifgo-logo.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:site_name" content="SoifGo Tutorials" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="How to Create a Design HTML in SoifGo" />
-  <meta name="twitter:description" content="Learn how to create a design HTML in SoifGo. Web browser behavior, offline HTML files, and custom applications." />
-  <meta name="twitter:image" content="https://soifgo.github.io/html-tutorial-og.jpg" />
+  <meta name="twitter:title" content="Offline HTML Viewer &amp; Built-in HTML Editor in SoifGo" />
+  <meta name="twitter:description" content="Open, edit, and run local HTML/CSS/JS files offline on Android using SoifGo's HTML Viewer and built-in code editor." />
+  <meta name="twitter:image" content="https://soifgo.github.io/soifgo-logo.png" />
 
   <link rel="canonical" href="https://soifgo.github.io/WorkingwithHTMLFiles/html01.html" />
   <link rel="alternate" hreflang="en" href="https://soifgo.github.io/WorkingwithHTMLFiles/html01.html" />
@@ -32,19 +32,19 @@
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "How to Create a Design HTML in SoifGo",
-    "description": "Learn how to create a design HTML in SoifGo. Tutorial on web browser behavior, offline HTML files, and creating custom applications in HTML language within SoifGo.",
+    "headline": "Offline HTML Viewer & Built-in HTML Editor in SoifGo — Working with HTML Files",
+    "description": "Step-by-step tutorial on using SoifGo's offline HTML Viewer and built-in HTML/CSS/JS code editor on Android to open, edit, and run local HTML files and custom applications.",
     "author": { "@type": "Person", "name": "Saeid Moghadam" },
     "publisher": { "@type": "Organization", "name": "SoifGo", "url": "https://soifgo.github.io/" },
     "datePublished": "2025-01-01",
-    "dateModified": "2025-01-01",
+    "dateModified": "2026-12-30",
     "mainEntityOfPage": { "@type": "WebPage", "@id": "https://soifgo.github.io/WorkingwithHTMLFiles/html01.html" },
-    "about": { "@type": "Thing", "name": "HTML Design in SoifGo" },
+    "about": { "@type": "Thing", "name": "Offline HTML Viewer and Built-in HTML Editor in SoifGo" },
     "teaches": [
-      "Web browser behavior in SoifGo",
-      "Offline HTML file handling",
-      "Custom HTML application creation",
-      "HTML viewer integration"
+      "Opening local HTML files offline in SoifGo's HTML Viewer",
+      "Editing HTML, CSS, and JavaScript in SoifGo's built-in code editor",
+      "Web browser behavior and WebView shortcut setup",
+      "Organizing local assets in soifgo/<folder>/HTML/"
     ],
     "inLanguage": "en",
     "isAccessibleForFree": true,
@@ -142,6 +142,13 @@
       line-height: 1.6;
     }
 
+    h3 {
+      font-size: 1.12rem;
+      color: var(--primary-light);
+      margin: 0.2em 0 0.5em;
+      font-weight: 700;
+    }
+
     p { margin: 0.75em 0; word-break: break-word; color: var(--text); }
 
     a {
@@ -197,7 +204,7 @@
     }
 
     ul, ol { padding-left: 1.4em; margin: 0.5em 0; color: var(--text); }
-    li { margin-bottom: 0.4em; word-break: break-word; }
+    li { margin-bottom: 0.45em; word-break: break-word; }
 
     .note {
       background: var(--note-bg);
@@ -385,11 +392,11 @@
 
   <div class="container">
 
-    <h1>How to Create a Design HTML</h1>
+    <h1>Working with HTML Files — Offline HTML Viewer &amp; Built-in Editor</h1>
 
     <div class="card">
       <h2>
-        In the behavior of a web browser and offline HTML files, you can see in the video below how to define the behavior of a simple browser shortcut and how to open an offline HTML file in <span class="ignore">SoifGo</span>. Default files are already available in the program, but you can also create your own application in the HTML language.
+        <span class="ignore">SoifGo</span> includes a full <strong>offline HTML Viewer</strong> (WebView) and a <strong>built-in HTML/CSS/JS Code Editor</strong> on Android. In the video and guide below, learn how to assign browser shortcuts or local offline HTML files to a button, open and edit code directly on your phone without a PC, and run custom applications offline.
       </h2>
     </div>
 
@@ -399,6 +406,48 @@
                 allowfullscreen
                 loading="lazy"></iframe>
       </div>
+    </div>
+
+    <div class="card">
+      <h3>1. Open a Local HTML File in SoifGo&#39;s HTML Viewer</h3>
+      <ol>
+        <li>In <strong>Edit</strong> mode, select your button (inside a folder and page), open the top-left menu, and choose <code>Behavior</code> &rarr; <code>Browser or HTML File</code>.</li>
+        <li>Choose <code>Open or Edit Local HTML File in WebView.Html</code> (use <code>Open URL in Browser</code> only if you want a regular website shortcut).</li>
+        <li>Pick one of the four sources:
+          <ul>
+            <li><code>Create (+)</code> — creates a new local <code>.html</code> file (ready to paste or edit code).</li>
+            <li><code>File Explorer</code> — opens an existing <code>.html</code> file from your phone storage.</li>
+            <li><code>Sample</code> — loads built-in offline WebView sample apps.</li>
+            <li><code>Saved</code> — opens HTML files saved earlier in your project.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>2. Edit HTML, CSS &amp; JavaScript with the Built-in Code Editor</h3>
+      <ol>
+        <li>Switch to <strong>Play</strong> mode and tap the button to launch the offline <strong>HTML Viewer</strong>.</li>
+        <li>While the HTML Viewer is open, tap its top-left menu &rarr; <code>Edit</code> to open SoifGo&#39;s built-in code editor.</li>
+        <li>Write code directly on your phone or choose <code>Select All and Paste</code> from the editor menu to replace the file with AI-generated or copied HTML.</li>
+        <li>Tap the <strong>Yellow &#10006;</strong> button at the top to save your changes, exit edit mode, and immediately preview the updated page (<strong>Red &#10006;</strong> closes the HTML Viewer).</li>
+      </ol>
+      <div class="note">
+        <strong>Built-in Editor tools:</strong> Syntax highlighting, find &amp; replace, color picker, Hex visualizer, line numbers, word-wrap toggle, and <strong>56 insertable <code>window.soifgo</code> bridge snippets</strong> (for Bluetooth, USB OTG Serial, TCP/UDP, MQTT, REST APIs, phone sensors, camera, and scheduled wake-up).
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3. Local Assets &amp; Offline Data (<code>soifgo/&lt;folder&gt;/HTML/</code>)</h3>
+      <ul>
+        <li>Your project&#39;s HTML files live under <code>soifgo/&lt;folder&gt;/HTML/</code>. You can place local images, audio, video, fonts, CSS, and JavaScript files in that same folder and reference them with relative paths (e.g. <code>src="logo.png"</code> or <code>&lt;script src="data.js"&gt;</code>).</li>
+        <li>Because local HTML pages run from <code>file://</code>, avoid <code>fetch()</code> on local <code>.txt</code>/<code>.json</code> files; store offline data in a <code>data.js</code> script or load user files via <code>&lt;input type="file"&gt;</code>.</li>
+      </ul>
+      <p>
+        Next steps: <a href="../docs.html">Developer Docs &amp; Bridge API</a> ·
+        <a href="../send_bluetooth_html/html_guide_1.html">HTML + Bluetooth + MQTT + Sensors Guide</a> ·
+        <a href="../ai.html">AI Short Manual</a>
+      </p>
     </div>
 
     <hr>
