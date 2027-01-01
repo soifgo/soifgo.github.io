@@ -79,6 +79,7 @@ Core capabilities include:
 - **TCP Client/Server + UDP** (including broadcast and local IP lookup)
 - **MQTT + HTTP REST**
 - **Phone sensors, camera, microphone, and scheduled wake-ups**
+- **Built-in ready HTML/CSS/JS web-app samples:** Open them through the app's `Sample` library, run them in the offline HTML Viewer, edit them on-device, or copy them to an AI assistant for customization. Representative samples include calculators, sensors, camera, Bluetooth/USB/MQTT/TCP-UDP, voice, timers, 3D/GIF/G-code tools, wake-up, and WebRTC audio/video chat.
 
 The architecture is designed to be extensible. New capabilities can be added cleanly through the same bridge system.
 

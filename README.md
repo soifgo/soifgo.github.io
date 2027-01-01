@@ -762,6 +762,10 @@ Everything below is hosted on the official site and is written so that both peop
 
 ### Ready-to-use apps and tools
 
+SoifGo also includes built-in ready HTML/CSS/JS samples in the app's **Sample** library. Open **Behavior → Browser or HTML File → Open or Edit Local HTML File in WebView.Html → Sample**, then choose an editable copy. It runs in SoifGo's offline HTML Viewer and can be viewed or edited in the built-in code editor and pasted to an AI assistant for customization.
+
+Representative bundled samples include calculators, unit converters, clocks and timers, phone sensors, camera tracking, Bluetooth and USB terminals, MQTT and TCP/UDP, voice control, clamp-meter and signal tools, 3D/GIF/G-code utilities, photo editing, wake-up, and WebRTC audio/video chat.
+
 | Tool | What it is | Link |
 |---|---|---|
 | Clamp meter | AC/DC current meter using the phone's magnetic sensor | [Page](https://soifgo.github.io/clamp_meter/index.html) · [App](https://soifgo.github.io/clamp_meter/clamp_meter.html) |

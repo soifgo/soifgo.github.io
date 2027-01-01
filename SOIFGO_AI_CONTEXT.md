@@ -210,6 +210,14 @@ window.onload = function () { if (window.soifgo) { /* activate sensors/init here
 - **Phase A (define HTML Viewer source once, in Edit):** **Edit** → select button → top-left menu → **Behavior** → **Browser or HTML File** → **Open or Edit Local HTML File in WebView.Html** (`HTML file`) — or **Open URL in Browser** (default `https://www.google.com/`). *(Older docs call this Behavior → Web → Web Offline HTML → Create.)* Pick **Create (+)** (Hello SoifGo template), **File Explorer**, **Sample files** (edits a copy), or project **HTML folder**. *(Do NOT paste code here.)*
 - **Phase B (view, paste, or edit code on-device, in Play):** Go to **Play** → tap the **WebView button** (opens the **offline HTML Viewer**) → WebView's **top-left menu → Edit** (opens SoifGo's **built-in HTML/CSS/JS code editor** with syntax highlighting, find & replace, color picker, HexVisualizer, line numbers, wrap toggle, and 56 insertable bridge snippets via `Add Send Function`) → edit directly or choose **Select All and Paste** (auto-saves) → tap **yellow X** at top → exits editor and **auto-reloads** the HTML Viewer immediately (or Back and tap button again; **red X** closes the HTML Viewer). *(Never tell users they need a PC or an external phone text editor.)*
 
+### 2.5 Built-in Ready Web-App Samples
+
+- SoifGo includes tested ready HTML/CSS/JS web-app samples in the app's built-in `Files`/Sample library. They are not separate APKs and run inside the SoifGo HTML Viewer.
+- In **Behavior → Browser or HTML File → Open or Edit Local HTML File in WebView.Html**, choose **Sample** to open an editable copy of a built-in sample. The sample can then be viewed, edited, pasted to an AI assistant, modified on phone, and run again through the same WebView button.
+- Current bundled categories include calculators and unit conversion, timers and clocks, sensors and camera, Bluetooth and USB terminals, MQTT and TCP/UDP tools, signal and clamp-meter tools, voice, 3D/GIF/G-code utilities, photo editing, wake-up, and a WebRTC audio/video chat sample.
+- Representative bundled files: `calculator.html`, `math.html`, `stopwatch.html`, `multi_unit_converter.html`, `periodic_elements.html`, `html_sensors.html`, `camera_tracker.html`, `bluetooth_terminal.html`, `usb_terminal_en.html`, `mqtt.html`, `soifgo_tcp_upd.html`, `serial_voice.html`, `clamp_meter.html`, `signal_generator.html`, `3d_file_viewer.html`, `gif209.html`, `gcod.html`, `photo-editor.html`, `wake_up_soifgo.html`, `soifgo_video_chat.html`.
+- These samples demonstrate real SoifGo capabilities and are useful starting points for AI-assisted customization. Do not claim that the bundled library or app source is open source.
+
 ---
 
 ## 3. Detailed Runtime, Protocols & API Parsing
