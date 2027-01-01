@@ -105,7 +105,7 @@ First-time setup inside the app is a fixed chain: **folder → page → button**
 
 ## Install
 
-SoifGo is **not on Google Play** (due to regional restrictions on the developer's country, not any technical issue).
+SoifGo is **not on Google Play**.
 
 - [APKPure](https://apkpure.com/soifgo/soifgo.saeidmoghadam)
 - [GitHub Releases (v1.48)](https://github.com/soifgo/soifgo.github.io/releases/tag/1.48)

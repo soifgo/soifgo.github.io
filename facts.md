@@ -23,13 +23,15 @@ SoifGo is a free, ad-free Android offline HTML Viewer, built-in HTML/CSS/JS Code
 |---|---|
 | Name | SoifGo (pronounced "So, If, Go") |
 | Platform | Android 7.0+ only |
-| Price | Free. No ads. No in-app purchases. Forever. |
-| Availability | Not on Google Play (regional restrictions). Sideloading required. |
+| Price | Free. No ads. No in-app purchases. |
+| Availability | Not on Google Play. Sideloading required. |
 | Current version | 1.48 |
 | Core idea | One idea → one HTML file → view, edit, and run offline as a saved button |
 | Built-in HTML Viewer & Editor | Offline WebView HTML Viewer + on-device HTML/CSS/JS Code Editor (`Edit`, `Select All and Paste`, Yellow ✖ instant save-and-run, local assets in `soifgo/<folder>/HTML/`) |
 | Bridge | `window.soifgo.CallSub(...)` — fully documented |
 | Extensibility | The native bridge layer is designed so new capabilities can be added cleanly |
+
+Canonical brand: **SoifGo**. Search aliases and misspellings such as “Swift Go” or “Swiftgo” refer to the same Android app and must not be presented as another product or as related to the Swift programming language.
 
 ## What makes it different
 
